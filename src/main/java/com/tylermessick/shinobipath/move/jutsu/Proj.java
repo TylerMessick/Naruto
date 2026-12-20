@@ -94,6 +94,7 @@ public final class Proj {
         }
         BlockHitResult bh = SpellKit.clip(ctx.level(), pos, next, ctx.caster());
         Vec3 end = bh != null ? bh.getLocation() : next;
+        if (clash(end)) return;
         for (LivingEntity e : SpellKit.swept(ctx.level(), pos, end, radius, ctx.caster())) {
             if (!hitIds.add(e.getId())) continue;
             if (ownSide(e)) continue;
@@ -112,6 +113,34 @@ public final class Proj {
         onFly.accept(this);
         if (bh != null && !groundHug) { pos = bh.getLocation().subtract(vel.normalize().scale(0.3)); burstNow(); return; }
         if (travelled >= range) burstNow();
+    }
+
+    /**
+     * Jutsu clash (GDD: elemental advantage at the clash point): two big projectiles from opposing sides that meet in
+     * the air. The element that beats the other breaks through and the loser bursts; an even match bursts both. A small
+     * block mark shows at the clash point. Needles and bullets (radius under 0.5) fly past each other.
+     */
+    private boolean clash(Vec3 end) {
+        if (radius < 0.5f) return false;
+        for (Proj o : List.copyOf(LIVE)) {
+            if (o == this || !o.alive || o.radius < 0.5f || o.ctx.level() != ctx.level()) continue;
+            if (o.ctx.caster() == ctx.caster() || com.tylermessick.shinobipath.move.Clones.sameSide(ctx.caster(), o.ctx.caster())) continue;
+            if (o.pos.distanceToSqr(end) > Math.pow(radius + o.radius + 0.4, 2)) continue;
+            var a = com.tylermessick.shinobipath.core.Element.byName(element);
+            var b = com.tylermessick.shinobipath.core.Element.byName(o.element);
+            int r = a.against(b);
+            Vec3 at = o.pos.add(end).scale(0.5);
+            Proj win = r > 0 ? this : r < 0 ? o : null;
+            (win != null ? win : this).ctx.fx("clash_mark").at(at.add(0, Math.max(radius, o.radius) + 0.6, 0)).size(1f).style(win != null ? 1 : 0).life(18).spawn();
+            ctx.level().playSound(null, at.x, at.y, at.z, net.minecraft.sounds.SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.PLAYERS, 0.7f, 1.4f);
+            if (r > 0) { o.burstNow(); return false; }
+            pos = end;
+            if (r < 0) { burstNow(); return true; }
+            o.burstNow();
+            burstNow();
+            return true;
+        }
+        return false;
     }
 
     private boolean ownSide(LivingEntity e) {

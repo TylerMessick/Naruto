@@ -57,6 +57,19 @@ public final class WarFx12 {
             c.voxel(Layer.GLOW, f.scale(-0.4).add(0, rise - 0.1, 0), 0.22f, 0, argb(a, 0x8A2A3A));
             c.voxel(Layer.GLOW, f.scale(-0.4).add(0, rise + 0.22, 0), 0.13f, 0, argb(a, 0x8A2A3A));
         });
+        // jutsu clash mark: an up-pointing triangle of cubes for a win on advantage, a small square for an even clash
+        SpellKinds.register("clash_mark", (fx, c) -> {
+            float p = c.life01(), a = p < 0.6f ? 1 : (1 - p) / 0.4f, s = 0.07f, y = p * 0.4f;
+            int col = c.pal.light();
+            if (fx.style() == 1) {
+                for (int row = 0; row < 3; row++)
+                    for (int i = -row; i <= row; i++) c.voxel(Layer.HOT, new Vec3(i * s * 2.2, y + (2 - row) * s * 2.2, 0), s, 0, argb(a, col));
+            } else {
+                for (int i = -1; i <= 1; i++)
+                    for (int j = -1; j <= 1; j++)
+                        if (i != 0 || j != 0) c.voxel(Layer.HOT, new Vec3(i * s * 2.2, y + (j + 1) * s * 2.2, 0), s, 0, argb(a, 0xFFFFFF));
+            }
+        });
         // dash kick-off: a square of grey-white cubes that rise and shrink
         SpellKinds.register("step_puff", (fx, c) -> {
             float p = c.life01(), a = 1 - p, s = 0.09f * (1 - p * 0.6f), off = c.size() * (0.35f + p * 0.4f);
