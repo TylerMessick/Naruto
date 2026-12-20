@@ -115,6 +115,13 @@ public final class Hit {
                 && (attacker.level().isThundering() || attacker.level().getBiome(attacker.blockPosition()).is(net.minecraft.tags.BiomeTags.IS_MOUNTAIN))) {
             dmg *= 1.15f;
         }
+        // elemental advantage (GDD: Element cycle): fire > wind > lightning > earth > water > fire, against the target's main nature
+        int adv = 0;
+        if (!tags.contains(RAW) && jutsu != null && jutsu.elemental()) {
+            adv = jutsu.element().against(nature(living));
+            if (adv > 0) dmg *= 1.2f;
+            else if (adv < 0) dmg *= 0.85f;
+        }
         dmg = pvp(attacker, living, jutsu, dmg);
         if (dmg <= 0) return 0f;
         Info info = new Info(attacker, living, jutsu, dmg, Set.copyOf(tags));
@@ -137,6 +144,7 @@ public final class Hit {
             Entity credit = owner != null ? owner : attacker;
             if (credit instanceof net.minecraft.server.level.ServerPlayer sp) {
                 int color = jutsu == null ? 0xFFFFFF : jutsu.elemental() ? jutsu.element().mid : jutsu.isRare() ? 0xE070FF : 0xD8ECFF;
+                color |= adv > 0 ? 0x01000000 : adv < 0 ? 0x02000000 : 0;
                 net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp, new com.tylermessick.shinobipath.net.S2CDamageNumber(
                         (float) living.getX(), (float) (living.getY() + living.getBbHeight() + 0.3), (float) living.getZ(), dealt, color));
             }
@@ -144,6 +152,16 @@ public final class Hit {
             if (living instanceof Player p) Chakra.markCombat(p);
         }
         return dealt;
+    }
+
+    /** A target's main chakra nature: a player's first element, a rogue ninja's first jutsu's element, else none. */
+    public static com.tylermessick.shinobipath.core.Element nature(LivingEntity e) {
+        if (e instanceof Player p) {
+            var els = p.getData(ModAttachments.SHINOBI).elements;
+            return els.isEmpty() ? com.tylermessick.shinobipath.core.Element.NONE : els.get(0);
+        }
+        if (e instanceof com.tylermessick.shinobipath.village.NinjaFoe f) return f.nature();
+        return com.tylermessick.shinobipath.core.Element.NONE;
     }
 
     /** PvP rules for one hit (1x unless both sides are players). */

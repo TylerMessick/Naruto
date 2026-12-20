@@ -168,6 +168,15 @@ public class NinjaFoe extends Monster implements HasRole {
     }
 
     /** Jutsu this foe knows, by role, look and tier. */
+    /** The element of this foe's first elemental jutsu (for elemental advantage), else none. */
+    public com.tylermessick.shinobipath.core.Element nature() {
+        for (String id : jutsu()) {
+            var jd = com.tylermessick.shinobipath.data.SpRegistries.jutsu(level().registryAccess(), id);
+            if (jd.isPresent() && jd.get().elemental()) return jd.get().element();
+        }
+        return com.tylermessick.shinobipath.core.Element.NONE;
+    }
+
     List<String> jutsu() {
         return switch (role()) {
             case ROGUE -> skin() == 0 ? List.of("great_fireball", "phoenix_flower") : List.of("great_breakthrough", "earth_dragon_bullets");

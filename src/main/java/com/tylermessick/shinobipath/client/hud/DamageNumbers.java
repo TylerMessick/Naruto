@@ -33,6 +33,10 @@ public final class DamageNumbers {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         String t = p.amount() >= 10 ? String.valueOf(Math.round(p.amount())) : String.format("%.1f", p.amount());
+        // elemental advantage marker (GDD: advantage and disadvantage flash small icons at the clash point)
+        int flag = p.color() >>> 24;
+        if (flag == 1) t = t + " \u25B2";
+        else if (flag == 2) t = t + " \u25BC";
         double jx = (mc.level.random.nextDouble() - 0.5) * 0.6, jz = (mc.level.random.nextDouble() - 0.5) * 0.6;
         POPS.add(new Pop(new Vec3(p.x() + jx, p.y(), p.z() + jz), t, p.color(), mc.level.getGameTime()));
         if (POPS.size() > 40) POPS.remove(0);
