@@ -82,7 +82,8 @@ public final class Jutsus {
         }
         if (j.isRare()) {
             if (j.requires().rare().isEmpty() || d.rare == null || !d.rare.getPath().equals(j.requires().rare().get())) return "rare";
-            if (d.rareStage < j.requires().rareStage()) return "stage";
+            // rare_stage in data counts stages from 1; rareStage is the 0-based index of the highest unlocked stage
+            if (d.rareStage + 1 < j.requires().rareStage()) return "stage";
         }
         if (j.tags().contains("strong_fist") && !d.styles.contains("strong_fist")) return "style";
         if (!com.tylermessick.shinobipath.core.Versions.live(j.version())) return "version";

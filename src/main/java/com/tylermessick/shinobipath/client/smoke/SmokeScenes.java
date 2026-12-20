@@ -63,7 +63,13 @@ final class SmokeScenes {
             SmokeDriver.cmd("kill @e[type=shinobipath:spell_fx]");
         });
         if (j.params().containsKey("needs_storm")) SmokeDriver.add(2, () -> SmokeDriver.cmd("weather thunder"));
+        if (j.id().equals("reverse_lotus")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast eight_gates"));
+        if (j.id().equals("sharingan_copy")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi copy great_fireball"));
         SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
+        // the previous jutsu may still be running: try again a little later until this one starts
+        for (int k = 0; k < 3; k++) SmokeDriver.add(25, () -> {
+            if (!com.tylermessick.shinobipath.client.cast.CastClient.STARTED.contains(j.id())) SmokeDriver.cmd("shinobi cast " + j.id());
+        });
         // signs (Control 60 cuts sign time by 18%), then the cast clip up to its release frame
         int signs = j.signs().isEmpty() || tier >= j.signlessTier() ? 0 : Math.round((tier == 0 ? j.signNovice() : j.signMaster()) * 0.82f);
         var clip = com.tylermessick.shinobipath.anim.JjkAnimations.clip(j.anim().cast());
@@ -78,6 +84,7 @@ final class SmokeScenes {
             SmokeDriver.add(12, () -> SmokeDriver.shot(name + "_b"));
         }
         if (j.isToggle()) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
+        if (j.id().equals("reverse_lotus")) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast eight_gates"));
         if (j.params().containsKey("needs_storm")) SmokeDriver.add(2, () -> SmokeDriver.cmd("weather clear"));
         SmokeDriver.add(16, () -> {});
     }
