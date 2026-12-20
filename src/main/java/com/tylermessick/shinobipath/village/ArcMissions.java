@@ -42,7 +42,7 @@ public final class ArcMissions {
         if (com.tylermessick.shinobipath.invasion.Factions.anbu(p.getData(ModAttachments.SHINOBI)))
             out.add(new Missions.Plan("anbu_contract", "A", "anbu_contract", "", 1, 2600, 3600, Missions.away(home, r, 600, 1000)));
         LeafSite leaf = LeafSite.get(p.server);
-        out.add(new Missions.Plan("invasion", "A", "invasion", "", 5, 1500, 2500, leaf.placed() ? leaf.marker("square") : home));
+        out.add(new Missions.Plan("invasion", "A", "invasion", "", 5, 1500, 2500, leaf.ready() ? leaf.marker("square") : home));
         out.add(new Missions.Plan("serpent_lab", "A", "serpent_lab", "", 1, 1800, 2800, Missions.away(home, r, 700, 1100)));
         out.add(new Missions.Plan("retrieval", "A", "retrieval", "", 4, 2200, 3400, Missions.away(home, r, 900, 1300)));
         if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.4"))
@@ -59,7 +59,7 @@ public final class ArcMissions {
             if (p.getData(ModAttachments.SHINOBI).contract.equals("toad") && p.getData(ModAttachments.SHINOBI).sage.isEmpty())
                 out.add(new Missions.Plan("myoboku", "S", "myoboku", "", 1, 500, 4000, Missions.away(home, r, 1200, 1600)));
         }
-        if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.6") && leaf.placed())
+        if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.6") && leaf.ready())
             out.add(new Missions.Plan("assault", "S", "assault", "", 1, 9000, 10000, leaf.marker("square")));
         if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.7"))
             out.add(new Missions.Plan("war_front", "S", "war_front", "", 1, 11000, 12000, Missions.away(home, r, 1300, 1700)));
@@ -172,7 +172,7 @@ public final class ArcMissions {
             case "retrieval" -> {
                 // the trail runs from the Leaf gate to the valley; checkpoints at 35%, 60% and 85% of the way
                 LeafSite leaf = LeafSite.get(p.server);
-                BlockPos gate = leaf.placed() ? leaf.marker("gate") : BlockPos.of(t.getLong("from"));
+                BlockPos gate = leaf.ready() ? leaf.marker("gate") : BlockPos.of(t.getLong("from"));
                 if (!t.contains("from")) t.putLong("from", p.blockPosition().asLong());
                 float[] marks = {0.35f, 0.6f, 0.85f, 1f};
                 if (stage >= marks.length) return;
@@ -364,7 +364,7 @@ public final class ArcMissions {
 
     static void wave(ServerLevel sl, ServerPlayer p, BlockPos square, int n) {
         LeafSite leaf = LeafSite.get(p.server);
-        Vec3 from = Vec3.atCenterOf(leaf.placed() ? leaf.marker("gate") : square.offset(30, 0, 0));
+        Vec3 from = Vec3.atCenterOf(leaf.ready() ? leaf.marker("gate") : square.offset(30, 0, 0));
         Vec3 sq = Vec3.atCenterOf(square);
         Vec3 mid = from.add(sq.subtract(from).scale(0.4));
         for (int i = 0; i < 2 + n; i++) spawn(sl, p, Role.SOUND, i % 2, 1 + n / 2, mid.add(sl.random.nextGaussian() * 4, 0, sl.random.nextGaussian() * 4));

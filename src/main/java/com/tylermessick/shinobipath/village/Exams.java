@@ -138,6 +138,8 @@ public final class Exams {
         }
     }
 
+    static boolean running(ServerPlayer p) { return RUNNING.containsKey(p.getUUID()); }
+
     static void fail(MinecraftServer server, UUID who, String why) {
         Exam e = RUNNING.remove(who);
         if (e == null) return;

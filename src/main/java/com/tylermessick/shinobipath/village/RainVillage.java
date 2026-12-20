@@ -71,7 +71,7 @@ public final class RainVillage extends SavedData {
 
     static BlockPos planned(MinecraftServer s) {
         LeafSite leaf = LeafSite.get(s);
-        BlockPos base = leaf.placed() ? leaf.marker("square") : s.overworld().getSharedSpawnPos();
+        BlockPos base = leaf.ready() ? leaf.marker("square") : s.overworld().getSharedSpawnPos();
         return base.offset(-620, 0, 480);
     }
 

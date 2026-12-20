@@ -28,7 +28,7 @@ public final class VillageEvents {
     public static ItemStack homeCompass(ServerPlayer p) {
         ItemStack c = new ItemStack(Items.COMPASS);
         LeafSite s = LeafSite.get(p.server);
-        if (s.placed()) c.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(p.serverLevel().dimension(), s.marker("square"))), false));
+        if (s.ready()) c.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(GlobalPos.of(p.serverLevel().dimension(), s.marker("square"))), false));
         c.set(DataComponents.CUSTOM_NAME, Component.translatable("item.shinobipath.home_compass").withStyle(st -> st.withItalic(false)));
         return c;
     }

@@ -27,6 +27,7 @@ public final class ServerEvents {
     static void testMode(ServerPlayer p, ShinobiData d) {
         boolean want = p.isCreative() || d.testPinned;
         if (want != d.testMode) {
+            if (want) d.beginTest(); else d.endTest();
             d.testMode = want;
             if (want) {
                 d.styles.add("strong_fist");

@@ -77,6 +77,8 @@ public final class LeafSite extends SavedData {
     }
 
     public boolean placed() { return placed; }
+    /** The built Hidden Leaf, or a Leaf-style Minecraft village standing in for it: markers point somewhere real. */
+    public boolean ready() { return placed || VanillaVillages.LEAF_CENTER != null; }
     public BlockPos origin() { return origin; }
     public BlockPos marker(String name) {
         // no Hidden Leaf built: the first Leaf-style Minecraft village stands in (its bell is the square)
@@ -102,6 +104,7 @@ public final class LeafSite extends SavedData {
     static void onStarted(ServerStartedEvent e) {
         MinecraftServer server = e.getServer();
         CENTER = null;
+        VanillaVillages.LEAF_CENTER = null;
         if (server instanceof net.minecraft.gametest.framework.GameTestServer || Boolean.getBoolean("shinobipath.novillage")) return;
         VanillaVillages.get(server);
         if (!com.tylermessick.shinobipath.config.ShinobiConfig.customVillages()) return;

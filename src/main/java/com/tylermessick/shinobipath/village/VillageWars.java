@@ -77,7 +77,7 @@ public final class VillageWars extends SavedData {
     public static BlockPos square(MinecraftServer s, String v) {
         ServerLevel l = s.overworld();
         BlockPos c = switch (v) {
-            case "leaf" -> LeafSite.get(s).placed() ? LeafSite.get(s).marker("square") : null;
+            case "leaf" -> LeafSite.get(s).ready() ? LeafSite.get(s).marker("square") : null;
             case "sand" -> SandSite.get(l).placed() ? SandSite.get(l).center().offset(0, 0, 14) : null;
             default -> GreatVillages.get(l).center(v) == null ? null : GreatVillages.get(l).center(v).offset(0, 0, 12);
         };

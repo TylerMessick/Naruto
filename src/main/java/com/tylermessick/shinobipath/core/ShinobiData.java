@@ -98,6 +98,8 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public boolean karma;
     /** Test mode (on in creative, or pinned with /shinobi test on): every jutsu usable, no chakra, cooldowns or unlocks. */
     public boolean testMode, testPinned;
+    /** Elements, styles and loadouts from before test mode, put back when it ends (test mode is a sandbox). */
+    @javax.annotation.Nullable public CompoundTag testBackup;
     /** Ranked arena rating and the season it belongs to. */
     public int arenaElo = 1000, arenaSeason, arenaWins;
     /** Bosses this player has beaten (role ids): echoes Impure World Reincarnation can raise. */
@@ -242,6 +244,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         t.putBoolean("sixPaths", sixPaths);
         t.putBoolean("karma", karma);
         t.putBoolean("testMode", testMode);
+        if (testBackup != null) t.put("testBackup", testBackup.copy());
         t.putBoolean("testPinned", testPinned);
         t.putInt("arenaElo", arenaElo);
         t.putInt("arenaSeason", arenaSeason);
@@ -326,6 +329,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         sixPaths = t.getBoolean("sixPaths");
         karma = t.getBoolean("karma");
         testMode = t.getBoolean("testMode");
+        testBackup = t.contains("testBackup") ? t.getCompound("testBackup").copy() : null;
         testPinned = t.getBoolean("testPinned");
         arenaElo = t.contains("arenaElo") ? t.getInt("arenaElo") : 1000;
         arenaSeason = t.getInt("arenaSeason");
@@ -373,5 +377,25 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         h = h * 31 + Long.hashCode(ryo) + (treeWalk ? 1 : 0) + (waterWalk ? 2 : 0) + village.hashCode();
         h = h * 31 + missionsDone * 3 + examFlags + duelElo;
         return h;
+    }
+
+    private static final String[] SANDBOX = {"elements", "styles", "presets", "preset"};
+
+    /** Entering test mode: remembers what test mode may change. */
+    public void beginTest() {
+        CompoundTag all = serializeNBT(null), b = new CompoundTag();
+        for (String k : SANDBOX) if (all.contains(k)) b.put(k, all.get(k).copy());
+        testBackup = b;
+    }
+
+    /** Leaving test mode: puts elements, styles and loadouts back as they were before it. */
+    public void endTest() {
+        if (testBackup == null) return;
+        CompoundTag all = serializeNBT(null);
+        for (String k : SANDBOX) if (testBackup.contains(k)) all.put(k, testBackup.get(k).copy());
+        all.remove("testBackup");
+        all.putBoolean("testMode", false);
+        deserializeNBT(null, all);
+        testBackup = null;
     }
 }

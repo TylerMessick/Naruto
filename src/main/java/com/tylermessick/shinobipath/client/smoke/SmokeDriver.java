@@ -171,6 +171,7 @@ public final class SmokeDriver {
         SmokeScenes.all(mc);
         if (SmokeScenes.PART.equals("all") || SmokeScenes.PART.equals("world")) {
             GearScene.all(mc);
+            VanillaScene.all(mc);
             VillageScene.all(mc);
         }
         add(10, () -> verifyJutsu(mc));

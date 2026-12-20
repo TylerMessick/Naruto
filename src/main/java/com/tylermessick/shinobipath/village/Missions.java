@@ -81,7 +81,7 @@ public final class Missions {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         long day = p.level().getDayTime() / 24000L;
         RandomSource r = RandomSource.create(p.getUUID().getLeastSignificantBits() ^ (day * 0x9E3779B97F4A7C15L) ^ (d.missionsDone * 7919L));
-        BlockPos home = LeafSite.get(p.server).placed() ? LeafSite.get(p.server).marker("gate") : p.blockPosition();
+        BlockPos home = LeafSite.get(p.server).ready() ? LeafSite.get(p.server).marker("gate") : p.blockPosition();
         List<Plan> out = new ArrayList<>();
         String[][] gather = {{"harvest", "minecraft:wheat", "24"}, {"fence", "minecraft:oak_log", "16"}, {"fish", "minecraft:cod", "8"},
                 {"berries", "minecraft:sweet_berries", "16"}, {"herbs", "minecraft:fern", "8"}, {"stone", "minecraft:cobblestone", "48"}};

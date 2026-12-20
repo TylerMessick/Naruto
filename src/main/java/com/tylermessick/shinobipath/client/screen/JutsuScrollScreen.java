@@ -128,6 +128,8 @@ public final class JutsuScrollScreen extends Screen {
             regions.add(new Region(bx, py, 22, 12, () -> Keys.send(C2SAction.of("preset", "", pp)), () -> {}));
         }
         Parchment.soft(g, font, Component.translatable("screen.shinobipath.scroll_hint"), sx, py + 18);
+        // drawn last so the parchment doesn't cover it
+        if (search != null) search.render(g, mx, my, partial);
 
         if (hover != null) tooltip(g, d, hover, sx, py + 34);
     }

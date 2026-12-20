@@ -36,7 +36,7 @@ public class LeafMapItem extends Item {
             return InteractionResultHolder.success(stack);
         }
         LeafSite s = LeafSite.get(sp.server);
-        if (s.placed()) p.displayClientMessage(Component.translatable("shinobipath.map.leaf").append(bearing(p, s.marker("square"))).withStyle(ChatFormatting.GREEN), false);
+        if (s.ready()) p.displayClientMessage(Component.translatable("shinobipath.map.leaf").append(bearing(p, s.marker("square"))).withStyle(ChatFormatting.GREEN), false);
         CompoundTag m = Missions.active(p);
         if (m != null) {
             String kind = m.getString("kind");

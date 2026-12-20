@@ -173,7 +173,7 @@ public final class ChuninExam {
         if (!t.getString("stage").equals("forest_ready")) return;
         ServerLevel sl = p.server.overworld();
         LeafSite leaf = LeafSite.get(p.server);
-        BlockPos from = leaf.placed() ? leaf.marker("gate") : p.blockPosition();
+        BlockPos from = leaf.ready() ? leaf.marker("gate") : p.blockPosition();
         p.displayClientMessage(Component.translatable("exam.shinobipath.chunin.forest_building").withStyle(ChatFormatting.GRAY), true);
         BlockPos c = ForestSite.ensure(sl, from);
         ForestSite site = ForestSite.get(sl);

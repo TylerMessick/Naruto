@@ -59,6 +59,10 @@ public final class VanillaVillages extends SavedData {
         return t;
     }
 
+    java.util.Set<String> keys() { return villages.getAllKeys(); }
+
+    String kindOf(BlockPos bell) { return villages.getCompound(Long.toString(bell.asLong())).getString("id"); }
+
     /** The bell of the first village of this kind (leaf, sand, mist, cloud, stone), or null. */
     @Nullable
     public BlockPos center(String id) {
@@ -104,21 +108,30 @@ public final class VanillaVillages extends SavedData {
         ServerLevel l = s.overworld();
         long t = l.getGameTime();
         if (t % 100 != 23) return;
+        if (com.tylermessick.shinobipath.config.ShinobiConfig.customVillages()) return;
         VanillaVillages v = get(s);
         for (ServerPlayer p : l.players()) {
-            Optional<BlockPos> bell = l.getPoiManager().findClosest(h -> h.is(PoiTypes.MEETING), p.blockPosition(), 96, PoiManager.Occupancy.ANY);
-            if (bell.isEmpty()) continue;
+            // only areas already loaded around the player: the search never pulls chunks off disk
+            Optional<BlockPos> bell = l.getPoiManager().findClosest(h -> h.is(PoiTypes.MEETING), p.blockPosition(), 64, PoiManager.Occupancy.ANY);
+            if (bell.isEmpty() || !ready(l, bell.get())) continue;
             String key = Long.toString(bell.get().asLong());
             if (!v.villages.contains(key)) v.settle(l, bell.get(), p);
         }
-        if (t % 1200 == 23) for (String k : v.villages.getAllKeys()) v.restock(l, BlockPos.of(Long.parseLong(k)));
+        if (t % 1200 == 23) for (String k : List.copyOf(v.villages.getAllKeys())) v.restock(l, BlockPos.of(Long.parseLong(k)));
+    }
+
+    /** The chunk is loaded with its entities ticking, so a missing NPC really is missing (not still loading). */
+    static boolean ready(ServerLevel l, BlockPos p) {
+        return l.isLoaded(p) && l.areEntitiesLoaded(net.minecraft.world.level.ChunkPos.asLong(p)) && l.isPositionEntityTicking(p);
     }
 
     /** Makes a village a shinobi village: picks each role's spot and puts everyone there. */
-    void settle(ServerLevel l, BlockPos bell, ServerPlayer by) {
+    void settle(ServerLevel l, BlockPos bell, @Nullable ServerPlayer by) {
         String id = kind(l, bell);
         List<BlockPos> sites = new ArrayList<>(l.getPoiManager().findAll(h -> h.is(PoiTypeTags.ACQUIRABLE_JOB_SITE), x -> true, bell, 48,
-                PoiManager.Occupancy.ANY).toList());
+                PoiManager.Occupancy.ANY).filter(x -> l.isLoaded(x)).toList());
+        // a bell on its own (a player's base) is not a village: real villages have workstations around the bell
+        if (by != null && sites.size() + l.getPoiManager().getCountInRange(h -> h.is(PoiTypes.HOME), bell, 48, PoiManager.Occupancy.ANY) < 4) return;
         sites.sort(Comparator.comparingDouble(x -> x.distSqr(bell)));
         CompoundTag spots = new CompoundTag();
         List<Role> roles = cast(id);
@@ -131,7 +144,7 @@ public final class VanillaVillages extends SavedData {
             if (at == null) {
                 double a = ring++ * Math.PI * 2 / 7;
                 int x = bell.getX() + (int) Math.round(Math.cos(a) * (i == 0 ? 2 : 6)), z = bell.getZ() + (int) Math.round(Math.sin(a) * (i == 0 ? 2 : 6));
-                at = new BlockPos(x, l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z);
+                at = l.isLoaded(new BlockPos(x, 0, z)) ? new BlockPos(x, l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z), z) : bell.above();
             }
             spots.putLong(r.id(), at.asLong());
         }
@@ -142,7 +155,7 @@ public final class VanillaVillages extends SavedData {
         setDirty();
         if (id.equals("leaf") && LEAF_CENTER == null) LEAF_CENTER = bell;
         restock(l, bell);
-        by.displayClientMessage(net.minecraft.network.chat.Component.translatable("village.shinobipath.vanilla_found",
+        if (by != null) by.displayClientMessage(net.minecraft.network.chat.Component.translatable("village.shinobipath.vanilla_found",
                 net.minecraft.network.chat.Component.translatable("village.shinobipath." + id)).withStyle(net.minecraft.ChatFormatting.GOLD), false);
     }
 
@@ -151,6 +164,7 @@ public final class VanillaVillages extends SavedData {
     static BlockPos beside(ServerLevel l, BlockPos site) {
         for (Direction d : Direction.Plane.HORIZONTAL) {
             BlockPos p = site.relative(d);
+            if (!l.isLoaded(p)) continue;
             if (l.getBlockState(p).isAir() && l.getBlockState(p.above()).isAir() && l.getBlockState(p.below()).isFaceSturdy(l, p.below(), Direction.UP)) return p;
         }
         return null;
@@ -158,13 +172,27 @@ public final class VanillaVillages extends SavedData {
 
     /** Puts back anyone missing from a loaded village. */
     void restock(ServerLevel l, BlockPos bell) {
-        if (!l.isLoaded(bell)) return;
-        CompoundTag c = villages.getCompound(Long.toString(bell.asLong()));
+        if (!ready(l, bell)) return;
+        String key = Long.toString(bell.asLong());
+        if (!l.getBlockState(bell).is(net.minecraft.world.level.block.Blocks.BELL)) {
+            // the bell was broken or moved: this village's shinobi go home, and a new bell makes a new village
+            CompoundTag gone = villages.getCompound(key).getCompound("spots");
+            for (String rid : gone.getAllKeys()) {
+                BlockPos p = BlockPos.of(gone.getLong(rid));
+                Role r = Role.byId(rid);
+                if (ready(l, p)) for (TownNpc t : l.getEntitiesOfClass(TownNpc.class, new AABB(p).inflate(24), t -> t.role() == r)) t.discard();
+            }
+            villages.remove(key);
+            setDirty();
+            if (bell.equals(LEAF_CENTER)) LEAF_CENTER = center("leaf");
+            return;
+        }
+        CompoundTag c = villages.getCompound(key);
         CompoundTag spots = c.getCompound("spots");
         for (String rid : spots.getAllKeys()) {
             Role r = Role.byId(rid);
             BlockPos p = BlockPos.of(spots.getLong(rid));
-            if (!l.isLoaded(p)) continue;
+            if (!ready(l, p)) continue;
             if (!l.getEntitiesOfClass(TownNpc.class, new AABB(p).inflate(24), t -> t.role() == r).isEmpty()) continue;
             TownNpc t = VillageReg.TOWN_NPC.get().create(l);
             if (t == null) continue;

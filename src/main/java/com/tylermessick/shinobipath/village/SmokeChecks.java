@@ -1,0 +1,116 @@
+package com.tylermessick.shinobipath.village;
+
+import com.tylermessick.shinobipath.core.ModAttachments;
+import com.tylermessick.shinobipath.core.Rank;
+import com.tylermessick.shinobipath.core.ShinobiData;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.phys.AABB;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * CI play-through of a regular Minecraft village turned shinobi village (run by the client smoke scene on the integrated
+ * server): its people are there once each and stay that way, the Leaf stand-in points at it, a player can register,
+ * take and drop a mission, sit a rank exam and fight a boss beside it. Returns what went wrong, empty when all is well.
+ */
+public final class SmokeChecks {
+    private SmokeChecks() {}
+
+    static Map<Role, Integer> people(ServerLevel l, BlockPos at) {
+        Map<Role, Integer> n = new HashMap<>();
+        for (TownNpc t : l.getEntitiesOfClass(TownNpc.class, new AABB(at).inflate(96, 48, 96))) n.merge(t.role(), 1, Integer::sum);
+        return n;
+    }
+
+    /** Is the village near {@code at} settled? */
+    public static boolean settled(ServerPlayer p, BlockPos at) {
+        return VanillaVillages.get(p.server).near(at, 96);
+    }
+
+    public static List<String> village(ServerPlayer p, BlockPos at) {
+        List<String> bad = new ArrayList<>();
+        ServerLevel l = p.serverLevel();
+        VanillaVillages v = VanillaVillages.get(p.server);
+        BlockPos bell = null;
+        for (String k : v.keys()) if (BlockPos.of(Long.parseLong(k)).closerThan(at, 96)) bell = BlockPos.of(Long.parseLong(k));
+        if (bell == null) { bad.add("village never became a shinobi village"); return bad; }
+        String id = v.kindOf(bell);
+        List<Role> cast = VanillaVillages.cast(id);
+        Map<Role, Integer> before = people(l, bell);
+        for (Role r : cast) {
+            int c = before.getOrDefault(r, 0);
+            if (c != 1) bad.add(r.id() + " x" + c + " (want 1)");
+        }
+        // restocking again (as a reload or rejoin would) must not add anyone
+        v.restock(l, bell);
+        v.restock(l, bell);
+        Map<Role, Integer> after = people(l, bell);
+        if (!after.equals(before)) bad.add("restock changed the people: " + before + " -> " + after);
+        // the Leaf stand-in
+        LeafSite leaf = LeafSite.get(p.server);
+        if (id.equals("leaf")) {
+            if (!leaf.ready()) bad.add("Leaf stand-in not set");
+            else if (!leaf.marker("square").closerThan(bell, 2)) bad.add("Leaf square " + leaf.marker("square") + " is not the bell " + bell);
+        }
+        // registering at the desk
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        d.village = "";
+        for (Services.Offer o : FactionOffers.register(d, id, net.minecraft.world.item.ItemStack.EMPTY)) o.act().accept(p);
+        if (!id.equals(d.village)) bad.add("could not register with " + id + " (village is '" + d.village + "')");
+        // a mission from the desk: offered, taken, dropped
+        Rank was = d.rank;
+        d.rank = Rank.GENIN;
+        Missions.setActive(p, null);
+        List<Missions.Plan> plans = Missions.generate(p);
+        Missions.Plan hunt = plans.stream().filter(m -> m.kind().equals("hunt")).findFirst().orElse(null);
+        if (hunt == null) bad.add("no hunt mission offered (" + plans.size() + " plans)");
+        else {
+            Missions.accept(p, hunt);
+            if (Missions.active(p) == null) bad.add("mission not taken");
+            Squad.dismiss(p);
+            Missions.setActive(p, null);
+        }
+        for (Missions.Plan m : plans) if (m.kind().equals("deliver") && m.at().closerThan(bell, 150)) bad.add("delivery target " + m.at() + " too close to the village");
+        // a rank exam beside the village
+        d.rank = Rank.ACADEMY;
+        List<Exams.Step> steps = Exams.next(d);
+        if (!steps.isEmpty() && Exams.unmet(p, d, steps.get(0)).isEmpty()) {
+            Exams.begin(p, steps.get(0));
+            if (!Exams.running(p)) bad.add("exam did not start");
+            Exams.fail(p.server, p.getUUID(), "left");
+        } else bad.add("academy exam not available");
+        d.rank = was;
+        com.tylermessick.shinobipath.core.Chakra.sync(p, true);
+        return bad;
+    }
+
+    /** A boss and an iron golem to fight it beside the village, tagged for clean-up. */
+    public static void boss(ServerPlayer p, BlockPos at) {
+        ServerLevel l = p.serverLevel();
+        Mob g = EntityType.IRON_GOLEM.create(l);
+        if (g == null) return;
+        g.moveTo(at.getX() + 0.5, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()), at.getZ() + 0.5);
+        g.setNoAi(true);
+        g.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 60, 10, false, false));
+        g.addTag("sp_smoke");
+        l.addFreshEntity(g);
+        for (Role r : new Role[]{Role.SWORDSMAN, Role.CROW}) {
+            NinjaFoe f = VillageReg.SHINOBI.get().create(l);
+            if (f == null) continue;
+            f.setup(r, 0, 5);
+            f.moveTo(g.getX() + 4, g.getY(), g.getZ(), 90, 0);
+            f.setTarget(g);
+            f.addTag("sp_smoke");
+            l.addFreshEntity(f);
+        }
+    }
+}
