@@ -154,6 +154,7 @@ public final class Services {
             }
             case CLERK -> {
                 out.addAll(FactionOffers.clerk(p, d));
+                out.addAll(FactionOffers.register(d, "leaf", new ItemStack(GearReg.HEADBAND.get())));
                 if ("leaf".equals(d.village)) out.addAll(VillageWars.offers(p, d));
                 out.addAll(KageSeats.offers(p, d, "leaf"));
                 out.addAll(FactionOffers.allied(p, d));

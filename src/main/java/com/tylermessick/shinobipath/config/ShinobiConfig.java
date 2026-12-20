@@ -22,6 +22,7 @@ public final class ShinobiConfig {
     public static ModConfigSpec.BooleanValue REDUCED_FLASHING;
     public static ModConfigSpec.BooleanValue KANJI_TITLES;
     public static ModConfigSpec.DoubleValue SCREEN_SHAKE_SCALE;
+    public static ModConfigSpec.BooleanValue CUSTOM_VILLAGES;
     public static ModConfigSpec.BooleanValue DAMAGE_NUMBERS;
     public static ModConfigSpec.BooleanValue FIRST_PERSON_SIGNS;
 
@@ -33,6 +34,8 @@ public final class ShinobiConfig {
         JUTSU_BLOCK_DAMAGE = s.comment("What big jutsu do to terrain: off (no blocks change), temporary (blocks grow back), permanent.")
                 .defineInList("jutsu_block_damage", "temporary", OFF_TEMP_PERM);
         CINEMATIC_MAX_MODE = s.comment("Server cap on jutsu cinematics: full | short | off").defineInList("cinematic_max_mode", "full", CINE);
+        CUSTOM_VILLAGES = s.comment("Build the mod's own Hidden Leaf, Sand, Mist, Cloud and Stone villages. Off: shinobi live in ordinary Minecraft villages.")
+                .define("custom_villages", false);
         PVP_MAX_SHARE = s.comment("Most of a player's max health one jutsu hit can take in PvP.")
                 .defineInRange("pvp_max_share", 0.4, 0.05, 1.0);
         SERVER_SPEC = s.build();
@@ -45,6 +48,10 @@ public final class ShinobiConfig {
         DAMAGE_NUMBERS = c.comment("Show element-colored damage numbers on your jutsu hits.").define("damage_numbers", true);
         FIRST_PERSON_SIGNS = c.comment("Draw your own hand signs in first person.").define("first_person_signs", true);
         CLIENT_SPEC = c.build();
+    }
+
+    public static boolean customVillages() {
+        return SERVER_SPEC.isLoaded() && CUSTOM_VILLAGES.get();
     }
 
     public static float pvpMaxShare() {

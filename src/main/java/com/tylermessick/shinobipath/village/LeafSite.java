@@ -78,11 +78,19 @@ public final class LeafSite extends SavedData {
 
     public boolean placed() { return placed; }
     public BlockPos origin() { return origin; }
-    public BlockPos marker(String name) { return markers.getOrDefault(name, origin); }
+    public BlockPos marker(String name) {
+        // no Hidden Leaf built: the first Leaf-style Minecraft village stands in (its bell is the square)
+        if (!placed && VanillaVillages.LEAF_CENTER != null) {
+            BlockPos c = VanillaVillages.LEAF_CENTER;
+            return switch (name) { case "gate" -> c.offset(24, 0, 0); case "arena" -> c.offset(0, 0, -20); default -> c; };
+        }
+        return markers.getOrDefault(name, origin);
+    }
 
     /** True within {@code r} blocks of the village centre (no bandits spawn there). */
     public static boolean nearVillage(LevelAccessor level, BlockPos pos, int r) {
         BlockPos c = CENTER;
+        if (c == null) c = VanillaVillages.LEAF_CENTER;
         if (c == null) return false;
         long dx = pos.getX() - c.getX(), dz = pos.getZ() - c.getZ();
         return dx * dx + dz * dz < (long) r * r;
@@ -95,6 +103,8 @@ public final class LeafSite extends SavedData {
         MinecraftServer server = e.getServer();
         CENTER = null;
         if (server instanceof net.minecraft.gametest.framework.GameTestServer || Boolean.getBoolean("shinobipath.novillage")) return;
+        VanillaVillages.get(server);
+        if (!com.tylermessick.shinobipath.config.ShinobiConfig.customVillages()) return;
         LeafSite s = get(server);
         if (!s.placed) {
             try {

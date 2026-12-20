@@ -60,7 +60,7 @@ public final class VillageEvents {
             p.getInventory().add(new ItemStack(GearReg.LEAF_MAP.get()));
             p.getInventory().add(homeCompass(p));
             p.displayClientMessage(Component.translatable("shinobipath.welcome").withStyle(ChatFormatting.GOLD), false);
-        }
+        } else p.displayClientMessage(Component.translatable("shinobipath.welcome_vanilla").withStyle(ChatFormatting.GOLD), false);
     }
 
     @SubscribeEvent

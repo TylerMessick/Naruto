@@ -74,7 +74,7 @@ public final class GreatVillages extends SavedData {
     @SubscribeEvent
     static void onTick(ServerTickEvent.Post e) {
         ServerLevel l = e.getServer().overworld();
-        if (l.getGameTime() % 100 != 37) return;
+        if (l.getGameTime() % 100 != 37 || !com.tylermessick.shinobipath.config.ShinobiConfig.customVillages()) return;
         GreatVillages g = get(l);
         for (ServerPlayer p : l.players()) for (Style s : STYLES) {
             BlockPos c = g.center(s.id());

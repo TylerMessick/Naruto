@@ -37,7 +37,7 @@ public final class Dens {
         BijuuSite s = BijuuSite.get(server);
         if (!s.beast("kurama").getBoolean("hasDen")) {
             LeafSite leaf = LeafSite.get(server);
-            if (leaf.placed()) {
+            if (leaf.placed() || com.tylermessick.shinobipath.village.VanillaVillages.LEAF_CENTER != null) {
                 BlockPos c = leaf.marker("square").offset(360, 0, -260);
                 BlockPos den = shrine(l, c);
                 BijuuSite.setDen(server, "kurama", den);

@@ -76,7 +76,8 @@ public final class VillageReg {
                     (type, level, reason, pos, rnd) -> level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
                             && Monster.checkMobSpawnRules(type, level, reason, pos, rnd)
                             && level.getBlockState(pos.below()).is(net.minecraft.tags.BlockTags.DIRT)
-                            && !LeafSite.nearVillage(level, pos, 96),
+                            && !LeafSite.nearVillage(level, pos, 96)
+                            && !(level instanceof net.minecraft.server.level.ServerLevel sl && VanillaVillages.get(sl.getServer()).near(pos, 64)),
                     RegisterSpawnPlacementsEvent.Operation.REPLACE);
         }
     }

@@ -67,6 +67,15 @@ public final class SandSite extends SavedData {
                 if (!desert(l, p.blockPosition())) continue;
                 BlockPos c = find(l, p.blockPosition());
                 if (c == null) continue;
+                if (!com.tylermessick.shinobipath.config.ShinobiConfig.customVillages()) {
+                    // no Hidden Sand: only Shukaku's den goes into the dunes
+                    s.center = c;
+                    s.den = buildDen(l, c);
+                    s.placed = true;
+                    s.setDirty();
+                    BijuuSite.setDen(e.getServer(), "shukaku", s.den);
+                    continue;
+                }
                 build(l, c);
                 s.center = c;
                 s.den = buildDen(l, c);
@@ -74,7 +83,7 @@ public final class SandSite extends SavedData {
                 s.setDirty();
                 BijuuSite.setDen(e.getServer(), "shukaku", s.den);
             }
-            if (p.blockPosition().closerThan(s.center, 96)) staff(l, s.center);
+            if (com.tylermessick.shinobipath.config.ShinobiConfig.customVillages() && p.blockPosition().closerThan(s.center, 96)) staff(l, s.center);
         }
     }
 

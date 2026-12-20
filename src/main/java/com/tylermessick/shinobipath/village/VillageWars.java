@@ -81,6 +81,11 @@ public final class VillageWars extends SavedData {
             case "sand" -> SandSite.get(l).placed() ? SandSite.get(l).center().offset(0, 0, 14) : null;
             default -> GreatVillages.get(l).center(v) == null ? null : GreatVillages.get(l).center(v).offset(0, 0, 12);
         };
+        if (!com.tylermessick.shinobipath.config.ShinobiConfig.customVillages()) c = null;
+        if (c == null) {
+            BlockPos v2 = VanillaVillages.get(s).center(v);
+            if (v2 != null) c = v2.offset(0, 0, 8);
+        }
         if (c == null) return null;
         return new BlockPos(c.getX(), l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, c.getX(), c.getZ()), c.getZ());
     }
