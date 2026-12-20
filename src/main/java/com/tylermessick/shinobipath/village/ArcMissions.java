@@ -38,6 +38,9 @@ public final class ArcMissions {
 
     static void plans(ServerPlayer p, RandomSource r, BlockPos home, List<Missions.Plan> out) {
         if (p.getData(ModAttachments.SHINOBI).rank.tier() < Rank.CHUNIN.tier()) return;
+        // ANBU contracts (GDD: stealth and assassination): one marked target and its guards, for ANBU members only
+        if (com.tylermessick.shinobipath.invasion.Factions.anbu(p.getData(ModAttachments.SHINOBI)))
+            out.add(new Missions.Plan("anbu_contract", "A", "anbu_contract", "", 1, 2600, 3600, Missions.away(home, r, 600, 1000)));
         LeafSite leaf = LeafSite.get(p.server);
         out.add(new Missions.Plan("invasion", "A", "invasion", "", 5, 1500, 2500, leaf.placed() ? leaf.marker("square") : home));
         out.add(new Missions.Plan("serpent_lab", "A", "serpent_lab", "", 1, 1800, 2800, Missions.away(home, r, 700, 1100)));
@@ -236,6 +239,22 @@ public final class ArcMissions {
                     p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
                 }
             }
+            case "anbu_contract" -> {
+                if (stage == 0 && d2 < 48 * 48) {
+                    t.putInt("stage", 1);
+                    Vec3 c = Vec3.atCenterOf(new BlockPos(at.getX(), sl.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()), at.getZ()));
+                    NinjaFoe mark = spawn(sl, p, Role.ROGUE, r.nextInt(2), 5, c);
+                    if (mark != null) {
+                        mark.getPersistentData().putBoolean("sp_contract", true);
+                        mark.setCustomName(Component.translatable("npc.shinobipath.contract_target").withStyle(ChatFormatting.DARK_RED));
+                        mark.setCustomNameVisible(true);
+                        var hp = mark.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH);
+                        if (hp != null) { hp.setBaseValue(hp.getBaseValue() * 2.5); mark.setHealth(mark.getMaxHealth()); }
+                    }
+                    for (int i = 0; i < 2; i++) spawn(sl, p, Role.ROGUE, i, 3, c.add(-3 + i * 6, 0, 3));
+                    say(p, "anbu.contract");
+                }
+            }
             case "akatsuki_hideout" -> {
                 if (stage == 0 && d2 < 64 * 64) {
                     t.putInt("stage", 1);
@@ -387,6 +406,11 @@ public final class ArcMissions {
             p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
         }
         if (kind.equals("retrieval") && (f.role() == Role.SOUND_ELITE || f.role() == Role.BONE_WRAITH)) advance(p, t);
+        if (kind.equals("anbu_contract") && f.getPersistentData().getBoolean("sp_contract") && t.getInt("have") < 1) {
+            t.putInt("have", 1);
+            say(p, "anbu.done");
+            p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
+        }
         if (kind.equals("assault") && f.role() == Role.VESSEL) RainVillage.down(sl, f, p, t);
         if (kind.equals("war_front") && f.role() == Role.MASKED_MAN) {
             t.putInt("have", 1);
@@ -489,6 +513,19 @@ public final class ArcMissions {
             case "crow" -> !p.getData(ModAttachments.SHINOBI).mangekyo.isEmpty() && com.tylermessick.shinobipath.core.Versions.live("0.7")
                     ? new ItemStack(InvasionReg.MANGEKYO_EYES.get()) : new ItemStack(InvasionReg.MANGEKYO_FEATHER.get());
             case "shark" -> new ItemStack(InvasionReg.SAMEHADA.get());
+            // every third contract, the darker branch pays in a forbidden scroll the shinobi doesn't know yet
+            case "anbu_contract" -> {
+                var dd = p.getData(ModAttachments.SHINOBI);
+                int n = p.getPersistentData().getInt("sp_contracts") + 1;
+                p.getPersistentData().putInt("sp_contracts", n);
+                ItemStack out = ItemStack.EMPTY;
+                if (n % 3 == 0) {
+                    for (String j : new String[]{"tree_binding_death", "sea_of_shadows", "chakra_scalpel", "shadow_shuriken"})
+                        if (!dd.learned.contains(j)) { out = com.tylermessick.shinobipath.gear.JutsuScrollItem.of(j); break; }
+                    if (!out.isEmpty()) p.displayClientMessage(Component.translatable("arc.shinobipath.anbu.root").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC), false);
+                }
+                yield out.isEmpty() ? new ItemStack(com.tylermessick.shinobipath.gear.GearReg.SMOKE_BOMB.get(), 4) : out;
+            }
             case "clan_hideout" -> p.getData(ModAttachments.SHINOBI).mangekyo.isEmpty() ? new ItemStack(InvasionReg.MANGEKYO_FEATHER.get())
                     : new ItemStack(com.tylermessick.shinobipath.gear.GearReg.BLOOD_PILL.get(), 4);
             case "akatsuki_hideout" -> {
@@ -520,7 +557,7 @@ public final class ArcMissions {
     }
 
     static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval") || kind.equals("valley")
-            || kind.equals("clay_artist") || kind.equals("akatsuki_hideout") || kind.equals("clan_hideout") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails") || kind.equals("ruins") || kind.equals("final") || kind.equals("wanderers"); }
+            || kind.equals("clay_artist") || kind.equals("akatsuki_hideout") || kind.equals("clan_hideout") || kind.equals("anbu_contract") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails") || kind.equals("ruins") || kind.equals("final") || kind.equals("wanderers"); }
 
     static void named(NinjaFoe f, String key) {
         if (f == null) return;

@@ -996,5 +996,11 @@
   "item.shinobipath.sand_gourd": "Sand Gourd",
   "item.shinobipath.sand_gourd.desc": "Aim at a foe and use it: the sand grabs them. Taken from the Sand Warden.",
   "item.shinobipath.sand_gourd.aim": "Aim at a foe within 20 blocks.",
-  "summon.shinobipath.reverse.unknown": "Your contract animals have not shown you their home yet."
+  "summon.shinobipath.reverse.unknown": "Your contract animals have not shown you their home yet.",
+  "mission.shinobipath.anbu_contract": "ANBU Contract",
+  "mission.shinobipath.goal.anbu_contract": "Eliminate the marked rogue near %s, %s",
+  "npc.shinobipath.contract_target": "Marked Rogue",
+  "arc.shinobipath.anbu.contract": "Your target is here, with two guards. Take the marked one down.",
+  "arc.shinobipath.anbu.done": "The mark is down. Report back.",
+  "arc.shinobipath.anbu.root": "A masked figure with no village mark slips you a scroll: \"From the branch that does not exist.\""
 }
