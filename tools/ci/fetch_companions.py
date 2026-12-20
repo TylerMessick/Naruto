@@ -14,9 +14,9 @@ PINNED = {
     'xaeros-minimap': 'irjR7dHk',
     'xaeros-world-map': 'SnQ4SoDe',
     'jei': 'Eynzc0hl',
-    # Curios 9.6.1, Sophisticated Backpacks 3.26.27 (core resolved as a dependency)
-    'curios': 'vvuO3ImH',
-    'sophisticated-backpacks': 'TyCTlI4b',
+    # newest NeoForge 1.21.1 release at run time (version id printed below; tested: Curios 9.6.1, Sophisticated Backpacks 3.26.27)
+    'curios': None,
+    'sophisticated-backpacks': None,
 }
 API = 'https://api.modrinth.com/v2'
 
@@ -45,7 +45,7 @@ def main(out):
         v = get(f'{API}/version/{vid}')
         f = next(x for x in v['files'] if x['primary']) if any(x['primary'] for x in v['files']) else v['files'][0]
         urllib.request.urlretrieve(f['url'], os.path.join(out, f['filename']))
-        print(f"fetched {v['project_id']} {v['version_number']} -> {f['filename']}")
+        print(f"fetched project {v['project_id']} version {v['id']} {v['version_number']} -> {f['filename']}")
         for d in v['dependencies']:
             if d['dependency_type'] != 'required':
                 continue
