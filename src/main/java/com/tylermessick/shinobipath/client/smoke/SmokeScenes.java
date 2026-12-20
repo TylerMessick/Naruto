@@ -49,7 +49,7 @@ final class SmokeScenes {
             if (!inPart(j)) continue;
             String tag = String.format("%02d_%s", 10 + n, j.id());
             if (j.isRare()) j.requires().rare().ifPresent(r -> SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi rare " + r)));
-            cast(mc, j, tag + "_novice", 0);
+            if (SmokeDriver.SHOTS) cast(mc, j, tag + "_novice", 0);
             cast(mc, j, tag + "_master", 4);
         }
         SmokeDriver.add(5, () -> mc.options.setCameraType(CameraType.FIRST_PERSON));

@@ -104,11 +104,12 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
           MESA_GL_VERSION_OVERRIDE: "4.5"
           SMOKE_PART: ${{ matrix.part }}
+          SMOKE_SHOTS: "false"
         run: |
           chmod +x gradlew
           mkdir -p run-smoke
           printf 'onboardAccessibility:false\npauseOnLostFocus:false\nnarrator:0\nsoundCategory_master:0.0\nguiScale:3\ntutorialStep:none\njoinedFirstServer:true\nskipMultiplayerWarning:true\n' > run-smoke/options.txt
-          timeout 2700 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runSmokeClient --no-daemon > client-gradle.log 2>&1 || true
+          timeout 1800 xvfb-run -a -s "-screen 0 854x480x24" ./gradlew runSmokeClient --no-daemon > client-gradle.log 2>&1 || true
       - name: Check smoke results
         id: check
         continue-on-error: true

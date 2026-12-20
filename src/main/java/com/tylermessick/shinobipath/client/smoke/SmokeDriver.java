@@ -106,7 +106,14 @@ public final class SmokeDriver {
         mc.player.connection.sendCommand(c);
     }
 
+    /** CI turns screenshots off (-Dshinobipath.smoke.shots=false): the scene then only proves everything runs. */
+    static final boolean SHOTS = !"false".equals(System.getProperty("shinobipath.smoke.shots"));
+
     static void shot(String name) {
+        if (!SHOTS) {
+            log("SMOKE step " + name);
+            return;
+        }
         Minecraft mc = Minecraft.getInstance();
         mc.gui.getChat().clearMessages(false);
         Screenshot.grab(mc.gameDirectory, "smoke_" + name + ".png", mc.getMainRenderTarget(), m -> {});

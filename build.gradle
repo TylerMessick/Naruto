@@ -40,7 +40,8 @@ neoForge {
             systemProperty 'shinobipath.smoke', 'true'
             systemProperty 'shinobipath.novillage', 'true'
             systemProperty 'shinobipath.smoke.part', (System.getenv('SMOKE_PART') ?: 'all')
-            programArguments.addAll '--width', '1280', '--height', '720'
+            systemProperty 'shinobipath.smoke.shots', (System.getenv('SMOKE_SHOTS') ?: 'true')
+            programArguments.addAll '--width', '854', '--height', '480'
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             gameDirectory = project.file('run-smoke')
         }
