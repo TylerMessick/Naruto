@@ -280,6 +280,7 @@ JUTSU += [
     J('sand_shield', 'Sand Shield', 'bijuu', 'genin', 'sand_shield', 'toggle', 0, 60, [], 'seal_release', signless=0, per_s=0.5, tags=['bijuu_shukaku'],
       sounds=SAND, version='0.3', desc='Sand rises on its own to meet blows: 60% of each hit is stopped, for 2 chakra a block.'),
     J('meditate', 'Meditate', 'bijuu', 'genin', 'meditate', 'instant', 0, 100, ['ram'], 'seal_release', novice=20, master=10, tags=['bijuu_shukaku', 'bijuu_gyuki', 'bijuu_kurama', 'bijuu_matatabi', 'bijuu_isobu', 'bijuu_son_goku', 'bijuu_kokuo', 'bijuu_saiken', 'bijuu_chomei'],
+      sounds={'cast': 'minecraft:block.beacon.activate', 'impact': 'minecraft:block.portal.trigger'},
       version='0.3', desc='Enter your Mindscape, where the beast waits. Beat its will to deepen your bond. Meditate again to leave.'),
     J('shukaku_cloak', 'One-Tail Cloak', 'bijuu', 'genin', 'bijuu_cloak', 'toggle', 0, 200, [], 'power_flex', signless=0, per_s=2, tags=['bijuu_shukaku', 'bond_1'],
       sounds=SAND, version='0.3', desc='A coat of sand and a tail: 30% more damage, more armor and speed.'),

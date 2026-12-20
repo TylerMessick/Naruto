@@ -27,5 +27,8 @@
     "cast": "seal_release"
   },
   "vfx": "meditate",
-  "sounds": {}
+  "sounds": {
+    "cast": "minecraft:block.beacon.activate",
+    "impact": "minecraft:block.portal.trigger"
+  }
 }
