@@ -70,6 +70,11 @@ public final class TerrainChange {
 
     /** Replaces blocks with the given states (water floods, ice, craters). Returns how many changed. */
     public static int set(ServerLevel level, Map<BlockPos, BlockState> changes, Mode mode, @Nullable Entity cause, float maxHardness) {
+        return set(level, changes, mode, cause, maxHardness, RESTORE_T);
+    }
+
+    /** As {@link #set}, with a temporary change restored after {@code restoreT} ticks instead of the default. */
+    public static int set(ServerLevel level, Map<BlockPos, BlockState> changes, Mode mode, @Nullable Entity cause, float maxHardness, int restoreT) {
         if (mode == Mode.OFF) return 0;
         long now = level.getGameTime();
         int n = 0;
@@ -85,7 +90,7 @@ public final class TerrainChange {
                 GlobalPos g = GlobalPos.of(level.dimension(), pos);
                 Pending old = PENDING.get(g);
                 // keep the very first original if this block was already changed by another technique
-                PENDING.put(g, new Pending(old != null ? old.original() : from, to, now + RESTORE_T));
+                PENDING.put(g, new Pending(old != null ? old.original() : from, to, now + restoreT));
             }
         }
         return n;

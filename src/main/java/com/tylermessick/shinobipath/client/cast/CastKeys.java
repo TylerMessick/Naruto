@@ -48,7 +48,7 @@ public final class CastKeys {
 
     static KeyMapping keyFor(Minecraft mc, String slot) {
         int i = Jutsus.SLOTS.indexOf(slot);
-        if (i >= 0) return mc.options.keyHotbarSlots[i];
+        if (i >= 0) return i < mc.options.keyHotbarSlots.length ? mc.options.keyHotbarSlots[i] : Keys.SLOT_10;
         return Keys.RARE.get(Jutsus.RARE_SLOTS.indexOf(slot));
     }
 

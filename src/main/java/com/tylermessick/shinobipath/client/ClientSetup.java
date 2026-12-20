@@ -25,6 +25,14 @@ public final class ClientSetup {
     }
 
     @SubscribeEvent
+    static void onClientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) {
+        e.enqueueWork(() -> {
+            com.tylermessick.shinobipath.client.spell.kinds.CommonFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.FireFx.register();
+        });
+    }
+
+    @SubscribeEvent
     static void onGuiLayers(RegisterGuiLayersEvent e) {
         e.registerAbove(VanillaGuiLayers.FOOD_LEVEL, ShinobiPath.id("chakra_bar"), new ChakraBar());
         e.registerAbove(VanillaGuiLayers.HOTBAR, ShinobiPath.id("jutsu_bar"), new JutsuBar());

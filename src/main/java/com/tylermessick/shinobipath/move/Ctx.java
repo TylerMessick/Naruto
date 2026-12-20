@@ -88,6 +88,8 @@ public final class Ctx {
     public Params params() { return params; }
     public float f(String key) { return params.f(key); }
     public int i(String key) { return params.i(key); }
+    public int i(String key, int fallback) { return params.i(key, fallback); }
+    public float f(String key, float fallback) { return params.f(key, fallback); }
     public boolean b(String key) { return params.b(key); }
     public String s(String key) { return params.s(key); }
 

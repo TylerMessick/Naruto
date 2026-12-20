@@ -46,14 +46,21 @@ final class SmokeScenes {
             SmokeDriver.cmd("kill @e[type=shinobipath:spell_fx]");
         });
         SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
+        // signs (Control 60 cuts sign time by 18%), then the cast clip up to its release frame
+        int signs = j.signs().isEmpty() || tier >= j.signlessTier() ? 0 : Math.round((tier == 0 ? j.signNovice() : j.signMaster()) * 0.82f);
+        var clip = com.tylermessick.shinobipath.anim.JjkAnimations.clip(j.anim().cast());
+        int contact = clip == null ? 6 : clip.contact();
         int hold = j.holds() ? Math.max(20, j.chargeT()) : 0;
         if (hold > 0) {
-            SmokeDriver.add(hold, () -> {});
+            SmokeDriver.add(signs + hold, () -> SmokeDriver.shot(name + "_a"));
             SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi release"));
+            SmokeDriver.add(contact + 10, () -> SmokeDriver.shot(name + "_b"));
+        } else {
+            SmokeDriver.add(signs + contact + 6, () -> SmokeDriver.shot(name + "_a"));
+            SmokeDriver.add(12, () -> SmokeDriver.shot(name + "_b"));
         }
-        SmokeDriver.add(14 + Math.min(16, j.signNovice()), () -> SmokeDriver.shot(name));
         if (j.isToggle()) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
-        SmokeDriver.add(14, () -> {});
+        SmokeDriver.add(16, () -> {});
     }
 
     /** Same order as the Jutsu Scroll. */

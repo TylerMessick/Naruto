@@ -222,4 +222,185 @@ public final class FxCanvas {
         quad(l, new Vec3(x0, y1, z0), new Vec3(x1, y1, z0), new Vec3(x1, y1, z1), new Vec3(x0, y1, z1), argb);
         quad(l, new Vec3(x0, y0, z0), new Vec3(x0, y0, z1), new Vec3(x1, y0, z1), new Vec3(x1, y0, z0), argb);
     }
+
+    // ---------------------------------------------------------------- textured layers (FxTex)
+
+    private void tv(VertexConsumer vc, Vec3 p, float u, float v, float r, float g, float b, float a) {
+        vc.addVertex(m, (float) p.x, (float) p.y, (float) p.z).setUv(u, v).setColor(r, g, b, a);
+    }
+
+    /** A camera-facing textured square: atlas cell {@code cell} of {@code t}, additive or alpha-blended. */
+    public void sprite(FxTex t, int cell, boolean add, Vec3 at, float half, float rollDeg, int argb) {
+        float al = ((argb >>> 24) & 255) / 255f;
+        if (al <= 0.003f || half <= 0.001f) return;
+        float cr = Mth.cos(rollDeg * Mth.DEG_TO_RAD), sr = Mth.sin(rollDeg * Mth.DEG_TO_RAD);
+        Vec3 L = new Vec3(camLeft.x(), camLeft.y(), camLeft.z()), U = new Vec3(camUp.x(), camUp.y(), camUp.z());
+        Vec3 a = L.scale(cr).add(U.scale(sr)).scale(half);
+        Vec3 b = U.scale(cr).subtract(L.scale(sr)).scale(half);
+        float[] uv = t.cell(cell);
+        float r = Pal.r(argb), g = Pal.g(argb), bl = Pal.b(argb);
+        VertexConsumer vc = buffers.getBuffer(t.type(add));
+        tv(vc, at.add(a).add(b), uv[0], uv[1], r, g, bl, al);
+        tv(vc, at.subtract(a).add(b), uv[2], uv[1], r, g, bl, al);
+        tv(vc, at.subtract(a).subtract(b), uv[2], uv[3], r, g, bl, al);
+        tv(vc, at.add(a).subtract(b), uv[0], uv[3], r, g, bl, al);
+    }
+
+    /** A textured quad from four corners (UV 0..1 over a, b, c, d in order). */
+    public void texQuad(FxTex t, int cell, boolean add, Vec3 a, Vec3 b, Vec3 c, Vec3 d, int argb) {
+        float al = ((argb >>> 24) & 255) / 255f;
+        if (al <= 0.003f) return;
+        float[] uv = t.cell(cell);
+        float r = Pal.r(argb), g = Pal.g(argb), bl = Pal.b(argb);
+        VertexConsumer vc = buffers.getBuffer(t.type(add));
+        tv(vc, a, uv[0], uv[1], r, g, bl, al);
+        tv(vc, b, uv[2], uv[1], r, g, bl, al);
+        tv(vc, c, uv[2], uv[3], r, g, bl, al);
+        tv(vc, d, uv[0], uv[3], r, g, bl, al);
+    }
+
+    /** A flat textured square lying on the terrain (scorch marks, cracks), rotated {@code rollDeg} about up. */
+    public void decal(FxTex t, boolean add, Vec3 center, float half, float rollDeg, int argb) {
+        double c = Math.cos(Math.toRadians(rollDeg)) * half, s = Math.sin(Math.toRadians(rollDeg)) * half;
+        Vec3 p0 = onGround(center.add(-c + s, 0, -s - c), 0.03f), p1 = onGround(center.add(c + s, 0, s - c), 0.03f);
+        Vec3 p2 = onGround(center.add(c - s, 0, s + c), 0.03f), p3 = onGround(center.add(-c - s, 0, -s + c), 0.03f);
+        texQuad(t, 0, add, p0, p1, p2, p3, argb);
+    }
+
+    /**
+     * A camera-facing textured strip through {@code pts}: width and colour per point, U runs along the strip from
+     * {@code u0} advancing {@code uPerBlock} per block (scroll it with age for flowing bodies), V across.
+     */
+    public void trail(FxTex t, boolean add, java.util.List<Vec3> pts, float[] widths, int[] colors, float u0, float uPerBlock) {
+        int n = pts.size();
+        if (n < 2) return;
+        VertexConsumer vc = buffers.getBuffer(t.type(add));
+        Vec3[] side = new Vec3[n];
+        for (int i = 0; i < n; i++) {
+            Vec3 d = pts.get(Math.min(n - 1, i + 1)).subtract(pts.get(Math.max(0, i - 1)));
+            Vec3 sd = d.cross(cam.subtract(pts.get(i)));
+            side[i] = sd.lengthSqr() < 1e-9 ? (i > 0 ? side[i - 1] : new Vec3(0, 1, 0)) : sd.normalize();
+        }
+        float u = u0;
+        for (int i = 0; i < n - 1; i++) {
+            Vec3 a = pts.get(i), b = pts.get(i + 1);
+            float un = u + (float) a.distanceTo(b) * uPerBlock;
+            Vec3 sa = side[i].scale(widths[i] / 2), sb = side[i + 1].scale(widths[i + 1] / 2);
+            int ca = colors[i], cb = colors[i + 1];
+            float aa = ((ca >>> 24) & 255) / 255f, ab = ((cb >>> 24) & 255) / 255f;
+            if (aa > 0.003f || ab > 0.003f) {
+                tv(vc, a.subtract(sa), u, 0, Pal.r(ca), Pal.g(ca), Pal.b(ca), aa);
+                tv(vc, a.add(sa), u, 1, Pal.r(ca), Pal.g(ca), Pal.b(ca), aa);
+                tv(vc, b.add(sb), un, 1, Pal.r(cb), Pal.g(cb), Pal.b(cb), ab);
+                tv(vc, b.subtract(sb), un, 0, Pal.r(cb), Pal.g(cb), Pal.b(cb), ab);
+            }
+            u = un;
+        }
+    }
+
+    /**
+     * A textured tube along {@code pts} built from {@code sides} flat faces around the path (bodies of water dragons,
+     * flame streams), U along the path, V around it. Radius and colour per point.
+     */
+    public void tube(FxTex t, boolean add, java.util.List<Vec3> pts, float[] radii, int[] colors, int sides, float u0, float uPerBlock) {
+        int n = pts.size();
+        if (n < 2) return;
+        VertexConsumer vc = buffers.getBuffer(t.type(add));
+        Vec3[][] ring = new Vec3[n][sides + 1];
+        Vec3 prevN = null;
+        for (int i = 0; i < n; i++) {
+            Vec3 d = pts.get(Math.min(n - 1, i + 1)).subtract(pts.get(Math.max(0, i - 1)));
+            if (d.lengthSqr() < 1e-9) d = new Vec3(0, 0, 1);
+            d = d.normalize();
+            Vec3 nrm = prevN == null ? (Math.abs(d.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)) : prevN;
+            nrm = nrm.subtract(d.scale(nrm.dot(d)));
+            if (nrm.lengthSqr() < 1e-9) nrm = Math.abs(d.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
+            nrm = nrm.normalize();
+            prevN = nrm;
+            Vec3 bin = d.cross(nrm);
+            for (int k = 0; k <= sides; k++) {
+                double ang = k * Math.PI * 2 / sides;
+                ring[i][k] = pts.get(i).add(nrm.scale(Math.cos(ang) * radii[i])).add(bin.scale(Math.sin(ang) * radii[i]));
+            }
+        }
+        float u = u0;
+        for (int i = 0; i < n - 1; i++) {
+            float un = u + (float) pts.get(i).distanceTo(pts.get(i + 1)) * uPerBlock;
+            int ca = colors[i], cb = colors[i + 1];
+            float aa = ((ca >>> 24) & 255) / 255f, ab = ((cb >>> 24) & 255) / 255f;
+            if (aa <= 0.003f && ab <= 0.003f) { u = un; continue; }
+            for (int k = 0; k < sides; k++) {
+                float v0 = k / (float) sides, v1 = (k + 1) / (float) sides;
+                tv(vc, ring[i][k], u, v0, Pal.r(ca), Pal.g(ca), Pal.b(ca), aa);
+                tv(vc, ring[i][k + 1], u, v1, Pal.r(ca), Pal.g(ca), Pal.b(ca), aa);
+                tv(vc, ring[i + 1][k + 1], un, v1, Pal.r(cb), Pal.g(cb), Pal.b(cb), ab);
+                tv(vc, ring[i + 1][k], un, v0, Pal.r(cb), Pal.g(cb), Pal.b(cb), ab);
+            }
+            u = un;
+        }
+    }
+
+    /** A jagged lightning path from a to b: {@code segs} kinks of up to {@code amp} blocks, stable for one {@code seed}. */
+    public static java.util.List<Vec3> jag(Vec3 a, Vec3 b, int segs, float amp, long seed) {
+        java.util.Random r = new java.util.Random(seed);
+        java.util.List<Vec3> out = new java.util.ArrayList<>(segs + 1);
+        Vec3 d = b.subtract(a);
+        Vec3 p1 = d.cross(new Vec3(0, 1, 0));
+        if (p1.lengthSqr() < 1e-6) p1 = d.cross(new Vec3(1, 0, 0));
+        p1 = p1.normalize();
+        Vec3 p2 = d.cross(p1).normalize();
+        out.add(a);
+        for (int i = 1; i < segs; i++) {
+            double f = i / (double) segs;
+            double env = Math.sin(Math.PI * f);
+            out.add(a.add(d.scale(f)).add(p1.scale((r.nextDouble() * 2 - 1) * amp * env)).add(p2.scale((r.nextDouble() * 2 - 1) * amp * env)));
+        }
+        out.add(b);
+        return out;
+    }
+
+    /** Draws a lightning path: wide soft sheath, glow and a hot thin core (all additive). */
+    public void bolt(java.util.List<Vec3> path, float width, int glow, int core, float alpha) {
+        int n = path.size();
+        float[] w1 = new float[n], w2 = new float[n], w3 = new float[n];
+        int[] c1 = new int[n], c2 = new int[n], c3 = new int[n];
+        for (int i = 0; i < n; i++) {
+            float tip = i == 0 || i == n - 1 ? 0.6f : 1f;
+            w1[i] = width * 5f * tip; w2[i] = width * 2f * tip; w3[i] = width * 0.7f * tip;
+            c1[i] = argb(alpha * 0.18f, glow); c2[i] = argb(alpha * 0.55f, glow); c3[i] = argb(alpha * 0.95f, core);
+        }
+        trail(FxTex.STREAK, true, path, w1, c1, 0.5f, 0f);
+        trail(FxTex.STREAK, true, path, w2, c2, 0.5f, 0f);
+        trail(FxTex.STREAK, true, path, w3, c3, 0.5f, 0f);
+    }
+
+    /** Billboard roll (degrees) that turns a sprite's texture top toward world direction {@code d} on screen. */
+    public float rollToward(Vec3 d) {
+        double u = d.x * camUp.x() + d.y * camUp.y() + d.z * camUp.z();
+        double l = d.x * camLeft.x() + d.y * camLeft.y() + d.z * camLeft.z();
+        return (float) Math.toDegrees(Math.atan2(-l, u));
+    }
+
+    /** A stable pseudo-random 0..1 for this shape and index (so every client draws the same thing). */
+    public float h(int i) {
+        long x = fx.getId() * 0x9E3779B97F4A7C15L + i * 0xBF58476D1CE4E5B9L;
+        x ^= x >>> 31; x *= 0x94D049BB133111EBL; x ^= x >>> 29;
+        return (x >>> 40) / (float) (1L << 24);
+    }
+
+    /** Recent positions of this shape as offsets from where it is drawn now, newest first. */
+    public java.util.List<Vec3> pastOffsets(int max) {
+        java.util.List<Vec3> out = new java.util.ArrayList<>();
+        int i = 0;
+        for (Vec3 p : fx.history) {
+            if (i++ >= max) break;
+            out.add(p.subtract(world));
+        }
+        return out;
+    }
+
+    /** Linear life progress 0..1 for shapes with a life; 0 for endless shapes. */
+    public float life01() {
+        return fx.life() > 0 ? Math.min(1f, age / fx.life()) : 0f;
+    }
 }

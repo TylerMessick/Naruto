@@ -41,6 +41,8 @@ public final class Keys {
     public static final KeyMapping DASH = key("dash", GLFW.GLFW_KEY_LEFT_ALT);
     public static final KeyMapping LEAP = key("leap", GLFW.GLFW_KEY_V);
     public static final KeyMapping SUBSTITUTE = key("substitute", GLFW.GLFW_KEY_B);
+    /** Jutsu slot 10 (vanilla has nine hotbar keys). */
+    public static final KeyMapping SLOT_10 = key("slot_10", GLFW.GLFW_KEY_0);
     public static final List<KeyMapping> RARE = List.of(key("rare_1", GLFW.GLFW_KEY_Z), key("rare_2", GLFW.GLFW_KEY_X), key("rare_3", GLFW.GLFW_KEY_C));
 
     private static boolean sentCharge;
@@ -58,6 +60,7 @@ public final class Keys {
             e.register(DASH);
             e.register(LEAP);
             e.register(SUBSTITUTE);
+            e.register(SLOT_10);
             RARE.forEach(e::register);
         }
     }

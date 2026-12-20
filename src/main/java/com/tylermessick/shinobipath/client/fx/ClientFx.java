@@ -49,6 +49,14 @@ public final class ClientFx {
     }
 
     public static void spawn(S2CFxSpawn p) {
+        if (p.kind().equals("shake")) {
+            var pl = net.minecraft.client.Minecraft.getInstance().player;
+            if (pl != null) {
+                double d = pl.position().distanceTo(new net.minecraft.world.phys.Vec3(p.x(), p.y(), p.z()));
+                if (d < p.b()) Shake.add(p.a() * (float) (1 - d / p.b()));
+            }
+            return;
+        }
         int life = switch (p.kind()) {
             case "black_flash" -> 18;
             case "dummy_dmg", "dummy_late" -> 30;

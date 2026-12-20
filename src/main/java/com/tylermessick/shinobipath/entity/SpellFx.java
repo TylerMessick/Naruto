@@ -122,9 +122,18 @@ public class SpellFx extends Entity {
 
     // ---------------------------------------------------------------- ticking
 
+    /** Client only: where this shape has been, newest first (trails and dragon bodies are drawn through it). */
+    public final java.util.ArrayDeque<Vec3> history = new java.util.ArrayDeque<>();
+    public static final int HISTORY = 96;
+
     @Override
     public void tick() {
         super.tick();
+        if (level().isClientSide) {
+            Entity hf = follow();
+            history.addFirst(hf != null ? hf.position() : position());
+            while (history.size() > HISTORY) history.removeLast();
+        }
         Entity f = follow();
         if (f != null) {
             setPos(f.getX(), f.getY(), f.getZ());
