@@ -262,16 +262,17 @@ public class NinjaFoe extends Monster implements HasRole {
         List<String> js = jutsu();
         if (hard() && !js.isEmpty()) {
             js = new java.util.ArrayList<>(js);
-            js.addAll(List.of("great_fire_annihilation", "lightning_hound", "water_shark_bomb"));
+            js.addAll(hardExtra());
         }
         if (!js.isEmpty() && --jutsuCd <= 0 && d > 4 && d < 22 && hasLineOfSight(t)) {
             NpcCast.cast(this, js.get(random.nextInt(js.size())), t);
             jutsuCd = role().boss() ? 90 : role() == Role.SPAR ? 110 - Math.min(60, examRank * 12) : 160;
+            if (hard()) jutsuCd = jutsuCd * 7 / 10;
             getNavigation().stop();
         }
         if ((role().boss() || com.tylermessick.shinobipath.invasion.ArcFoes.hasSpecial(role())) && !waterClone && --specialCd <= 0) {
             Bosses.special(this, t);
-            specialCd = role() == Role.SWORDSMAN ? 240 : 200;
+            specialCd = (role() == Role.SWORDSMAN ? 240 : 200) * (hard() ? 7 : 10) / 10;
         }
     }
 
@@ -501,4 +502,19 @@ public class NinjaFoe extends Monster implements HasRole {
     }
 
     public boolean hard() { return getPersistentData().getBoolean("sp_hard"); }
+
+    /** Hard Mode's added jutsu: each named rogue gets moves from its own style, everyone else the heavy elemental three. */
+    List<String> hardExtra() {
+        return switch (role()) {
+            case SWORDSMAN -> List.of("water_shark_bomb", "vacuum_blade");
+            case SERPENT -> List.of("earth_dragon_bullets", "water_dragon");
+            case SAND_WARDEN -> List.of("vacuum_blade", "great_breakthrough");
+            case BONE_WRAITH -> List.of("earth_dragon_bullets", "vacuum_blade");
+            case DEFECTOR -> List.of("kirin", "lightning_hound");
+            case CROW -> List.of("dragon_flame", "great_fire_annihilation");
+            case SHARK -> List.of("water_dragon", "vacuum_blade");
+            case CLAY_ARTIST -> List.of("great_breakthrough", "phoenix_flower");
+            default -> List.of("great_fire_annihilation", "lightning_hound", "water_shark_bomb");
+        };
+    }
 }
