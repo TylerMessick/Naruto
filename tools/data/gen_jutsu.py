@@ -9,6 +9,11 @@ DATA = os.path.join(ROOT, 'data', 'shinobipath', 'shinobipath')
 LANG = os.path.join(ROOT, 'assets', 'shinobipath', 'lang', 'en_us.json')
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lang_base.json')
 
+# 1.1.8 balance pass: homing volleys that out-damaged everything else at their rank per point of chakra (2.5x+ the
+# median, all shots landing) come down toward the pack
+BALANCE = {'fox_fire': 0.72, 'acid_bubbles': 0.75, 'will_o_wisp': 0.75, 'laser_circus': 0.75, 'iron_sand_drizzle': 0.8,
+           'lava_spit': 0.75, 'clay_spiders': 0.75, 'exploding_clay_birds': 0.85}
+
 # 1.1.6: dedicated cast clips for families that shared the generic ones
 ANIM_OVERRIDE = {
     **{j: 'eye_focus' for j in ['amaterasu', 'kamui', 'kotoamatsukami', 'tsukuyomi', 'tomoe_genjutsu', 'sharingan', 'sharingan_copy', 'byakugan', 'jogan_sight']},
@@ -40,7 +45,13 @@ def J(id, name, category, rank, executor, input, chakra, cooldown, signs, anim, 
     if per_s: d['chakra_per_s'] = per_s
     d['cooldown_t'] = cooldown
     d['executor'] = executor
-    if params: d['params'] = params
+    if params:
+        params = dict(params)
+        k = BALANCE.get(id)
+        if k:
+            for key in ('damage', 'damage_master'):
+                if key in params: params[key] = round(params[key] * k, 1)
+        d['params'] = params
     if tags: d['tags'] = list(tags)
     d['anim'] = {'cast': ANIM_OVERRIDE.get(id, anim), **({'hold': hold} if hold else {})}
     d['vfx'] = id
