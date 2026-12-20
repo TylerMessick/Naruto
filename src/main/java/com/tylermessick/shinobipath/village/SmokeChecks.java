@@ -136,4 +136,42 @@ public final class SmokeChecks {
             l.addFreshEntity(f);
         }
     }
+
+    /**
+     * Every NPC's screen, built for {@code p} as it is and again in test mode, must fit its network packet: a screen that
+     * can't be encoded disconnects the player the moment they talk to that NPC.
+     */
+    public static List<String> screens(ServerPlayer p) {
+        List<String> bad = new ArrayList<>();
+        ServerLevel l = p.serverLevel();
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        boolean was = d.testMode;
+        for (boolean test : new boolean[]{false, true}) {
+            d.testMode = test;
+            for (Role r : Role.values()) {
+                if (r.foe || r == Role.VILLAGER) continue;
+                TownNpc npc = VillageReg.TOWN_NPC.get().create(l);
+                if (npc == null) continue;
+                npc.setup(r, 0, p.blockPosition(), 0);
+                try {
+                    List<com.tylermessick.shinobipath.net.S2CNpcScreen.Row> rows = new ArrayList<>();
+                    for (Services.Offer o : Services.offers(p, npc, r)) rows.add(o.row());
+                    var pkt = new com.tylermessick.shinobipath.net.S2CNpcScreen(npc.getId(), r.id(), net.minecraft.network.chat.Component.translatable(r.langKey()),
+                            Services.header(p, r), rows);
+                    var buf = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), l.registryAccess());
+                    com.tylermessick.shinobipath.net.S2CNpcScreen.STREAM_CODEC.encode(buf, pkt);
+                    var back = com.tylermessick.shinobipath.net.S2CNpcScreen.STREAM_CODEC.decode(buf);
+                    if (back.rows().size() != rows.size()) bad.add(r.id() + (test ? " (test mode)" : "") + ": rows lost");
+                    if (buf.writerIndex() > 1_000_000) bad.add(r.id() + ": packet " + buf.writerIndex() + " bytes");
+                    buf.release();
+                } catch (Throwable t) {
+                    bad.add(r.id() + (test ? " (test mode)" : "") + ": " + t);
+                } finally {
+                    npc.discard();
+                }
+            }
+        }
+        d.testMode = was;
+        return bad;
+    }
 }

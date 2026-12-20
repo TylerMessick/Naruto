@@ -69,6 +69,8 @@ final class VanillaScene {
         SmokeDriver.add(4, () -> {
             if (!ok[0]) return;
             onServer(mc, p -> FAILS.addAll(com.tylermessick.shinobipath.village.SmokeChecks.village(p, AT)));
+            // every NPC's screen fits its packet, as is and in test mode
+            onServer(mc, p -> FAILS.addAll(com.tylermessick.shinobipath.village.SmokeChecks.screens(p)));
         });
         // a summon and a boss fight beside the village, with test mode on (creative)
         SmokeDriver.add(10, () -> {

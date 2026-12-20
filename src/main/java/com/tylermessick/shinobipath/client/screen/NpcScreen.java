@@ -91,7 +91,7 @@ public final class NpcScreen extends Screen {
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
         int max = Math.max(0, data.rows().size() - visible());
-        scroll = Math.max(0, Math.min(max, scroll - (int) Math.signum(dy)));
+        scroll = Math.max(0, Math.min(max, scroll - 3 * (int) Math.signum(dy)));
         return true;
     }
 

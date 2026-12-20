@@ -23,10 +23,13 @@ public record S2CNpcScreen(int npc, String role, Component title, Component head
                 ComponentSerialization.STREAM_CODEC, Row::button, ByteBufCodecs.BOOL, Row::enabled, Row::new);
     }
 
+    /** Most rows one screen carries (the sensei lists every jutsu still to learn, over a hundred). */
+    public static final int MAX_ROWS = 512;
+
     public static final StreamCodec<RegistryFriendlyByteBuf, S2CNpcScreen> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT, S2CNpcScreen::npc, ByteBufCodecs.STRING_UTF8, S2CNpcScreen::role,
             ComponentSerialization.STREAM_CODEC, S2CNpcScreen::title, ComponentSerialization.STREAM_CODEC, S2CNpcScreen::header,
-            Row.CODEC.apply(ByteBufCodecs.list(64)), S2CNpcScreen::rows, S2CNpcScreen::new);
+            Row.CODEC.apply(ByteBufCodecs.list(MAX_ROWS)), S2CNpcScreen::rows, S2CNpcScreen::new);
 
     @Override
     public Type<? extends CustomPacketPayload> type() { return TYPE; }

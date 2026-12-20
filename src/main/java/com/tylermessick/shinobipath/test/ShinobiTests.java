@@ -243,4 +243,19 @@ public final class ShinobiTests {
             report(h, "totsuka or nature failed", bad);
         });
     }
+
+    /** Every NPC screen encodes and decodes (a screen too big for its packet kicks the player who opens it). */
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "screens")
+    public static void npcScreensFit(GameTestHelper h) {
+        net.minecraft.server.level.ServerPlayer p;
+        try {
+            p = h.makeMockServerPlayerInLevel();
+        } catch (Throwable t) {
+            h.fail("no test player: " + t);
+            return;
+        }
+        List<String> bad = com.tylermessick.shinobipath.village.SmokeChecks.screens(p);
+        p.discard();
+        report(h, "NPC screens failed", bad);
+    }
 }
