@@ -14,9 +14,9 @@ PINNED = {
     'xaeros-minimap': 'irjR7dHk',
     'xaeros-world-map': 'SnQ4SoDe',
     'jei': 'Eynzc0hl',
-    # newest NeoForge 1.21.1 release at run time (printed below); pin once a run records the ids
-    'curios': None,
-    'sophisticated-backpacks': None,
+    # Curios 9.6.1, Sophisticated Backpacks 3.26.27 (core resolved as a dependency)
+    'curios': 'vvuO3ImH',
+    'sophisticated-backpacks': 'TyCTlI4b',
 }
 API = 'https://api.modrinth.com/v2'
 

@@ -226,15 +226,20 @@ public final class SmokeChecks {
      * Companion checks with the real mods loaded: ninja gear packed in a Sophisticated Backpack still counts for mission
      * hand-ins and can be taken out; an ANBU mask in a Curios head slot counts as worn.
      */
+    public static void compatPrepare(ServerPlayer p) {
+        if (!net.neoforged.fml.ModList.get().isLoaded("sophisticatedbackpacks")) return;
+        var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("sophisticatedbackpacks:backpack"));
+        p.getInventory().add(new net.minecraft.world.item.ItemStack(item));
+    }
+
     public static List<String> compat(ServerPlayer p, List<String> notes) {
         List<String> bad = new ArrayList<>();
         var ml = net.neoforged.fml.ModList.get();
         if (ml.isLoaded("sophisticatedbackpacks")) {
             try {
                 var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("sophisticatedbackpacks:backpack"));
-                net.minecraft.world.item.ItemStack pack = new net.minecraft.world.item.ItemStack(item);
-                p.getInventory().add(pack);
-                pack = null;
+                // the backpack was handed over by compatPrepare a couple of seconds earlier, so it has ticked in the inventory
+                net.minecraft.world.item.ItemStack pack = null;
                 for (var st : p.getInventory().items) if (st.is(item)) pack = st;
                 var h = pack == null ? null : pack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ITEM);
                 if (h == null) bad.add("backpack: no item handler");
@@ -244,14 +249,15 @@ public final class SmokeChecks {
                     int before = com.tylermessick.shinobipath.core.Carried.count(p, st -> st.is(kunai));
                     var rest = net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(h, new net.minecraft.world.item.ItemStack(kunai, 16), false);
                     net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(h, new net.minecraft.world.item.ItemStack(pill, 8), false);
-                    if (!rest.isEmpty()) bad.add("backpack: refused kunai");
+                    if (!rest.isEmpty()) bad.add("backpack: refused kunai (slots " + h.getSlots() + ", valid " + h.isItemValid(0, new net.minecraft.world.item.ItemStack(kunai))
+                            + ", limit " + h.getSlotLimit(0) + ", data " + pack.getComponentsPatch() + ")");
                     int after = com.tylermessick.shinobipath.core.Carried.count(p, st -> st.is(kunai));
                     if (after - before != 16) bad.add("backpack: kunai inside not counted (" + (after - before) + ")");
                     if (com.tylermessick.shinobipath.core.Carried.count(p, st -> st.is(pill)) < 8) bad.add("backpack: pills inside not counted");
                     int took = com.tylermessick.shinobipath.core.Carried.take(p, st -> st.is(kunai), after);
                     if (took != after) bad.add("backpack: took " + took + " of " + after);
                     if (com.tylermessick.shinobipath.core.Carried.count(p, st -> st.is(kunai)) != 0) bad.add("backpack: kunai left after take");
-                    notes.add("backpack ok: kunai and pills stored, counted and taken");
+                    if (bad.isEmpty()) notes.add("backpack ok: kunai and pills stored, counted and taken");
                 }
                 if (pack != null) pack.setCount(0);
             } catch (Throwable t) {
