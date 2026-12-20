@@ -111,6 +111,19 @@ public final class GearReg {
     public static final DeferredItem<SwordItem> KATANA = ITEMS.register("katana", () -> new SwordItem(CHAKRA_METAL,
             new Item.Properties().attributes(SwordItem.createAttributes(CHAKRA_METAL, 3, -2.2f))));
 
+    // 0.2 tools and weapons
+    public static final DeferredItem<FumaShurikenItem> FUMA_SHURIKEN = ITEMS.register("fuma_shuriken", () -> new FumaShurikenItem(new Item.Properties().stacksTo(4)));
+    public static final DeferredItem<SenbonItem> SENBON = ITEMS.register("senbon", () -> new SenbonItem(new Item.Properties().stacksTo(64)));
+    public static final DeferredItem<FlashBombItem> FLASH_BOMB = ITEMS.register("flash_bomb", () -> new FlashBombItem(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<NinjaWireItem> NINJA_WIRE = ITEMS.register("ninja_wire", () -> new NinjaWireItem(new Item.Properties().stacksTo(16)));
+    public static final DeferredItem<ChakraBladeItem> CHAKRA_BLADE = ITEMS.register("chakra_blade", () -> new ChakraBladeItem(
+            new Item.Properties().attributes(SwordItem.createAttributes(CHAKRA_METAL, 1, -1.6f))));
+    public static final DeferredItem<BoStaffItem> BO_STAFF = ITEMS.register("bo_staff", () -> new BoStaffItem(new Item.Properties().durability(600)));
+    public static final DeferredItem<TrainingWeightsItem> TRAINING_WEIGHTS = ITEMS.register("training_weights", () -> new TrainingWeightsItem(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<ExamScrollItem> HEAVEN_SCROLL = ITEMS.register("heaven_scroll", () -> new ExamScrollItem(true, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<ExamScrollItem> EARTH_SCROLL = ITEMS.register("earth_scroll", () -> new ExamScrollItem(false, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<NinkenPupItem> NINKEN_PUP = ITEMS.register("ninken_pup", () -> new NinkenPupItem(new Item.Properties().stacksTo(1)));
+
     // ------------------------------------------------------------- armor
 
     public static final DeferredItem<ArmorItem> HEADBAND = ITEMS.register("leaf_headband", () -> new RankArmorItem(SHINOBI, ArmorItem.Type.HELMET, Rank.GENIN,
@@ -151,6 +164,22 @@ public final class GearReg {
             () -> EntityType.Builder.<ExplosiveTagEntity>of(ExplosiveTagEntity::new, MobCategory.MISC).sized(0.4f, 0.4f).clientTrackingRange(8).updateInterval(2)
                     .build(ShinobiPath.id("explosive_tag").toString()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<ThrownTool>> THROWN_SENBON = ENTITIES.register("thrown_senbon",
+            () -> EntityType.Builder.<ThrownTool>of(ThrownTool::senbon, MobCategory.MISC).sized(0.2f, 0.2f).clientTrackingRange(6).updateInterval(20)
+                    .build(ShinobiPath.id("thrown_senbon").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<FumaEntity>> FUMA_ENTITY = ENTITIES.register("fuma_shuriken",
+            () -> EntityType.Builder.<FumaEntity>of(FumaEntity::new, MobCategory.MISC).sized(1.2f, 0.3f).clientTrackingRange(8).updateInterval(1)
+                    .build(ShinobiPath.id("fuma_shuriken").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<FlashBombEntity>> FLASH_BOMB_ENTITY = ENTITIES.register("flash_bomb",
+            () -> EntityType.Builder.<FlashBombEntity>of(FlashBombEntity::new, MobCategory.MISC).sized(0.25f, 0.25f).clientTrackingRange(6).updateInterval(10)
+                    .build(ShinobiPath.id("flash_bomb").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<WireHook>> WIRE_HOOK = ENTITIES.register("wire_hook",
+            () -> EntityType.Builder.<WireHook>of(WireHook::new, MobCategory.MISC).sized(0.25f, 0.25f).clientTrackingRange(8).updateInterval(1)
+                    .build(ShinobiPath.id("wire_hook").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<WireTrap>> WIRE_TRAP = ENTITIES.register("wire_trap",
+            () -> EntityType.Builder.<WireTrap>of(WireTrap::new, MobCategory.MISC).sized(0.8f, 0.4f).clientTrackingRange(6).updateInterval(40)
+                    .build(ShinobiPath.id("wire_trap").toString()));
+
     // ------------------------------------------------------------- workbench
 
     public static final DeferredHolder<MenuType<?>, MenuType<NinjaMenu>> NINJA_MENU = MENUS.register("ninja_workbench",
@@ -161,7 +190,8 @@ public final class GearReg {
     public static List<Supplier<? extends ItemLike>> tabOrder() {
         return List.of(KUNAI, SHURIKEN, EXPLOSIVE_TAG, SMOKE_BOMB, KATANA, HEADBAND, CHUNIN_VEST, JONIN_VEST, SHINOBI_PANTS, SHINOBI_SANDALS,
                 CHAKRA_PAPER, SOLDIER_PILL, FOOD_PILL, BLOOD_PILL, RAMEN, JUTSU_SCROLL, NINJA_WORKBENCH, CHAKRA_METAL_ORE, DEEPSLATE_CHAKRA_METAL_ORE,
-                RAW_CHAKRA_METAL, CHAKRA_METAL_INGOT, CHAKRA_METAL_NUGGET, CHAKRA_METAL_BLOCK, NINJA_INK, LEAF_MAP);
+                RAW_CHAKRA_METAL, CHAKRA_METAL_INGOT, CHAKRA_METAL_NUGGET, CHAKRA_METAL_BLOCK, NINJA_INK, LEAF_MAP,
+                FUMA_SHURIKEN, SENBON, FLASH_BOMB, NINJA_WIRE, CHAKRA_BLADE, BO_STAFF, TRAINING_WEIGHTS, NINKEN_PUP);
     }
 
     public static void init(IEventBus bus) {

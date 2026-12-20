@@ -1,0 +1,17 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "N",
+    "N"
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "result": {
+    "id": "shinobipath:senbon",
+    "count": 12
+  }
+}

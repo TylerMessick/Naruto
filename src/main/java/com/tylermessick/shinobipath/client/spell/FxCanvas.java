@@ -143,13 +143,9 @@ public final class FxCanvas {
         v(vc, d, r, g, bl, al);
     }
 
-    /** A camera-facing square of half-size {@code half} at {@code at}, rotated {@code rollDeg} in the view plane. */
+    /** Voxel style: a small tumbling cube of half-size {@code half} at {@code at} (turned by {@code rollDeg}). */
     public void billboard(Layer l, Vec3 at, float half, float rollDeg, int argb) {
-        float cr = Mth.cos(rollDeg * Mth.DEG_TO_RAD), sr = Mth.sin(rollDeg * Mth.DEG_TO_RAD);
-        Vec3 L = new Vec3(camLeft.x(), camLeft.y(), camLeft.z()), U = new Vec3(camUp.x(), camUp.y(), camUp.z());
-        Vec3 a = L.scale(cr).add(U.scale(sr)).scale(half);
-        Vec3 b = U.scale(cr).subtract(L.scale(sr)).scale(half);
-        quad(l, at.subtract(a).subtract(b), at.add(a).subtract(b), at.add(a).add(b), at.subtract(a).add(b), argb);
+        voxel(l, at, half * 0.8f, rollDeg, argb);
     }
 
     /** A camera-facing strip from {@code a} to {@code b}, {@code width} wide. */
@@ -157,59 +153,33 @@ public final class FxCanvas {
         ribbon(l, a, b, width, width, argb, argb);
     }
 
-    /** A tapering camera-facing strip: width and colour blend from the {@code a} end to the {@code b} end. */
+    /** Voxel style: a square rod from {@code a} to {@code b}, its thickness and colour taken from the {@code a} end. */
     public void ribbon(Layer l, Vec3 a, Vec3 b, float wa, float wb, int argbA, int argbB) {
-        Vec3 dir = b.subtract(a);
-        Vec3 mid = a.add(b).scale(0.5);
-        Vec3 side = dir.cross(cam.subtract(mid));
-        if (side.lengthSqr() < 1e-8) return;
-        side = side.normalize();
-        Vec3 sa = side.scale(wa / 2), sb = side.scale(wb / 2);
-        if (argbA == argbB) {
-            quad(l, a.subtract(sa), a.add(sa), b.add(sb), b.subtract(sb), argbA);
-            return;
-        }
-        float ra = Pal.r(argbA), ga = Pal.g(argbA), ba = Pal.b(argbA), aa = ((argbA >>> 24) & 255) / 255f;
-        float rb = Pal.r(argbB), gb = Pal.g(argbB), bb = Pal.b(argbB), ab = ((argbB >>> 24) & 255) / 255f;
-        if (l == Layer.HOT) { aa = Math.min(aa, HOT_MAX_A); ab = Math.min(ab, HOT_MAX_A); }
-        VertexConsumer vc = vc(l);
-        v(vc, a.subtract(sa), ra, ga, ba, aa);
-        v(vc, a.add(sa), ra, ga, ba, aa);
-        v(vc, b.add(sb), rb, gb, bb, ab);
-        v(vc, b.subtract(sb), rb, gb, bb, ab);
+        rod(l, a, b, Math.max(0.04f, (wa + wb) * 0.3f), argbA);
     }
 
-    /** A flat ring in the XZ plane around {@code center}; with {@code ground} each point hugs the terrain. */
+    /** Voxel style: a ring of small cubes in the XZ plane; with {@code ground} each hugs the terrain. */
     public void ring(Layer l, Vec3 center, float radius, float width, int segments, int argb, boolean ground) {
-        Vec3 prevIn = null, prevOut = null;
-        for (int i = 0; i <= segments; i++) {
-            double t = i * Math.PI * 2 / segments;
-            double cx = Math.cos(t), cz = Math.sin(t);
-            Vec3 in = center.add(cx * (radius - width / 2), 0, cz * (radius - width / 2));
-            Vec3 out = center.add(cx * (radius + width / 2), 0, cz * (radius + width / 2));
-            if (ground) {
-                in = onGround(in, 0.03f);
-                out = onGround(out, 0.03f);
-            }
-            if (prevIn != null) quad(l, prevIn, prevOut, out, in, argb);
-            prevIn = in;
-            prevOut = out;
+        int n = Math.max(6, (int) (Math.PI * 2 * radius / Math.max(0.2f, width * 1.2f)));
+        for (int i = 0; i < n; i++) {
+            double t = i * Math.PI * 2 / n;
+            Vec3 p = center.add(Math.cos(t) * radius, 0, Math.sin(t) * radius);
+            if (ground) p = onGround(p, width * 0.3f);
+            box(l, p, new Vec3(Math.cos(t), 0, Math.sin(t)).scale(width * 0.4), new Vec3(0, width * 0.3, 0),
+                    new Vec3(-Math.sin(t), 0, Math.cos(t)).scale(width * 0.4), argb);
         }
     }
 
-    /** A glowing ball: a hot core and soft palette shells, all camera-facing. */
+    /** Voxel style: a glowing block ball, a turning shell cube around a hot core cube. */
     public void orb(Vec3 at, float radius, int core, int glow, float alpha) {
-        billboard(Layer.GLOW, at, radius * 1.9f, age * 2f, argb(alpha * 0.18f, glow));
-        billboard(Layer.GLOW, at, radius * 1.35f, -age * 3f, argb(alpha * 0.35f, glow));
-        billboard(Layer.GLOW, at, radius, age * 5f, argb(alpha * 0.75f, glow));
-        billboard(Layer.HOT, at, radius * 0.6f, 45f, argb(alpha * 0.7f, core));
+        voxel(Layer.GLOW, at, radius * 0.95f, age * 4f, argb(alpha * 0.55f, glow));
+        voxel(Layer.HOT, at, radius * 0.55f, -age * 6f + 45f, argb(alpha * 0.8f, core));
     }
 
-    /** A straight beam from {@code a} to {@code b}: hot core and two glow sheaths. */
+    /** Voxel style: a square beam, a hot core rod inside a translucent sheath rod. */
     public void beam(Vec3 a, Vec3 b, float radius, int core, int glow, float alpha) {
-        ribbon(Layer.GLOW, a, b, radius * 2.6f, argb(alpha * 0.22f, glow));
-        ribbon(Layer.GLOW, a, b, radius * 1.6f, argb(alpha * 0.5f, glow));
-        ribbon(Layer.HOT, a, b, radius * 0.7f, argb(alpha * 0.75f, core));
+        rod(Layer.GLOW, a, b, radius * 1.4f, argb(alpha * 0.45f, glow));
+        rod(Layer.HOT, a, b, radius * 0.6f, argb(alpha * 0.8f, core));
     }
 
     /** An axis-aligned box from {@code min} to {@code max} (six faces). */
@@ -229,115 +199,138 @@ public final class FxCanvas {
         vc.addVertex(m, (float) p.x, (float) p.y, (float) p.z).setUv(u, v).setColor(r, g, b, a);
     }
 
-    /** A camera-facing textured square: atlas cell {@code cell} of {@code t}, additive or alpha-blended. */
+    /**
+     * Voxel style: what used to be a soft textured sprite is drawn as a cube about the sprite's visible size, so every
+     * effect reads as blocks. Faint wide glows (halos) are skipped: they read as fog, not blocks.
+     */
     public void sprite(FxTex t, int cell, boolean add, Vec3 at, float half, float rollDeg, int argb) {
         float al = ((argb >>> 24) & 255) / 255f;
         if (al <= 0.003f || half <= 0.001f) return;
-        float cr = Mth.cos(rollDeg * Mth.DEG_TO_RAD), sr = Mth.sin(rollDeg * Mth.DEG_TO_RAD);
-        Vec3 L = new Vec3(camLeft.x(), camLeft.y(), camLeft.z()), U = new Vec3(camUp.x(), camUp.y(), camUp.z());
-        Vec3 a = L.scale(cr).add(U.scale(sr)).scale(half);
-        Vec3 b = U.scale(cr).subtract(L.scale(sr)).scale(half);
-        float[] uv = t.cell(cell);
-        float r = Pal.r(argb), g = Pal.g(argb), bl = Pal.b(argb);
-        VertexConsumer vc = buffers.getBuffer(t.type(add));
-        tv(vc, at.add(a).add(b), uv[0], uv[1], r, g, bl, al);
-        tv(vc, at.subtract(a).add(b), uv[2], uv[1], r, g, bl, al);
-        tv(vc, at.subtract(a).subtract(b), uv[2], uv[3], r, g, bl, al);
-        tv(vc, at.add(a).subtract(b), uv[0], uv[3], r, g, bl, al);
+        if (t == FxTex.SOFT && al < 0.3f && half > 0.6f) return;
+        float k = t == FxTex.SOFT ? 0.6f : t == FxTex.SPARK || t == FxTex.STREAK ? 0.35f : 0.55f;
+        voxel(add ? Layer.HOT : Layer.GLOW, at, half * k, rollDeg + cell * 37f, argb);
     }
 
-    /** A textured quad from four corners (UV 0..1 over a, b, c, d in order). */
+    /** Voxel style: a flat panel in one plain colour (textures are not used). */
     public void texQuad(FxTex t, int cell, boolean add, Vec3 a, Vec3 b, Vec3 c, Vec3 d, int argb) {
-        float al = ((argb >>> 24) & 255) / 255f;
-        if (al <= 0.003f) return;
-        float[] uv = t.cell(cell);
-        float r = Pal.r(argb), g = Pal.g(argb), bl = Pal.b(argb);
-        VertexConsumer vc = buffers.getBuffer(t.type(add));
-        tv(vc, a, uv[0], uv[1], r, g, bl, al);
-        tv(vc, b, uv[2], uv[1], r, g, bl, al);
-        tv(vc, c, uv[2], uv[3], r, g, bl, al);
-        tv(vc, d, uv[0], uv[3], r, g, bl, al);
+        quad(add ? Layer.HOT : Layer.GLOW, a, b, c, d, argb);
     }
 
-    /** A flat textured square lying on the terrain (scorch marks, cracks), rotated {@code rollDeg} about up. */
+    /** Voxel style: a ground mark made of square tiles, thinning out toward its edge. */
     public void decal(FxTex t, boolean add, Vec3 center, float half, float rollDeg, int argb) {
-        double c = Math.cos(Math.toRadians(rollDeg)) * half, s = Math.sin(Math.toRadians(rollDeg)) * half;
-        Vec3 p0 = onGround(center.add(-c + s, 0, -s - c), 0.03f), p1 = onGround(center.add(c + s, 0, s - c), 0.03f);
-        Vec3 p2 = onGround(center.add(c - s, 0, s + c), 0.03f), p3 = onGround(center.add(-c - s, 0, -s + c), 0.03f);
-        texQuad(t, 0, add, p0, p1, p2, p3, argb);
+        float tile = Math.max(0.25f, half / 5f);
+        int n = (int) Math.ceil(half / tile);
+        float al = ((argb >>> 24) & 255) / 255f;
+        Layer l = add ? Layer.HOT : Layer.INK;
+        for (int i = -n; i < n; i++) for (int j = -n; j < n; j++) {
+            double x = (i + 0.5) * tile, z = (j + 0.5) * tile;
+            double r = Math.sqrt(x * x + z * z) / half;
+            if (r > 1) continue;
+            long hsh = (long) (Math.floor((center.x + world.x + x) / tile)) * 73856093L ^ (long) (Math.floor((center.z + world.z + z) / tile)) * 19349663L;
+            float noise = ((hsh >>> 8) & 255) / 255f;
+            if (noise < r * 0.9f) continue;
+            Vec3 p = onGround(center.add(x, 0, z), 0.02f + (float) ((hsh >>> 16) & 7) * 0.001f);
+            int c = (argb & 0xFFFFFF) | ((int) (al * (1 - r * 0.5f) * 255) << 24);
+            float hf = tile / 2;
+            quad(l, p.add(-hf, 0, -hf), p.add(hf, 0, -hf), p.add(hf, 0, hf), p.add(-hf, 0, hf), c);
+        }
     }
 
-    /**
-     * A camera-facing textured strip through {@code pts}: width and colour per point, U runs along the strip from
-     * {@code u0} advancing {@code uPerBlock} per block (scroll it with age for flowing bodies), V across.
-     */
+    /** Voxel style: a chain of cubes along {@code pts}, sized and coloured per point. */
     public void trail(FxTex t, boolean add, java.util.List<Vec3> pts, float[] widths, int[] colors, float u0, float uPerBlock) {
+        chain(add ? Layer.HOT : Layer.GLOW, pts, widths, colors, 0.45f, u0);
+    }
+
+    /** Voxel style: a segmented body of blocks along {@code pts}, each segment turned to follow the path. */
+    public void tube(FxTex t, boolean add, java.util.List<Vec3> pts, float[] radii, int[] colors, int sides, float u0, float uPerBlock) {
+        float[] w = new float[radii.length];
+        for (int i = 0; i < w.length; i++) w[i] = radii[i] * 2f;
+        chain(add ? Layer.HOT : Layer.GLOW, pts, w, colors, 0.55f, u0);
+    }
+
+    /** Places path-aligned blocks along a polyline, spaced by their own size; {@code k} scales width to half-size. */
+    private void chain(Layer l, java.util.List<Vec3> pts, float[] widths, int[] colors, float k, float phase) {
         int n = pts.size();
         if (n < 2) return;
-        VertexConsumer vc = buffers.getBuffer(t.type(add));
-        Vec3[] side = new Vec3[n];
-        for (int i = 0; i < n; i++) {
-            Vec3 d = pts.get(Math.min(n - 1, i + 1)).subtract(pts.get(Math.max(0, i - 1)));
-            Vec3 sd = d.cross(cam.subtract(pts.get(i)));
-            side[i] = sd.lengthSqr() < 1e-9 ? (i > 0 ? side[i - 1] : new Vec3(0, 1, 0)) : sd.normalize();
-        }
-        float u = u0;
         for (int i = 0; i < n - 1; i++) {
             Vec3 a = pts.get(i), b = pts.get(i + 1);
-            float un = u + (float) a.distanceTo(b) * uPerBlock;
-            Vec3 sa = side[i].scale(widths[i] / 2), sb = side[i + 1].scale(widths[i + 1] / 2);
-            int ca = colors[i], cb = colors[i + 1];
-            float aa = ((ca >>> 24) & 255) / 255f, ab = ((cb >>> 24) & 255) / 255f;
-            if (aa > 0.003f || ab > 0.003f) {
-                tv(vc, a.subtract(sa), u, 0, Pal.r(ca), Pal.g(ca), Pal.b(ca), aa);
-                tv(vc, a.add(sa), u, 1, Pal.r(ca), Pal.g(ca), Pal.b(ca), aa);
-                tv(vc, b.add(sb), un, 1, Pal.r(cb), Pal.g(cb), Pal.b(cb), ab);
-                tv(vc, b.subtract(sb), un, 0, Pal.r(cb), Pal.g(cb), Pal.b(cb), ab);
+            Vec3 d = b.subtract(a);
+            double len = d.length();
+            if (len < 1e-5) continue;
+            Vec3 f = d.scale(1 / len);
+            Vec3 upv = Math.abs(f.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
+            Vec3 sx = f.cross(upv).normalize(), sy = sx.cross(f).normalize();
+            float wa = widths[i] * k, wb = widths[i + 1] * k;
+            float step = Math.max(0.12f, Math.min(wa, wb) * 1.6f);
+            int m = Math.max(1, (int) Math.ceil(len / step));
+            for (int s = 0; s < m; s++) {
+                float tt = (s + 0.5f) / m;
+                float h = wa + (wb - wa) * tt;
+                if (h < 0.015f) continue;
+                int c = lerpColor(colors[i], colors[i + 1], tt);
+                if (((c >>> 24) & 255) < 2) continue;
+                // a slight twist down the chain keeps it from looking like a pipe
+                double tw = (i * 7 + s) * 0.35 + phase;
+                Vec3 ax = sx.scale(Math.cos(tw)).add(sy.scale(Math.sin(tw)));
+                Vec3 ay = sy.scale(Math.cos(tw)).subtract(sx.scale(Math.sin(tw)));
+                box(l, a.add(d.scale(tt)), f.scale(Math.min(h, len / m * 0.55)), ax.scale(h), ay.scale(h), c);
             }
-            u = un;
         }
     }
 
+    static int lerpColor(int a, int b, float t) {
+        int r = 0;
+        for (int sh = 0; sh < 32; sh += 8) {
+            int ca = (a >>> sh) & 255, cb = (b >>> sh) & 255;
+            r |= Math.round(ca + (cb - ca) * t) << sh;
+        }
+        return r;
+    }
+
+    // ---------------------------------------------------------------- voxel primitives
+
+    /** A cube of half-size {@code half}, turned about Y by {@code spinDeg} and tipped 25 degrees, Minecraft-shaded. */
+    public void voxel(Layer l, Vec3 at, float half, float spinDeg, int argb) {
+        if (half <= 0.005f) return;
+        double y = Math.toRadians(spinDeg), x = Math.toRadians(25 + (spinDeg * 0.37) % 40);
+        Vec3 ax = new Vec3(Math.cos(y), 0, -Math.sin(y));
+        Vec3 az0 = new Vec3(Math.sin(y), 0, Math.cos(y));
+        Vec3 ay = new Vec3(0, Math.cos(x), 0).add(az0.scale(-Math.sin(x)));
+        Vec3 az = az0.scale(Math.cos(x)).add(0, Math.sin(x), 0);
+        box(l, at, ax.scale(half), ay.scale(half), az.scale(half), argb);
+    }
+
+    /** A square rod from {@code a} to {@code b}, {@code thick} across. */
+    public void rod(Layer l, Vec3 a, Vec3 b, float thick, int argb) {
+        Vec3 d = b.subtract(a);
+        double len = d.length();
+        if (len < 1e-5) return;
+        Vec3 f = d.scale(1 / len);
+        Vec3 upv = Math.abs(f.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
+        Vec3 sx = f.cross(upv).normalize(), sy = sx.cross(f).normalize();
+        box(l, a.add(d.scale(0.5)), d.scale(0.5), sx.scale(thick / 2), sy.scale(thick / 2), argb);
+    }
+
     /**
-     * A textured tube along {@code pts} built from {@code sides} flat faces around the path (bodies of water dragons,
-     * flame streams), U along the path, V around it. Radius and colour per point.
+     * An oriented box centred at {@code c} with half-extent axes {@code ax}, {@code ay}, {@code az}. Faces are shaded
+     * like Minecraft blocks (top brightest, bottom darkest) by how they face up, so solid colours still read as 3D.
      */
-    public void tube(FxTex t, boolean add, java.util.List<Vec3> pts, float[] radii, int[] colors, int sides, float u0, float uPerBlock) {
-        int n = pts.size();
-        if (n < 2) return;
-        VertexConsumer vc = buffers.getBuffer(t.type(add));
-        Vec3[][] ring = new Vec3[n][sides + 1];
-        Vec3 prevN = null;
-        for (int i = 0; i < n; i++) {
-            Vec3 d = pts.get(Math.min(n - 1, i + 1)).subtract(pts.get(Math.max(0, i - 1)));
-            if (d.lengthSqr() < 1e-9) d = new Vec3(0, 0, 1);
-            d = d.normalize();
-            Vec3 nrm = prevN == null ? (Math.abs(d.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)) : prevN;
-            nrm = nrm.subtract(d.scale(nrm.dot(d)));
-            if (nrm.lengthSqr() < 1e-9) nrm = Math.abs(d.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
-            nrm = nrm.normalize();
-            prevN = nrm;
-            Vec3 bin = d.cross(nrm);
-            for (int k = 0; k <= sides; k++) {
-                double ang = k * Math.PI * 2 / sides;
-                ring[i][k] = pts.get(i).add(nrm.scale(Math.cos(ang) * radii[i])).add(bin.scale(Math.sin(ang) * radii[i]));
+    public void box(Layer l, Vec3 c, Vec3 ax, Vec3 ay, Vec3 az, int argb) {
+        Vec3[] axes = {ax, ay, az};
+        for (int i = 0; i < 3; i++) {
+            Vec3 n = axes[i], u = axes[(i + 1) % 3], v = axes[(i + 2) % 3];
+            for (int sgn = -1; sgn <= 1; sgn += 2) {
+                Vec3 fc = c.add(n.scale(sgn));
+                double ny = n.lengthSqr() < 1e-12 ? 0 : n.normalize().y * sgn;
+                float shade = (float) (ny > 0.5 ? 1.0 : ny < -0.5 ? 0.55 : 0.8 - 0.1 * Math.abs(n.normalize().x * sgn));
+                quad(l, fc.subtract(u).subtract(v), fc.add(u).subtract(v), fc.add(u).add(v), fc.subtract(u).add(v), shadeOf(argb, l == Layer.HOT ? 0.75f + shade * 0.25f : shade));
             }
         }
-        float u = u0;
-        for (int i = 0; i < n - 1; i++) {
-            float un = u + (float) pts.get(i).distanceTo(pts.get(i + 1)) * uPerBlock;
-            int ca = colors[i], cb = colors[i + 1];
-            float aa = ((ca >>> 24) & 255) / 255f, ab = ((cb >>> 24) & 255) / 255f;
-            if (aa <= 0.003f && ab <= 0.003f) { u = un; continue; }
-            for (int k = 0; k < sides; k++) {
-                float v0 = k / (float) sides, v1 = (k + 1) / (float) sides;
-                tv(vc, ring[i][k], u, v0, Pal.r(ca), Pal.g(ca), Pal.b(ca), aa);
-                tv(vc, ring[i][k + 1], u, v1, Pal.r(ca), Pal.g(ca), Pal.b(ca), aa);
-                tv(vc, ring[i + 1][k + 1], un, v1, Pal.r(cb), Pal.g(cb), Pal.b(cb), ab);
-                tv(vc, ring[i + 1][k], un, v0, Pal.r(cb), Pal.g(cb), Pal.b(cb), ab);
-            }
-            u = un;
-        }
+    }
+
+    static int shadeOf(int argb, float k) {
+        int r = (int) (((argb >> 16) & 255) * k), g = (int) (((argb >> 8) & 255) * k), b = (int) ((argb & 255) * k);
+        return (argb & 0xFF000000) | (r << 16) | (g << 8) | b;
     }
 
     /** A jagged lightning path from a to b: {@code segs} kinks of up to {@code amp} blocks, stable for one {@code seed}. */
@@ -359,19 +352,13 @@ public final class FxCanvas {
         return out;
     }
 
-    /** Draws a lightning path: wide soft sheath, glow and a hot thin core (all additive). */
+    /** Voxel style lightning: each kink is a square rod, a hot core inside a translucent sheath. */
     public void bolt(java.util.List<Vec3> path, float width, int glow, int core, float alpha) {
-        int n = path.size();
-        float[] w1 = new float[n], w2 = new float[n], w3 = new float[n];
-        int[] c1 = new int[n], c2 = new int[n], c3 = new int[n];
-        for (int i = 0; i < n; i++) {
-            float tip = i == 0 || i == n - 1 ? 0.6f : 1f;
-            w1[i] = width * 5f * tip; w2[i] = width * 2f * tip; w3[i] = width * 0.7f * tip;
-            c1[i] = argb(alpha * 0.18f, glow); c2[i] = argb(alpha * 0.55f, glow); c3[i] = argb(alpha * 0.95f, core);
+        for (int i = 0; i < path.size() - 1; i++) {
+            Vec3 a = path.get(i), b = path.get(i + 1);
+            rod(Layer.GLOW, a, b, width * 2.2f, argb(alpha * 0.45f, glow));
+            rod(Layer.HOT, a, b, width * 0.9f, argb(alpha * 0.9f, core));
         }
-        trail(FxTex.STREAK, true, path, w1, c1, 0.5f, 0f);
-        trail(FxTex.STREAK, true, path, w2, c2, 0.5f, 0f);
-        trail(FxTex.STREAK, true, path, w3, c3, 0.5f, 0f);
     }
 
     /** Billboard roll (degrees) that turns a sprite's texture top toward world direction {@code d} on screen. */

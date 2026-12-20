@@ -13,8 +13,9 @@ def w(path, obj):
 
 FLAT = ['kunai', 'shuriken', 'explosive_tag', 'smoke_bomb', 'leaf_headband', 'chunin_vest', 'jonin_vest', 'shinobi_pants',
         'shinobi_sandals', 'chakra_paper', 'soldier_pill', 'food_pill', 'blood_pill', 'ichiraku_ramen', 'jutsu_scroll',
-        'raw_chakra_metal', 'chakra_metal_ingot', 'chakra_metal_nugget', 'ninja_ink', 'leaf_map']
-HANDHELD = ['katana']
+        'raw_chakra_metal', 'chakra_metal_ingot', 'chakra_metal_nugget', 'ninja_ink', 'leaf_map',
+        'fuma_shuriken', 'senbon', 'flash_bomb', 'ninja_wire', 'training_weights', 'ninken_pup', 'heaven_scroll', 'earth_scroll']
+HANDHELD = ['katana', 'chakra_blade', 'bo_staff']
 CUBES = ['chakra_metal_ore', 'deepslate_chakra_metal_ore', 'chakra_metal_block']
 
 def models():
@@ -77,6 +78,13 @@ def recipes():
     ninja('kunai', ['I', 'L'], {'I': I, 'L': 'minecraft:leather'}, 'kunai', 4)
     ninja('shuriken', [' N ', 'NIN', ' N '], {'N': 'minecraft:iron_nugget', 'I': I}, 'shuriken', 8)
     ninja('explosive_tag', ['PGP', 'PIP'], {'P': 'minecraft:paper', 'G': 'minecraft:gunpowder', 'I': 'ninja_ink'}, 'explosive_tag', 3)
+    ninja('fuma_shuriken', ['N N', ' I ', 'N N'], {'N': 'minecraft:iron_ingot', 'I': I}, 'fuma_shuriken')
+    ninja('senbon', ['N', 'N'], {'N': 'minecraft:iron_nugget'}, 'senbon', 12)
+    ninja('flash_bomb', ['G', 'C', 'P'], {'G': 'minecraft:glowstone_dust', 'C': 'minecraft:gunpowder', 'P': 'minecraft:paper'}, 'flash_bomb', 2)
+    ninja('ninja_wire', ['NSN', 'S S', 'NSN'], {'N': 'minecraft:iron_nugget', 'S': 'minecraft:string'}, 'ninja_wire', 4)
+    ninja('chakra_blade', [' I', 'NS'], {'I': I, 'N': N, 'S': 'minecraft:stick'}, 'chakra_blade')
+    ninja('bo_staff', ['  S', ' L ', 'S  '], {'S': 'minecraft:stick', 'L': 'minecraft:leather'}, 'bo_staff')
+    ninja('training_weights', ['III', 'L L', 'III'], {'I': 'minecraft:iron_ingot', 'L': 'minecraft:leather'}, 'training_weights')
     ninja('smoke_bomb', ['S', 'C', 'G'], {'S': 'minecraft:string', 'C': 'minecraft:charcoal', 'G': 'minecraft:gunpowder'}, 'smoke_bomb', 2)
     ninja('katana', ['  I', ' I ', 'L  '], {'I': I, 'L': 'minecraft:leather'}, 'katana')
     ninja('leaf_headband', ['WIW'], {'W': 'minecraft:blue_wool', 'I': I}, 'leaf_headband')
@@ -115,6 +123,8 @@ def tags():
 
 def epicfight():
     w(f'data/{NS}/capabilities/weapons/katana.json', {'attributes': {'common': {'impact': 1.4, 'max_strikes': 1, 'armor_negation': 10.0}}, 'type': 'epicfight:uchigatana'})
+    w(f'data/{NS}/capabilities/weapons/chakra_blade.json', {'attributes': {'common': {'impact': 0.7, 'max_strikes': 1, 'armor_negation': 15.0}}, 'type': 'epicfight:dagger'})
+    w(f'data/{NS}/capabilities/weapons/bo_staff.json', {'attributes': {'common': {'impact': 1.6, 'max_strikes': 3}}, 'type': 'epicfight:spear'})
     w(f'data/{NS}/capabilities/weapons/kunai.json', {'attributes': {'common': {'impact': 0.6, 'max_strikes': 1}}, 'type': 'epicfight:dagger'})
 
 if __name__ == '__main__':

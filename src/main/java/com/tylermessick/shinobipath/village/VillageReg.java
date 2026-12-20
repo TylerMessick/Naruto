@@ -36,7 +36,21 @@ public final class VillageReg {
             () -> EntityType.Builder.<NinjaFoe>of(NinjaFoe::new, MobCategory.MISC).sized(0.6f, 1.8f).clientTrackingRange(10)
                     .build(ShinobiPath.id("shinobi").toString()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<ForestBeast>> CENTIPEDE = ENTITIES.register("giant_centipede",
+            () -> EntityType.Builder.<ForestBeast>of(ForestBeast::new, MobCategory.MONSTER).sized(1.8f, 0.8f).clientTrackingRange(10)
+                    .build(ShinobiPath.id("giant_centipede").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<ForestBeast>> TIGER = ENTITIES.register("forest_tiger",
+            () -> EntityType.Builder.<ForestBeast>of(ForestBeast::new, MobCategory.MONSTER).sized(1.3f, 1.4f).clientTrackingRange(10)
+                    .build(ShinobiPath.id("forest_tiger").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<ForestBeast>> LEECH = ENTITIES.register("giant_leech",
+            () -> EntityType.Builder.<ForestBeast>of(ForestBeast::new, MobCategory.MONSTER).sized(1.4f, 0.7f).clientTrackingRange(10)
+                    .build(ShinobiPath.id("giant_leech").toString()));
+    public static final DeferredHolder<EntityType<?>, EntityType<NinkenEntity>> NINKEN = ENTITIES.register("ninken",
+            () -> EntityType.Builder.<NinkenEntity>of(NinkenEntity::new, MobCategory.CREATURE).sized(0.6f, 0.85f).clientTrackingRange(10)
+                    .build(ShinobiPath.id("ninken").toString()));
+
     public static void init(IEventBus bus) {
+        ChuninExam.init();
         ENTITIES.register(bus);
         var prev = com.tylermessick.shinobipath.move.Clones.NPC_TIER;
         com.tylermessick.shinobipath.move.Clones.NPC_TIER = e -> e instanceof NinjaFoe f ? f.tier() : prev.applyAsInt(e);
@@ -48,6 +62,10 @@ public final class VillageReg {
         e.put(BANDIT.get(), NinjaFoe.attributes().build());
         e.put(ROGUE_NINJA.get(), NinjaFoe.attributes().build());
         e.put(SHINOBI.get(), NinjaFoe.attributes().build());
+        e.put(CENTIPEDE.get(), ForestBeast.attributes(ForestBeast.Kind.CENTIPEDE).build());
+        e.put(TIGER.get(), ForestBeast.attributes(ForestBeast.Kind.TIGER).build());
+        e.put(LEECH.get(), ForestBeast.attributes(ForestBeast.Kind.LEECH).build());
+        e.put(NINKEN.get(), NinkenEntity.attributes().build());
     }
 
     @SubscribeEvent

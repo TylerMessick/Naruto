@@ -54,6 +54,10 @@ public class NinjaFoe extends Monster implements HasRole {
     private boolean configured;
     /** A swordsman water clone: one hit bursts it. */
     public boolean waterClone;
+    /** Forest of Death: the exam scroll this examinee carries (heaven or earth), dropped when it falls. */
+    public String carries = "";
+    /** Tournament entrant name, shown over its head. */
+    public String entrant = "";
 
     public NinjaFoe(EntityType<? extends NinjaFoe> type, Level level) {
         super(type, level);
@@ -90,6 +94,8 @@ public class NinjaFoe extends Monster implements HasRole {
             case SPAR -> { hp = 30 + tier * 30; dmg = 3 + tier * 1.5; speed = 0.32; }
             case SWORDSMAN -> { hp = 260; dmg = 11; speed = 0.3; }
             case MIRROR -> { hp = 160; dmg = 6; speed = 0.36; }
+            case EXAMINEE -> { hp = 34 + tier * 12; dmg = 4 + tier; speed = 0.32; }
+            case AMBUSHER -> { hp = 240; dmg = 9; speed = 0.36; }
             default -> { hp = 30; dmg = 4; }
         }
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
@@ -105,7 +111,7 @@ public class NinjaFoe extends Monster implements HasRole {
         };
         setItemSlot(EquipmentSlot.MAINHAND, main);
         setDropChance(EquipmentSlot.MAINHAND, r == Role.ROGUE ? 0.25f : 0f);
-        if (r == Role.ROGUE || r == Role.SPAR) setItemSlot(EquipmentSlot.HEAD, new ItemStack(GearReg.HEADBAND.get()));
+        if (r == Role.ROGUE || r == Role.SPAR || r == Role.EXAMINEE) setItemSlot(EquipmentSlot.HEAD, new ItemStack(GearReg.HEADBAND.get()));
         setDropChance(EquipmentSlot.HEAD, 0f);
         setCustomName(Component.translatable(r.langKey()));
         setCustomNameVisible(r.boss() || r == Role.SPAR);
@@ -142,6 +148,12 @@ public class NinjaFoe extends Monster implements HasRole {
                 default -> List.of("vacuum_blade", "water_shark_bomb", "great_fire_annihilation", "lightning_hound");
             };
             case SWORDSMAN -> List.of("water_dragon", "exploding_water_shockwave");
+            case EXAMINEE -> switch (skin()) {
+                case 0 -> tier() >= 2 ? List.of("great_breakthrough", "earth_dragon_bullets") : List.of("great_breakthrough");
+                case 1 -> tier() >= 2 ? List.of("water_shark_bomb", "ice_senbon") : List.of("water_shark_bomb");
+                default -> tier() >= 2 ? List.of("great_fireball", "phoenix_flower") : List.of("phoenix_flower");
+            };
+            case AMBUSHER -> List.of("great_fire_annihilation", "earth_dragon_bullets", "water_shark_bomb", "vacuum_blade");
             case MIRROR -> List.of();
             default -> List.of();
         };
@@ -210,6 +222,9 @@ public class NinjaFoe extends Monster implements HasRole {
         if (!level().isClientSide && role() == Role.SPAR && getHealth() <= getMaxHealth() * 0.15f && isAlive()) {
             Exams.opponentYields(this);
         }
+        if (!level().isClientSide && role() == Role.AMBUSHER && getHealth() <= getMaxHealth() * 0.35f && isAlive()) {
+            ChuninExam.ambusherYields(this);
+        }
         return r;
     }
 
@@ -219,6 +234,11 @@ public class NinjaFoe extends Monster implements HasRole {
             Exams.opponentYields(this);
             return;
         }
+        if (role() == Role.AMBUSHER && !level().isClientSide) {
+            ChuninExam.ambusherYields(this);
+            return;
+        }
+        if (role() == Role.EXAMINEE && !level().isClientSide && !carries.isEmpty()) ChuninExam.dropScroll(this);
         super.die(src);
         if (!level().isClientSide) Missions.onFoeDown(this, src);
     }
@@ -239,7 +259,7 @@ public class NinjaFoe extends Monster implements HasRole {
 
     @Override
     public boolean removeWhenFarAway(double d) {
-        return examFor == null && !role().boss() && super.removeWhenFarAway(d);
+        return examFor == null && !role().boss() && role() != Role.EXAMINEE && super.removeWhenFarAway(d);
     }
 
     @Override
@@ -260,6 +280,8 @@ public class NinjaFoe extends Monster implements HasRole {
         t.putInt("Tier", tier());
         if (examFor != null) t.putUUID("ExamFor", examFor);
         t.putInt("ExamRank", examRank);
+        t.putString("Carries", carries);
+        t.putString("Entrant", entrant);
     }
 
     @Override
@@ -270,6 +292,8 @@ public class NinjaFoe extends Monster implements HasRole {
         setHealth(hp);
         if (t.hasUUID("ExamFor")) examFor = t.getUUID("ExamFor");
         examRank = t.getInt("ExamRank");
+        carries = t.getString("Carries");
+        entrant = t.getString("Entrant");
         if (examFor != null) discard(); // an exam does not survive a restart
     }
 

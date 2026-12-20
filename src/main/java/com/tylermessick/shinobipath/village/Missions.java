@@ -59,6 +59,8 @@ public final class Missions {
                         BuiltInRegistries.ITEM.get(ResourceLocation.parse(target)).getDescription());
                 case "deliver" -> Component.translatable("mission.shinobipath.goal.deliver", at.getX(), at.getZ());
                 case "hunt" -> Component.translatable("mission.shinobipath.goal.hunt", need, Component.translatable("npc.shinobipath." + target));
+                case "hideout" -> Component.translatable("mission.shinobipath.goal.hideout", need, at.getX(), at.getZ());
+                case "outpost" -> Component.translatable("mission.shinobipath.goal.outpost", need, at.getX(), at.getZ());
                 default -> Component.translatable("mission.shinobipath.goal.waves");
             };
         }
@@ -93,6 +95,10 @@ public final class Missions {
             out.add(new Plan("hunt", "C", "rogues", "rogue", 2 + r.nextInt(2), 220 + r.nextInt(80), 420, BlockPos.ZERO));
             out.add(new Plan("deliver", "C", "border", "", 1, 180, 360, away(home, r, 500, 750)));
             out.add(new Plan("waves", "C", "waves", "", 1, 1000, 1600, BlockPos.ZERO));
+        }
+        if (d.rank.tier() >= Rank.CHUNIN.tier()) {
+            out.add(new Plan("hideout", "B", "hideout", "rogue", 5, 650 + r.nextInt(150), 950, away(home, r, 450, 800)));
+            out.add(new Plan("outpost", "B", "outpost", "rogue", 3, 700 + r.nextInt(150), 1000, away(home, r, 500, 850)));
         }
         return out;
     }
@@ -148,9 +154,11 @@ public final class Missions {
                 case "gather" -> BuiltInRegistries.ITEM.get(ResourceLocation.parse(m.target()));
                 case "deliver" -> Items.PAPER;
                 case "hunt" -> GearReg.KUNAI.get();
+                case "hideout" -> Items.MOSSY_STONE_BRICKS;
+                case "outpost" -> Items.SPRUCE_FENCE;
                 default -> Items.PRISMARINE_SHARD;
             });
-            Component name = Component.literal("[" + m.rank() + "] ").withStyle(m.rank().equals("C") ? ChatFormatting.DARK_RED : ChatFormatting.DARK_GREEN).append(m.name());
+            Component name = Component.literal("[" + m.rank() + "] ").withStyle(m.rank().equals("B") ? ChatFormatting.GOLD : m.rank().equals("C") ? ChatFormatting.DARK_RED : ChatFormatting.DARK_GREEN).append(m.name());
             out.add(new Services.Offer(new Row(icon, name, m.goal(), m.ryo(), Component.translatable("npc.shinobipath.accept"), true), sp -> accept(sp, m)));
         }
         return out;
@@ -186,6 +194,10 @@ public final class Missions {
         d.missionsDone++;
         setActive(p, null);
         Progression.addXp(p, m.xp());
+        if (m.kind().equals("hideout")) {
+            ItemStack scroll = BRank.scrollFor(p);
+            if (!p.getInventory().add(scroll)) p.drop(scroll, false);
+        }
         if (m.kind().equals("waves")) {
             p.getPersistentData().putBoolean("shinobipath_waves_cleared", true);
             ItemStack scroll = JutsuScrollItem.of("water_dragon");
@@ -207,6 +219,8 @@ public final class Missions {
             String kind = t.getString("kind");
             String target = t.getString("target");
             boolean counts = (kind.equals("hunt") && foe.role().id().equals(target))
+                    || (kind.equals("hideout") && t.getBoolean("spawned") && foe.role() == Role.ROGUE
+                        && foe.blockPosition().distSqr(BlockPos.of(t.getLong("at"))) < 48 * 48)
                     || (kind.equals("waves") && foe.role() == Role.SWORDSMAN);
             if (counts && t.getInt("have") < t.getInt("need")) {
                 t.putInt("have", t.getInt("have") + 1);
@@ -231,5 +245,10 @@ public final class Missions {
             }
         }
         if (kind.equals("waves") && t.getInt("have") == 0) WavesSite.maybeSpawnPair(p, at);
+        if (kind.equals("hideout") && !t.getBoolean("spawned")) {
+            double dx = p.getX() - at.getX(), dz = p.getZ() - at.getZ();
+            if (dx * dx + dz * dz < 64 * 64) BRank.wakeHideout(p, t);
+        }
+        if (kind.equals("outpost") && t.getInt("have") < t.getInt("need")) BRank.outpostTick(p, t);
     }
 }

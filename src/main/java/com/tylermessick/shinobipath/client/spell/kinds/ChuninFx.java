@@ -109,5 +109,29 @@ public final class ChuninFx {
             }
             c.sprite(FxTex.SMOKE, 0, false, ORIGIN, r * (0.6f + p), c.age * 4, argb(0.5f * (1 - p), 0xEAF8FF));
         });
-    }
+    
+        // Flash Bomb: a white block burst that pops out and fades fast, with straight block rays in six directions
+        SpellKinds.register("flash_burst", (fx, c) -> {
+            float p = c.life01(), a = 1 - p;
+            float r = c.size() * (0.25f + 0.75f * ease(Math.min(1f, p * 3f)));
+            c.voxel(FxCanvas.Layer.HOT, ORIGIN, r * 0.35f, c.age * 8f, argb(0.85f * a, 0xFFFFF0));
+            c.voxel(FxCanvas.Layer.GLOW, ORIGIN, r * 0.55f, -c.age * 5f, argb(0.35f * a, 0xFFF6C8));
+            Vec3[] dirs = {new Vec3(1, 0, 0), new Vec3(-1, 0, 0), new Vec3(0, 1, 0), new Vec3(0, -1, 0), new Vec3(0, 0, 1), new Vec3(0, 0, -1)};
+            for (Vec3 d : dirs) c.rod(FxCanvas.Layer.HOT, d.scale(r * 0.3), d.scale(r), 0.18f * (1 - p), argb(0.7f * a, 0xFFFFE0));
+        });
+        // Chakra Blade flows: a wind edge (pale green blocks swept along the cut) and a lightning crackle (blue rods)
+        SpellKinds.register("blade_flow_wind", (fx, c) -> {
+            float p = c.life01(), a = 1 - p;
+            Vec3 f = fx.aimDir(), side = f.cross(new Vec3(0, 1, 0)).normalize();
+            for (int i = -3; i <= 3; i++) {
+                Vec3 at = side.scale(i * 0.28 * c.size()).add(f.scale(p * 1.4 + Math.abs(i) * -0.08));
+                c.voxel(FxCanvas.Layer.GLOW, at, 0.09f * c.size() * (1 - Math.abs(i) / 4f), i * 30f, argb(0.75f * a, 0xB8FFE0));
+            }
+        });
+        SpellKinds.register("blade_flow_lightning", (fx, c) -> {
+            float a = 1 - c.life01();
+            java.util.List<Vec3> path = FxCanvas.jag(new Vec3(0, 0.6, 0).scale(c.size()), new Vec3(0, -0.6, 0).scale(c.size()), 5, 0.3f, fx.getId() + (int) (c.age / 2));
+            c.bolt(path, 0.06f, 0x5AA8FF, 0xE8F4FF, a);
+        });
+}
 }

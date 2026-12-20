@@ -69,6 +69,11 @@ public final class Exams {
     }
 
     static Component header(ServerPlayer p) {
+        if (p.getData(ModAttachments.SHINOBI).rank == Rank.GENIN && !RUNNING.containsKey(p.getUUID())) return ChuninExam.header(p);
+        return headerDefault(p);
+    }
+
+    static Component headerDefault(ServerPlayer p) {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         if (RUNNING.containsKey(p.getUUID())) return Component.translatable("exam.shinobipath.running");
         if (d.rank == Rank.KAGE) return Component.translatable("exam.shinobipath.kage");
@@ -79,6 +84,8 @@ public final class Exams {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         List<Services.Offer> out = new ArrayList<>();
         if (RUNNING.containsKey(p.getUUID())) return out;
+        if (d.rank == Rank.GENIN) return ChuninExam.offers(p);
+        if (d.rank.tier() >= Rank.CHUNIN.tier()) out.add(Tournament.row(p));
         for (Step s : next(d)) {
             List<Component> un = unmet(p, d, s);
             MutableComponent detail = Component.empty();
@@ -115,6 +122,7 @@ public final class Exams {
     /** The opponent drops to low health: the exam is passed. */
     static void opponentYields(NinjaFoe foe) {
         if (foe.isRemoved() || foe.examFor == null) return;
+        if (Tournament.npcYields(foe)) return;
         MinecraftServer server = foe.getServer();
         ServerPlayer p = server == null ? null : server.getPlayerList().getPlayer(foe.examFor);
         Exam e = RUNNING.remove(foe.examFor);

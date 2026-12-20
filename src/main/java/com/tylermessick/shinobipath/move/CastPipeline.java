@@ -155,7 +155,7 @@ public final class CastPipeline {
         ctx.spent = cost;
         int cd = Jutsus.cooldown(d, j);
         if (cd > 0 && !j.isToggle()) d.cooldowns.put(j.id(), now + cd);
-        Mastery.add(d, j.id(), Mastery.CAST_XP);
+        Mastery.add(d, j.id(), com.tylermessick.shinobipath.gear.TrainingWeightsItem.mastery(p, j, Mastery.CAST_XP));
         d.charging = false;
         Chakra.markCombat(p);
 

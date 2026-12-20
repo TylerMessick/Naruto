@@ -26,6 +26,15 @@ public final class ClientSetup {
         e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.ROGUE_NINJA.get(), com.tylermessick.shinobipath.client.gear.NinjaNpcRenderer::new);
         e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.SHINOBI.get(), com.tylermessick.shinobipath.client.gear.NinjaNpcRenderer::new);
         e.registerEntityRenderer(com.tylermessick.shinobipath.gear.GearReg.SMOKE_BOMB_ENTITY.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.gear.GearReg.FLASH_BOMB_ENTITY.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.gear.GearReg.THROWN_SENBON.get(), com.tylermessick.shinobipath.client.gear.ThrownToolRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.gear.GearReg.FUMA_ENTITY.get(), com.tylermessick.shinobipath.client.gear.FumaRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.gear.GearReg.WIRE_HOOK.get(), com.tylermessick.shinobipath.client.gear.WireRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.gear.GearReg.WIRE_TRAP.get(), com.tylermessick.shinobipath.client.gear.WireRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.CENTIPEDE.get(), com.tylermessick.shinobipath.client.gear.BeastRenderer::centipede);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.LEECH.get(), com.tylermessick.shinobipath.client.gear.BeastRenderer::leech);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.TIGER.get(), com.tylermessick.shinobipath.client.gear.BeastRenderer::tiger);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.NINKEN.get(), net.minecraft.client.renderer.entity.WolfRenderer::new);
         e.registerEntityRenderer(com.tylermessick.shinobipath.registry.ModRegistries.TRAINING_DUMMY.get(),
                 ctx -> new software.bernie.geckolib.renderer.GeoEntityRenderer<>(ctx,
                         new software.bernie.geckolib.model.DefaultedEntityGeoModel<>(ShinobiPath.id("training_dummy"))));

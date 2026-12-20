@@ -30,6 +30,12 @@ public class ThrownTool extends AbstractArrow implements ItemSupplier {
     static ThrownTool shuriken(EntityType<ThrownTool> t, Level l) { return new ThrownTool(t, l); }
 
     public boolean isShuriken() { return getType() == GearReg.THROWN_SHURIKEN.get(); }
+    public boolean isSenbon() { return getType() == GearReg.THROWN_SENBON.get(); }
+
+    private boolean paralyze;
+    public void setParalyze(boolean v) { paralyze = v; }
+
+    static ThrownTool senbon(EntityType<ThrownTool> t, Level l) { return new ThrownTool(t, l); }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder b) {
@@ -45,7 +51,7 @@ public class ThrownTool extends AbstractArrow implements ItemSupplier {
 
     @Override
     protected ItemStack getDefaultPickupItem() {
-        return new ItemStack(isShuriken() ? GearReg.SHURIKEN.get() : GearReg.KUNAI.get());
+        return new ItemStack(isSenbon() ? GearReg.SENBON.get() : isShuriken() ? GearReg.SHURIKEN.get() : GearReg.KUNAI.get());
     }
 
     @Override
@@ -53,13 +59,23 @@ public class ThrownTool extends AbstractArrow implements ItemSupplier {
 
     @Override
     protected SoundEvent getDefaultHitGroundSoundEvent() {
-        return isShuriken() ? SoundEvents.CHAIN_HIT : SoundEvents.TRIDENT_HIT_GROUND;
+        return isSenbon() ? SoundEvents.CANDLE_EXTINGUISH : isShuriken() ? SoundEvents.CHAIN_HIT : SoundEvents.TRIDENT_HIT_GROUND;
     }
 
     @Override
     protected void onHitEntity(EntityHitResult hit) {
         boolean t = tagged();
         super.onHitEntity(hit);
+        if (isSenbon() && !level().isClientSide && hit.getEntity() instanceof LivingEntity le) {
+            if (paralyze) {
+                le.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 50, 4));
+                le.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DIG_SLOWDOWN, 50, 3));
+                le.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 50, 1));
+                if (le instanceof net.minecraft.world.entity.Mob m) m.getNavigation().stop();
+            } else {
+                le.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, 80, 0));
+            }
+        }
         if (t && !level().isClientSide && hit.getEntity() instanceof LivingEntity le) {
             ExplosiveTagEntity.attachTo(level(), le, getOwner(), 30);
             setTagged(false);
@@ -79,11 +95,13 @@ public class ThrownTool extends AbstractArrow implements ItemSupplier {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putBoolean("Tagged", tagged());
+        tag.putBoolean("Paralyze", paralyze);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         setTagged(tag.getBoolean("Tagged"));
+        paralyze = tag.getBoolean("Paralyze");
     }
 }

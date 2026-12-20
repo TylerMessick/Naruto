@@ -94,6 +94,14 @@ public final class Services {
                 out.add(buy(GearReg.NINJA_WORKBENCH.get(), 1, 150, d));
                 out.add(buy(GearReg.CHAKRA_METAL_INGOT.get(), 1, 80, d));
                 out.add(buy(GearReg.NINJA_INK.get(), 4, 30, d));
+                out.add(buy(GearReg.SENBON.get(), 12, 40, d));
+                out.add(buy(GearReg.FLASH_BOMB.get(), 2, 70, d));
+                out.add(buy(GearReg.NINJA_WIRE.get(), 4, 60, d));
+                out.add(buy(GearReg.FUMA_SHURIKEN.get(), 1, 180, d));
+                out.add(buy(GearReg.BO_STAFF.get(), 1, 140, d));
+                out.add(buy(GearReg.TRAINING_WEIGHTS.get(), 1, 200, d));
+                if (d.rank.tier() >= Rank.GENIN.tier()) out.add(buy(GearReg.CHAKRA_BLADE.get(), 1, 480, d));
+                out.add(buy(GearReg.NINKEN_PUP.get(), 1, 400, d));
             }
             case RAMEN -> {
                 out.add(buy(GearReg.RAMEN.get(), 1, 30, d));
@@ -167,7 +175,7 @@ public final class Services {
         List<Offer> list = offers(p, npc, npc.role());
         if (index < 0 || index >= list.size() || !list.get(index).row().enabled()) return;
         list.get(index).act().accept(p);
-        if (Exams.RUNNING.containsKey(p.getUUID())) {
+        if (Exams.RUNNING.containsKey(p.getUUID()) || ChuninExam.busy(p)) {
             PacketDistributor.sendToPlayer(p, new S2CNpcScreen(-1, "", Component.empty(), Component.empty(), List.of()));
             return;
         }

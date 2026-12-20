@@ -185,6 +185,14 @@ CAST = {
                         extra=['horn_mask', 'coat', 'leg_wraps'], wrap='#7a8a8a', eyes='#a01818'),
     'mirror_0': Char(skin='#f4dcc8', hair='#e8eef4', style='bangs', top='#eef4fa', pants='#dfe8f0', shoes='#9ab0c8', extra=['visor', 'kimono', 'snow', 'sash'],
                      accent='#7fb4dc', eyes='#5a8ab0'),
+    'examinee_0': Char(skin='#d2a07a', hair='#2a2a2a', style='short', top='#7a5a2a', vest='#5a4a28', pants='#3a3020', shoes='#241c14',
+                       extra=['headband', 'wraps', 'leg_wraps'], accent='#c8a040', wrap='#d8cfb8'),
+    'examinee_1': Char(skin='#e8c09a', hair='#c86a2a', style='spiky', top='#3a4a5a', pants='#2a3440', shoes='#1c2228',
+                       extra=['headband', 'scarf'], accent='#3a8a9a'),
+    'examinee_2': Char(skin='#b8845e', hair='#1c1418', style='long', top='#6a2a3a', pants='#3a1c24', shoes='#1c1014',
+                       extra=['headband', 'sash', 'wraps'], accent='#d0b090'),
+    'ambusher_0': Char(skin='#c8b49a', hair='#283020', style='long', top='#3a4a30', pants='#2a3424', shoes='#181c14',
+                       extra=['visor', 'coat', 'leg_wraps'], accent='#c8902a', eyes='#c8902a', wrap='#5a6a48'),
 }
 
 def main():

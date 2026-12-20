@@ -150,7 +150,8 @@ public final class Ctx {
         if (hitThisCast) return;
         hitThisCast = true;
         ShinobiData d = data();
-        if (d != null) Mastery.add(d, jutsu.id(), Mastery.HIT_XP);
+        if (d != null) Mastery.add(d, jutsu.id(), caster instanceof net.minecraft.world.entity.player.Player pl
+                ? com.tylermessick.shinobipath.gear.TrainingWeightsItem.mastery(pl, jutsu, Mastery.HIT_XP) : Mastery.HIT_XP);
     }
 
     // ---------------------------------------------------------------- animation timing
