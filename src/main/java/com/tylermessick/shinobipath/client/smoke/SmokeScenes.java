@@ -93,6 +93,7 @@ final class SmokeScenes {
             SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast six_paths_mode"));
         }
         if (j.id().equals("six_paths_mode")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi warclear"));
+        if (j.id().equals("impure_world")) SmokeDriver.add(2, () -> SmokeDriver.cmd("give @s shinobipath:soul_coffin 2"));
         if (j.id().equals("sharingan_copy")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi copy great_fireball"));
         SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
         // the previous jutsu may still be running: try again a little later until this one starts
