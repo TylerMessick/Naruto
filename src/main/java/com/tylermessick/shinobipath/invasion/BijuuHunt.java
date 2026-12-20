@@ -9,6 +9,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -38,6 +39,8 @@ public final class BijuuHunt {
         if (OPEN.remove(id) == null) return;
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         d.ryo += BOUNTY;
+        ItemStack frag = new ItemStack(InvasionReg.BIJUU_FRAGMENT.get(), 2);
+        if (!p.getInventory().add(frag)) p.drop(frag, false);
         Component beast = Component.translatable("entity.shinobipath." + id);
         for (ServerPlayer o : p.server.getPlayerList().getPlayers())
             o.displayClientMessage(Component.translatable("hunt.shinobipath.won", p.getDisplayName(), beast, BOUNTY).withStyle(ChatFormatting.GOLD), false);

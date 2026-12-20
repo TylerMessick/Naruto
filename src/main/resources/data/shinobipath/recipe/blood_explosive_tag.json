@@ -1,0 +1,26 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PBP",
+    "GIG"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "B": {
+      "item": "shinobipath:blood_tag"
+    },
+    "G": {
+      "item": "minecraft:gunpowder"
+    },
+    "I": {
+      "item": "shinobipath:ninja_ink"
+    }
+  },
+  "result": {
+    "id": "shinobipath:explosive_tag",
+    "count": 12
+  }
+}

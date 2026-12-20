@@ -1,0 +1,24 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BFB",
+    " I ",
+    " I "
+  ],
+  "key": {
+    "B": {
+      "item": "shinobipath:blood_tag"
+    },
+    "F": {
+      "item": "shinobipath:bijuu_fragment"
+    },
+    "I": {
+      "item": "shinobipath:chakra_metal_ingot"
+    }
+  },
+  "result": {
+    "id": "shinobipath:chakra_receiver",
+    "count": 6
+  }
+}

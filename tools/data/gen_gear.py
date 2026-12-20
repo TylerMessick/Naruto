@@ -21,7 +21,7 @@ HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan', 
             'hiramekarei', 'kiba', 'shibuki', 'nuibari', 'kabutowari', 'gunbai', 'bone_blade']
 FLAT += ['rinnegan_fragment', 'kage_hat', 'mangekyo_eyes', 'kamui_scroll', 'soul_coffin']
 FLAT += ['monkey_contract', 'salamander_contract', 'clam_contract', 'slug_contract', 'hawk_contract']
-FLAT += ['bingo_book', 'kage_robe', 'anbu_vest', 'sand_gourd', 'messenger_hawk']
+FLAT += ['bingo_book', 'kage_robe', 'anbu_vest', 'sand_gourd', 'messenger_hawk', 'chakra_wood', 'blood_tag', 'bijuu_fragment']
 FLAT += ['sand_headband', 'mist_headband', 'cloud_headband', 'stone_headband']
 FLAT += ['god_tree_seed', 'sealing_tag', 'allied_headband', 'otsutsuki_tablet', 'horn_crest', 'chakra_cartridge']
 HANDHELD += ['chakra_gauntlet']
@@ -112,6 +112,13 @@ def recipes():
     ninja('soldier_pill', ['SNS'], {'S': 'minecraft:wheat_seeds', 'N': N}, 'soldier_pill', 2, cat='misc')
     ninja('food_pill', ['SBS'], {'S': 'minecraft:wheat_seeds', 'B': 'minecraft:bread'}, 'food_pill', 2, cat='misc')
     ninja('blood_pill', ['SMS'], {'S': 'minecraft:wheat_seeds', 'M': 'minecraft:glistering_melon_slice'}, 'blood_pill', 2, cat='misc')
+    # 1.1.7 crafting resources (GDD): chakra-infused wood, blood tags from bosses, bijuu chakra fragments
+    ninja('chakra_wood', ['LNL'], {'L': tag('minecraft:logs'), 'N': N}, 'chakra_wood', 3, cat='misc')
+    ninja('giant_fan_crafted', ['WWW', 'WSW', ' S '], {'W': 'chakra_wood', 'S': 'minecraft:stick'}, 'giant_fan')
+    ninja('bo_staff_chakra', ['  W', ' L ', 'W  '], {'W': 'chakra_wood', 'L': 'minecraft:leather'}, 'bo_staff', 2)
+    ninja('chakra_receiver', ['BFB', ' I ', ' I '], {'B': 'blood_tag', 'F': 'bijuu_fragment', 'I': I}, 'chakra_receiver', 6)
+    ninja('blood_explosive_tag', ['PBP', 'GIG'], {'P': 'minecraft:paper', 'B': 'blood_tag', 'G': 'minecraft:gunpowder', 'I': 'ninja_ink'}, 'explosive_tag', 12)
+    ninja('blood_soldier_pill', ['SFS'], {'S': 'minecraft:wheat_seeds', 'F': 'bijuu_fragment'}, 'soldier_pill', 12, cat='misc')
 
 def worldgen():
     w(f'data/{NS}/worldgen/configured_feature/chakra_metal_ore.json', {'type': 'minecraft:ore', 'config': {'size': 6, 'discard_chance_on_air_exposure': 0.2, 'targets': [

@@ -1041,5 +1041,11 @@
   "hawk.shinobipath.landed": "A hawk lands with a message from %s:",
   "hawk.shinobipath.parcel": "It carried %s x%s.",
   "akatsuki.shinobipath.crow.totsuka": "Ugetsu's warrior draws a long red blade from a gourd. Get out of its line.",
-  "crow.shinobipath.sealed": "Run through by the Totsuka Blade: your chakra is half sealed away."
+  "crow.shinobipath.sealed": "Run through by the Totsuka Blade: your chakra is half sealed away.",
+  "item.shinobipath.chakra_wood": "Chakra-Infused Wood",
+  "item.shinobipath.chakra_wood.desc": "Logs soaked with chakra metal. Ninja Workbench: Giant Fan, Bo Staff.",
+  "item.shinobipath.blood_tag": "Blood Tag",
+  "item.shinobipath.blood_tag.desc": "Dropped by every boss. Ninja Workbench: Chakra Receivers, a dozen explosive tags.",
+  "item.shinobipath.bijuu_fragment": "Bijuu Chakra Fragment",
+  "item.shinobipath.bijuu_fragment.desc": "Won by sealing a hunted tailed beast. Ninja Workbench: Chakra Receivers, soldier pills."
 }

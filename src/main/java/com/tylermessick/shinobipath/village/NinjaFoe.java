@@ -362,6 +362,8 @@ public class NinjaFoe extends Monster implements HasRole {
         if (!level().isClientSide && src.getEntity() instanceof net.minecraft.server.level.ServerPlayer) {
             if (role() == Role.BONE_WRAITH) spawnAtLocation(new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.BONE_BLADE.get()));
             if (role() == Role.SAND_WARDEN) spawnAtLocation(new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.SAND_GOURD.get()));
+            // every boss leaves blood tags (GDD: crafting resources), more in Hard Mode
+            if (role().boss() && allyOf == null) spawnAtLocation(new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.BLOOD_TAG.get(), hard() ? 3 : 1 + random.nextInt(2)));
         }
         if (role() == Role.SPAR && !level().isClientSide) {
             Exams.opponentYields(this);
