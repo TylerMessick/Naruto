@@ -67,6 +67,7 @@ public final class ClientSetup {
             com.tylermessick.shinobipath.client.spell.kinds.WarFx09.register();
             com.tylermessick.shinobipath.client.spell.kinds.WarFx10.register();
             com.tylermessick.shinobipath.client.spell.kinds.WarFx11.register();
+            com.tylermessick.shinobipath.client.spell.kinds.WarFx12.register();
             com.tylermessick.shinobipath.client.spell.kinds.MangekyoFx.register();
         });
     }

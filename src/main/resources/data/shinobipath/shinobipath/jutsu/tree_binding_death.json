@@ -1,0 +1,32 @@
+{
+  "id": "tree_binding_death",
+  "category": "genjutsu",
+  "rank": "jonin",
+  "version": "1.1",
+  "signs": [
+    "ram",
+    "snake",
+    "boar"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 45,
+  "cooldown_t": 500,
+  "executor": "tree_bind",
+  "params": {
+    "range": 18.0,
+    "range_master": 24.0,
+    "life_t": 70,
+    "life_t_master": 110,
+    "damage": 2.0,
+    "damage_master": 3.5
+  },
+  "anim": {
+    "cast": "point_forward"
+  },
+  "vfx": "tree_binding_death",
+  "sounds": {
+    "cast": "minecraft:block.rooted_dirt.place"
+  }
+}

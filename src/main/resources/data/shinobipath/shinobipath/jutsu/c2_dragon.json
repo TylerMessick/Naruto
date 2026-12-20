@@ -1,0 +1,35 @@
+{
+  "id": "c2_dragon",
+  "category": "rare",
+  "rank": "kage",
+  "version": "1.1",
+  "requires": {
+    "rare": "explosion_release",
+    "rare_stage": 4
+  },
+  "signs": [
+    "ram"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 80,
+  "cooldown_t": 900,
+  "executor": "c2_dragon",
+  "params": {
+    "range": 30.0,
+    "bombs": 3,
+    "bombs_master": 5,
+    "radius": 3.5,
+    "damage": 14.0,
+    "damage_master": 20.0
+  },
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "c2_dragon",
+  "sounds": {
+    "cast": "minecraft:entity.ender_dragon.flap",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

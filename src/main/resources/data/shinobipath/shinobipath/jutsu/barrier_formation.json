@@ -1,0 +1,35 @@
+{
+  "id": "barrier_formation",
+  "category": "none",
+  "rank": "jonin",
+  "version": "1.1",
+  "signs": [
+    "snake",
+    "ram",
+    "tiger",
+    "boar"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 60,
+  "cooldown_t": 900,
+  "executor": "barrier_box",
+  "params": {
+    "radius": 5,
+    "radius_master": 7,
+    "height": 5,
+    "life_t": 240,
+    "life_t_master": 400
+  },
+  "tags": [
+    "fuinjutsu"
+  ],
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "barrier_formation",
+  "sounds": {
+    "cast": "minecraft:block.amethyst_block.resonate"
+  }
+}

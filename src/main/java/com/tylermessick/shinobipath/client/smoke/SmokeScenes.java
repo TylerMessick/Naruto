@@ -129,6 +129,10 @@ final class SmokeScenes {
             SmokeDriver.add(2, () -> SmokeDriver.cmd("kill @e[type=shinobipath:training_dummy]"));
             SmokeDriver.add(2, () -> SmokeDriver.cmd("summon shinobipath:training_dummy 0 -60 9"));
         }
+        if (j.id().equals("barrier_formation")) {
+            SmokeDriver.add(4, () -> SmokeDriver.cmd("fill -9 -61 -9 9 -52 9 air replace purple_stained_glass"));
+            SmokeDriver.add(1, () -> SmokeDriver.cmd("fill -9 -61 -9 9 -52 9 air replace magenta_stained_glass"));
+        }
         if (j.id().equals("animal_path")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=!player,type=!shinobipath:training_dummy,distance=..30]"));
         if (j.id().equals("tailed_beast")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=shinobipath:shukaku]"));
         if (j.id().equals("summoning")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=shinobipath:toad_summon]"));

@@ -824,6 +824,59 @@ def ICONS():
         d.rectangle([6, 4, 58, 14], fill=C('#4a3a5a'))
         for x in (12, 30, 48): d.line([(x, 14), (x - 4, 30), (x + 3, 34), (x - 2, 56)], fill=C('#e0c8ff'), width=3)
 
+
+    # ---- 1.1 polish: roster gaps
+    @reg('chakra_scalpel')
+    def _(d):
+        d.rectangle([10, 26, 34, 40], fill=C('#d8a47a'))
+        for i, y in enumerate((24, 31, 38)): d.rectangle([34, y, 56, y + 4], fill=C('#4ae0c0') if i != 1 else C('#c8fff0'))
+    @reg('shadow_shuriken')
+    def _(d):
+        for (cx, cy, s, col) in ((40, 26, 20, '#3a3a44'), (24, 42, 13, '#b0b0c0')):
+            d.polygon([(cx, cy - s), (cx + 4, cy - 4), (cx + s, cy), (cx + 4, cy + 4), (cx, cy + s), (cx - 4, cy + 4), (cx - s, cy), (cx - 4, cy - 4)], fill=C(col))
+    @reg('tree_binding_death')
+    def _(d):
+        figure(d, 32, 38, 1.1, C('#2a2a34'))
+        for x in (12, 48): d.rectangle([x, 8, x + 6, 60], fill=C('#5a3a1e'))
+        for y in (20, 34, 48): d.line([(14, y), (50, y + 6)], fill=C('#8a6a3a'), width=4)
+        d.rectangle([20, 2, 44, 12], fill=C('#3a7a2a'))
+    @reg('sea_of_shadows')
+    def _(d):
+        for x in range(8):
+            for y in range(4): d.rectangle([x * 8, 32 + y * 8, x * 8 + 7, 39 + y * 8], fill=C('#0a0a12') if (x + y) % 2 else C('#3a3a5a'))
+        figure(d, 32, 26, 0.9, C('#6a6a8a'))
+    @reg('barrier_formation')
+    def _(d):
+        d.rectangle([8, 10, 56, 56], outline=C('#8a3ae0'), width=5)
+        d.rectangle([14, 16, 50, 50], fill=C('#8a3ae0', 90))
+        for (x, y) in ((8, 10), (52, 10), (8, 52), (52, 52)): d.rectangle([x - 2, y - 2, x + 6, y + 6], fill=C('#e0b0ff'))
+    @reg('tomoe_genjutsu')
+    def _(d):
+        eye(d, C('#c0141e'))
+        for x in (18, 32, 46): d.rectangle([x - 4, 8, x + 4, 16], fill=C('#101010'))
+    @reg('vacuum_palm')
+    def _(d):
+        d.rectangle([6, 24, 22, 44], fill=C('#d8a47a'))
+        for i in range(4): d.rectangle([26 + i * 9, 18 + i * 2, 31 + i * 9, 50 - i * 2], fill=C('#e8f4ff') if i % 2 else C('#a7d8ff'))
+    @reg('twin_lion_fists')
+    def _(d):
+        for x in (8, 36):
+            d.rectangle([x, 20, x + 20, 44], fill=C('#5aa0ff')); d.rectangle([x + 4, 14, x + 9, 20], fill=C('#5aa0ff')); d.rectangle([x + 12, 14, x + 17, 20], fill=C('#5aa0ff'))
+            d.rectangle([x + 4, 26, x + 8, 30], fill=C('#ffffff')); d.rectangle([x + 12, 26, x + 16, 30], fill=C('#ffffff'))
+    @reg('clematis_dance')
+    def _(d):
+        d.polygon([(32, 4), (38, 40), (26, 40)], fill=C('#eae2cc'))
+        for i in range(5): d.polygon([(6 + i * 12, 60), (12 + i * 12, 46 - (i % 2) * 6), (18 + i * 12, 60)], fill=C('#a89e86'))
+    @reg('c2_dragon')
+    def _(d):
+        d.rectangle([20, 22, 44, 34], fill=C('#e8dcc0')); d.rectangle([44, 18, 56, 30], fill=C('#e8dcc0')); d.rectangle([6, 26, 20, 30], fill=C('#8a7a5a'))
+        d.polygon([(26, 22), (14, 6), (36, 22)], fill=C('#8a7a5a')); d.polygon([(30, 22), (42, 6), (40, 22)], fill=C('#8a7a5a'))
+        for x in (22, 34, 46): d.rectangle([x, 44, x + 6, 50], fill=C('#ffb040'))
+    @reg('wood_clone')
+    def _(d):
+        figure(d, 22, 36, 1.0, C('#2a2a34')); figure(d, 42, 36, 1.0, C('#8a6a3a'))
+        d.rectangle([38, 52, 46, 60], fill=C('#5a3a1e'))
+
     return I
 
 def finish(im):

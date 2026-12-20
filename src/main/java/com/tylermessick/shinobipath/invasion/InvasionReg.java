@@ -188,6 +188,7 @@ public final class InvasionReg {
             com.tylermessick.shinobipath.move.war.WarExecs09.register();
             com.tylermessick.shinobipath.move.war.WarExecs10.register();
             com.tylermessick.shinobipath.move.war.WarExecs11.register();
+            com.tylermessick.shinobipath.move.war.WarExecs12.register();
             com.tylermessick.shinobipath.move.akatsuki.MangekyoExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.SageExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.ScorchExecs.register();

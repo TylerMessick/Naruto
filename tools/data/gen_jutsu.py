@@ -807,6 +807,68 @@ RARES.update({
                           'stages': [{'rank': 'genin', 'jutsu': ['purple_bolt']}, {'rank': 'chunin', 'jutsu': ['lightning_hound']}, {'rank': 'jonin', 'jutsu': ['purple_storm']}]}, 'Purple Lightning'),
 })
 
+
+# ---------------------------------------------------------------- 1.1 polish: roster gaps from the GDD
+JUTSU += [
+    J('chakra_scalpel', 'Chakra Scalpel', 'medical', 'chunin', 'scalpel', 'instant', 20, 120, ['ram'], 'palm_push', novice=6, master=1, signless=2, tags=['melee'],
+      params={'range': 3.5, 'damage': 7.0, 'damage_master': 12.0, 'cut_t': 100, 'cut_t_master': 180},
+      sounds=S('minecraft:item.trident.hit', '', ''), version='1.1',
+      desc='A blade of chakra on your fingertips cuts the muscle under the skin. The target is left weak and slow.'),
+    J('shadow_shuriken', 'Shadow Shuriken', 'none', 'genin', 'shadow_shuriken', 'instant', 15, 140, ['tiger'], 'throw_overhand', novice=6, master=1, signless=3,
+      params={'range': 26.0, 'range_master': 34.0, 'damage': 7.0, 'damage_master': 11.0, 'hidden_mult': 0.8},
+      sounds=S('minecraft:entity.player.attack.sweep', 'minecraft:entity.arrow.shoot', ''), version='1.1',
+      desc='A big shuriken with a second one hidden in its shadow. The hidden one strikes a moment after the first.'),
+    J('tree_binding_death', 'Tree Binding Death', 'genjutsu', 'jonin', 'tree_bind', 'instant', 45, 500, ['ram', 'snake', 'boar'], 'point_forward', novice=10, master=3,
+      params={'range': 18.0, 'range_master': 24.0, 'life_t': 70, 'life_t_master': 110, 'damage': 2.0, 'damage_master': 3.5},
+      sounds=S('minecraft:block.rooted_dirt.place', '', ''), version='1.1',
+      desc='Your target sees a tree grow around them and cannot move while its branches squeeze.'),
+    J('sea_of_shadows', 'Sea of Shadows', 'genjutsu', 'jonin', 'sea_shadows', 'instant', 50, 600, ['snake', 'tiger', 'ox', 'ram'], 'seal_release', novice=12, master=3,
+      params={'radius': 8.0, 'radius_master': 12.0, 'life_t': 100, 'life_t_master': 160, 'damage': 2.0, 'damage_master': 4.0},
+      sounds=S('minecraft:entity.warden.emerge', '', ''), version='1.1',
+      desc='Everyone around you sinks into a black sea. Mobs panic and lose track of you; players go dark and slow.'),
+    J('barrier_formation', 'Barrier Formation', 'none', 'jonin', 'barrier_box', 'instant', 60, 900, ['snake', 'ram', 'tiger', 'boar'], 'seal_release', novice=12, master=3,
+      tags=['fuinjutsu'], params={'radius': 5, 'radius_master': 7, 'height': 5, 'life_t': 240, 'life_t_master': 400},
+      sounds=S('minecraft:block.amethyst_block.resonate', '', ''), version='1.1',
+      desc='A square barrier of violet walls rises around you. Nothing walks in or out until it fades.'),
+]
+RARE_JUTSU += [
+    J('tomoe_genjutsu', 'Sharingan: Three Tomoe', 'rare', 'jonin', 'tomoe_genjutsu', 'instant', 30, 400, [], 'point_forward', signless=0,
+      requires={'rare': 'sharingan', 'rare_stage': 3}, params={'range': 20.0, 'range_master': 28.0, 'life_t': 50, 'life_t_master': 90},
+      sounds=S('minecraft:block.beacon.power_select', '', ''), version='1.1',
+      desc='The third tomoe turns. Whoever meets your eyes freezes, sick and half-blind.'),
+    J('vacuum_palm', 'Eight Trigrams Vacuum Palm', 'rare', 'chunin', 'vacuum_palm', 'instant', 25, 160, [], 'palm_push', signless=0,
+      requires={'rare': 'byakugan', 'rare_stage': 2}, params={'range': 14.0, 'range_master': 20.0, 'damage': 9.0, 'damage_master': 14.0, 'knock': 2.4, 'knock_master': 3.2},
+      sounds=WIND, version='1.1', desc='A palm strike sends a wall of air down the line, hitting everything in its path.'),
+    J('twin_lion_fists', 'Twin Lion Fists', 'rare', 'jonin', 'twin_lion', 'instant', 45, 500, [], 'palm_push', signless=0, tags=['melee'],
+      requires={'rare': 'byakugan', 'rare_stage': 3}, params={'range': 4.5, 'damage': 11.0, 'damage_master': 17.0, 'seal_t': 120, 'seal_t_master': 200, 'drain': 25.0},
+      sounds=S('minecraft:entity.ravager.roar', '', 'minecraft:entity.player.attack.strong'), version='1.1',
+      desc='Fists cloaked in lion-shaped chakra. Two blows that weaken the target and drain a shinobi\'s chakra.'),
+    J('clematis_dance', 'Dance of the Clematis', 'rare', 'jonin', 'clematis', 'instant', 50, 500, [], 'rising_kick', signless=0, tags=['melee'],
+      requires={'rare': 'dead_bone_pulse', 'rare_stage': 3}, params={'range': 14.0, 'radius': 3.0, 'radius_master': 4.0, 'damage': 18.0, 'damage_master': 26.0},
+      sounds=S('minecraft:entity.skeleton.ambient', '', 'minecraft:block.bone_block.break'), version='1.1',
+      desc='Leap high and come down with a bone spear, driving spikes out of the ground where you land.'),
+    J('c2_dragon', 'C2 Dragon', 'rare', 'kage', 'c2_dragon', 'instant', 80, 900, ['ram'], 'sky_call', novice=10, master=2,
+      requires={'rare': 'explosion_release', 'rare_stage': 4}, params={'range': 30.0, 'bombs': 3, 'bombs_master': 5, 'radius': 3.5, 'damage': 14.0, 'damage_master': 20.0},
+      sounds=S('minecraft:entity.ender_dragon.flap', '', 'minecraft:entity.generic.explode'), version='1.1',
+      desc='A clay dragon rises over you and drops bombs on wherever you look.'),
+    J('wood_clone', 'Wood Clone', 'rare', 'chunin', 'shadow_clone', 'instant', 40, 400, ['snake'], 'seal_release', novice=8, master=2,
+      requires={'rare': 'wood_release', 'rare_stage': 2}, params={'count': 1, 'count_master': 2, 'life_t': 1200, 'life_t_master': 1800, 'damage': 6.0, 'damage_master': 8.0},
+      sounds=S('minecraft:block.wood.place', '', ''), version='1.1',
+      desc='A clone grown from wood fights beside you and lasts far longer than a shadow clone.'),
+]
+
+def _add_stage(rare, rank, jid):
+    stages = RARES[rare][0]['stages']
+    for st in stages:
+        if st['rank'] == rank:
+            st['jutsu'].append(jid)
+            return
+    stages.append({'rank': rank, 'jutsu': [jid]})
+
+for _r, _rank, _j in (('sharingan', 'jonin', 'tomoe_genjutsu'), ('byakugan', 'chunin', 'vacuum_palm'), ('byakugan', 'jonin', 'twin_lion_fists'),
+                      ('dead_bone_pulse', 'jonin', 'clematis_dance'), ('explosion_release', 'kage', 'c2_dragon'), ('wood_release', 'chunin', 'wood_clone')):
+    _add_stage(_r, _rank, _j)
+
 def main():
     os.makedirs(os.path.join(DATA, 'jutsu'), exist_ok=True); os.makedirs(os.path.join(DATA, 'rare_ability'), exist_ok=True)
     for f in os.listdir(os.path.join(DATA, 'jutsu')): os.remove(os.path.join(DATA, 'jutsu', f))

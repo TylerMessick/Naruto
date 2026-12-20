@@ -19,13 +19,15 @@
     {
       "rank": "chunin",
       "jutsu": [
-        "sixty_four_palms"
+        "sixty_four_palms",
+        "vacuum_palm"
       ]
     },
     {
       "rank": "jonin",
       "jutsu": [
-        "rotation"
+        "rotation",
+        "twin_lion_fists"
       ]
     }
   ]

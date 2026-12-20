@@ -1,0 +1,36 @@
+{
+  "id": "clematis_dance",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "1.1",
+  "requires": {
+    "rare": "dead_bone_pulse",
+    "rare_stage": 3
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 50,
+  "cooldown_t": 500,
+  "executor": "clematis",
+  "params": {
+    "range": 14.0,
+    "radius": 3.0,
+    "radius_master": 4.0,
+    "damage": 18.0,
+    "damage_master": 26.0
+  },
+  "tags": [
+    "melee"
+  ],
+  "anim": {
+    "cast": "rising_kick"
+  },
+  "vfx": "clematis_dance",
+  "sounds": {
+    "cast": "minecraft:entity.skeleton.ambient",
+    "impact": "minecraft:block.bone_block.break"
+  }
+}
