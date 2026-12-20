@@ -940,7 +940,7 @@
   "book.shinobipath.handbook.p5": "YOUR ELEMENT\n\nBuy Chakra Paper at Old Hagane's Tool Shop and use it. The paper shows your nature.\n\nGenin hold 1 element, Chunin 2, Jonin 3. Use a new paper each time you rank up.",
   "book.shinobipath.handbook.p6": "LEARNING JUTSU\n\nSensei Kurogane teaches jutsu for Ryo.\n\nPress J for your Jutsu Scroll. Click a jutsu, then a slot, to put it there. Right-click a slot to clear it. You get more slots as you rank up.",
   "book.shinobipath.handbook.p7": "RYO AND RANK\n\nTake missions at the Mission Desk in the round tower to earn Ryo.\n\nExam Proctor Shiden runs the exams that raise your rank. Press K for your Shinobi Card.",
-  "book.shinobipath.handbook.p8": "RARE ABILITY\n\nWhen you become Genin you roll a rare ability. Its jutsu go on Z, X and C, and it grows stronger as your rank rises.\n\nGood luck, shinobi.",
+  "book.shinobipath.handbook.p8": "RARE ABILITY\n\nWhen you become Genin you roll a rare ability. Its jutsu go on Z, X and C, and it grows stronger as your rank rises.",
   "book.shinobipath.handbook.desc": "A free copy of the Academy's guide.",
   "item.shinobipath.sand_headband": "Sand Headband",
   "item.shinobipath.sand_headband.desc": "The forehead protector of the Hidden Sand. Sold to its own shinobi.",
@@ -1065,5 +1065,7 @@
   "mangekyo.shinobipath.tsukuyomi_qte": "Tsukuyomi: tap sneak to break free! (%s s)",
   "mangekyo.shinobipath.tsukuyomi_broken": "You tore free of the Tsukuyomi.",
   "boss.shinobipath.intro_bounty": "Bingo Book bounty: %s Ryo",
-  "boss.shinobipath.intro_sub": "A deadly foe stands in your way"
+  "boss.shinobipath.intro_sub": "A deadly foe stands in your way",
+  "book.shinobipath.handbook.p9": "ELEMENTS AND FOES\n\nFire beats Wind, Wind beats Lightning, Lightning beats Earth, Earth beats Water, Water beats Fire.\n\nA hit marked with an up arrow did extra damage. A down arrow did less.",
+  "book.shinobipath.handbook.p10": "MORE\n\nShinobi Card (K): Village and Summons panels.\n\nBingo Book: bounties pay out.\n\n/hawk <name> <message> sends mail.\n\nSettings: Mods list, Config.\n\nGood luck, shinobi."
 }

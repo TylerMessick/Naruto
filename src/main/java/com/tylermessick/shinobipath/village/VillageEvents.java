@@ -37,7 +37,7 @@ public final class VillageEvents {
     public static ItemStack handbook() {
         ItemStack b = new ItemStack(net.minecraft.world.item.Items.WRITTEN_BOOK);
         java.util.List<net.minecraft.server.network.Filterable<Component>> pages = new java.util.ArrayList<>();
-        for (int i = 1; i <= 8; i++) pages.add(net.minecraft.server.network.Filterable.passThrough(Component.translatable("book.shinobipath.handbook.p" + i)));
+        for (int i = 1; i <= 10; i++) pages.add(net.minecraft.server.network.Filterable.passThrough(Component.translatable("book.shinobipath.handbook.p" + i)));
         b.set(DataComponents.WRITTEN_BOOK_CONTENT, new net.minecraft.world.item.component.WrittenBookContent(
                 net.minecraft.server.network.Filterable.passThrough("Shinobi Handbook"), "The Academy", 0, pages, true));
         b.set(DataComponents.CUSTOM_NAME, Component.translatable("book.shinobipath.handbook").withStyle(st -> st.withItalic(false).withColor(ChatFormatting.GOLD)));
