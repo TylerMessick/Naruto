@@ -238,6 +238,11 @@ public final class Fx {
         e.hurtMarked = true;
     }
 
+    /** Frees a rooted entity now (a broken genjutsu). */
+    public static void unroot(LivingEntity e) {
+        if (ROOTED.remove(e) != null) rootMod(e, false);
+    }
+
     public static boolean rooted(LivingEntity e) {
         Long u = ROOTED.get(e);
         return u != null && u > e.level().getGameTime();

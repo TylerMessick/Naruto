@@ -87,7 +87,8 @@ public final class MangekyoExecs {
     /** Tsukuyomi: meet the target's eyes; they stand frozen and blind in your world while their mind is torn. */
     public static final class Tsukuyomi implements MoveExecutor {
         LivingEntity t;
-        int hold;
+        int hold, broke;
+        boolean wasSneaking;
 
         @Override
         public void start(Ctx ctx) {
@@ -114,6 +115,27 @@ public final class MangekyoExecs {
         public boolean tick(Ctx ctx) {
             if (t == null || !t.isAlive()) return false;
             int k = ctx.activeTicks();
+            // the escape (GDD: Tsukuyomi QTE): a caught player taps sneak to tear free; every tap cuts the hold short
+            if (t instanceof net.minecraft.server.level.ServerPlayer tp && hold > 20) {
+                boolean sn = tp.isShiftKeyDown();
+                if (sn && !wasSneaking) {
+                    broke += 8;
+                    tp.level().playSound(null, tp.blockPosition(), net.minecraft.sounds.SoundEvents.GLASS_HIT, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 0.6f + broke * 0.004f);
+                }
+                wasSneaking = sn;
+                int left = Math.max(0, hold - k - broke);
+                tp.displayClientMessage(net.minecraft.network.chat.Component.translatable("mangekyo.shinobipath.tsukuyomi_qte", (left + 19) / 20)
+                        .withStyle(net.minecraft.ChatFormatting.DARK_RED), true);
+                if (left <= 0) {
+                    tp.removeEffect(MobEffects.BLINDNESS);
+                    tp.removeEffect(MobEffects.DARKNESS);
+                    tp.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
+                    Fx.unroot(tp);
+                    if (tp.level().dimension() == com.tylermessick.shinobipath.move.war.Dims.TSUKUYOMI) com.tylermessick.shinobipath.move.war.Dims.bringBack(tp);
+                    tp.displayClientMessage(net.minecraft.network.chat.Component.translatable("mangekyo.shinobipath.tsukuyomi_broken").withStyle(net.minecraft.ChatFormatting.GOLD), true);
+                    return false;
+                }
+            }
             if (k % 20 == 10) {
                 Hit.strike(ctx, t, ctx.tiered("damage") * ctx.power() * 20f / Math.max(20, hold), Hit.RAW);
                 t.invulnerableTime = 0;

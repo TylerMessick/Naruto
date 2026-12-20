@@ -1062,6 +1062,8 @@
   "shinobipath.configuration.jutsu_block_damage": "Jutsu terrain damage",
   "shinobipath.configuration.cinematic_max_mode": "Cinematics cap",
   "shinobipath.configuration.pvp_max_share": "Max PvP hit (share of health)",
+  "mangekyo.shinobipath.tsukuyomi_qte": "Tsukuyomi: tap sneak to break free! (%s s)",
+  "mangekyo.shinobipath.tsukuyomi_broken": "You tore free of the Tsukuyomi.",
   "jutsu.shinobipath.clone_jutsu": "Clone Jutsu",
   "jutsu.shinobipath.clone_jutsu.desc": "Illusory copies that draw mob attention. They vanish when hit.",
   "jutsu.shinobipath.transformation": "Transformation",
