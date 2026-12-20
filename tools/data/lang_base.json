@@ -426,8 +426,8 @@
   "exam.shinobipath.tourney.result": "%s defeats %s",
   "exam.shinobipath.tourney.time": "Time! The judges go by who is standing stronger.",
   "exam.shinobipath.tourney.champion": "%s wins the Chunin Exam tournament!",
-  "mission.shinobipath.hideout": "Raid a rogue ninja hideout",
-  "mission.shinobipath.goal.hideout": "Defeat %s rogue ninja in their hideout near %s, %s",
+  "mission.shinobipath.hideout": "Raid the Akatsuki Hideout",
+  "mission.shinobipath.goal.hideout": "Find the hideout under the mound near %s, %s and defeat the two members inside",
   "mission.shinobipath.goal.outpost": "Hold the outpost near %2$s, %3$s through %1$s waves",
   "mission.shinobipath.hideout.near": "You feel eyes on you. The rogue hideout is close.",
   "mission.shinobipath.outpost.arrived": "You reach the outpost. Rogue ninja are moving on it!",
@@ -959,5 +959,6 @@
   "combo.shinobipath.storm_surge": "Storm Surge",
   "combo.shinobipath.mud_flood": "Mud Flood",
   "combo.shinobipath.lava_burst": "Lava Burst",
-  "combo.shinobipath.thunder_gale": "Thunder Gale"
+  "combo.shinobipath.thunder_gale": "Thunder Gale",
+  "arc.shinobipath.akatsuki.hideout": "A rock door with a paper seal. Behind it, a stone giant with nine pillars at its feet, and two coats with red clouds."
 }

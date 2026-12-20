@@ -49,6 +49,7 @@ public final class ArcMissions {
             out.add(new Missions.Plan("immortals", "S", "immortals", "", 2, 7000, 8000, Missions.away(home, r, 900, 1300)));
             out.add(new Missions.Plan("crow", "S", "crow", "", 1, 8000, 9000, Missions.away(home, r, 1000, 1400)));
             out.add(new Missions.Plan("shark", "S", "shark", "", 1, 7000, 8000, Missions.away(home, r, 1000, 1400)));
+            out.add(new Missions.Plan("hideout", "S", "hideout", "", 2, 9000, 11000, Missions.away(home, r, 1100, 1500)));
             if (p.getData(ModAttachments.SHINOBI).contract.equals("toad") && p.getData(ModAttachments.SHINOBI).sage.isEmpty())
                 out.add(new Missions.Plan("myoboku", "S", "myoboku", "", 1, 500, 4000, Missions.away(home, r, 1200, 1600)));
         }
@@ -89,6 +90,19 @@ public final class ArcMissions {
         sl.addFreshEntity(f);
         Bosses.fx(sl, "smoke_puff", f.position().add(0, 0.9, 0), 1.3f, 16, null);
         return f;
+    }
+
+    /** Spawns a foe on the hall floor itself, not on the surface above it. */
+    static void hall(ServerLevel sl, ServerPlayer p, Role role, Vec3 at) {
+        NinjaFoe f = (role == Role.SOUND || role == Role.PUPPETEER || role == Role.SAND_SHINOBI ? VillageReg.ROGUE_NINJA : VillageReg.SHINOBI).get().create(sl);
+        if (f == null) return;
+        f.setup(role, 0, 5);
+        f.setPersistenceRequired();
+        f.getPersistentData().putString(TAG, p.getUUID().toString());
+        f.moveTo(at.x, at.y, at.z, sl.random.nextFloat() * 360, 0);
+        f.setTarget(p);
+        sl.addFreshEntity(f);
+        if (role.akatsuki()) named(f, role.id());
     }
 
     static void say(ServerPlayer p, String key, Object... args) {
@@ -175,6 +189,19 @@ public final class ArcMissions {
                         case "crow" -> named(spawn(sl, p, Role.CROW, 0, 5, c), "crow");
                         default -> named(spawn(sl, p, Role.SHARK, 0, 5, c), "shark");
                     }
+                }
+            }
+            case "hideout" -> {
+                if (stage == 0 && d2 < 64 * 64) {
+                    t.putInt("stage", 1);
+                    BlockPos hall = com.tylermessick.shinobipath.invasion.Hideouts.akatsuki(sl, at);
+                    say(p, "akatsuki.hideout");
+                    Role[] pool = {Role.CLAY_ARTIST, Role.STITCHED, Role.ZEALOT, Role.CROW, Role.SHARK};
+                    int a = sl.random.nextInt(pool.length), b = (a + 1 + sl.random.nextInt(pool.length - 1)) % pool.length;
+                    Vec3 c = Vec3.atBottomCenterOf(hall);
+                    hall(sl, p, pool[a], c.add(-3, 0, -2));
+                    hall(sl, p, pool[b], c.add(3, 0, -2));
+                    for (int i = 0; i < 3; i++) hall(sl, p, Role.ROGUE, c.add(-4 + i * 4, 0, 6));
                 }
             }
             case "war_front" -> {
@@ -417,6 +444,10 @@ public final class ArcMissions {
             case "crow" -> !p.getData(ModAttachments.SHINOBI).mangekyo.isEmpty() && com.tylermessick.shinobipath.core.Versions.live("0.7")
                     ? new ItemStack(InvasionReg.MANGEKYO_EYES.get()) : new ItemStack(InvasionReg.MANGEKYO_FEATHER.get());
             case "shark" -> new ItemStack(InvasionReg.SAMEHADA.get());
+            case "hideout" -> {
+                ItemStack ring = com.tylermessick.shinobipath.invasion.Rings.reward(p.server);
+                yield ring.isEmpty() ? new ItemStack(com.tylermessick.shinobipath.gear.GearReg.SOLDIER_PILL.get(), 6) : ring;
+            }
             case "assault" -> new ItemStack(InvasionReg.RINNEGAN_FRAGMENT.get());
             case "war_front" -> {
                 ItemStack scroll = new ItemStack(InvasionReg.KAMUI_SCROLL.get());
@@ -442,7 +473,7 @@ public final class ArcMissions {
     }
 
     static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval") || kind.equals("valley")
-            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails") || kind.equals("ruins") || kind.equals("final") || kind.equals("wanderers"); }
+            || kind.equals("clay_artist") || kind.equals("hideout") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails") || kind.equals("ruins") || kind.equals("final") || kind.equals("wanderers"); }
 
     static void named(NinjaFoe f, String key) {
         if (f != null) f.setCustomName(Component.translatable("npc.shinobipath." + key + ".name"));
