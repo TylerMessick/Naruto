@@ -953,5 +953,11 @@
   "shinobipath.hud.bond": "%s bond",
   "arc.shinobipath.serpent.shed": "The Serpent splits his own skin and crawls out of it, whole again.",
   "arc.shinobipath.serpent.eight": "The ground heaves. A giant snake with eight heads rises behind the Serpent.",
-  "arc.shinobipath.wraith.mark2": "Grey skin and a bone tail: the Bone Wraith gives himself to the second stage of the mark."
+  "arc.shinobipath.wraith.mark2": "Grey skin and a bone tail: the Bone Wraith gives himself to the second stage of the mark.",
+  "combo.shinobipath.hit": "Combo: %s",
+  "combo.shinobipath.fire_tornado": "Fire Tornado",
+  "combo.shinobipath.storm_surge": "Storm Surge",
+  "combo.shinobipath.mud_flood": "Mud Flood",
+  "combo.shinobipath.lava_burst": "Lava Burst",
+  "combo.shinobipath.thunder_gale": "Thunder Gale"
 }

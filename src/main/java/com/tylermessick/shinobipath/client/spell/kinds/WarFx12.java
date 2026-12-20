@@ -146,6 +146,24 @@ public final class WarFx12 {
             }
         });
         SpellKinds.register("clay_burst", (fx, c) -> BeastFx.slam(c, FIRE, CLAY));
+        // combos: a square column of cubes rising over a slam, in the two elements' colors
+        int[][] combo = {{0xFF6A1F, 0x7FE3C2}, {0x2F7BEA, 0xF2F8FF}, {0x6A4A2A, 0x2F7BEA}, {0xFF4A10, 0x5A3A2A}, {0x7FE3C2, 0x7FB8FF}};
+        String[] ids = {"fire_tornado", "storm_surge", "mud_flood", "lava_burst", "thunder_gale"};
+        for (int i = 0; i < ids.length; i++) {
+            int a = combo[i][0], b = combo[i][1];
+            SpellKinds.register("combo_" + ids[i], (fx, c) -> {
+                BeastFx.slam(c, a, b);
+                float p = c.life01(), r = c.size() * 0.5f, fade = 1 - p;
+                for (int y = 0; y < 8; y++) {
+                    float yy = y * 0.6f * ease(Math.min(1f, p * 3));
+                    float rr = r * (0.4f + y * 0.08f);
+                    for (int k = 0; k < 4; k++) {
+                        double x = (k < 2 ? -1 : 1) * rr, z = (k % 2 == 0 ? -1 : 1) * rr;
+                        c.voxel(Layer.GLOW, new Vec3(x, yy, z), 0.22f, 0, argb(0.85f * fade, (y + k) % 2 == 0 ? a : b));
+                    }
+                }
+            });
+        }
         SpellKinds.register("kusanagi", (fx, c) -> {
             Vec3 d = fx.aimDir();
             float p = c.life01(), out = c.size() * ease(Math.min(1f, p * 3)) * (1 - Math.max(0, p - 0.6f) * 2.5f);

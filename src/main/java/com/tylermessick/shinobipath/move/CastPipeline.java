@@ -253,6 +253,11 @@ public final class CastPipeline {
         ctx.sound("cast");
         safe(p, c, () -> c.exec.start(ctx));
         c.started = true;
+        try {
+            Combos.released(p, c.jutsu, ctx);
+        } catch (Throwable ex) {
+            ShinobiPath.LOG.error("combo check after {} failed", c.jutsu.id(), ex);
+        }
     }
 
     // ---------------------------------------------------------------- ticking
