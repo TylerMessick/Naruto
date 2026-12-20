@@ -15,8 +15,8 @@ PINNED = {
     'xaeros-world-map': 'SnQ4SoDe',
     'jei': 'Eynzc0hl',
     # newest NeoForge 1.21.1 release at run time (version id printed below; tested: Curios 9.6.1, Sophisticated Backpacks 3.26.27)
-    'curios': None,
-    'sophisticated-backpacks': None,
+    'curios': '8lywiRts',
+    'sophisticated-backpacks': 'vhkbiwCN',
 }
 API = 'https://api.modrinth.com/v2'
 
