@@ -83,6 +83,9 @@ public final class VillageCommand {
         d.register(Commands.literal("duel")
                 .then(Commands.literal("accept").executes(c -> Duels.accept(c.getSource().getPlayerOrException())))
                 .then(Commands.argument("player", EntityArgument.player()).executes(c ->
-                        Duels.challenge(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player")))));
+                        Duels.challenge(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player")))
+                        .then(Commands.argument("wager", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 1_000_000)).executes(c ->
+                                Duels.challenge(c.getSource().getPlayerOrException(), EntityArgument.getPlayer(c, "player"),
+                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "wager"))))));
     }
 }
