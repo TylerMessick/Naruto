@@ -146,6 +146,13 @@ public final class WarFx12 {
             }
         });
         SpellKinds.register("clay_burst", (fx, c) -> BeastFx.slam(c, FIRE, CLAY));
+        SpellKinds.register("kusanagi", (fx, c) -> {
+            Vec3 d = fx.aimDir();
+            float p = c.life01(), out = c.size() * ease(Math.min(1f, p * 3)) * (1 - Math.max(0, p - 0.6f) * 2.5f);
+            c.rod(Layer.INK, ORIGIN, d.scale(out), 0.07f, argb(0.95f, STEEL_L));
+            c.rod(Layer.HOT, d.scale(out * 0.1), d.scale(out), 0.025f, argb(0.9f, 0xFFFFFF));
+            c.voxel(Layer.INK, d.scale(out), 0.09f, 45, argb(0.95f, STEEL));
+        });
     }
 
     static Vec3 origin() { return ORIGIN; }

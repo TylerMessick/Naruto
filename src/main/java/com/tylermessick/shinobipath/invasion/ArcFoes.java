@@ -56,14 +56,29 @@ public final class ArcFoes {
             case SOUND, SOUND_ELITE -> soundWave(f, t, f.role() == Role.SOUND_ELITE ? 8 : 6);
             case PUPPETEER -> puppets(f, t);
             case SERPENT -> {
-                switch (f.getRandom().nextInt(3)) {
+                if (serpentPhase(f, t)) break;
+                switch (f.getRandom().nextInt(4)) {
                     case 0 -> snakes(f, t);
                     case 1 -> snakeHands(f, t);
+                    case 2 -> kusanagi(f, t);
                     default -> curseBite(f, t);
                 }
             }
             case SAND_WARDEN -> NpcCast.cast(f, f.getRandom().nextBoolean() ? "sand_coffin" : "sand_burial", t);
-            case BONE_WRAITH -> NpcCast.cast(f, "bracken_dance", t);
+            case BONE_WRAITH -> {
+                var tag = f.getPersistentData();
+                if (f.getHealth() < f.getMaxHealth() * 0.5f && !tag.getBoolean("mark2")) {
+                    tag.putBoolean("mark2", true);
+                    f.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 120, 1));
+                    f.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 120, 1));
+                    f.heal(f.getMaxHealth() * 0.15f);
+                    fx(sl, "curse_marks", f.position(), 1.3f, 20 * 120, null);
+                    say(sl, f, "arc.shinobipath.wraith.mark2", ChatFormatting.DARK_PURPLE);
+                } else {
+                    String[] kit = tag.getBoolean("mark2") ? new String[]{"bracken_dance", "clematis_dance", "larch_dance"} : new String[]{"bracken_dance", "finger_bullets", "larch_dance"};
+                    NpcCast.cast(f, kit[f.getRandom().nextInt(kit.length)], t);
+                }
+            }
             case DEFECTOR -> {
                 if (f.getHealth() < f.getMaxHealth() * 0.5f && !f.getPersistentData().getBoolean("cursed")) {
                     f.getPersistentData().putBoolean("cursed", true);
@@ -151,6 +166,59 @@ public final class ArcFoes {
             fx(sl, "smoke_puff", at.add(0, 1, 0), 1.2f, 14, null);
         }
         sl.playSound(null, f.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 1f, 1.5f);
+    }
+
+    static void say(ServerLevel sl, NinjaFoe f, String key, ChatFormatting c) {
+        for (ServerPlayer p : sl.getEntitiesOfClass(ServerPlayer.class, f.getBoundingBox().inflate(40)))
+            p.displayClientMessage(Component.translatable(key).withStyle(c), false);
+    }
+
+    /**
+     * The Serpent's later phases (GDD: body-shedding regen, Eight-Branches giant snake). Below 40% he sheds his skin once
+     * and comes back with a third of his health; below 20% he calls a giant eight-headed snake. True when a phase fired.
+     */
+    static boolean serpentPhase(NinjaFoe f, LivingEntity t) {
+        ServerLevel sl = (ServerLevel) f.level();
+        var tag = f.getPersistentData();
+        float hp = f.getHealth() / f.getMaxHealth();
+        if (hp < 0.4f && !tag.getBoolean("shed")) {
+            tag.putBoolean("shed", true);
+            f.heal(f.getMaxHealth() * 0.33f);
+            f.removeAllEffects();
+            fx(sl, "summon_smoke", f.position().add(0, 1, 0), 2.2f, 24, null);
+            sl.playSound(null, f.blockPosition(), SoundEvents.SLIME_SQUISH, SoundSource.HOSTILE, 1.5f, 0.5f);
+            say(sl, f, "arc.shinobipath.serpent.shed", ChatFormatting.DARK_GREEN);
+            return true;
+        }
+        if (hp < 0.2f && !tag.getBoolean("eight")) {
+            tag.putBoolean("eight", true);
+            Summon s = InvasionReg.GIANT_SNAKE.get().create(sl);
+            if (s != null) {
+                s.wild = true;
+                Vec3 at = f.position().add(f.getLookAngle().scale(-4));
+                s.moveTo(at.x, at.y, at.z, f.getYRot(), 0);
+                s.setTarget(t);
+                sl.addFreshEntity(s);
+                fx(sl, "summon_smoke", at.add(0, 2, 0), 5f, 30, null);
+            }
+            say(sl, f, "arc.shinobipath.serpent.eight", ChatFormatting.DARK_GREEN);
+            return true;
+        }
+        return false;
+    }
+
+    /** The grass-cutter sword thrusts out from the Serpent's mouth, a long straight line. */
+    static void kusanagi(NinjaFoe f, LivingEntity t) {
+        if (f.distanceTo(t) > 12) return;
+        ServerLevel sl = (ServerLevel) f.level();
+        Vec3 from = f.getEyePosition(), dir = t.getEyePosition().subtract(from).normalize();
+        Vec3 to = from.add(dir.scale(12));
+        fx(sl, "kusanagi", from, 12f, 10, dir);
+        for (LivingEntity e : com.tylermessick.shinobipath.move.Fx.line(sl, from, to, 0.9, f)) {
+            if (e instanceof NinjaFoe nf && nf.role() == Role.SERPENT) continue;
+            e.hurt(f.damageSources().mobAttack(f), 11f);
+        }
+        sl.playSound(null, f.blockPosition(), SoundEvents.TRIDENT_THROW.value(), SoundSource.HOSTILE, 1.5f, 0.6f);
     }
 
     static void snakes(NinjaFoe f, LivingEntity t) {
