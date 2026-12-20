@@ -1,0 +1,33 @@
+{
+  "id": "leaf_hurricane",
+  "category": "taijutsu",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 6,
+  "cooldown_t": 80,
+  "executor": "taijutsu",
+  "params": {
+    "move": "hurricane",
+    "damage": 8.0,
+    "damage_master": 13.0,
+    "radius": 3.0,
+    "knock": 1.4
+  },
+  "tags": [
+    "melee",
+    "strong_fist"
+  ],
+  "anim": {
+    "cast": "spin_kick"
+  },
+  "vfx": "leaf_hurricane",
+  "sounds": {
+    "cast": "minecraft:entity.player.attack.sweep",
+    "impact": "minecraft:entity.player.attack.strong"
+  }
+}

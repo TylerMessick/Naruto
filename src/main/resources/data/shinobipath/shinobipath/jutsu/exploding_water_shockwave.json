@@ -1,0 +1,38 @@
+{
+  "id": "exploding_water_shockwave",
+  "category": "water",
+  "rank": "jonin",
+  "version": "0.1",
+  "signs": [
+    "tiger",
+    "rat",
+    "snake",
+    "horse"
+  ],
+  "sign_novice_t": 18,
+  "sign_master_t": 4,
+  "input": "instant",
+  "chakra": 90,
+  "cooldown_t": 600,
+  "executor": "shockwave",
+  "params": {
+    "length": 16.0,
+    "length_master": 22.0,
+    "radius": 9.0,
+    "radius_master": 13.0,
+    "damage": 8.0,
+    "damage_master": 12.0,
+    "knock": 2.4,
+    "water_t": 400,
+    "water_t_master": 600
+  },
+  "anim": {
+    "cast": "fire_breath"
+  },
+  "vfx": "exploding_water_shockwave",
+  "sounds": {
+    "cast": "minecraft:entity.player.splash.high_speed",
+    "travel": "minecraft:block.water.ambient",
+    "impact": "minecraft:entity.generic.splash"
+  }
+}

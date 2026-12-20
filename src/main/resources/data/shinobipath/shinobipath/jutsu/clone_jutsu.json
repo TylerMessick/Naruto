@@ -1,0 +1,31 @@
+{
+  "id": "clone_jutsu",
+  "category": "none",
+  "rank": "academy",
+  "version": "0.1",
+  "signs": [
+    "ram",
+    "snake",
+    "tiger"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 10,
+  "cooldown_t": 120,
+  "executor": "clone",
+  "params": {
+    "count": 2,
+    "count_master": 4,
+    "life_t": 200,
+    "life_t_master": 320
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "clone_jutsu",
+  "sounds": {
+    "cast": "minecraft:entity.firework_rocket.blast",
+    "impact": "minecraft:entity.firework_rocket.blast"
+  }
+}

@@ -1,0 +1,228 @@
+#!/usr/bin/env python3
+"""Writes every 0.1 jutsu and rare-ability JSON plus their English names, from the table below.
+Balance lives in the JSON (datapack); this table is only the source those files are written from.
+Usage: python3 tools/data/gen_jutsu.py"""
+import json, os
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src', 'main', 'resources')
+DATA = os.path.join(ROOT, 'data', 'shinobipath', 'shinobipath')
+LANG = os.path.join(ROOT, 'assets', 'shinobipath', 'lang', 'en_us.json')
+BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lang_base.json')
+
+def J(id, name, category, rank, executor, input, chakra, cooldown, signs, anim, hold=None, novice=None, master=None,
+      signless=9, per_s=0, charge=0, requires=None, params=None, tags=(), sounds=None, pvp=None, desc=''):
+    d = {'id': id, 'category': category, 'rank': rank, 'version': '0.1'}
+    if requires: d['requires'] = requires
+    d['signs'] = list(signs)
+    n = len(signs)
+    d['sign_novice_t'] = novice if novice is not None else max(8, 4 * n)
+    d['sign_master_t'] = master if master is not None else max(2, n)
+    if signless != 9: d['signless_tier'] = signless
+    d['input'] = input
+    if charge: d['charge_t'] = charge
+    d['chakra'] = chakra
+    if per_s: d['chakra_per_s'] = per_s
+    d['cooldown_t'] = cooldown
+    d['executor'] = executor
+    if params: d['params'] = params
+    if tags: d['tags'] = list(tags)
+    d['anim'] = {'cast': anim, **({'hold': hold} if hold else {})}
+    d['vfx'] = id
+    d['sounds'] = sounds or {}
+    if pvp: d['pvp'] = pvp
+    return d, name, desc
+
+S = lambda cast='', travel='', impact='': {k: v for k, v in (('cast', cast), ('travel', travel), ('impact', impact)) if v}
+FIRE = S('minecraft:entity.blaze.shoot', 'minecraft:block.fire.ambient', 'minecraft:entity.generic.explode')
+WIND = S('minecraft:entity.breeze.shoot', 'minecraft:entity.breeze.wind_burst', 'minecraft:entity.breeze.wind_burst')
+BOLT = S('minecraft:entity.lightning_bolt.thunder', 'minecraft:block.beacon.ambient', 'minecraft:entity.lightning_bolt.impact')
+WATER = S('minecraft:entity.player.splash.high_speed', 'minecraft:block.water.ambient', 'minecraft:entity.generic.splash')
+EARTH = S('minecraft:block.rooted_dirt.break', 'minecraft:block.gravel.step', 'minecraft:block.stone.break')
+PUFF = S('minecraft:entity.firework_rocket.blast', '', 'minecraft:entity.firework_rocket.blast')
+
+JUTSU = [
+    # ---------------------------------------------------------------- Academy and non-elemental
+    J('clone_jutsu', 'Clone Jutsu', 'none', 'academy', 'clone', 'instant', 10, 120, ['ram', 'snake', 'tiger'], 'seal_release',
+      params={'count': 2, 'count_master': 4, 'life_t': 200, 'life_t_master': 320}, sounds=PUFF,
+      desc='Illusory copies that draw mob attention. They vanish when hit.'),
+    J('transformation', 'Transformation', 'none', 'academy', 'transformation', 'toggle', 10, 60, ['dog', 'boar', 'ram'], 'seal_release',
+      per_s=1, params={'range': 16}, sounds=PUFF, desc='Take the look of the creature you aim at. Breaks when you are hit or you attack.'),
+    J('shadow_clone', 'Shadow Clone', 'none', 'genin', 'shadow_clone', 'instant', 40, 300, ['cross'], 'seal_release', novice=10, master=2,
+      params={'count': 1, 'count_master': 4, 'life_t': 600, 'life_t_master': 900, 'damage': 4.0, 'damage_master': 6.0}, sounds=PUFF,
+      desc='Solid clones with one hit point that fight beside you. Their mastery XP comes back to you.'),
+    J('rasengan', 'Rasengan', 'none', 'genin', 'rasengan', 'charge', 30, 160, [], 'orb_thrust', hold='orb_hold', signless=0, charge=30,
+      requires={'control': 40}, tags=['melee'],
+      params={'damage': 14.0, 'damage_master': 24.0, 'radius': 0.35, 'radius_master': 0.9, 'lunge': 1.1, 'knock': 2.2, 'knock_master': 3.4, 'grind_t': 8},
+      sounds=S('minecraft:block.beacon.activate', 'minecraft:block.beacon.ambient', 'minecraft:entity.generic.explode'),
+      desc='A spinning sphere of chakra driven into the target. Master tier: Big Ball Rasengan.'),
+    J('chidori', 'Chidori', 'lightning', 'genin', 'chidori', 'charge', 35, 200, ['ox', 'hare', 'monkey'], 'chidori_lunge', hold='chidori_hold', charge=24,
+      tags=['melee', 'pierce'],
+      params={'damage': 16.0, 'damage_master': 26.0, 'dash': 9.0, 'dash_master': 13.0, 'pierce_blocks': 1, 'spear_len': 0.0, 'spear_len_master': 6.0},
+      sounds=S('minecraft:entity.lightning_bolt.thunder', 'minecraft:block.beacon.ambient', 'minecraft:entity.lightning_bolt.impact'),
+      desc='A lunge with a hand full of lightning that pierces blocks. Master tier: Chidori Spear.'),
+    J('explosive_tag_formation', 'Explosive Tag Formation', 'none', 'genin', 'tag_formation', 'placed', 20, 200, ['ram'], 'throw_overhand',
+      tags=['fuinjutsu'], params={'tags': 5, 'tags_master': 9, 'damage': 10.0, 'damage_master': 16.0, 'radius': 2.5, 'arm_t': 20},
+      sounds=S('minecraft:item.book.page_turn', '', 'minecraft:entity.generic.explode'),
+      desc='Plant a ring of paper tags, then cast again to set them off.'),
+    # ---------------------------------------------------------------- taijutsu (Strong Fist)
+    J('leaf_hurricane', 'Leaf Hurricane', 'taijutsu', 'genin', 'taijutsu', 'instant', 6, 80, [], 'spin_kick', signless=0, tags=['melee', 'strong_fist'],
+      params={'move': 'hurricane', 'damage': 8.0, 'damage_master': 13.0, 'radius': 3.0, 'knock': 1.4},
+      sounds=S('minecraft:entity.player.attack.sweep', '', 'minecraft:entity.player.attack.strong'), desc='A spinning kick that sweeps everyone around you.'),
+    J('leaf_rising_wind', 'Leaf Rising Wind', 'taijutsu', 'genin', 'taijutsu', 'instant', 6, 100, [], 'rising_kick', signless=0, tags=['melee', 'strong_fist'],
+      params={'move': 'rising', 'damage': 7.0, 'damage_master': 11.0, 'reach': 3.2, 'launch': 9.0},
+      sounds=S('minecraft:entity.player.attack.strong', '', 'minecraft:entity.player.attack.knockback'), desc='A low kick that launches the target into the air.'),
+    J('primary_lotus', 'Primary Lotus', 'taijutsu', 'genin', 'taijutsu', 'instant', 12, 400, [], 'lotus_slam', signless=0, tags=['melee', 'strong_fist'],
+      params={'move': 'lotus', 'damage': 18.0, 'damage_master': 28.0, 'reach': 3.0, 'height': 10.0},
+      sounds=S('minecraft:entity.player.attack.strong', 'minecraft:entity.breeze.wind_burst', 'minecraft:entity.generic.explode'),
+      desc='Kick the target skyward, bind them and drive them headfirst into the ground.'),
+    # ---------------------------------------------------------------- Fire
+    J('great_fireball', 'Great Fireball', 'fire', 'genin', 'projectile', 'instant', 25, 120, ['snake', 'ram', 'monkey', 'boar', 'horse', 'tiger'], 'fire_breath',
+      novice=24, master=6,
+      params={'shape': 'fireball', 'speed': 0.55, 'radius': 1.4, 'radius_master': 2.6, 'damage': 12.0, 'damage_master': 20.0, 'blast': 3.0, 'blast_master': 5.0,
+              'range': 32, 'ignite': 1, 'burn_t': 80}, sounds=FIRE, desc='A large, slow fireball that explodes and sets the area alight.'),
+    J('phoenix_flower', 'Phoenix Flower', 'fire', 'genin', 'volley', 'instant', 30, 160, ['rat', 'tiger', 'dog', 'ox', 'hare', 'tiger'], 'fire_breath',
+      novice=22, master=6,
+      params={'shape': 'ember', 'count': 5, 'count_master': 8, 'speed': 0.9, 'radius': 0.45, 'damage': 4.5, 'damage_master': 7.0, 'blast': 1.2,
+              'spread': 22, 'home': 0.10, 'range': 36, 'ignite': 1, 'burn_t': 60, 'interval_t': 2},
+      sounds=FIRE, desc='A spread of small homing fireballs.'),
+    J('dragon_flame', 'Dragon Flame', 'fire', 'chunin', 'breath', 'channel', 10, 200, ['snake', 'dragon', 'hare', 'tiger'], 'fire_breath', hold='fire_stream',
+      per_s=12, novice=18, master=4,
+      params={'shape': 'stream', 'length': 12.0, 'length_master': 18.0, 'width': 1.2, 'width_master': 2.0, 'damage': 2.2, 'damage_master': 3.6,
+              'hit_every_t': 4, 'max_t': 100, 'ignite': 1, 'burn_t': 60}, sounds=FIRE, desc='A sustained stream of fire breathed at your target.'),
+    J('great_fire_annihilation', 'Great Fire Annihilation', 'fire', 'jonin', 'breath', 'instant', 70, 400, ['snake', 'horse', 'ram', 'tiger'], 'fire_breath',
+      novice=22, master=6,
+      params={'shape': 'sea', 'length': 16.0, 'length_master': 22.0, 'width': 9.0, 'width_master': 14.0, 'damage': 4.0, 'damage_master': 6.5,
+              'hit_every_t': 5, 'max_t': 50, 'ignite': 1, 'burn_t': 100}, sounds=FIRE, desc='A wide wave of flame that floods the area in front of you.'),
+    J('majestic_destroyer_flame', 'Majestic Destroyer Flame', 'fire', 'kage', 'breath', 'instant', 160, 1200, ['tiger', 'ox', 'snake', 'dragon', 'tiger'],
+      'fire_breath', novice=24, master=6,
+      params={'shape': 'sea', 'length': 28.0, 'length_master': 38.0, 'width': 18.0, 'width_master': 26.0, 'damage': 7.0, 'damage_master': 11.0,
+              'hit_every_t': 5, 'max_t': 70, 'ignite': 1, 'burn_t': 140, 'giant': 1}, sounds=FIRE, pvp={'damage_mult': 0.36},
+      desc='A massive cone of fire that burns everything ahead of you.'),
+    # ---------------------------------------------------------------- Wind
+    J('great_breakthrough', 'Great Breakthrough', 'wind', 'genin', 'gust', 'instant', 20, 100, ['tiger', 'ox', 'dog', 'hare', 'snake'], 'palm_push',
+      novice=20, master=5,
+      params={'length': 12.0, 'length_master': 18.0, 'width': 5.0, 'width_master': 8.0, 'damage': 5.0, 'damage_master': 8.0, 'knock': 2.2,
+              'knock_master': 3.2, 'clear_projectiles': 1}, sounds=WIND, desc='A blast of wind that throws back everything in front of you and clears projectiles.'),
+    J('vacuum_blade', 'Vacuum Blade', 'wind', 'chunin', 'projectile', 'instant', 25, 80, ['ram', 'boar', 'tiger'], 'slash_wide', novice=12, master=3,
+      tags=['pierce'],
+      params={'shape': 'crescent', 'speed': 1.8, 'radius': 1.6, 'radius_master': 2.6, 'damage': 11.0, 'damage_master': 17.0, 'blast': 0,
+              'range': 34, 'pierce': 1, 'cut_plants': 1}, sounds=WIND, desc='A fast blade of compressed air that cuts through everything in its line.'),
+    J('wind_chakra_blade', 'Wind Chakra Blade', 'wind', 'chunin', 'blade_aura', 'toggle', 15, 60, ['tiger'], 'seal_release', per_s=2, novice=6, master=2,
+      params={'reach': 1.5, 'reach_master': 2.5, 'bonus': 3.0, 'bonus_master': 6.0, 'hit_cost': 2.0}, sounds=WIND,
+      desc='Wind chakra flows along your weapon or hand: longer reach and sharper hits.'),
+    J('vacuum_sphere_barrage', 'Vacuum Sphere Barrage', 'wind', 'jonin', 'volley', 'channel', 15, 300, ['tiger', 'horse', 'dog', 'bird'], 'fire_breath',
+      hold='fire_stream', per_s=14, novice=16, master=4,
+      params={'shape': 'air_bullet', 'count': 999, 'speed': 2.2, 'radius': 0.4, 'damage': 3.0, 'damage_master': 5.0, 'blast': 0.8, 'spread': 4,
+              'home': 0, 'range': 36, 'interval_t': 2, 'max_t': 80}, sounds=WIND, desc='Rapid-fire bullets of compressed air.'),
+    J('rasenshuriken', 'Rasenshuriken', 'wind', 'jonin', 'rasenshuriken', 'charge', 120, 600, [], 'throw_overhand', hold='orb_hold', signless=0, charge=40,
+      requires={'mastery_tier': {'rasengan': 4}},
+      params={'speed': 1.1, 'damage': 30.0, 'damage_master': 46.0, 'dome': 5.0, 'dome_master': 8.0, 'dome_t': 40, 'tick_damage': 2.5, 'range': 40,
+              'self_damage': 6.0}, sounds=S('minecraft:block.beacon.power_select', 'minecraft:entity.breeze.idle_air', 'minecraft:entity.generic.explode'),
+      desc='A thrown wind Rasengan that bursts into a dome of cutting blades. It hurts your arm below Adept.'),
+    # ---------------------------------------------------------------- Lightning
+    J('lightning_current', 'Lightning Current', 'lightning', 'genin', 'current', 'instant', 20, 140, ['tiger', 'ox', 'hare'], 'pulse_crouch', novice=12, master=3,
+      params={'radius': 4.0, 'radius_master': 6.5, 'damage': 6.0, 'damage_master': 9.0, 'stun_t': 30, 'stun_t_master': 50, 'water_bonus': 1.5},
+      sounds=BOLT, desc='A pulse of lightning around you that stuns. Stronger through water.'),
+    J('lightning_hound', 'Lightning Hound', 'lightning', 'chunin', 'hound', 'instant', 35, 200, ['dog', 'ox', 'monkey'], 'palm_push', novice=12, master=3,
+      params={'speed': 1.0, 'damage': 12.0, 'damage_master': 18.0, 'chain': 1, 'chain_master': 2, 'chain_range': 10, 'stun_t': 20, 'range': 40, 'turn': 0.25},
+      sounds=BOLT, desc='A hound of lightning that runs down its target, then leaps to a second.'),
+    J('lightning_armor', 'Lightning Armor', 'lightning', 'jonin', 'armor', 'toggle', 30, 200, ['ox', 'dragon', 'tiger'], 'power_flex', per_s=6, novice=12, master=3,
+      params={'speed': 0.35, 'speed_master': 0.6, 'damage_bonus': 3.0, 'damage_bonus_master': 6.0, 'shock': 3.0, 'reduce': 0.2, 'reduce_master': 0.35},
+      sounds=BOLT, desc='Lightning coats your body: speed, harder hits and a shock to anyone who strikes you.'),
+    J('kirin', 'Kirin', 'lightning', 'kage', 'kirin', 'instant', 200, 1800, ['ox', 'dragon'], 'sky_call', novice=10, master=2,
+      params={'damage': 40.0, 'damage_master': 60.0, 'radius': 6.0, 'radius_master': 9.0, 'range': 48, 'drop_t': 20, 'needs_storm': 1},
+      sounds=BOLT, pvp={'damage_mult': 0.5}, desc='Call a lightning beast down from a storm onto your target. Needs rain or a thunderstorm.'),
+    # ---------------------------------------------------------------- Water
+    J('water_wall', 'Water Wall', 'water', 'genin', 'wall', 'instant', 25, 200, ['tiger', 'horse', 'dog'], 'pulse_crouch', novice=12, master=3,
+      params={'shape': 'water_spiral', 'radius': 3.0, 'radius_master': 4.0, 'height': 4.0, 'life_t': 80, 'life_t_master': 140, 'knock': 1.0},
+      sounds=WATER, desc='A spiral of water rises around you, blocking fire and projectiles.'),
+    J('water_dragon', 'Water Dragon', 'water', 'chunin', 'dragon', 'instant', 55, 300,
+      ['ox', 'monkey', 'hare', 'rat', 'boar', 'bird', 'ox', 'horse', 'bird', 'rat', 'tiger', 'dog'], 'dragon_release', novice=36, master=8,
+      params={'element': 'water', 'speed': 0.9, 'length': 14, 'radius': 1.3, 'radius_master': 2.0, 'damage': 16.0, 'damage_master': 25.0, 'blast': 4.0,
+              'range': 40, 'turn': 0.12, 'near_water_cost': 0.5, 'knock': 2.0}, sounds=WATER, desc='A great dragon of water that crashes into the target. Half cost near water.'),
+    J('water_prison', 'Water Prison', 'water', 'chunin', 'prison', 'channel', 20, 400, ['ram', 'snake', 'monkey'], 'palm_push', hold='palm_hold', per_s=8,
+      novice=12, master=3,
+      params={'range': 8.0, 'damage': 1.0, 'damage_master': 2.0, 'hit_every_t': 20, 'max_t': 160, 'max_t_master': 280, 'radius': 1.2}, sounds=WATER,
+      desc='Trap a target in a sphere of water for as long as you keep your hand in it.'),
+    J('exploding_water_shockwave', 'Exploding Water Shockwave', 'water', 'jonin', 'shockwave', 'instant', 90, 600, ['tiger', 'rat', 'snake', 'horse'],
+      'fire_breath', novice=18, master=4,
+      params={'length': 16.0, 'length_master': 22.0, 'radius': 9.0, 'radius_master': 13.0, 'damage': 8.0, 'damage_master': 12.0, 'knock': 2.4,
+              'water_t': 400, 'water_t_master': 600}, sounds=WATER, desc='Spew a flood that sweeps foes away and leaves temporary water you can fight on.'),
+    J('water_shark_bomb', 'Water Shark Bomb', 'water', 'jonin', 'projectile', 'instant', 60, 260, ['tiger', 'ox', 'rat', 'hare'], 'dragon_release', novice=16,
+      master=4,
+      params={'shape': 'shark', 'speed': 1.0, 'radius': 1.2, 'radius_master': 1.8, 'damage': 18.0, 'damage_master': 27.0, 'blast': 3.5, 'range': 40,
+              'home': 0.06, 'drain': 25.0, 'drain_master': 45.0, 'knock': 1.6}, sounds=WATER, desc='A shark of water that bites the target and drinks its chakra.'),
+    # ---------------------------------------------------------------- Earth
+    J('earth_wall', 'Earth Wall', 'earth', 'genin', 'earth_wall', 'placed', 25, 200, ['tiger', 'hare', 'boar', 'dog'], 'ground_slam', novice=16, master=4,
+      params={'width': 7, 'width_master': 11, 'height': 4, 'height_master': 6, 'life_t': 400, 'life_t_master': 800, 'range': 10, 'rampart': 0},
+      sounds=EARTH, desc='Raise a wall of earth from the ground where you aim.'),
+    J('headhunter', 'Headhunter', 'earth', 'genin', 'headhunter', 'instant', 25, 200, ['rat', 'snake'], 'burrow', novice=8, master=2,
+      params={'range': 14.0, 'range_master': 22.0, 'damage': 8.0, 'damage_master': 13.0, 'bury_t': 60, 'bury_t_master': 100, 'travel_t': 14},
+      sounds=EARTH, desc='Sink into the ground, surface under your target and drag it in up to the neck.'),
+    J('mud_wall_rampart', 'Mud Wall Rampart', 'earth', 'chunin', 'earth_wall', 'placed', 45, 400, ['snake', 'ox', 'dog'], 'ground_slam', novice=12, master=3,
+      params={'width': 15, 'width_master': 21, 'height': 6, 'height_master': 9, 'life_t': 800, 'life_t_master': 1600, 'range': 12, 'rampart': 1,
+              'harden_t': 60}, sounds=EARTH, desc='A long, tall rampart of mud that hardens into stone.'),
+    J('earth_dragon_bullets', 'Earth Dragon Bullets', 'earth', 'chunin', 'volley', 'instant', 45, 260, ['tiger', 'ram', 'dragon'], 'ground_slam',
+      novice=12, master=3,
+      params={'shape': 'mud_bullet', 'count': 4, 'count_master': 7, 'speed': 1.2, 'radius': 0.6, 'damage': 7.0, 'damage_master': 11.0, 'blast': 1.6,
+              'spread': 10, 'home': 0.04, 'range': 32, 'interval_t': 5, 'from_dragon': 1, 'magma_with_fire': 1}, sounds=EARTH,
+      desc='An earth dragon head rises and spits mud bullets. With Fire, they turn to magma.'),
+    J('light_weight_rock', 'Light Weight Rock', 'earth', 'jonin', 'light_rock', 'toggle', 20, 100, ['ram', 'dog'], 'seal_release', per_s=4, novice=8, master=2,
+      params={'gravity': 0.25, 'speed': 0.25, 'heavy_damage': 4.0, 'heavy_damage_master': 8.0, 'crouch_heavy': 1}, sounds=EARTH,
+      desc='Make yourself weightless to float and leap; sneak while landing a hit to make it crushing.'),
+]
+
+RARE_JUTSU = [
+    J('shadow_bind', 'Shadow Possession', 'rare', 'genin', 'shadow_bind', 'channel', 15, 240, ['rat'], 'point_forward', hold='palm_hold', per_s=6,
+      novice=8, master=2, requires={'rare': 'shadow_possession', 'rare_stage': 1},
+      params={'range': 12.0, 'range_master': 20.0, 'max_t': 120, 'max_t_master': 240, 'speed': 0.6}, pvp={'cc_cap_t': 40},
+      sounds=S('minecraft:block.sculk.spread', '', 'minecraft:block.sculk_shrieker.shriek'), desc='Stretch your shadow along the ground; whoever it touches is frozen in place.'),
+    J('shadow_neck_bind', 'Shadow Neck Bind', 'rare', 'chunin', 'shadow_neck_bind', 'channel', 20, 300, ['rat', 'snake'], 'point_forward', hold='palm_hold',
+      per_s=8, novice=10, master=2, requires={'rare': 'shadow_possession', 'rare_stage': 2},
+      params={'range': 14.0, 'damage': 2.0, 'damage_master': 3.5, 'hit_every_t': 10, 'max_t': 120}, pvp={'cc_cap_t': 40},
+      sounds=S('minecraft:block.sculk.spread', '', 'minecraft:entity.player.hurt'), desc='Shadow hands climb the bound target and choke it.'),
+    J('shadow_stitching', 'Shadow Stitching', 'rare', 'jonin', 'shadow_stitching', 'instant', 40, 300, ['rat', 'ram'], 'point_forward', novice=10, master=2,
+      requires={'rare': 'shadow_possession', 'rare_stage': 3},
+      params={'range': 16.0, 'targets': 4, 'targets_master': 7, 'damage': 9.0, 'damage_master': 14.0, 'root_t': 40}, tags=['pierce'],
+      sounds=S('minecraft:block.sculk.spread', '', 'minecraft:entity.arrow.hit'), desc='Shadow needles burst from the ground and pierce several targets at once.'),
+    J('mind_disturbance', 'Mind Disturbance', 'rare', 'genin', 'mind_disturbance', 'instant', 20, 300, ['ram'], 'point_forward', novice=8, master=2,
+      requires={'rare': 'mind_transfer', 'rare_stage': 1}, params={'range': 16.0, 'confuse_t': 100, 'confuse_t_master': 180},
+      sounds=S('minecraft:block.amethyst_block.chime', '', 'minecraft:block.amethyst_block.resonate'),
+      desc='Scramble a target\'s mind: mobs attack whoever is nearest, players lose their bearings.'),
+    J('mind_transfer', 'Mind Transfer', 'rare', 'chunin', 'mind_transfer', 'toggle', 40, 600, ['ram', 'horse'], 'point_forward', per_s=5, novice=12, master=3,
+      requires={'rare': 'mind_transfer', 'rare_stage': 2}, params={'range': 20.0, 'max_t': 400, 'max_t_master': 800, 'player_t': 60},
+      sounds=S('minecraft:block.amethyst_block.chime', '', 'minecraft:entity.allay.item_given'),
+      desc='Send your mind into a mob and fight as it while your body lies still.'),
+    J('mind_clone_switch', 'Mind Clone Switch', 'rare', 'jonin', 'mind_clone_switch', 'instant', 50, 600, ['ram', 'horse', 'tiger'], 'point_forward',
+      novice=12, master=3, requires={'rare': 'mind_transfer', 'rare_stage': 3}, params={'range': 18.0, 'targets': 3, 'targets_master': 6, 'turn_t': 200},
+      sounds=S('minecraft:block.amethyst_block.chime', '', 'minecraft:entity.evoker.prepare_wololo'),
+      desc='Take several minds at once and turn them on each other.'),
+]
+
+RARES = {
+    'shadow_possession': ({'tier': 'common', 'weight': 50, 'version': '0.1', 'palette': {'mid': '#1a1a24', 'light': '#4b4b63', 'dark': '#050508', 'accent': '#8a8aa8'},
+                           'stages': [{'rank': 'genin', 'jutsu': ['shadow_bind']}, {'rank': 'chunin', 'jutsu': ['shadow_neck_bind']},
+                                      {'rank': 'jonin', 'jutsu': ['shadow_stitching']}]}, 'Shadow Possession'),
+    'mind_transfer': ({'tier': 'common', 'weight': 50, 'version': '0.1', 'palette': {'mid': '#c49af0', 'light': '#f2e2ff', 'dark': '#4b2a6e', 'accent': '#ffd6f5'},
+                       'stages': [{'rank': 'genin', 'jutsu': ['mind_disturbance']}, {'rank': 'chunin', 'jutsu': ['mind_transfer']},
+                                  {'rank': 'jonin', 'jutsu': ['mind_clone_switch']}]}, 'Mind Transfer'),
+}
+
+def main():
+    os.makedirs(os.path.join(DATA, 'jutsu'), exist_ok=True); os.makedirs(os.path.join(DATA, 'rare_ability'), exist_ok=True)
+    for f in os.listdir(os.path.join(DATA, 'jutsu')): os.remove(os.path.join(DATA, 'jutsu', f))
+    lang = json.load(open(BASE))
+    for d, name, desc in JUTSU + RARE_JUTSU:
+        json.dump(d, open(os.path.join(DATA, 'jutsu', d['id'] + '.json'), 'w'), indent=2)
+        lang['jutsu.shinobipath.' + d['id']] = name
+        lang['jutsu.shinobipath.' + d['id'] + '.desc'] = desc
+    for rid, (r, name) in RARES.items():
+        json.dump({'id': rid, **r}, open(os.path.join(DATA, 'rare_ability', rid + '.json'), 'w'), indent=2)
+        lang['rare.shinobipath.' + rid] = name
+    os.makedirs(os.path.dirname(LANG), exist_ok=True)
+    json.dump(lang, open(LANG, 'w'), indent=2, ensure_ascii=False)
+    el = sum(1 for d, _, _ in JUTSU if d['category'] in ('fire', 'wind', 'lightning', 'water', 'earth'))
+    print('jutsu %d (elemental %d incl. Chidori), rare jutsu %d, rare abilities %d' % (len(JUTSU), el, len(RARE_JUTSU), len(RARES)))
+
+if __name__ == '__main__':
+    main()

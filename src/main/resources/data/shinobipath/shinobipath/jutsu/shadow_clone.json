@@ -1,0 +1,31 @@
+{
+  "id": "shadow_clone",
+  "category": "none",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [
+    "cross"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 300,
+  "executor": "shadow_clone",
+  "params": {
+    "count": 1,
+    "count_master": 4,
+    "life_t": 600,
+    "life_t_master": 900,
+    "damage": 4.0,
+    "damage_master": 6.0
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "shadow_clone",
+  "sounds": {
+    "cast": "minecraft:entity.firework_rocket.blast",
+    "impact": "minecraft:entity.firework_rocket.blast"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "great_fireball",
+  "category": "fire",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [
+    "snake",
+    "ram",
+    "monkey",
+    "boar",
+    "horse",
+    "tiger"
+  ],
+  "sign_novice_t": 24,
+  "sign_master_t": 6,
+  "input": "instant",
+  "chakra": 25,
+  "cooldown_t": 120,
+  "executor": "projectile",
+  "params": {
+    "shape": "fireball",
+    "speed": 0.55,
+    "radius": 1.4,
+    "radius_master": 2.6,
+    "damage": 12.0,
+    "damage_master": 20.0,
+    "blast": 3.0,
+    "blast_master": 5.0,
+    "range": 32,
+    "ignite": 1,
+    "burn_t": 80
+  },
+  "anim": {
+    "cast": "fire_breath"
+  },
+  "vfx": "great_fireball",
+  "sounds": {
+    "cast": "minecraft:entity.blaze.shoot",
+    "travel": "minecraft:block.fire.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

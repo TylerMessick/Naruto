@@ -1,0 +1,35 @@
+{
+  "id": "water_wall",
+  "category": "water",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [
+    "tiger",
+    "horse",
+    "dog"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 25,
+  "cooldown_t": 200,
+  "executor": "wall",
+  "params": {
+    "shape": "water_spiral",
+    "radius": 3.0,
+    "radius_master": 4.0,
+    "height": 4.0,
+    "life_t": 80,
+    "life_t_master": 140,
+    "knock": 1.0
+  },
+  "anim": {
+    "cast": "pulse_crouch"
+  },
+  "vfx": "water_wall",
+  "sounds": {
+    "cast": "minecraft:entity.player.splash.high_speed",
+    "travel": "minecraft:block.water.ambient",
+    "impact": "minecraft:entity.generic.splash"
+  }
+}

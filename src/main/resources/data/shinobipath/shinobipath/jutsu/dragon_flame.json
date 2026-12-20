@@ -1,0 +1,42 @@
+{
+  "id": "dragon_flame",
+  "category": "fire",
+  "rank": "chunin",
+  "version": "0.1",
+  "signs": [
+    "snake",
+    "dragon",
+    "hare",
+    "tiger"
+  ],
+  "sign_novice_t": 18,
+  "sign_master_t": 4,
+  "input": "channel",
+  "chakra": 10,
+  "chakra_per_s": 12,
+  "cooldown_t": 200,
+  "executor": "breath",
+  "params": {
+    "shape": "stream",
+    "length": 12.0,
+    "length_master": 18.0,
+    "width": 1.2,
+    "width_master": 2.0,
+    "damage": 2.2,
+    "damage_master": 3.6,
+    "hit_every_t": 4,
+    "max_t": 100,
+    "ignite": 1,
+    "burn_t": 60
+  },
+  "anim": {
+    "cast": "fire_breath",
+    "hold": "fire_stream"
+  },
+  "vfx": "dragon_flame",
+  "sounds": {
+    "cast": "minecraft:entity.blaze.shoot",
+    "travel": "minecraft:block.fire.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

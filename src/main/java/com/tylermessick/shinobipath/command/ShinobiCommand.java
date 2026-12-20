@@ -1,0 +1,188 @@
+package com.tylermessick.shinobipath.command;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.tylermessick.shinobipath.ShinobiPath;
+import com.tylermessick.shinobipath.core.Actions;
+import com.tylermessick.shinobipath.core.Chakra;
+import com.tylermessick.shinobipath.core.Element;
+import com.tylermessick.shinobipath.core.ModAttachments;
+import com.tylermessick.shinobipath.core.Progression;
+import com.tylermessick.shinobipath.core.Rank;
+import com.tylermessick.shinobipath.core.ShinobiData;
+import com.tylermessick.shinobipath.core.Stat;
+import com.tylermessick.shinobipath.data.JutsuDef;
+import com.tylermessick.shinobipath.data.SpRegistries;
+import com.tylermessick.shinobipath.move.CastPipeline;
+import com.tylermessick.shinobipath.move.Mastery;
+import com.tylermessick.shinobipath.rare.RareRolls;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+
+import java.util.Arrays;
+
+/**
+ * Admin and testing commands (op level 2): /shinobi rank|xp|stat|element|learn|mastery|rare|chakra|cast|reset|info.
+ * Normal play never needs them; the CI smoke scene uses them to stage each jutsu.
+ */
+@EventBusSubscriber(modid = ShinobiPath.MOD_ID)
+public final class ShinobiCommand {
+    private ShinobiCommand() {}
+
+    @SubscribeEvent
+    static void onRegister(RegisterCommandsEvent e) {
+        register(e.getDispatcher());
+    }
+
+    static void register(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("shinobi").requires(s -> s.hasPermission(2))
+                .then(Commands.literal("rank").then(Commands.argument("rank", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(Rank.values()).map(Rank::key), b))
+                        .executes(c -> rank(c, 1))
+                        .then(Commands.argument("level", IntegerArgumentType.integer(1, 10)).executes(c -> rank(c, IntegerArgumentType.getInteger(c, "level"))))))
+                .then(Commands.literal("xp").then(Commands.argument("n", IntegerArgumentType.integer(1)).executes(c -> {
+                    Progression.addXp(self(c), IntegerArgumentType.getInteger(c, "n"));
+                    return 1;
+                })))
+                .then(Commands.literal("stat").then(Commands.argument("stat", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(Stat.values()).map(Stat::key), b))
+                        .then(Commands.argument("n", IntegerArgumentType.integer(0, 300)).executes(ShinobiCommand::stat))))
+                .then(Commands.literal("element").then(Commands.argument("element", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(Element.BASE).map(Element::key), b))
+                        .executes(ShinobiCommand::element)))
+                .then(Commands.literal("learn").then(Commands.argument("jutsu", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(SpRegistries.jutsu(c.getSource().registryAccess()).stream().map(JutsuDef::id), b))
+                        .executes(ShinobiCommand::learn)))
+                .then(Commands.literal("mastery").then(Commands.argument("jutsu", StringArgumentType.word())
+                        .then(Commands.argument("tier", IntegerArgumentType.integer(0, 4)).executes(ShinobiCommand::mastery))))
+                .then(Commands.literal("rare").then(Commands.argument("id", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(SpRegistries.rares(c.getSource().registryAccess()).stream().map(r -> r.id()), b))
+                        .executes(ShinobiCommand::rare)))
+                .then(Commands.literal("chakra").executes(c -> {
+                    ServerPlayer p = self(c);
+                    ShinobiData sd = p.getData(ModAttachments.SHINOBI);
+                    sd.chakra = Chakra.max(sd);
+                    sd.exhaustedUntil = 0;
+                    sd.cooldowns.clear();
+                    Chakra.sync(p, true);
+                    return 1;
+                }))
+                .then(Commands.literal("cast").then(Commands.argument("jutsu", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(SpRegistries.jutsu(c.getSource().registryAccess()).stream().map(JutsuDef::id), b))
+                        .executes(ShinobiCommand::cast)))
+                .then(Commands.literal("release").executes(c -> {
+                    ServerPlayer p = self(c);
+                    CastPipeline.release(p, "cmd");
+                    return 1;
+                }))
+                .then(Commands.literal("reset").executes(c -> {
+                    ServerPlayer p = self(c);
+                    CastPipeline.reset(p);
+                    p.getData(ModAttachments.SHINOBI).reset();
+                    Chakra.sync(p, true);
+                    return 1;
+                }))
+                .then(Commands.literal("info").executes(ShinobiCommand::info)));
+    }
+
+    static ServerPlayer self(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        return c.getSource().getPlayerOrException();
+    }
+
+    static int rank(CommandContext<CommandSourceStack> c, int level) throws CommandSyntaxException {
+        ServerPlayer p = self(c);
+        Rank r = Rank.byName(StringArgumentType.getString(c, "rank"));
+        Progression.promote(p, r);
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        d.level = level;
+        Chakra.sync(p, true);
+        return 1;
+    }
+
+    static int stat(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = self(c);
+        Stat s = Stat.byName(StringArgumentType.getString(c, "stat"));
+        if (s == null) return 0;
+        p.getData(ModAttachments.SHINOBI).stats.put(s, IntegerArgumentType.getInteger(c, "n"));
+        Chakra.sync(p, true);
+        return 1;
+    }
+
+    static int element(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = self(c);
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        Element e = Element.byName(StringArgumentType.getString(c, "element"));
+        if (!e.isBase()) return 0;
+        if (!d.elements.contains(e)) d.elements.add(e);
+        Chakra.sync(p, true);
+        return 1;
+    }
+
+    static int learn(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = self(c);
+        String id = StringArgumentType.getString(c, "jutsu");
+        if ("all".equals(id)) {
+            for (JutsuDef j : SpRegistries.jutsu(p.registryAccess())) if (!j.isRare()) Actions.learn(p, j.id(), true);
+            return 1;
+        }
+        String r = Actions.learn(p, id, true);
+        if (r != null) c.getSource().sendFailure(Component.literal("cannot learn: " + r));
+        return r == null ? 1 : 0;
+    }
+
+    static int mastery(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = self(c);
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        String id = StringArgumentType.getString(c, "jutsu");
+        int xp = Mastery.XP[IntegerArgumentType.getInteger(c, "tier")];
+        if ("all".equals(id)) {
+            for (JutsuDef j : SpRegistries.jutsu(p.registryAccess())) d.mastery.put(j.id(), xp);
+        } else {
+            d.mastery.put(id, xp);
+        }
+        Chakra.sync(p, true);
+        return 1;
+    }
+
+    static int rare(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = self(c);
+        String id = StringArgumentType.getString(c, "id");
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        if ("roll".equals(id)) RareRolls.roll(p, d, p.getRandom());
+        else RareRolls.set(p, d, ShinobiPath.id(id));
+        return 1;
+    }
+
+    static int cast(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = self(c);
+        String id = StringArgumentType.getString(c, "jutsu");
+        var j = SpRegistries.jutsu(p.registryAccess(), id);
+        if (j.isEmpty()) {
+            c.getSource().sendFailure(Component.literal("no jutsu " + id));
+            return 0;
+        }
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        if (!j.get().isRare()) d.learned.add(id);
+        var r = CastPipeline.cast(p, "cmd", j.get(), p.getLookAngle(), -1);
+        if (r != CastPipeline.Reject.NONE) c.getSource().sendFailure(Component.literal("cast refused: " + r));
+        ShinobiPath.LOG.info("SMOKE-CAST {} -> {}", id, r);
+        return r == CastPipeline.Reject.NONE ? 1 : 0;
+    }
+
+    static int info(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = self(c);
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        c.getSource().sendSuccess(() -> Component.literal(d.rank.key() + " lv" + d.level + " xp" + d.xp + " chakra " + Math.round(d.chakra)
+                + "/" + Math.round(Chakra.max(d)) + " elements " + d.elements + " rare " + d.rare + " learned " + d.learned.size()), false);
+        return 1;
+    }
+}

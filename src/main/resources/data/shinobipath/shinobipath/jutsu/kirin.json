@@ -1,0 +1,37 @@
+{
+  "id": "kirin",
+  "category": "lightning",
+  "rank": "kage",
+  "version": "0.1",
+  "signs": [
+    "ox",
+    "dragon"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 200,
+  "cooldown_t": 1800,
+  "executor": "kirin",
+  "params": {
+    "damage": 40.0,
+    "damage_master": 60.0,
+    "radius": 6.0,
+    "radius_master": 9.0,
+    "range": 48,
+    "drop_t": 20,
+    "needs_storm": 1
+  },
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "kirin",
+  "sounds": {
+    "cast": "minecraft:entity.lightning_bolt.thunder",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.lightning_bolt.impact"
+  },
+  "pvp": {
+    "damage_mult": 0.5
+  }
+}

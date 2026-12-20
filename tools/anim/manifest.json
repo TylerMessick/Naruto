@@ -1,0 +1,212 @@
+{
+  "hand_signs": {
+    "length_ticks": 16,
+    "layer": "upper",
+    "phases": {
+      "loop": 16
+    },
+    "loop": true
+  },
+  "fire_breath": {
+    "length_ticks": 18,
+    "layer": "full",
+    "phases": {
+      "antic": 5,
+      "contact": 7,
+      "recovery_end": 18
+    },
+    "loop": false
+  },
+  "fire_stream": {
+    "length_ticks": 20,
+    "layer": "upper",
+    "phases": {
+      "loop": 20
+    },
+    "loop": true
+  },
+  "palm_push": {
+    "length_ticks": 16,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 6,
+      "recovery_end": 16
+    },
+    "loop": false
+  },
+  "palm_hold": {
+    "length_ticks": 20,
+    "layer": "upper",
+    "phases": {
+      "loop": 20
+    },
+    "loop": true
+  },
+  "slash_wide": {
+    "length_ticks": 12,
+    "layer": "upper",
+    "phases": {
+      "antic": 4,
+      "contact": 5,
+      "recovery_end": 12
+    },
+    "loop": false
+  },
+  "ground_slam": {
+    "length_ticks": 20,
+    "layer": "full",
+    "phases": {
+      "antic": 6,
+      "contact": 9,
+      "recovery_end": 20
+    },
+    "loop": false
+  },
+  "burrow": {
+    "length_ticks": 16,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 10,
+      "recovery_end": 16
+    },
+    "loop": false
+  },
+  "dragon_release": {
+    "length_ticks": 20,
+    "layer": "full",
+    "phases": {
+      "antic": 6,
+      "contact": 8,
+      "recovery_end": 20
+    },
+    "loop": false
+  },
+  "orb_hold": {
+    "length_ticks": 20,
+    "layer": "upper",
+    "phases": {
+      "loop": 20
+    },
+    "loop": true
+  },
+  "orb_thrust": {
+    "length_ticks": 16,
+    "layer": "full",
+    "phases": {
+      "antic": 3,
+      "contact": 5,
+      "recovery_end": 16
+    },
+    "loop": false
+  },
+  "chidori_hold": {
+    "length_ticks": 20,
+    "layer": "upper",
+    "phases": {
+      "loop": 20
+    },
+    "loop": true
+  },
+  "chidori_lunge": {
+    "length_ticks": 16,
+    "layer": "full",
+    "phases": {
+      "antic": 2,
+      "contact": 5,
+      "recovery_end": 16
+    },
+    "loop": false
+  },
+  "throw_overhand": {
+    "length_ticks": 16,
+    "layer": "full",
+    "phases": {
+      "antic": 5,
+      "contact": 7,
+      "recovery_end": 16
+    },
+    "loop": false
+  },
+  "sky_call": {
+    "length_ticks": 30,
+    "layer": "full",
+    "phases": {
+      "antic": 10,
+      "contact": 18,
+      "recovery_end": 30
+    },
+    "loop": false
+  },
+  "point_forward": {
+    "length_ticks": 12,
+    "layer": "upper",
+    "phases": {
+      "antic": 3,
+      "contact": 4,
+      "recovery_end": 12
+    },
+    "loop": false
+  },
+  "power_flex": {
+    "length_ticks": 20,
+    "layer": "full",
+    "phases": {
+      "antic": 6,
+      "contact": 9,
+      "recovery_end": 20
+    },
+    "loop": false
+  },
+  "pulse_crouch": {
+    "length_ticks": 16,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 6,
+      "recovery_end": 16
+    },
+    "loop": false
+  },
+  "seal_release": {
+    "length_ticks": 12,
+    "layer": "upper",
+    "phases": {
+      "antic": 3,
+      "contact": 4,
+      "recovery_end": 12
+    },
+    "loop": false
+  },
+  "spin_kick": {
+    "length_ticks": 14,
+    "layer": "full",
+    "phases": {
+      "antic": 3,
+      "contact": 6,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "rising_kick": {
+    "length_ticks": 14,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 6,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "lotus_slam": {
+    "length_ticks": 24,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 16,
+      "recovery_end": 24
+    },
+    "loop": false
+  }
+}

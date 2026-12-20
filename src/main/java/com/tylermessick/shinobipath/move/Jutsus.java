@@ -1,0 +1,178 @@
+package com.tylermessick.shinobipath.move;
+
+import com.tylermessick.shinobipath.ShinobiPath;
+import com.tylermessick.shinobipath.anim.JjkAnimations;
+import com.tylermessick.shinobipath.core.Element;
+import com.tylermessick.shinobipath.core.ShinobiData;
+import com.tylermessick.shinobipath.core.Stat;
+import com.tylermessick.shinobipath.data.JutsuDef;
+import com.tylermessick.shinobipath.data.RareDef;
+import com.tylermessick.shinobipath.data.SpRegistries;
+import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+/** Lookups shared by the server pipeline and the client HUD: slots, learn gates, costs, sign times, clips and sounds. */
+public final class Jutsus {
+    private Jutsus() {}
+
+    /** Jutsu bar slot keys in HUD order (keys 1 to 0 in Ninja Mode), then the three Rare bar keys. */
+    public static final List<String> SLOTS = List.of("1", "2", "3", "4", "5", "6", "7", "8", "9", "0");
+    public static final List<String> RARE_SLOTS = List.of("z", "x", "c");
+
+    public static Optional<JutsuDef> get(RegistryAccess access, String id) {
+        return SpRegistries.jutsu(access, id);
+    }
+
+    public static ResourceLocation key(JutsuDef j) {
+        return ShinobiPath.id(j.id());
+    }
+
+    public static boolean isSlot(String slot) {
+        return SLOTS.contains(slot) || RARE_SLOTS.contains(slot);
+    }
+
+    /** The jutsu in a slot: from the active loadout preset, or the rare ability's stage list for z/x/c. */
+    public static Optional<JutsuDef> inSlot(RegistryAccess access, ShinobiData d, String slot) {
+        int i = SLOTS.indexOf(slot);
+        if (i >= 0) {
+            if (i >= d.slots()) return Optional.empty();
+            return get(access, d.loadout()[i]);
+        }
+        int r = RARE_SLOTS.indexOf(slot);
+        if (r < 0) return Optional.empty();
+        List<String> rare = rareJutsu(access, d);
+        return r < rare.size() ? get(access, rare.get(r)) : Optional.empty();
+    }
+
+    /** The rare ability's jutsu unlocked so far (stage by stage), in Rare bar order. */
+    public static List<String> rareJutsu(RegistryAccess access, ShinobiData d) {
+        List<String> out = new ArrayList<>();
+        Optional<RareDef> rd = SpRegistries.rare(access, d.rare);
+        if (rd.isEmpty()) return out;
+        List<RareDef.Stage> st = rd.get().stages();
+        for (int i = 0; i < st.size() && i <= d.rareStage; i++) out.addAll(st.get(i).jutsu());
+        return out.size() > 3 ? out.subList(out.size() - 3, out.size()) : out;
+    }
+
+    /** Why a jutsu cannot be learned yet, or null when it can. Lang keys: shinobipath.learn.&lt;reason&gt;. */
+    @Nullable
+    public static String learnBlock(RegistryAccess access, ShinobiData d, JutsuDef j) {
+        if (d.rank.tier() < j.rankReq().tier()) return "rank";
+        if (j.elemental() && !d.hasElement(j.element())) return "element";
+        if (d.eff(Stat.CONTROL) < j.requires().control()) return "control";
+        if (d.eff(Stat.NINJUTSU) < j.requires().ninjutsu()) return "ninjutsu";
+        for (var e : j.requires().masteryTier().entrySet()) {
+            if (Mastery.tier(d, e.getKey()) < e.getValue()) return "mastery";
+        }
+        if (j.isRare()) {
+            if (j.requires().rare().isEmpty() || d.rare == null || !d.rare.getPath().equals(j.requires().rare().get())) return "rare";
+            if (d.rareStage < j.requires().rareStage()) return "stage";
+        }
+        if (!"0.1".equals(j.version())) return "version";
+        return null;
+    }
+
+    /** True when the player knows the jutsu (rare jutsu are known through the ability's stages). */
+    public static boolean knows(RegistryAccess access, ShinobiData d, JutsuDef j) {
+        if (j.isRare()) return rareJutsu(access, d).contains(j.id());
+        return d.learned.contains(j.id());
+    }
+
+    public static int tier(ShinobiData d, JutsuDef j) {
+        return Mastery.tier(d, j.id());
+    }
+
+    /**
+     * Chakra cost: base x (1 - 0.5% per Chakra Control point) x mastery cost cut, x1.3 for an element past your third.
+     */
+    public static float cost(ShinobiData d, JutsuDef j) {
+        float c = j.cost().chakra() * (1f - 0.005f * Math.min(100f, d.eff(Stat.CONTROL))) * Mastery.costMult(tier(d, j));
+        if (j.elemental()) {
+            int idx = d.elements.indexOf(j.element());
+            if (idx >= 3) c *= 1.3f;
+        }
+        return Math.max(0f, c);
+    }
+
+    /** Chakra drained per tick by a channel or toggle jutsu. */
+    public static float drainPerTick(ShinobiData d, JutsuDef j) {
+        return j.cost().chakraPerS() * Mastery.costMult(tier(d, j)) / 20f;
+    }
+
+    public static int cooldown(ShinobiData d, JutsuDef j) {
+        return Math.round(j.cooldownT() * Mastery.cooldownMult(tier(d, j)));
+    }
+
+    /**
+     * Hand-sign time in ticks: novice time at tier 0 down to master time at tier 4, minus up to 30% from Chakra Control.
+     * Zero once the jutsu is signless at this tier.
+     */
+    public static int signTicks(ShinobiData d, JutsuDef j) {
+        int t = tier(d, j);
+        if (j.signs().isEmpty() || t >= j.signlessTier()) return 0;
+        float f = t / (float) Mastery.MASTER;
+        float ticks = j.signNovice() + (j.signMaster() - j.signNovice()) * f;
+        ticks *= 1f - 0.3f * Math.min(100f, d.eff(Stat.CONTROL)) / 100f;
+        return Math.max(2, Math.round(ticks));
+    }
+
+    /** Damage multiplier from mastery and Ninjutsu (+1.5% per point) and the Hidden Leaf fire bonus. */
+    public static float powerMult(ShinobiData d, JutsuDef j) {
+        float m = Mastery.power(tier(d, j));
+        if (!"taijutsu".equals(j.category())) m *= 1f + 0.015f * d.eff(Stat.NINJUTSU);
+        else m *= 1f + 0.015f * d.eff(Stat.TAIJUTSU);
+        if (j.element() == Element.FIRE && "hidden_leaf".equals(d.village)) m *= 1.10f;
+        return m;
+    }
+
+    /** Range multiplier from Ninjutsu (+1.5% per point, capped at +60%). */
+    public static float rangeMult(ShinobiData d) {
+        return 1f + Math.min(0.6f, 0.015f * d.eff(Stat.NINJUTSU));
+    }
+
+    /** Clip name from an anim id: "shinobipath:fire_ball" -> "fire_ball". */
+    public static String clipName(String animId) {
+        String p = animId.contains(":") ? animId.substring(animId.indexOf(':') + 1) : animId;
+        return p.startsWith("biped/") ? p.substring(6) : p;
+    }
+
+    @Nullable
+    public static JjkAnimations.Clip clip(JutsuDef j, boolean hold) {
+        String id = hold && j.anim().hold().isPresent() ? j.anim().hold().get() : j.anim().cast();
+        return JjkAnimations.clip(clipName(id));
+    }
+
+    // ---------------------------------------------------------------- sounds
+
+    @Nullable
+    public static Holder<SoundEvent> sound(String id) {
+        if (id == null || id.isEmpty()) return null;
+        ResourceLocation rl = ResourceLocation.tryParse(id);
+        if (rl == null) return null;
+        Optional<Holder.Reference<SoundEvent>> reg = BuiltInRegistries.SOUND_EVENT.getHolder(rl);
+        if (reg.isPresent()) return reg.get();
+        return Holder.direct(SoundEvent.createVariableRangeEvent(rl));
+    }
+
+    public static void play(Level level, Vec3 pos, String id, float volume, float pitch) {
+        Holder<SoundEvent> s = sound(id);
+        if (s == null || level.isClientSide) return;
+        level.playSeededSound(null, pos.x, pos.y, pos.z, s, SoundSource.PLAYERS, volume, pitch, level.random.nextLong());
+    }
+
+    public static void play(Entity at, String id, float volume, float pitch) {
+        play(at.level(), at.position().add(0, at.getBbHeight() * 0.6, 0), id, volume, pitch);
+    }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "mind_disturbance",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.1",
+  "requires": {
+    "rare": "mind_transfer",
+    "rare_stage": 1
+  },
+  "signs": [
+    "ram"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 20,
+  "cooldown_t": 300,
+  "executor": "mind_disturbance",
+  "params": {
+    "range": 16.0,
+    "confuse_t": 100,
+    "confuse_t_master": 180
+  },
+  "anim": {
+    "cast": "point_forward"
+  },
+  "vfx": "mind_disturbance",
+  "sounds": {
+    "cast": "minecraft:block.amethyst_block.chime",
+    "impact": "minecraft:block.amethyst_block.resonate"
+  }
+}

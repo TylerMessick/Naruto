@@ -1,0 +1,39 @@
+{
+  "id": "shadow_stitching",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.1",
+  "requires": {
+    "rare": "shadow_possession",
+    "rare_stage": 3
+  },
+  "signs": [
+    "rat",
+    "ram"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 300,
+  "executor": "shadow_stitching",
+  "params": {
+    "range": 16.0,
+    "targets": 4,
+    "targets_master": 7,
+    "damage": 9.0,
+    "damage_master": 14.0,
+    "root_t": 40
+  },
+  "tags": [
+    "pierce"
+  ],
+  "anim": {
+    "cast": "point_forward"
+  },
+  "vfx": "shadow_stitching",
+  "sounds": {
+    "cast": "minecraft:block.sculk.spread",
+    "impact": "minecraft:entity.arrow.hit"
+  }
+}

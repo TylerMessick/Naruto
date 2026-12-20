@@ -1,0 +1,41 @@
+{
+  "id": "vacuum_blade",
+  "category": "wind",
+  "rank": "chunin",
+  "version": "0.1",
+  "signs": [
+    "ram",
+    "boar",
+    "tiger"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 25,
+  "cooldown_t": 80,
+  "executor": "projectile",
+  "params": {
+    "shape": "crescent",
+    "speed": 1.8,
+    "radius": 1.6,
+    "radius_master": 2.6,
+    "damage": 11.0,
+    "damage_master": 17.0,
+    "blast": 0,
+    "range": 34,
+    "pierce": 1,
+    "cut_plants": 1
+  },
+  "tags": [
+    "pierce"
+  ],
+  "anim": {
+    "cast": "slash_wide"
+  },
+  "vfx": "vacuum_blade",
+  "sounds": {
+    "cast": "minecraft:entity.breeze.shoot",
+    "travel": "minecraft:entity.breeze.wind_burst",
+    "impact": "minecraft:entity.breeze.wind_burst"
+  }
+}

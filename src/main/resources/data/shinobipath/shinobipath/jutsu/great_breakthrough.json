@@ -1,0 +1,39 @@
+{
+  "id": "great_breakthrough",
+  "category": "wind",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [
+    "tiger",
+    "ox",
+    "dog",
+    "hare",
+    "snake"
+  ],
+  "sign_novice_t": 20,
+  "sign_master_t": 5,
+  "input": "instant",
+  "chakra": 20,
+  "cooldown_t": 100,
+  "executor": "gust",
+  "params": {
+    "length": 12.0,
+    "length_master": 18.0,
+    "width": 5.0,
+    "width_master": 8.0,
+    "damage": 5.0,
+    "damage_master": 8.0,
+    "knock": 2.2,
+    "knock_master": 3.2,
+    "clear_projectiles": 1
+  },
+  "anim": {
+    "cast": "palm_push"
+  },
+  "vfx": "great_breakthrough",
+  "sounds": {
+    "cast": "minecraft:entity.breeze.shoot",
+    "travel": "minecraft:entity.breeze.wind_burst",
+    "impact": "minecraft:entity.breeze.wind_burst"
+  }
+}

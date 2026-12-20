@@ -1,0 +1,33 @@
+{
+  "id": "light_weight_rock",
+  "category": "earth",
+  "rank": "jonin",
+  "version": "0.1",
+  "signs": [
+    "ram",
+    "dog"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "toggle",
+  "chakra": 20,
+  "chakra_per_s": 4,
+  "cooldown_t": 100,
+  "executor": "light_rock",
+  "params": {
+    "gravity": 0.25,
+    "speed": 0.25,
+    "heavy_damage": 4.0,
+    "heavy_damage_master": 8.0,
+    "crouch_heavy": 1
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "light_weight_rock",
+  "sounds": {
+    "cast": "minecraft:block.rooted_dirt.break",
+    "travel": "minecraft:block.gravel.step",
+    "impact": "minecraft:block.stone.break"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "lightning_hound",
+  "category": "lightning",
+  "rank": "chunin",
+  "version": "0.1",
+  "signs": [
+    "dog",
+    "ox",
+    "monkey"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 35,
+  "cooldown_t": 200,
+  "executor": "hound",
+  "params": {
+    "speed": 1.0,
+    "damage": 12.0,
+    "damage_master": 18.0,
+    "chain": 1,
+    "chain_master": 2,
+    "chain_range": 10,
+    "stun_t": 20,
+    "range": 40,
+    "turn": 0.25
+  },
+  "anim": {
+    "cast": "palm_push"
+  },
+  "vfx": "lightning_hound",
+  "sounds": {
+    "cast": "minecraft:entity.lightning_bolt.thunder",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.lightning_bolt.impact"
+  }
+}

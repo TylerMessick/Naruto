@@ -1,0 +1,34 @@
+{
+  "id": "headhunter",
+  "category": "earth",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [
+    "rat",
+    "snake"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 25,
+  "cooldown_t": 200,
+  "executor": "headhunter",
+  "params": {
+    "range": 14.0,
+    "range_master": 22.0,
+    "damage": 8.0,
+    "damage_master": 13.0,
+    "bury_t": 60,
+    "bury_t_master": 100,
+    "travel_t": 14
+  },
+  "anim": {
+    "cast": "burrow"
+  },
+  "vfx": "headhunter",
+  "sounds": {
+    "cast": "minecraft:block.rooted_dirt.break",
+    "travel": "minecraft:block.gravel.step",
+    "impact": "minecraft:block.stone.break"
+  }
+}

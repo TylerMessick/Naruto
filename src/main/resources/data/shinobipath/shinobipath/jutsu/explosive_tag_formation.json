@@ -1,0 +1,34 @@
+{
+  "id": "explosive_tag_formation",
+  "category": "none",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [
+    "ram"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "placed",
+  "chakra": 20,
+  "cooldown_t": 200,
+  "executor": "tag_formation",
+  "params": {
+    "tags": 5,
+    "tags_master": 9,
+    "damage": 10.0,
+    "damage_master": 16.0,
+    "radius": 2.5,
+    "arm_t": 20
+  },
+  "tags": [
+    "fuinjutsu"
+  ],
+  "anim": {
+    "cast": "throw_overhand"
+  },
+  "vfx": "explosive_tag_formation",
+  "sounds": {
+    "cast": "minecraft:item.book.page_turn",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

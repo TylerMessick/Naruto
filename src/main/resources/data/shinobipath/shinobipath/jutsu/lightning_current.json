@@ -1,0 +1,35 @@
+{
+  "id": "lightning_current",
+  "category": "lightning",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [
+    "tiger",
+    "ox",
+    "hare"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 20,
+  "cooldown_t": 140,
+  "executor": "current",
+  "params": {
+    "radius": 4.0,
+    "radius_master": 6.5,
+    "damage": 6.0,
+    "damage_master": 9.0,
+    "stun_t": 30,
+    "stun_t_master": 50,
+    "water_bonus": 1.5
+  },
+  "anim": {
+    "cast": "pulse_crouch"
+  },
+  "vfx": "lightning_current",
+  "sounds": {
+    "cast": "minecraft:entity.lightning_bolt.thunder",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.lightning_bolt.impact"
+  }
+}

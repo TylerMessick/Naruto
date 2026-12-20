@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Jutsu icons (16x16) and hand-sign icons (32x32), all drawn here.
+Jutsu icons are painted at 64x64 from simple shapes in the element's palette, reduced to 16x16 and given a 1 px dark
+outline so they read on the slot frame. Sign icons are the sign's own 3D pose rendered from the front in grey (the HUD
+tints them). Usage: python3 tools/art/gen_icons.py [--preview out.png]"""
+import math, os, sys, random
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+sys.path.insert(0, os.path.dirname(__file__))
+
+OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'src', 'main', 'resources', 'assets', 'shinobipath', 'textures', 'gui')
+S = 64
+
+def C(h, a=255): h = h.lstrip('#'); return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
+PAL = {
+    'fire': dict(dark=C('#5a1205'), mid=C('#f0661a'), light=C('#ffd46b'), hot=C('#fff4c8')),
+    'wind': dict(dark=C('#1d4a3e'), mid=C('#7fe0c0'), light=C('#dbfff2'), hot=C('#ffffff')),
+    'lightning': dict(dark=C('#13205e'), mid=C('#5aa8ff'), light=C('#d6ecff'), hot=C('#ffffff')),
+    'water': dict(dark=C('#0b2b63'), mid=C('#2f86e6'), light=C('#a6dcff'), hot=C('#eaf8ff')),
+    'earth': dict(dark=C('#3a2412'), mid=C('#9a6a3a'), light=C('#d9b98a'), hot=C('#f3e4c4')),
+    'none': dict(dark=C('#1a2c5e'), mid=C('#4f8cff'), light=C('#bfe0ff'), hot=C('#f4fbff')),
+    'taijutsu': dict(dark=C('#1f3d16'), mid=C('#4caf3c'), light=C('#c8f0a0'), hot=C('#fff6d8')),
+    'shadow': dict(dark=C('#050508'), mid=C('#2a2a3a'), light=C('#6c6c88'), hot=C('#b8b8d0')),
+    'mind': dict(dark=C('#4b2a6e'), mid=C('#c49af0'), light=C('#f2e2ff'), hot=C('#ffffff')),
+}
+SKIN = C('#d8a47a'); INK = C('#14110c'); PAPER = C('#efe3c2'); RED = C('#c0303a'); STEEL = C('#b9c0cc'); WOOD = C('#7a4a22')
+
+def new(): im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); return im, ImageDraw.Draw(im)
+def disc(d, cx, cy, r, c): d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=c)
+def orb(d, cx, cy, r, p):
+    for i, (k, f) in enumerate(((1.0, 'dark'), (0.86, 'mid'), (0.6, 'light'), (0.32, 'hot'))):
+        disc(d, cx - (1 - k) * r * 0.3, cy - (1 - k) * r * 0.3, r * k, p[f])
+def flame(d, cx, cy, w, h, p, lean=0.0):
+    for k, f in ((1.0, 'dark'), (0.8, 'mid'), (0.55, 'light'), (0.3, 'hot')):
+        ww, hh = w * k, h * k
+        pts = [(cx - ww, cy), (cx - ww * 0.6 + lean * hh * 0.3, cy - hh * 0.55), (cx + lean * hh, cy - hh),
+               (cx + ww * 0.6 + lean * hh * 0.3, cy - hh * 0.55), (cx + ww, cy), (cx, cy + ww * 0.9)]
+        d.polygon(pts, fill=p[f])
+def bolt(d, pts, p, w=5):
+    d.line(pts, fill=p['dark'], width=w + 4, joint='curve'); d.line(pts, fill=p['mid'], width=w + 1, joint='curve')
+    d.line(pts, fill=p['hot'], width=max(1, w - 2), joint='curve')
+def zig(x0, y0, x1, y1, n, amp, seed):
+    r = random.Random(seed); pts = [(x0, y0)]
+    for i in range(1, n):
+        t = i / n; nx, ny = -(y1 - y0), (x1 - x0); L = math.hypot(nx, ny) or 1
+        o = (r.random() * 2 - 1) * amp
+        pts.append((x0 + (x1 - x0) * t + nx / L * o, y0 + (y1 - y0) * t + ny / L * o))
+    pts.append((x1, y1)); return pts
+def arc(d, cx, cy, r, a0, a1, c, w): d.arc([cx - r, cy - r, cx + r, cy + r], a0, a1, fill=c, width=w)
+def figure(d, cx, cy, s, c):
+    disc(d, cx, cy - 13 * s, 5 * s, c)
+    d.rounded_rectangle([cx - 6 * s, cy - 7 * s, cx + 6 * s, cy + 8 * s], 3 * s, fill=c)
+    d.rectangle([cx - 5 * s, cy + 6 * s, cx - 1 * s, cy + 18 * s], fill=c); d.rectangle([cx + 1 * s, cy + 6 * s, cx + 5 * s, cy + 18 * s], fill=c)
+def wave(d, y, amp, p, x0=0, x1=S, phase=0.0, k=0.25):
+    pts = [(x, y + math.sin(x * k + phase) * amp) for x in range(x0, x1 + 1, 2)]
+    return pts
+def crescent(d, cx, cy, r, p, ang=0):
+    m = Image.new('L', (S, S), 0); md = ImageDraw.Draw(m)
+    md.ellipse([cx - r, cy - r, cx + r, cy + r], fill=255)
+    ox, oy = math.cos(math.radians(ang)) * r * 0.45, math.sin(math.radians(ang)) * r * 0.45
+    md.ellipse([cx - r + ox, cy - r + oy, cx + r + ox, cy + r + oy], fill=0)
+    return m
+
+def ICONS():
+    I = {}
+    def reg(name):
+        def w(f): I[name] = f; return f
+        return w
+    F, W, L_, A, E, N, T, SH, M = (PAL[k] for k in ('fire', 'wind', 'lightning', 'water', 'earth', 'none', 'taijutsu', 'shadow', 'mind'))
+
+    @reg('great_fireball')
+    def _(d):
+        for i in range(5): flame(d, 20 - i * 3, 46 + i * 2, 9 - i, 22 - i * 2, F, lean=-0.9)
+        orb(d, 36, 30, 21, F)
+    @reg('phoenix_flower')
+    def _(d):
+        for (x, y, r) in ((16, 18, 8), (44, 14, 7), (30, 34, 9), (12, 46, 7), (48, 44, 8)):
+            flame(d, x - 4, y + 4, r * 0.7, r * 1.6, F, lean=-0.8); orb(d, x, y, r, F)
+    @reg('dragon_flame')
+    def _(d):
+        d.polygon([(6, 30), (60, 8), (60, 56)], fill=F['dark']); d.polygon([(8, 31), (60, 16), (60, 48)], fill=F['mid'])
+        d.polygon([(10, 31), (60, 24), (60, 40)], fill=F['light']); d.polygon([(12, 31), (50, 29), (50, 34)], fill=F['hot'])
+    @reg('great_fire_annihilation')
+    def _(d):
+        for i in range(7): flame(d, 6 + i * 9, 56, 9, 30 + (i % 3) * 8, F)
+        d.rectangle([0, 52, S, S], fill=F['dark'])
+    @reg('majestic_destroyer_flame')
+    def _(d):
+        d.rectangle([0, 0, S, S], fill=C('#2a0804'))
+        for i in range(9): flame(d, i * 8, 60, 10, 40 + (i * 7 % 5) * 6, F)
+        for i in range(5): flame(d, 4 + i * 14, 62, 6, 22, F)
+    @reg('great_breakthrough')
+    def _(d):
+        for i, y in enumerate((14, 26, 38, 50)):
+            d.line(wave(d, y, 3, W, 4, 60, i), fill=W['dark'], width=7); d.line(wave(d, y, 3, W, 4, 60, i), fill=W['mid'], width=4)
+            d.line(wave(d, y, 3, W, 20, 60, i), fill=W['hot'], width=2)
+    @reg('vacuum_blade')
+    def _(d):
+        im = d._image; m = crescent(d, 30, 32, 26, W, 200)
+        for col, g in ((W['dark'], 0), (W['mid'], 3), (W['hot'], 6)):
+            mm = m.filter(ImageFilter.MinFilter(1 + 2 * (g // 3))) if g else m
+            im.paste(Image.new('RGBA', (S, S), col), (0, 0), mm)
+    @reg('wind_chakra_blade')
+    def _(d):
+        d.polygon([(10, 54), (44, 20), (50, 14), (48, 22), (16, 58)], fill=W['mid']); d.polygon([(12, 54), (44, 22), (47, 18)], fill=W['hot'])
+        d.line([(8, 60), (18, 50)], fill=WOOD, width=6); disc(d, 6, 61, 4, STEEL)
+        for o in (-6, 6): d.line([(18 + o, 48 - o), (54 + o, 10 - o)], fill=W['light'], width=2)
+    @reg('vacuum_sphere_barrage')
+    def _(d):
+        for (x, y) in ((50, 14), (40, 26), (52, 34), (30, 38), (44, 48), (20, 50), (14, 22)):
+            d.line([(x - 12, y + 6), (x, y)], fill=W['mid'], width=3); orb(d, x, y, 6, W)
+    @reg('rasenshuriken')
+    def _(d):
+        for a in range(0, 360, 90):
+            r = math.radians(a); pts = [(32, 32), (32 + math.cos(r) * 30, 32 + math.sin(r) * 30), (32 + math.cos(r + 0.5) * 18, 32 + math.sin(r + 0.5) * 18)]
+            d.polygon(pts, fill=W['light']); d.line(pts[:2], fill=W['hot'], width=2)
+        orb(d, 32, 32, 13, N)
+    @reg('lightning_current')
+    def _(d):
+        for a in range(0, 360, 45):
+            r = math.radians(a); bolt(d, zig(32, 32, 32 + math.cos(r) * 29, 32 + math.sin(r) * 29, 4, 4, a), L_, 3)
+        orb(d, 32, 32, 8, L_)
+    @reg('lightning_hound')
+    def _(d):
+        pts = [(6, 40), (22, 34), (30, 26), (38, 22), (44, 12), (48, 20), (58, 22), (54, 30), (44, 34), (40, 44), (30, 40), (18, 48)]
+        d.polygon(pts, fill=L_['dark']); d.polygon([(x * 0.9 + 3, y * 0.9 + 3) for x, y in pts], fill=L_['mid'])
+        bolt(d, zig(8, 40, 52, 22, 5, 3, 7), L_, 2); disc(d, 48, 24, 2, L_['hot'])
+    @reg('lightning_armor')
+    def _(d):
+        figure(d, 32, 34, 1.5, L_['dark'])
+        for i in range(6): bolt(d, zig(14 + i * 7, 58, 18 + i * 6, 6 + (i % 2) * 8, 4, 4, i), L_, 2)
+    @reg('kirin')
+    def _(d):
+        d.rectangle([0, 0, S, 14], fill=C('#1c2236')); d.ellipse([-6, -4, 40, 18], fill=C('#2b3350')); d.ellipse([24, -6, 70, 16], fill=C('#262d48'))
+        bolt(d, [(36, 10), (28, 22), (36, 30), (24, 44), (30, 50), (20, 62)], L_, 6)
+        d.polygon([(26, 40), (44, 30), (58, 36), (46, 44), (54, 52), (36, 50)], fill=L_['mid']); disc(d, 48, 37, 2, L_['hot'])
+    @reg('water_wall')
+    def _(d):
+        for i in range(5):
+            x = 8 + i * 12; d.rounded_rectangle([x, 8 + (i % 2) * 6, x + 12, 60], 6, fill=A['dark'] if i % 2 else A['mid'])
+            d.line([(x + 4, 14 + (i % 2) * 6), (x + 4, 56)], fill=A['light'], width=2)
+        d.line(wave(d, 10, 3, A, 4, 60, 0, 0.4), fill=A['hot'], width=3)
+    @reg('water_dragon')
+    def _(d):
+        d.line([(6, 60), (14, 44), (26, 38), (34, 46), (42, 34)], fill=A['dark'], width=14, joint='curve')
+        d.line([(6, 60), (14, 44), (26, 38), (34, 46), (42, 34)], fill=A['mid'], width=9, joint='curve')
+        d.polygon([(34, 30), (48, 12), (62, 16), (54, 24), (62, 30), (46, 36)], fill=A['mid']); d.polygon([(40, 30), (50, 16), (58, 18)], fill=A['light'])
+        disc(d, 52, 21, 2, A['hot']); d.line([(48, 12), (40, 4)], fill=A['light'], width=2)
+    @reg('water_prison')
+    def _(d):
+        orb(d, 32, 32, 27, dict(A, hot=A['light'])); figure(d, 32, 30, 1.1, C('#0b1c3a', 200)); arc(d, 32, 32, 20, 200, 250, A['hot'], 3)
+        d.line([(58, 30), (48, 34)], fill=SKIN, width=5)
+    @reg('exploding_water_shockwave')
+    def _(d):
+        d.polygon([(0, 64), (0, 40), (14, 18), (34, 8), (54, 14), (64, 26), (64, 64)], fill=A['dark'])
+        d.polygon([(0, 64), (0, 46), (16, 26), (34, 16), (50, 20), (64, 34), (64, 64)], fill=A['mid'])
+        d.line([(16, 26), (34, 16), (50, 20), (60, 30)], fill=A['hot'], width=3)
+        for x in (10, 22, 40): disc(d, x, 10, 3, A['light'])
+    @reg('water_shark_bomb')
+    def _(d):
+        body = [(4, 36), (18, 26), (38, 22), (56, 26), (62, 34), (52, 40), (36, 44), (16, 44)]
+        d.polygon(body, fill=A['dark']); d.polygon([(x * 0.94 + 2, y * 0.9 + 3) for x, y in body], fill=A['mid'])
+        d.polygon([(30, 23), (36, 8), (42, 23)], fill=A['mid']); d.polygon([(4, 36), (0, 24), (10, 32)], fill=A['mid'])
+        d.line([(46, 38), (60, 34)], fill=A['hot'], width=2); disc(d, 52, 30, 2, A['hot'])
+    @reg('earth_wall')
+    def _(d):
+        d.rectangle([4, 14, 60, 60], fill=E['dark'])
+        for r in range(4):
+            for c in range(4):
+                x = 6 + c * 14 - (7 if r % 2 else 0); y = 16 + r * 11
+                d.rectangle([max(6, x), y, min(58, x + 12), y + 9], fill=E['mid']); d.line([(max(6, x), y), (min(58, x + 12), y)], fill=E['light'])
+    @reg('headhunter')
+    def _(d):
+        d.rectangle([0, 40, S, S], fill=E['dark']); d.line([(0, 40), (64, 40)], fill=E['mid'], width=3)
+        d.polygon([(26, 42), (24, 20), (28, 14), (32, 12), (36, 14), (40, 20), (38, 42)], fill=SKIN)
+        for x in (26, 30, 34, 38): d.line([(x, 16), (x, 6)], fill=SKIN, width=3)
+        for x, y in ((12, 46), (50, 48), (20, 56), (44, 58)): disc(d, x, y, 3, E['mid'])
+    @reg('mud_wall_rampart')
+    def _(d):
+        d.polygon([(0, 60), (4, 18), (20, 10), (32, 16), (44, 8), (60, 16), (64, 60)], fill=E['dark'])
+        d.polygon([(4, 60), (8, 22), (20, 16), (32, 22), (44, 14), (58, 22), (60, 60)], fill=E['mid'])
+        for x in (14, 32, 50): disc(d, x, 34, 5, E['dark']); disc(d, x, 34, 2, E['light'])
+    @reg('earth_dragon_bullets')
+    def _(d):
+        d.polygon([(2, 62), (6, 34), (18, 22), (30, 24), (34, 34), (24, 40), (20, 62)], fill=E['dark'])
+        d.polygon([(6, 60), (9, 36), (19, 27), (28, 28), (30, 34), (20, 38), (16, 60)], fill=E['mid']); disc(d, 22, 30, 2, E['hot'])
+        for (x, y, r) in ((42, 30, 6), (52, 22, 5), (56, 38, 5)): disc(d, x, y, r + 1, E['dark']); disc(d, x - 1, y - 1, r - 1, E['mid'])
+    @reg('light_weight_rock')
+    def _(d):
+        d.polygon([(14, 34), (24, 22), (42, 20), (52, 30), (46, 44), (24, 46)], fill=E['dark'])
+        d.polygon([(18, 34), (26, 25), (40, 24), (48, 31), (43, 41), (26, 42)], fill=E['mid'])
+        for y in (52, 58): d.line([(20, y), (44, y)], fill=E['light'], width=2)
+        d.line([(30, 14), (34, 6)], fill=E['light'], width=2)
+    @reg('clone_jutsu')
+    def _(d):
+        figure(d, 22, 30, 1.3, C('#6d86c0', 150)); figure(d, 42, 30, 1.3, N['mid'])
+    @reg('transformation')
+    def _(d):
+        for (x, y, r) in ((20, 36, 13), (36, 30, 16), (48, 40, 12), (30, 46, 12)): disc(d, x, y, r, C('#c8c8d0'))
+        for (x, y, r) in ((22, 34, 9), (36, 27, 11), (46, 38, 8)): disc(d, x, y, r, C('#f2f2f6'))
+    @reg('shadow_clone')
+    def _(d):
+        for i, x in enumerate((16, 32, 48)): figure(d, x, 32 + (i % 2) * 2, 1.1, N['mid'] if i == 1 else N['dark'])
+        for (x, y) in ((8, 54), (56, 52), (32, 58)): disc(d, x, y, 6, C('#d8d8e0', 180))
+    @reg('rasengan')
+    def _(d):
+        orb(d, 32, 32, 26, N)
+        for a in range(0, 360, 60): arc(d, 32, 32, 14 + (a % 120) / 12, a, a + 70, N['hot'], 2)
+    @reg('chidori')
+    def _(d):
+        d.polygon([(20, 50), (24, 34), (34, 28), (42, 32), (40, 48), (30, 54)], fill=SKIN)
+        for a in range(0, 360, 40):
+            r = math.radians(a); bolt(d, zig(32, 38, 32 + math.cos(r) * 28, 38 + math.sin(r) * 24, 4, 5, a), L_, 2)
+        disc(d, 32, 38, 6, L_['hot'])
+    @reg('explosive_tag_formation')
+    def _(d):
+        d.rectangle([20, 4, 44, 60], fill=PAPER); d.rectangle([20, 4, 44, 60], outline=INK)
+        d.line([(32, 10), (32, 54)], fill=RED, width=3); d.line([(24, 20), (40, 20)], fill=INK, width=2); d.line([(24, 38), (40, 34)], fill=INK, width=2)
+        disc(d, 32, 28, 5, RED)
+    @reg('leaf_hurricane')
+    def _(d):
+        for i in range(3): arc(d, 32, 32, 26 - i * 7, 20 + i * 30, 300 + i * 30, T['mid'] if i % 2 else T['light'], 4)
+        d.polygon([(44, 8), (56, 14), (50, 22)], fill=T['mid'])
+    @reg('leaf_rising_wind')
+    def _(d):
+        d.polygon([(32, 4), (46, 22), (36, 22), (36, 58), (28, 58), (28, 22), (18, 22)], fill=T['mid'])
+        d.polygon([(32, 8), (42, 20), (34, 20), (34, 54), (32, 54)], fill=T['light'])
+    @reg('primary_lotus')
+    def _(d):
+        for i in range(4): arc(d, 32, 26, 22 - i * 5, i * 70, i * 70 + 260, PAPER, 4)
+        d.polygon([(30, 44), (34, 44), (36, 62), (28, 62)], fill=T['mid'])
+    @reg('shadow_bind')
+    def _(d):
+        d.polygon([(4, 60), (12, 52), (44, 46), (56, 48), (60, 56), (48, 58)], fill=SH['dark']); figure(d, 48, 26, 1.1, SH['light'])
+    @reg('shadow_neck_bind')
+    def _(d):
+        disc(d, 32, 26, 14, SKIN)
+        for i, x in enumerate((20, 28, 36, 44)): d.line([(x, 62), (x + 2, 44), (24 + i * 5, 34)], fill=SH['dark'], width=5)
+    @reg('shadow_stitching')
+    def _(d):
+        d.rectangle([0, 50, S, S], fill=SH['dark'])
+        for x, h in ((10, 30), (22, 40), (34, 46), (46, 36), (56, 28)): d.polygon([(x - 3, 52), (x, 52 - h), (x + 3, 52)], fill=SH['mid'])
+    @reg('mind_disturbance')
+    def _(d):
+        disc(d, 32, 30, 22, M['dark'])
+        for r in (16, 11, 6): arc(d, 32, 30, r, r * 20, r * 20 + 280, M['light'], 3)
+    @reg('mind_transfer')
+    def _(d):
+        disc(d, 42, 34, 16, M['dark']); d.line([(4, 18), (34, 30)], fill=M['mid'], width=6); d.polygon([(28, 22), (40, 32), (26, 36)], fill=M['hot'])
+    @reg('mind_clone_switch')
+    def _(d):
+        for x, y in ((16, 20), (48, 20), (32, 46)): disc(d, x, y, 10, M['dark']); disc(d, x, y, 4, M['light'])
+        d.line([(16, 20), (48, 20), (32, 46), (16, 20)], fill=M['mid'], width=2)
+    return I
+
+def finish(im):
+    small = im.resize((16, 16), Image.LANCZOS)
+    a = np.array(small).astype(np.int32)
+    alpha = a[..., 3]; solid = alpha > 90
+    a[..., 3] = np.where(solid, 255, 0)
+    out = a.copy()
+    for y in range(16):
+        for x in range(16):
+            if solid[y, x]: continue
+            if any(0 <= y + dy < 16 and 0 <= x + dx < 16 and solid[y + dy, x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                out[y, x] = (8, 9, 12, 255)
+    return Image.fromarray(out.clip(0, 255).astype(np.uint8), 'RGBA')
+
+def sign_icons():
+    import gen_hand_sign as G, preview_signs as P
+    os.makedirs(os.path.join(OUT, 'sign'), exist_ok=True)
+    out = []
+    for name in G.ORDER:
+        im = P.render(G.SIGNS[name], 'front', size=160, scale=9).convert('RGBA')
+        a = np.array(im).astype(np.int32)
+        bg = (np.abs(a[..., :3] - np.array([32, 34, 40])).sum(-1) < 6)
+        lum = a[..., :3].mean(-1)
+        g = np.clip(90 + lum * 0.75, 0, 255)
+        rgba = np.stack([g, g, g, np.where(bg, 0, 255)], -1).astype(np.uint8)
+        img = Image.fromarray(rgba, 'RGBA'); bb = img.getbbox()
+        img = img.crop(bb); w, h = img.size; side = max(w, h) + 8
+        sq = Image.new('RGBA', (side, side), (0, 0, 0, 0)); sq.paste(img, ((side - w) // 2, (side - h) // 2))
+        sq = sq.resize((32, 32), Image.LANCZOS)
+        sq.save(os.path.join(OUT, 'sign', name + '.png')); out.append(sq)
+    return out
+
+def main():
+    os.makedirs(os.path.join(OUT, 'jutsu'), exist_ok=True)
+    I = ICONS(); done = []
+    for name, f in I.items():
+        im, d = new(); f(d); ic = finish(im); ic.save(os.path.join(OUT, 'jutsu', name + '.png')); done.append((name, ic))
+    signs = sign_icons()
+    if '--preview' in sys.argv:
+        p = sys.argv[sys.argv.index('--preview') + 1]
+        cols = 10; rows = (len(done) + cols - 1) // cols
+        sheet = Image.new('RGBA', (cols * 72, rows * 72 + 80), (40, 34, 26, 255))
+        for i, (n, ic) in enumerate(done): sheet.paste(ic.resize((64, 64), Image.NEAREST), ((i % cols) * 72 + 4, (i // cols) * 72 + 4), ic.resize((64, 64), Image.NEAREST))
+        for i, s in enumerate(signs): sheet.paste(s.resize((48, 48), Image.NEAREST), (i * 52 + 4, rows * 72 + 16), s.resize((48, 48), Image.NEAREST))
+        sheet.save(p)
+    print('icons: %d jutsu, %d signs' % (len(done), len(signs)))
+
+if __name__ == '__main__':
+    main()

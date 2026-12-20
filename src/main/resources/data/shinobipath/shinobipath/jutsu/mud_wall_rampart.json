@@ -1,0 +1,37 @@
+{
+  "id": "mud_wall_rampart",
+  "category": "earth",
+  "rank": "chunin",
+  "version": "0.1",
+  "signs": [
+    "snake",
+    "ox",
+    "dog"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "placed",
+  "chakra": 45,
+  "cooldown_t": 400,
+  "executor": "earth_wall",
+  "params": {
+    "width": 15,
+    "width_master": 21,
+    "height": 6,
+    "height_master": 9,
+    "life_t": 800,
+    "life_t_master": 1600,
+    "range": 12,
+    "rampart": 1,
+    "harden_t": 60
+  },
+  "anim": {
+    "cast": "ground_slam"
+  },
+  "vfx": "mud_wall_rampart",
+  "sounds": {
+    "cast": "minecraft:block.rooted_dirt.break",
+    "travel": "minecraft:block.gravel.step",
+    "impact": "minecraft:block.stone.break"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "majestic_destroyer_flame",
+  "category": "fire",
+  "rank": "kage",
+  "version": "0.1",
+  "signs": [
+    "tiger",
+    "ox",
+    "snake",
+    "dragon",
+    "tiger"
+  ],
+  "sign_novice_t": 24,
+  "sign_master_t": 6,
+  "input": "instant",
+  "chakra": 160,
+  "cooldown_t": 1200,
+  "executor": "breath",
+  "params": {
+    "shape": "sea",
+    "length": 28.0,
+    "length_master": 38.0,
+    "width": 18.0,
+    "width_master": 26.0,
+    "damage": 7.0,
+    "damage_master": 11.0,
+    "hit_every_t": 5,
+    "max_t": 70,
+    "ignite": 1,
+    "burn_t": 140,
+    "giant": 1
+  },
+  "anim": {
+    "cast": "fire_breath"
+  },
+  "vfx": "majestic_destroyer_flame",
+  "sounds": {
+    "cast": "minecraft:entity.blaze.shoot",
+    "travel": "minecraft:block.fire.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  },
+  "pvp": {
+    "damage_mult": 0.36
+  }
+}

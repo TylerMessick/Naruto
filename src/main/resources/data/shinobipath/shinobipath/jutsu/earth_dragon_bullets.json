@@ -1,0 +1,42 @@
+{
+  "id": "earth_dragon_bullets",
+  "category": "earth",
+  "rank": "chunin",
+  "version": "0.1",
+  "signs": [
+    "tiger",
+    "ram",
+    "dragon"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 45,
+  "cooldown_t": 260,
+  "executor": "volley",
+  "params": {
+    "shape": "mud_bullet",
+    "count": 4,
+    "count_master": 7,
+    "speed": 1.2,
+    "radius": 0.6,
+    "damage": 7.0,
+    "damage_master": 11.0,
+    "blast": 1.6,
+    "spread": 10,
+    "home": 0.04,
+    "range": 32,
+    "interval_t": 5,
+    "from_dragon": 1,
+    "magma_with_fire": 1
+  },
+  "anim": {
+    "cast": "ground_slam"
+  },
+  "vfx": "earth_dragon_bullets",
+  "sounds": {
+    "cast": "minecraft:block.rooted_dirt.break",
+    "travel": "minecraft:block.gravel.step",
+    "impact": "minecraft:block.stone.break"
+  }
+}

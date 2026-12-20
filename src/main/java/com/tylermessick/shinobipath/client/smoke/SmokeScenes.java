@@ -1,0 +1,65 @@
+package com.tylermessick.shinobipath.client.smoke;
+
+import com.tylermessick.shinobipath.data.JutsuDef;
+import com.tylermessick.shinobipath.data.SpRegistries;
+import net.minecraft.client.CameraType;
+import net.minecraft.client.Minecraft;
+
+import java.util.Comparator;
+import java.util.List;
+
+/**
+ * The jutsu part of the smoke scene: every jutsu cast at Novice and at Master in front of a training dummy, with a
+ * screenshot at its impact frame, plus an angled cast onto a slope for jutsu that travel.
+ */
+final class SmokeScenes {
+    private SmokeScenes() {}
+
+    static void all(Minecraft mc) {
+        SmokeDriver.add(5, () -> {
+            SmokeDriver.cmd("shinobi rank kage 10");
+            for (String e : new String[]{"fire", "wind", "lightning", "water", "earth"}) SmokeDriver.cmd("shinobi element " + e);
+            SmokeDriver.cmd("shinobi stat control 60");
+            SmokeDriver.cmd("shinobi stat capacity 80");
+            SmokeDriver.cmd("fill -20 -60 -20 20 -40 40 air");
+            SmokeDriver.cmd("summon shinobipath:training_dummy 0 -60 9");
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        });
+        List<JutsuDef> list = SpRegistries.jutsu(mc.level.registryAccess()).stream()
+                .sorted(Comparator.comparing((JutsuDef j) -> JutsuScrollOrder.order(j.category())).thenComparing(JutsuDef::id)).toList();
+        int n = 0;
+        for (JutsuDef j : list) {
+            n++;
+            String tag = String.format("%02d_%s", 10 + n, j.id());
+            if (j.isRare()) j.requires().rare().ifPresent(r -> SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi rare " + r)));
+            cast(mc, j, tag + "_novice", 0);
+            cast(mc, j, tag + "_master", 4);
+        }
+        SmokeDriver.add(5, () -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+    }
+
+    static void cast(Minecraft mc, JutsuDef j, String name, int tier) {
+        SmokeDriver.add(4, () -> {
+            SmokeDriver.cmd("tp @s 0 -60 0 0 0");
+            SmokeDriver.cmd("shinobi chakra");
+            SmokeDriver.cmd("shinobi mastery " + j.id() + " " + tier);
+            SmokeDriver.cmd("kill @e[type=shinobipath:spell_fx]");
+        });
+        SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
+        int hold = j.holds() ? Math.max(20, j.chargeT()) : 0;
+        if (hold > 0) {
+            SmokeDriver.add(hold, () -> {});
+            SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi release"));
+        }
+        SmokeDriver.add(14 + Math.min(16, j.signNovice()), () -> SmokeDriver.shot(name));
+        if (j.isToggle()) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
+        SmokeDriver.add(14, () -> {});
+    }
+
+    /** Same order as the Jutsu Scroll. */
+    static final class JutsuScrollOrder {
+        static int order(String c) {
+            return com.tylermessick.shinobipath.client.screen.JutsuScrollScreen.order(c);
+        }
+    }
+}

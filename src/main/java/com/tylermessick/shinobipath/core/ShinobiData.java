@@ -1,0 +1,277 @@
+package com.tylermessick.shinobipath.core;
+
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.common.util.INBTSerializable;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * All player state (GDD: Code architecture, ShinobiData attachment): chakra, stats, rank, XP, elements, rare ability,
+ * mastery, loadouts. Saved with the player, copied on death, synced to the owner on change. Tick fields hold level game
+ * time (long) so they survive restarts. Save data carries a schema version so older data migrates on load.
+ */
+public final class ShinobiData implements INBTSerializable<CompoundTag> {
+    public static final int SCHEMA = 1;
+    public static final int PRESETS = 5;
+    public static final int MAX_SLOTS = 10;
+    public static final int RARE_SLOTS = 3;
+
+    public Rank rank = Rank.ACADEMY;
+    public int level = 1;
+    public long xp;
+    public int statPoints;
+    public final EnumMap<Stat, Integer> stats = new EnumMap<>(Stat.class);
+    /** Respec (Memory Scroll) already used at this rank. */
+    public boolean respecUsed;
+
+    public float chakra = 100;
+    /** Picked elements in order: primary (Genin), second (Chunin), third (Jonin), then extras up to all five by Kage. */
+    public final List<Element> elements = new ArrayList<>();
+    /** Element the Chakra Paper hinted at (first test), or NONE before the test. */
+    public Element affinity = Element.NONE;
+
+    @Nullable public ResourceLocation rare;
+    public int rareStage;
+    public boolean rareRolled;
+
+    /** Learned jutsu ids (bare ids like "great_fireball"). */
+    public final Set<String> learned = new LinkedHashSet<>();
+    /** Mastery XP per jutsu id. */
+    public final Map<String, Integer> mastery = new HashMap<>();
+    /** Five loadout presets of up to ten jutsu ids ("" = empty slot). */
+    public final String[][] presets = new String[PRESETS][MAX_SLOTS];
+    public int preset;
+    public long presetSwapReady;
+
+    public final Map<String, Long> cooldowns = new HashMap<>();
+    public long exhaustedUntil;
+    public long lastCombatTick = Long.MIN_VALUE / 2;
+    public long substitutionReady;
+    public long dashReady;
+    /** Taijutsu style id ("academy_basics", "strong_fist"). */
+    public String style = "academy_basics";
+    public final Set<String> styles = new LinkedHashSet<>(List.of("academy_basics"));
+
+    public long ryo = 100;
+    /** Training flags: tree climbing (Genin) and water walking (Chunin) are learned by training. */
+    public boolean treeWalk, waterWalk;
+    /** Village id ("hidden_leaf"), or empty when not registered. */
+    public String village = "";
+    public int duelElo = 1000;
+    public int missionsDone;
+    /** Exam progress flags for the current rank's exam (bit set, meaning per exam). */
+    public int examFlags;
+
+    // transient: client and server state that is never saved
+    public transient boolean ninjaMode;
+    public transient boolean charging;
+    public transient float sentChakra = Float.NaN;
+    public transient int sentHash;
+
+    public ShinobiData() {
+        for (Stat s : Stat.values()) stats.put(s, 0);
+        for (String[] p : presets) java.util.Arrays.fill(p, "");
+    }
+
+    public int stat(Stat s) {
+        return stats.getOrDefault(s, 0);
+    }
+
+    public float eff(Stat s) {
+        return Stat.effective(stat(s));
+    }
+
+    public boolean exhausted(long now) {
+        return exhaustedUntil > now;
+    }
+
+    public boolean inCombat(long now) {
+        return now - lastCombatTick < 100;
+    }
+
+    public Element primary() {
+        return elements.isEmpty() ? Element.NONE : elements.get(0);
+    }
+
+    public boolean hasElement(Element e) {
+        return e == Element.NONE || elements.contains(e);
+    }
+
+    /** How many elements this rank allows (Genin 1, Chunin 2, Jonin/ANBU 3, Sannin 4, Kage 5). */
+    public int elementSlots() {
+        return switch (rank) {
+            case ACADEMY -> 0;
+            case GENIN -> 1;
+            case CHUNIN -> 2;
+            case JONIN, ANBU -> 3;
+            case SANNIN -> 4;
+            case KAGE -> 5;
+        };
+    }
+
+    public String[] loadout() {
+        return presets[Math.floorMod(preset, PRESETS)];
+    }
+
+    public int slots() {
+        return rank.slots;
+    }
+
+    public int masteryXp(String id) {
+        return mastery.getOrDefault(id, 0);
+    }
+
+    public void reset() {
+        deserializeNBT(null, new CompoundTag());
+    }
+
+    @Override
+    public CompoundTag serializeNBT(HolderLookup.Provider provider) {
+        CompoundTag t = new CompoundTag();
+        t.putInt("schema", SCHEMA);
+        t.putString("rank", rank.key());
+        t.putInt("level", level);
+        t.putLong("xp", xp);
+        t.putInt("statPoints", statPoints);
+        CompoundTag st = new CompoundTag();
+        stats.forEach((k, v) -> st.putInt(k.key(), v));
+        t.put("stats", st);
+        t.putBoolean("respecUsed", respecUsed);
+        t.putFloat("chakra", chakra);
+        ListTag el = new ListTag();
+        for (Element e : elements) el.add(StringTag.valueOf(e.key()));
+        t.put("elements", el);
+        t.putString("affinity", affinity.key());
+        if (rare != null) t.putString("rare", rare.toString());
+        t.putInt("rareStage", rareStage);
+        t.putBoolean("rareRolled", rareRolled);
+        ListTag ln = new ListTag();
+        for (String s : learned) ln.add(StringTag.valueOf(s));
+        t.put("learned", ln);
+        CompoundTag ms = new CompoundTag();
+        mastery.forEach(ms::putInt);
+        t.put("mastery", ms);
+        ListTag ps = new ListTag();
+        for (String[] p : presets) {
+            ListTag l = new ListTag();
+            for (String s : p) l.add(StringTag.valueOf(s == null ? "" : s));
+            ps.add(l);
+        }
+        t.put("presets", ps);
+        t.putInt("preset", preset);
+        CompoundTag cd = new CompoundTag();
+        cooldowns.forEach(cd::putLong);
+        t.put("cooldowns", cd);
+        t.putLong("exhaustedUntil", exhaustedUntil);
+        t.putLong("lastCombatTick", lastCombatTick);
+        t.putLong("substitutionReady", substitutionReady);
+        t.putLong("dashReady", dashReady);
+        t.putString("style", style);
+        ListTag sl = new ListTag();
+        for (String s : styles) sl.add(StringTag.valueOf(s));
+        t.put("styles", sl);
+        t.putLong("ryo", ryo);
+        t.putBoolean("treeWalk", treeWalk);
+        t.putBoolean("waterWalk", waterWalk);
+        t.putString("village", village);
+        t.putInt("duelElo", duelElo);
+        t.putInt("missionsDone", missionsDone);
+        t.putInt("examFlags", examFlags);
+        t.putBoolean("ninjaMode", ninjaMode);
+        t.putBoolean("charging", charging);
+        return t;
+    }
+
+    @Override
+    public void deserializeNBT(@Nullable HolderLookup.Provider provider, CompoundTag t) {
+        boolean fresh = !t.contains("schema");
+        rank = t.contains("rank") ? Rank.byName(t.getString("rank")) : Rank.ACADEMY;
+        level = Math.max(1, Math.min(Rank.MAX_LEVEL, t.contains("level") ? t.getInt("level") : 1));
+        xp = t.getLong("xp");
+        statPoints = t.getInt("statPoints");
+        CompoundTag st = t.getCompound("stats");
+        for (Stat s : Stat.values()) stats.put(s, Math.max(0, st.getInt(s.key())));
+        respecUsed = t.getBoolean("respecUsed");
+        chakra = fresh ? 100 : t.getFloat("chakra");
+        elements.clear();
+        for (Tag e : t.getList("elements", Tag.TAG_STRING)) {
+            Element el = Element.byName(e.getAsString());
+            if (el.isBase() && !elements.contains(el)) elements.add(el);
+        }
+        affinity = Element.byName(t.getString("affinity"));
+        rare = t.contains("rare") ? ResourceLocation.tryParse(t.getString("rare")) : null;
+        rareStage = t.getInt("rareStage");
+        rareRolled = t.getBoolean("rareRolled");
+        learned.clear();
+        for (Tag s : t.getList("learned", Tag.TAG_STRING)) learned.add(s.getAsString());
+        mastery.clear();
+        CompoundTag ms = t.getCompound("mastery");
+        for (String k : ms.getAllKeys()) mastery.put(k, ms.getInt(k));
+        ListTag ps = t.getList("presets", Tag.TAG_LIST);
+        for (int i = 0; i < PRESETS; i++) {
+            java.util.Arrays.fill(presets[i], "");
+            if (i < ps.size()) {
+                ListTag l = (ListTag) ps.get(i);
+                for (int j = 0; j < MAX_SLOTS && j < l.size(); j++) presets[i][j] = l.getString(j);
+            }
+        }
+        preset = Math.floorMod(t.getInt("preset"), PRESETS);
+        cooldowns.clear();
+        CompoundTag cd = t.getCompound("cooldowns");
+        for (String k : cd.getAllKeys()) cooldowns.put(k, cd.getLong(k));
+        exhaustedUntil = t.getLong("exhaustedUntil");
+        lastCombatTick = t.contains("lastCombatTick") ? t.getLong("lastCombatTick") : Long.MIN_VALUE / 2;
+        substitutionReady = t.getLong("substitutionReady");
+        dashReady = t.getLong("dashReady");
+        style = t.contains("style") ? t.getString("style") : "academy_basics";
+        styles.clear();
+        for (Tag s : t.getList("styles", Tag.TAG_STRING)) styles.add(s.getAsString());
+        if (styles.isEmpty()) styles.add("academy_basics");
+        ryo = fresh ? 100 : t.getLong("ryo");
+        treeWalk = t.getBoolean("treeWalk");
+        waterWalk = t.getBoolean("waterWalk");
+        village = t.getString("village");
+        duelElo = t.contains("duelElo") ? t.getInt("duelElo") : 1000;
+        missionsDone = t.getInt("missionsDone");
+        examFlags = t.getInt("examFlags");
+        ninjaMode = t.getBoolean("ninjaMode");
+        charging = t.getBoolean("charging");
+        if (fresh) {
+            // every new ninja starts knowing the three Academy jutsu, slotted in the first preset
+            learned.add("clone_jutsu");
+            learned.add("transformation");
+            presets[0][0] = "clone_jutsu";
+            presets[0][1] = "transformation";
+        }
+    }
+
+    /** Hash of everything the HUD shows except chakra, so the server resyncs when any of it changes. */
+    public int visibleHash(long now) {
+        int h = rank.ordinal();
+        h = h * 31 + level;
+        h = h * 31 + Long.hashCode(xp);
+        h = h * 31 + statPoints + stats.hashCode();
+        h = h * 31 + elements.hashCode() + affinity.ordinal();
+        h = h * 31 + (rare == null ? 0 : rare.hashCode()) + rareStage * 7 + (rareRolled ? 1 : 0);
+        h = h * 31 + learned.hashCode() + mastery.hashCode();
+        h = h * 31 + java.util.Arrays.deepHashCode(presets) + preset;
+        h = h * 31 + cooldowns.hashCode();
+        h = h * 31 + (exhausted(now) ? 1 : 0) + (inCombat(now) ? 2 : 0) + (charging ? 4 : 0) + (ninjaMode ? 8 : 0);
+        h = h * 31 + style.hashCode() + styles.hashCode();
+        h = h * 31 + Long.hashCode(ryo) + (treeWalk ? 1 : 0) + (waterWalk ? 2 : 0) + village.hashCode();
+        h = h * 31 + missionsDone * 3 + examFlags + duelElo;
+        return h;
+    }
+}

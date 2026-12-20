@@ -1,0 +1,36 @@
+{
+  "id": "lightning_armor",
+  "category": "lightning",
+  "rank": "jonin",
+  "version": "0.1",
+  "signs": [
+    "ox",
+    "dragon",
+    "tiger"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "toggle",
+  "chakra": 30,
+  "chakra_per_s": 6,
+  "cooldown_t": 200,
+  "executor": "armor",
+  "params": {
+    "speed": 0.35,
+    "speed_master": 0.6,
+    "damage_bonus": 3.0,
+    "damage_bonus_master": 6.0,
+    "shock": 3.0,
+    "reduce": 0.2,
+    "reduce_master": 0.35
+  },
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "lightning_armor",
+  "sounds": {
+    "cast": "minecraft:entity.lightning_bolt.thunder",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.lightning_bolt.impact"
+  }
+}

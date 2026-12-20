@@ -1,0 +1,40 @@
+{
+  "id": "great_fire_annihilation",
+  "category": "fire",
+  "rank": "jonin",
+  "version": "0.1",
+  "signs": [
+    "snake",
+    "horse",
+    "ram",
+    "tiger"
+  ],
+  "sign_novice_t": 22,
+  "sign_master_t": 6,
+  "input": "instant",
+  "chakra": 70,
+  "cooldown_t": 400,
+  "executor": "breath",
+  "params": {
+    "shape": "sea",
+    "length": 16.0,
+    "length_master": 22.0,
+    "width": 9.0,
+    "width_master": 14.0,
+    "damage": 4.0,
+    "damage_master": 6.5,
+    "hit_every_t": 5,
+    "max_t": 50,
+    "ignite": 1,
+    "burn_t": 100
+  },
+  "anim": {
+    "cast": "fire_breath"
+  },
+  "vfx": "great_fire_annihilation",
+  "sounds": {
+    "cast": "minecraft:entity.blaze.shoot",
+    "travel": "minecraft:block.fire.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}
