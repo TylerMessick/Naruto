@@ -5,7 +5,15 @@ import com.google.gson.JsonParser;
 import com.tylermessick.shinobipath.ShinobiPath;
 import com.tylermessick.shinobipath.data.JutsuDef;
 import com.tylermessick.shinobipath.data.SpRegistries;
+import com.tylermessick.shinobipath.invasion.Bijuu;
 import com.tylermessick.shinobipath.invasion.Summon;
+import com.tylermessick.shinobipath.village.NinjaFoe;
+import com.tylermessick.shinobipath.village.Role;
+import com.tylermessick.shinobipath.village.VillageReg;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Mob;
 import com.tylermessick.shinobipath.move.Executors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -94,5 +102,66 @@ public final class ShinobiTests {
             for (Entity e : spawned) e.discard();
             report(h, "summons failed", bad);
         });
+    }
+
+    /** A target that can take every hit: bosses run their whole kit on it without killing it. */
+    private static ServerPlayer target(GameTestHelper h) {
+        ServerPlayer p = h.makeMockServerPlayerInLevel();
+        BlockPos abs = h.absolutePos(new BlockPos(1, 2, 1));
+        p.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5);
+        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 60, 10, false, false));
+        p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 60, 10, false, false));
+        return p;
+    }
+
+    private static void fight(GameTestHelper h, List<Mob> foes, ServerPlayer p, int ticks, String what) {
+        List<String> bad = new ArrayList<>();
+        if (foes.isEmpty()) bad.add("nothing spawned");
+        h.runAfterDelay(ticks, () -> {
+            for (Mob m : foes) m.discard();
+            report(h, what, bad);
+        });
+    }
+
+    /** Every foe role, bosses included, fights for ten seconds. A crash anywhere in their kits fails CI. */
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "foes")
+    public static void foesFight(GameTestHelper h) {
+        ServerPlayer p = target(h);
+        List<Mob> foes = new ArrayList<>();
+        int k = 0;
+        for (Role r : Role.values()) {
+            if (!r.foe) continue;
+            NinjaFoe f = (r == Role.SOUND || r == Role.PUPPETEER || r == Role.SAND_SHINOBI ? VillageReg.ROGUE_NINJA : VillageReg.SHINOBI).get().create(h.getLevel());
+            if (f == null) continue;
+            f.setup(r, 0, 5);
+            BlockPos abs = h.absolutePos(new BlockPos(k % 3, 2, (k / 3) % 3));
+            f.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, 0, 0);
+            f.setTarget(p);
+            h.getLevel().addFreshEntity(f);
+            foes.add(f);
+            k++;
+        }
+        fight(h, foes, p, 200, "foes failed");
+    }
+
+    /** Every tailed beast and the Ten-Tails fight for ten seconds. */
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "beasts")
+    public static void beastsFight(GameTestHelper h) {
+        ServerPlayer p = target(h);
+        List<Mob> foes = new ArrayList<>();
+        for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
+            if (!ShinobiPath.MOD_ID.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace())) continue;
+            Entity e = type.create(h.getLevel());
+            if (!(e instanceof Bijuu b)) {
+                if (e != null) e.discard();
+                continue;
+            }
+            BlockPos abs = h.absolutePos(new BlockPos(1, 2, 1));
+            b.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, 0, 0);
+            b.setTarget(p);
+            h.getLevel().addFreshEntity(b);
+            foes.add(b);
+        }
+        fight(h, foes, p, 200, "beasts failed");
     }
 }
