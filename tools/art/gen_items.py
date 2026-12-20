@@ -1145,6 +1145,16 @@ ITEMS.update({
 "................"],
 })
 
+def _contract(a, b, glyph):
+    return [row.replace('Z', '\x01').replace('z', '\x02').replace('\x01', a).replace('\x02', b).replace('R', glyph) for row in ITEMS['toad_contract']]
+ITEMS.update({
+    'monkey_contract': _contract('O', 'o', 'Y'),
+    'salamander_contract': _contract('G', 'g', 'T'),
+    'clam_contract': _contract('C', 'c', 'v'),
+    'slug_contract': _contract('B', 'b', 'C'),
+    'hawk_contract': _contract('Y', 'y', 'o'),
+})
+
 def kage_layer():
     # a broad white hat with a red crown and band, on the head's outer layer (our own pixel layout)
     im = Image.new('RGBA', (64, 32))

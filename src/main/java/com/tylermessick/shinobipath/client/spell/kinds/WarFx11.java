@@ -156,5 +156,36 @@ public final class WarFx11 {
                 else c.voxel(Layer.GLOW, base.add(0, 0.05, 0), 0.12f, 45, argb(0.6f, SEAL_L));
             }
         });
+        // ---------------------------------------------------------------- 1.1 summons
+        SpellKinds.register("poison_breath", (fx, c) -> {
+            Vec3 d = fx.aimDir(), side = perp(d);
+            float p = c.life01(), len = c.size();
+            for (int i = 0; i < 14; i++) {
+                float t = (i / 14f + c.age * 0.06f) % 1f;
+                Vec3 at = d.scale(t * len).add(side.scale(((i % 3) - 1) * t * len * 0.25)).add(0, ((i % 2) - 0.5) * t * 0.6, 0);
+                c.voxel(Layer.GLOW, at, 0.15f + t * 0.3f, i * 25, argb(0.55f * (1 - p) * (1 - t * 0.5f), i % 2 == 0 ? 0x7AB040 : 0xB0E060));
+            }
+        });
+        // mirage: rows of pale cubes shimmering sideways over the field
+        SpellKinds.register("mirage", (fx, c) -> {
+            float p = c.life01(), r = c.size();
+            for (int x = -3; x <= 3; x++) for (int z = -3; z <= 3; z++) {
+                float shift = (float) Math.sin(c.age * 0.2 + z) * 0.4f;
+                c.voxel(Layer.GLOW, new Vec3(x * r / 3.5 + shift, 0.4 + (x + z & 1) * 0.3, z * r / 3.5), 0.18f, 0, argb(0.25f * (1 - p), (x + z) % 2 == 0 ? 0xE8D8F0 : 0xC8E8F8));
+            }
+        });
+        SpellKinds.register("acid_spit", (fx, c) -> BeastFx.slam(c, 0x9AD040, 0xE0F080));
+        SpellKinds.register("slug_heal", (fx, c) -> {
+            float p = c.life01(), r = c.size();
+            for (int k = 0; k < 4; k++) {
+                Vec3 dir = new Vec3(k < 2 ? (k == 0 ? 1 : -1) : 0, 0, k >= 2 ? (k == 2 ? 1 : -1) : 0);
+                c.voxel(Layer.GLOW, dir.scale(r * ease(p) * 0.6).add(0, 0.3 + p, 0), 0.12f, 45, argb(0.6f * (1 - p), 0x3FD47A));
+            }
+        });
+        SpellKinds.register("hawk_dive", (fx, c) -> {
+            Vec3 d = fx.aimDir();
+            float p = c.life01();
+            for (int i = 1; i <= 6; i++) c.voxel(Layer.GLOW, d.scale(-i * 0.5), 0.1f, i * 30, argb(0.5f * (1 - p) * (1 - i / 7f), 0xF0E8D8));
+        });
     }
 }

@@ -39,7 +39,15 @@ import javax.annotation.Nullable;
  * near. Snake: quick poisonous bites. Giant snake: fast, wide tail sweeps and a crushing bite.
  */
 public class Summon extends TamableAnimal implements PlayerRideableJumping {
-    public enum Kind { TOAD, GIANT_TOAD, SNAKE, GIANT_SNAKE }
+    public enum Kind {
+        TOAD(false), GIANT_TOAD(true), SNAKE(false), GIANT_SNAKE(true),
+        MONKEY(false), MONKEY_KING(true), SALAMANDER(false), GIANT_SALAMANDER(true), CLAM(false), GIANT_CLAM(true),
+        SLUG(false), GIANT_SLUG(true), HAWK(false), GIANT_HAWK(true);
+
+        public final boolean giant;
+
+        Kind(boolean giant) { this.giant = giant; }
+    }
 
     private int specialCd = 40;
     /** A wild summon (called by a boss): hunts players and fades after {@code wildLife} ticks. */
@@ -58,18 +66,44 @@ public class Summon extends TamableAnimal implements PlayerRideableJumping {
         if (t == InvasionReg.GIANT_TOAD.get()) return Kind.GIANT_TOAD;
         if (t == InvasionReg.SNAKE.get()) return Kind.SNAKE;
         if (t == InvasionReg.GIANT_SNAKE.get()) return Kind.GIANT_SNAKE;
+        if (t == InvasionReg.MONKEY.get()) return Kind.MONKEY;
+        if (t == InvasionReg.MONKEY_KING.get()) return Kind.MONKEY_KING;
+        if (t == InvasionReg.SALAMANDER.get()) return Kind.SALAMANDER;
+        if (t == InvasionReg.GIANT_SALAMANDER.get()) return Kind.GIANT_SALAMANDER;
+        if (t == InvasionReg.CLAM.get()) return Kind.CLAM;
+        if (t == InvasionReg.GIANT_CLAM.get()) return Kind.GIANT_CLAM;
+        if (t == InvasionReg.SLUG.get()) return Kind.SLUG;
+        if (t == InvasionReg.GIANT_SLUG.get()) return Kind.GIANT_SLUG;
+        if (t == InvasionReg.HAWK.get()) return Kind.HAWK;
+        if (t == InvasionReg.GIANT_HAWK.get()) return Kind.GIANT_HAWK;
         return Kind.TOAD;
     }
 
-    public boolean giant() { return kind() == Kind.GIANT_TOAD || kind() == Kind.GIANT_SNAKE; }
+    public boolean giant() { return kind().giant; }
+
+    /** Clams don't move; the rest walk (hawks fly). */
+    static double speed(Kind k) {
+        return switch (k) {
+            case CLAM, GIANT_CLAM -> 0.0;
+            case SLUG, GIANT_SLUG -> 0.2;
+            case HAWK, GIANT_HAWK -> 0.4;
+            case MONKEY -> 0.34;
+            case MONKEY_KING -> 0.32;
+            case SNAKE -> 0.34;
+            case GIANT_SNAKE -> 0.36;
+            case GIANT_TOAD, GIANT_SALAMANDER -> 0.3;
+            default -> 0.28;
+        };
+    }
 
     public static AttributeSupplier.Builder attributes(Kind k) {
-        boolean g = k == Kind.GIANT_TOAD || k == Kind.GIANT_SNAKE;
+        boolean g = k.giant;
         boolean snake = k == Kind.SNAKE || k == Kind.GIANT_SNAKE;
         return net.minecraft.world.entity.Mob.createMobAttributes()
-                .add(Attributes.MAX_HEALTH, g ? 320 : 40)
-                .add(Attributes.ATTACK_DAMAGE, g ? 16 : snake ? 6 : 5)
-                .add(Attributes.MOVEMENT_SPEED, snake ? (g ? 0.36 : 0.34) : (g ? 0.3 : 0.28))
+                .add(Attributes.MAX_HEALTH, g ? (k == Kind.GIANT_CLAM ? 400 : 320) : (k == Kind.CLAM ? 60 : 40))
+                .add(Attributes.ATTACK_DAMAGE, g ? (k == Kind.MONKEY_KING ? 18 : 16) : snake || k == Kind.MONKEY ? 6 : 5)
+                .add(Attributes.MOVEMENT_SPEED, speed(k))
+                .add(Attributes.FLYING_SPEED, 0.6)
                 .add(Attributes.FOLLOW_RANGE, 32)
                 .add(Attributes.KNOCKBACK_RESISTANCE, g ? 1.0 : 0.2)
                 .add(Attributes.STEP_HEIGHT, g ? 3.0 : 1.1)
@@ -143,10 +177,12 @@ public class Summon extends TamableAnimal implements PlayerRideableJumping {
         LivingEntity t = getTarget();
         if (t != null && t.isAlive() && --specialCd <= 0 && getControllingPassenger() == null) special(t);
         if (leaping && onGround() && tickCount > 5) land();
+        passive11();
     }
 
     void special(LivingEntity t) {
         double d = distanceTo(t);
+        if (special11(t, d)) return;
         switch (kind()) {
             case TOAD -> {
                 if (d > 3 && d < 9 && hasLineOfSight(t)) {
@@ -169,6 +205,129 @@ public class Summon extends TamableAnimal implements PlayerRideableJumping {
                 if (d < 7) { tailSweep(); specialCd = 70; } else specialCd = 15;
             }
             case SNAKE -> specialCd = 999;
+            default -> specialCd = 40;
+        }
+    }
+
+    // ------------------------------------------------------------- 1.1 summons: monkey, salamander, clam, slug, hawk
+
+    LivingEntity ownerOrNull() { return wild ? null : getOwner(); }
+
+    java.util.List<LivingEntity> foesAround(double r) {
+        LivingEntity owner = ownerOrNull();
+        return level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r), e -> e != this && e != owner && e.isAlive()
+                && !hasPassenger(e) && !(e instanceof Summon s && s.getOwner() == owner) && !(owner != null && e instanceof TamableAnimal ta && ta.getOwner() == owner));
+    }
+
+    void fx(String kind, Vec3 at, float size, int life, Vec3 dir) {
+        SpellFx f = SpellFx.create((ServerLevel) level(), kind, "summoning", at);
+        f.setSize(size).setLife(life);
+        if (dir != null) f.setDir(dir);
+        level().addFreshEntity(f);
+    }
+
+    /** True when the 1.1 kinds handled the special. */
+    boolean special11(LivingEntity t, double d) {
+        switch (kind()) {
+            case MONKEY, MONKEY_KING -> {
+                boolean k = kind() == Kind.MONKEY_KING;
+                if (d < (k ? 7 : 3.5)) {
+                    // a wide staff sweep
+                    Vec3 dir = t.position().subtract(position()).multiply(1, 0, 1).normalize();
+                    for (LivingEntity e : foesAround(k ? 7 : 3.5)) {
+                        e.hurt(damageSources().mobAttack(this), k ? 14f : 6f);
+                        e.setDeltaMovement(e.position().subtract(position()).normalize().scale(k ? 1.5 : 0.9).add(0, 0.4, 0));
+                        e.hurtMarked = true;
+                    }
+                    fx("summon_sweep", position().add(0, k ? 2 : 0.8, 0), k ? 7f : 3f, 10, dir);
+                    playSound(SoundEvents.PLAYER_ATTACK_SWEEP, 1.2f, k ? 0.5f : 1.1f);
+                    specialCd = k ? 60 : 50;
+                } else specialCd = 10;
+                return true;
+            }
+            case SALAMANDER, GIANT_SALAMANDER -> {
+                boolean g = kind() == Kind.GIANT_SALAMANDER;
+                if (d < (g ? 14 : 7) && hasLineOfSight(t)) {
+                    Vec3 dir = t.position().subtract(position()).normalize();
+                    fx("poison_breath", position().add(0, getBbHeight() * 0.5, 0).add(dir.scale(getBbWidth() * 0.5)), g ? 12f : 6f, 24, dir);
+                    for (LivingEntity e : com.tylermessick.shinobipath.move.Fx.cone(level(), position().add(0, 0.5, 0), dir, 35, g ? 12 : 6, this)) {
+                        if (foesAround(g ? 14 : 8).contains(e)) e.addEffect(new MobEffectInstance(MobEffects.POISON, g ? 140 : 80, g ? 1 : 0));
+                    }
+                    if (g) {
+                        net.minecraft.world.entity.AreaEffectCloud cloud = new net.minecraft.world.entity.AreaEffectCloud(level(), t.getX(), t.getY(), t.getZ());
+                        cloud.setRadius(3.5f);
+                        cloud.setDuration(120);
+                        cloud.setRadiusPerTick(-0.01f);
+                        cloud.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1));
+                        cloud.setOwner(this);
+                        level().addFreshEntity(cloud);
+                    }
+                    playSound(SoundEvents.LLAMA_SPIT, 1f, 0.5f);
+                    specialCd = g ? 90 : 70;
+                } else specialCd = 15;
+                return true;
+            }
+            case CLAM, GIANT_CLAM -> {
+                boolean g = kind() == Kind.GIANT_CLAM;
+                // mirage: foes near lose their bearings
+                fx("mirage", position().add(0, 1, 0), g ? 12f : 6f, 40, null);
+                for (LivingEntity e : foesAround(g ? 12 : 6)) {
+                    e.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 0));
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, g ? 2 : 1));
+                    if (g) e.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 40, 0));
+                    if (e instanceof net.minecraft.world.entity.Mob mob && random.nextFloat() < (g ? 0.7f : 0.35f)) mob.setTarget(null);
+                }
+                playSound(SoundEvents.SHULKER_AMBIENT, 1f, g ? 0.5f : 1.1f);
+                specialCd = g ? 100 : 120;
+                return true;
+            }
+            case SLUG, GIANT_SLUG -> {
+                boolean g = kind() == Kind.GIANT_SLUG;
+                if (d < 4) { t.hurt(damageSources().mobAttack(this), g ? 10f : 3f); t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0)); fx("acid_spit", t.position().add(0, 1, 0), 1.2f, 12, null); }
+                specialCd = g ? 80 : 100;
+                return true;
+            }
+            case HAWK, GIANT_HAWK -> {
+                if (d < 20 && hasLineOfSight(t)) {
+                    Vec3 dive = t.position().add(0, 1, 0).subtract(position()).normalize().scale(kind() == Kind.GIANT_HAWK ? 1.4 : 1.1);
+                    setDeltaMovement(dive);
+                    hurtMarked = true;
+                    fx("hawk_dive", position(), 1f, 10, dive);
+                    playSound(SoundEvents.PHANTOM_SWOOP, 1f, kind() == Kind.GIANT_HAWK ? 0.6f : 1.2f);
+                    specialCd = 60;
+                } else specialCd = 15;
+                return true;
+            }
+            default -> { return false; }
+        }
+    }
+
+    /** Slugs heal their summoner and allies; hawks stay in the air. Runs every tick (server). */
+    void passive11() {
+        Kind k = kind();
+        if ((k == Kind.SLUG || k == Kind.GIANT_SLUG) && tickCount % (k == Kind.GIANT_SLUG ? 40 : 60) == 0 && !wild) {
+            LivingEntity owner = getOwner();
+            float r = k == Kind.GIANT_SLUG ? 10 : 6;
+            for (LivingEntity e : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(r),
+                    e -> e == owner || e instanceof Player pl && owner instanceof Player op && pl.isAlliedTo(op) || e instanceof Summon s && s.getOwner() == owner)) {
+                e.heal(k == Kind.GIANT_SLUG ? 4f : 2f);
+            }
+            fx("slug_heal", position().add(0, 0.5, 0), r, 20, null);
+        }
+        if (k == Kind.HAWK || k == Kind.GIANT_HAWK) {
+            setNoGravity(true);
+            fallDistance = 0;
+            if (getControllingPassenger() == null) {
+                LivingEntity t = getTarget();
+                LivingEntity owner = ownerOrNull();
+                double want = (t != null ? t.getY() + 3 : owner != null ? owner.getY() + 4 : getY());
+                Vec3 v = getDeltaMovement();
+                setDeltaMovement(v.x, Math.max(-0.3, Math.min(0.3, (want - getY()) * 0.1)), v.z);
+                if (t == null && owner != null && distanceTo(owner) > 6) {
+                    Vec3 to = owner.position().subtract(position()).multiply(1, 0, 1).normalize().scale(0.3);
+                    setDeltaMovement(to.x, getDeltaMovement().y, to.z);
+                }
+            }
         }
     }
 
@@ -263,6 +422,21 @@ public class Summon extends TamableAnimal implements PlayerRideableJumping {
     }
 
     @Override
+    public void travel(Vec3 input) {
+        if (kind() == Kind.GIANT_HAWK && getControllingPassenger() instanceof Player rider) {
+            setNoGravity(true);
+            Vec3 look = rider.getLookAngle();
+            float fwd = rider.zza;
+            Vec3 v = fwd > 0 ? look.scale(0.9) : fwd < 0 ? look.scale(-0.25) : getDeltaMovement().scale(0.8);
+            setDeltaMovement(v);
+            move(net.minecraft.world.entity.MoverType.SELF, getDeltaMovement());
+            fallDistance = 0;
+            return;
+        }
+        super.travel(input);
+    }
+
+    @Override
     protected Vec3 getRiddenInput(Player rider, Vec3 input) {
         float f = rider.xxa * 0.6f, f1 = rider.zza;
         if (f1 <= 0) f1 *= 0.3f;
@@ -303,7 +477,15 @@ public class Summon extends TamableAnimal implements PlayerRideableJumping {
 
     @Override
     protected SoundEvent getAmbientSound() {
-        return kind() == Kind.TOAD || kind() == Kind.GIANT_TOAD ? SoundEvents.FROG_AMBIENT : SoundEvents.SILVERFISH_AMBIENT;
+        return switch (kind()) {
+            case TOAD, GIANT_TOAD -> SoundEvents.FROG_AMBIENT;
+            case MONKEY, MONKEY_KING -> SoundEvents.PANDA_AMBIENT;
+            case SALAMANDER, GIANT_SALAMANDER -> SoundEvents.AXOLOTL_IDLE_AIR;
+            case CLAM, GIANT_CLAM -> SoundEvents.SHULKER_AMBIENT;
+            case SLUG, GIANT_SLUG -> SoundEvents.SLIME_SQUISH_SMALL;
+            case HAWK, GIANT_HAWK -> SoundEvents.PARROT_AMBIENT;
+            default -> SoundEvents.SILVERFISH_AMBIENT;
+        };
     }
 
     @Override

@@ -39,6 +39,16 @@ public final class InvasionReg {
     public static final DeferredHolder<EntityType<?>, EntityType<Summon>> GIANT_TOAD = summon("giant_toad", 5.0f, 5.0f);
     public static final DeferredHolder<EntityType<?>, EntityType<Summon>> SNAKE = summon("snake_summon", 0.9f, 0.6f);
     public static final DeferredHolder<EntityType<?>, EntityType<Summon>> GIANT_SNAKE = summon("giant_snake", 3.6f, 2.6f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Summon>> MONKEY = summon("monkey_summon", 0.7f, 1.3f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Summon>> MONKEY_KING = summon("monkey_king", 2.2f, 4.4f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Summon>> SALAMANDER = summon("salamander_summon", 1.0f, 0.5f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Summon>> GIANT_SALAMANDER = summon("giant_salamander", 4.5f, 2.4f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Summon>> CLAM = summon("clam_summon", 0.9f, 0.6f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Summon>> GIANT_CLAM = summon("giant_clam", 4.5f, 3.0f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Summon>> SLUG = summon("slug_summon", 0.6f, 0.5f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Summon>> GIANT_SLUG = summon("giant_slug", 3.0f, 3.0f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Summon>> HAWK = summon("hawk_summon", 0.7f, 0.7f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Summon>> GIANT_HAWK = summon("giant_hawk", 3.6f, 2.2f);
     public static final DeferredHolder<EntityType<?>, EntityType<Bijuu>> SHUKAKU = ENTITIES.register("shukaku",
             () -> EntityType.Builder.<Bijuu>of(Bijuu::new, MobCategory.MONSTER).sized(6.0f, 11.0f).clientTrackingRange(16).fireImmune()
                     .build(ShinobiPath.id("shukaku").toString()));
@@ -73,6 +83,11 @@ public final class InvasionReg {
 
     public static final DeferredItem<ContractScrollItem> TOAD_CONTRACT = item("toad_contract", () -> new ContractScrollItem("toad", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<ContractScrollItem> SNAKE_CONTRACT = item("snake_contract", () -> new ContractScrollItem("snake", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ContractScrollItem> MONKEY_CONTRACT = item("monkey_contract", () -> new ContractScrollItem("monkey", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ContractScrollItem> SALAMANDER_CONTRACT = item("salamander_contract", () -> new ContractScrollItem("salamander", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ContractScrollItem> CLAM_CONTRACT = item("clam_contract", () -> new ContractScrollItem("clam", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ContractScrollItem> SLUG_CONTRACT = item("slug_contract", () -> new ContractScrollItem("slug", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<ContractScrollItem> HAWK_CONTRACT = item("hawk_contract", () -> new ContractScrollItem("hawk", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<ContractScrollItem> NINKEN_CONTRACT = item("ninken_contract", () -> new ContractScrollItem("ninken", new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
     public static final DeferredItem<CleaverItem> KUBIKIRIBOCHO = item("kubikiribocho", () -> new CleaverItem(new Item.Properties().rarity(Rarity.EPIC)
@@ -143,6 +158,16 @@ public final class InvasionReg {
         e.put(GIANT_TOAD.get(), Summon.attributes(Summon.Kind.GIANT_TOAD).build());
         e.put(SNAKE.get(), Summon.attributes(Summon.Kind.SNAKE).build());
         e.put(GIANT_SNAKE.get(), Summon.attributes(Summon.Kind.GIANT_SNAKE).build());
+        e.put(MONKEY.get(), Summon.attributes(Summon.Kind.MONKEY).build());
+        e.put(MONKEY_KING.get(), Summon.attributes(Summon.Kind.MONKEY_KING).build());
+        e.put(SALAMANDER.get(), Summon.attributes(Summon.Kind.SALAMANDER).build());
+        e.put(GIANT_SALAMANDER.get(), Summon.attributes(Summon.Kind.GIANT_SALAMANDER).build());
+        e.put(CLAM.get(), Summon.attributes(Summon.Kind.CLAM).build());
+        e.put(GIANT_CLAM.get(), Summon.attributes(Summon.Kind.GIANT_CLAM).build());
+        e.put(SLUG.get(), Summon.attributes(Summon.Kind.SLUG).build());
+        e.put(GIANT_SLUG.get(), Summon.attributes(Summon.Kind.GIANT_SLUG).build());
+        e.put(HAWK.get(), Summon.attributes(Summon.Kind.HAWK).build());
+        e.put(GIANT_HAWK.get(), Summon.attributes(Summon.Kind.GIANT_HAWK).build());
         e.put(SHUKAKU.get(), Bijuu.attributes().build());
         e.put(GYUKI.get(), Bijuu.attributes().build());
         e.put(KURAMA.get(), Bijuu.attributes().build());

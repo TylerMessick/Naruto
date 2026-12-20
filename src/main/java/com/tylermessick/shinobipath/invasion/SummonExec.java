@@ -56,6 +56,11 @@ public final class SummonExec implements MoveExecutor {
         }
         EntityType<Summon> type = switch (contract) {
             case "snake" -> giant ? InvasionReg.GIANT_SNAKE.get() : InvasionReg.SNAKE.get();
+            case "monkey" -> giant ? InvasionReg.MONKEY_KING.get() : InvasionReg.MONKEY.get();
+            case "salamander" -> giant ? InvasionReg.GIANT_SALAMANDER.get() : InvasionReg.SALAMANDER.get();
+            case "clam" -> giant ? InvasionReg.GIANT_CLAM.get() : InvasionReg.CLAM.get();
+            case "slug" -> giant ? InvasionReg.GIANT_SLUG.get() : InvasionReg.SLUG.get();
+            case "hawk" -> giant ? InvasionReg.GIANT_HAWK.get() : InvasionReg.HAWK.get();
             default -> giant ? InvasionReg.GIANT_TOAD.get() : InvasionReg.TOAD.get();
         };
         Summon s = type.create(sl);

@@ -125,6 +125,7 @@ public final class Services {
                 }
                 if (d.rank.tier() >= Rank.CHUNIN.tier() && d.contract.isEmpty())
                     out.add(buy(com.tylermessick.shinobipath.invasion.InvasionReg.TOAD_CONTRACT.get(), 1, 1500, d));
+                out.addAll(FactionOffers.contract(p, d, "monkey"));
                 List<JutsuDef> list = new ArrayList<>(SpRegistries.jutsu(p.registryAccess()));
                 list.removeIf(j -> j.isRare() || d.learned.contains(j.id()) || !com.tylermessick.shinobipath.core.Versions.live(j.version()));
                 list.sort(Comparator.comparingInt((JutsuDef j) -> j.rankReq().tier()).thenComparing(JutsuDef::id));
@@ -154,14 +155,14 @@ public final class Services {
                 out.addAll(FactionOffers.proctor(p, d));
                 out.addAll(Exams.offers(p));
             }
-            case BROKER -> out.addAll(FactionOffers.broker(p, d));
-            case KAZEKAGE_AIDE -> { out.addAll(KageSeats.offers(p, d, "sand")); out.addAll(FactionOffers.allied(p, d)); out.addAll(FactionOffers.sand(p, d)); }
-            case MIST_AIDE -> { out.addAll(KageSeats.offers(p, d, "mist")); out.addAll(FactionOffers.allied(p, d)); out.addAll(FactionOffers.village(p, d, "mist")); out.addAll(FactionOffers.mistSwords(p, d)); }
+            case BROKER -> { out.addAll(FactionOffers.broker(p, d)); if (d.rank.tier() >= Rank.JONIN.tier()) out.addAll(FactionOffers.contract(p, d, "salamander")); }
+            case KAZEKAGE_AIDE -> { out.addAll(KageSeats.offers(p, d, "sand")); out.addAll(FactionOffers.allied(p, d)); out.addAll(FactionOffers.contract(p, d, "hawk")); out.addAll(FactionOffers.sand(p, d)); }
+            case MIST_AIDE -> { out.addAll(KageSeats.offers(p, d, "mist")); out.addAll(FactionOffers.allied(p, d)); out.addAll(FactionOffers.contract(p, d, "clam")); out.addAll(FactionOffers.village(p, d, "mist")); out.addAll(FactionOffers.mistSwords(p, d)); }
             case CLOUD_AIDE -> { out.addAll(KageSeats.offers(p, d, "cloud")); out.addAll(FactionOffers.allied(p, d)); out.addAll(FactionOffers.village(p, d, "cloud")); }
             case STONE_AIDE -> { out.addAll(KageSeats.offers(p, d, "stone")); out.addAll(FactionOffers.allied(p, d)); out.addAll(FactionOffers.village(p, d, "stone")); }
             case TOAD_ELDER -> out.addAll(FactionOffers.toadElder(p, d));
             case SNAKE_SAGE -> out.addAll(FactionOffers.sageElder(p, d, "snake"));
-            case SLUG_SAGE -> out.addAll(FactionOffers.sageElder(p, d, "slug"));
+            case SLUG_SAGE -> { out.addAll(FactionOffers.sageElder(p, d, "slug")); out.addAll(FactionOffers.contract(p, d, "slug")); }
             case ARENA_MASTER -> out.addAll(com.tylermessick.shinobipath.village.Arena.offers(p, d));
             default -> {}
         }

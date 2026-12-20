@@ -20,6 +20,7 @@ FLAT = ['kunai', 'shuriken', 'explosive_tag', 'smoke_bomb', 'leaf_headband', 'ch
 HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan', 'kusanagi', 'zealot_scythe', 'samehada',
             'hiramekarei', 'kiba', 'shibuki', 'nuibari', 'kabutowari', 'gunbai']
 FLAT += ['rinnegan_fragment', 'kage_hat', 'mangekyo_eyes', 'kamui_scroll', 'soul_coffin']
+FLAT += ['monkey_contract', 'salamander_contract', 'clam_contract', 'slug_contract', 'hawk_contract']
 FLAT += ['god_tree_seed', 'sealing_tag', 'allied_headband', 'otsutsuki_tablet', 'horn_crest', 'chakra_cartridge']
 HANDHELD += ['chakra_gauntlet']
 HANDHELD += ['chakra_receiver', 'ancient_fan']

@@ -206,4 +206,20 @@ final class FactionOffers {
         }));
         return out;
     }
+
+    /** 1.1: the other summoning contracts, each sold where its animal lives (Chunin and up, one contract at a time). */
+    static List<Services.Offer> contract(ServerPlayer p, ShinobiData d, String animal) {
+        List<Services.Offer> out = new java.util.ArrayList<>();
+        if (!com.tylermessick.shinobipath.core.Versions.live("1.1") || d.rank.tier() < com.tylermessick.shinobipath.core.Rank.CHUNIN.tier() || animal.equals(d.contract)) return out;
+        var item = switch (animal) {
+            case "monkey" -> InvasionReg.MONKEY_CONTRACT.get();
+            case "salamander" -> InvasionReg.SALAMANDER_CONTRACT.get();
+            case "clam" -> InvasionReg.CLAM_CONTRACT.get();
+            case "slug" -> InvasionReg.SLUG_CONTRACT.get();
+            default -> InvasionReg.HAWK_CONTRACT.get();
+        };
+        int price = switch (animal) { case "salamander" -> 3500; case "hawk" -> 2500; default -> 3000; };
+        out.add(Services.buy(item, 1, price, d));
+        return out;
+    }
 }
