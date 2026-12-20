@@ -53,6 +53,7 @@ public final class Actions {
                 if (d.styles.contains(a.arg())) d.style = a.arg();
             }
             case "respec" -> respec(p, d);
+            case "npc" -> com.tylermessick.shinobipath.village.Services.act(p, a.num(), (int) a.x());
             case "mind_move" -> com.tylermessick.shinobipath.move.jutsu.MindExec.input(p, a.x(), a.y(), a.z(), a.num());
             default -> {}
         }

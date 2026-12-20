@@ -1,0 +1,565 @@
+#!/usr/bin/env python3
+"""Gear item, block and armor textures for Shinobi Path, all drawn here as 16x16 pixel maps (vanilla style).
+Usage: python3 tools/art/gen_items.py [--preview out.png]"""
+import os, sys
+from PIL import Image
+
+ROOT = os.path.join(os.path.dirname(__file__), '..', '..', 'src', 'main', 'resources', 'assets', 'shinobipath', 'textures')
+
+def C(h): h = h.lstrip('#'); return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), 255)
+PAL = {
+    '.': (0, 0, 0, 0), 'K': C('#1c1b22'),
+    'd': C('#4d535f'), 'S': C('#8e97a5'), 's': C('#c8cfd9'), 'h': C('#f1f4f8'),
+    'w': C('#26272f'), 'W': C('#474b59'), 'r': C('#6d7482'),
+    'p': C('#efe4c4'), 'P': C('#cbbb92'), 'R': C('#b3222c'), 'Q': C('#7a1219'),
+    'o': C('#6a3d1e'), 'O': C('#9b6534'), 'u': C('#c48a4c'), 'y': C('#e0b85a'), 'Y': C('#a17a2a'),
+    'g': C('#2c4f33'), 'G': C('#4b7546'), 'L': C('#77a065'),
+    'b': C('#26315e'), 'B': C('#3f4f95'), 'v': C('#6b7dc6'),
+    'n': C('#5a3a21'), 'N': C('#8a5e36'),
+    'c': C('#33b3c4'), 'C': C('#93eaf1'), 'm': C('#1b6672'), 'M': C('#0f3d46'),
+    'e': C('#2e2a24'), 'E': C('#4a443b'),
+    'x': C('#f4efe2'), 'X': C('#cfc6ae'), 'f': C('#e9c07a'), 'F': C('#b07a35'),
+    'z': C('#8c1d1d'), 'Z': C('#c6403a'), 't': C('#f2d38a'), 'T': C('#d9a23f'), 'i': C('#ffffff'),
+    'k': C('#5c6b3a'), 'l': C('#a7b86a'), 'a': C('#3a3a3a'), 'A': C('#6a6a6a'),
+}
+
+ITEMS = {
+'kunai': [
+"................",
+"..............Kh",
+".............Khs",
+"............KhsS",
+"...........KhsSd",
+"..........KhsSdK",
+".........KhsSdK.",
+"........KhsSdK..",
+".......KdsSdK...",
+"......KdddK.....",
+".....KWwK.......",
+"....KwWK........",
+"...KWwK.........",
+"..KrrK..........",
+".Kr.rK..........",
+".KrrK...........",
+],
+'shuriken': [
+"................",
+".......Ks.......",
+".......KsK......",
+"......KhsK......",
+"......KsSK......",
+".KKK..KSSK..KK..",
+".KshhKdSSdKSSdK.",
+"..KsSSdKKdSSdK..",
+"..KdSSdKKdSShK..",
+".KdSSKdSSdKhhsK.",
+"..KK..KSSK..KKK.",
+"......KSsK......",
+"......KSsK......",
+"......KsSK......",
+".......KsK......",
+"........K.......",
+],
+'explosive_tag': [
+"................",
+"...KKKKKKKKKK...",
+"...KppppppppK...",
+"...KpRRRRRRpK...",
+"...KppppppppK...",
+"...KpPRRRRPpK...",
+"...KppRppRppK...",
+"...KpRRRRRRpK...",
+"...KppRppRppK...",
+"...KpRRppRRpK...",
+"...KppRRRRppK...",
+"...KpppRRpppK...",
+"...KppppppppK...",
+"...KpRRRRRRpK...",
+"...KPPPPPPPPK...",
+"...KKKKKKKKKK...",
+],
+'smoke_bomb': [
+"................",
+"................",
+".........KK.....",
+"........KtTK....",
+".......KK.K.....",
+"......KaaaK.....",
+".....KAAaaaK....",
+"....KAiAaaaaK...",
+"....KAAaaaaaK...",
+"....KaaaaaaaK...",
+"....KaaaaaaeK...",
+"....KaaaaaeeK...",
+".....KaaaeeK....",
+"......KKKKK.....",
+"................",
+"................",
+],
+'katana': [
+"..............Kh",
+".............Khs",
+"............KhsK",
+"...........KhsK.",
+"..........KhsK..",
+".........KhsK...",
+"........KhsK....",
+".......KhsK.....",
+"......KhsK......",
+"....KyKsK.......",
+"....KYyKK.......",
+"...KwKYyK.......",
+"..KWwK.K........",
+".KwWK...........",
+".KWwK...........",
+"..KK............",
+],
+'leaf_headband': [
+"................",
+"................",
+"................",
+"................",
+"bbbbb......bbbbb",
+"BbbbKKKKKKKKbbbB",
+"bBbKhsssssshKbBb",
+"bbBKsSSdSSSsKBbb",
+"bbbKsSdSdSSsKbbb",
+"bbBKsSSdSSSsKBbb",
+"bBbKSssssssSKbBb",
+"BbbbKKKKKKKKbbbB",
+"bbbbb......bbbbb",
+"................",
+"................",
+"................",
+],
+'chunin_vest': [
+"................",
+"...KK......KK...",
+"..KGLK....KLGK..",
+"..KGGLKKKKLGGK..",
+"..KgGGLggLGGgK..",
+"..KgGGGggGGGgK..",
+"..KgLLGggGLLgK..",
+"..KgGGGggGGGgK..",
+"..KgLLGggGLLgK..",
+"..KgGGGggGGGgK..",
+"..KgGGGggGGGgK..",
+"..KgLLGggGLLgK..",
+"..KgGGGggGGGgK..",
+"..KggggKKggggK..",
+"..KKKKK..KKKKK..",
+"................",
+],
+'jonin_vest': [
+"................",
+"...KK......KK...",
+"..KGLK....KLGK..",
+"..KGGLKKKKLGGK..",
+"..KgGGLggLGGgK..",
+"..KgGGGggGGGgK..",
+"..KgLLGggGLLgK..",
+"..KgGGGggGGGgK..",
+"..KgLLGggGLLgK..",
+"..KRRRRRRRRRRK..",
+"..KgGGGggGGGgK..",
+"..KgLLGggGLLgK..",
+"..KgGGGggGGGgK..",
+"..KggggKKggggK..",
+"..KKKKK..KKKKK..",
+"................",
+],
+'shinobi_pants': [
+"................",
+"..KKKKKKKKKKKK..",
+"..KbBBBBBBBBbK..",
+"..KbbbbbbbbbbK..",
+"..KBBBbKKbBBBK..",
+"..KBbbK..KbbBK..",
+"..KBbbK..KbbBK..",
+"..KBbbK..KbbBK..",
+"..KBbbK..KbbBK..",
+"..KBbbK..KbbBK..",
+"..KBbbK..KbbBK..",
+"..KxxxK..KxxxK..",
+"..KXXXK..KXXXK..",
+"..KBbbK..KbbBK..",
+"..KKKKK..KKKKK..",
+"................",
+],
+'shinobi_sandals': [
+"................",
+"................",
+"................",
+"................",
+"................",
+"...KK......KK...",
+"..KbbK....KbbK..",
+"..KbBK....KBbK..",
+"..KbbK....KbbK..",
+"..KbbKK..KKbbK..",
+"..KbbbbK.KbbbbK.",
+".KbbBBbKKbBBbbK.",
+".KbbbbbKKbbbbbK.",
+".KnNNNNKKNNNNnK.",
+"..KKKKK..KKKKK..",
+"................",
+],
+'chakra_paper': [
+"................",
+"................",
+"....KKKKKKKK....",
+"....KxxxxxxK....",
+"....KxxxxxxK....",
+"....KxxcxxxK....",
+"....KxcCcxxK....",
+"....KxxcxxxK....",
+"....KxxxxxXK....",
+"....KxxxxxXK....",
+"....KxxxxXXK....",
+"....KxxxxXXK....",
+"....KxxxXXXK....",
+"....KKKKKKKK....",
+"................",
+"................",
+],
+'soldier_pill': [
+"................",
+"................",
+"................",
+"................",
+"......KKKK......",
+".....KkllkK.....",
+"....KkliilkK....",
+"....KklllkkK....",
+"....KkkllkkK....",
+"....KkkkkkkK....",
+".....KkkkkK.....",
+"......KKKK......",
+"................",
+"................",
+"................",
+"................",
+],
+'food_pill': [
+"................",
+"................",
+"................",
+"................",
+"......KKKK......",
+".....KFfffK.....",
+"....KFfiifFK....",
+"....KFfffFFK....",
+"....KFFffFFK....",
+"....KFFFFFFK....",
+".....KFFFFK.....",
+"......KKKK......",
+"................",
+"................",
+"................",
+"................",
+],
+'blood_pill': [
+"................",
+"................",
+"................",
+"................",
+"......KKKK......",
+".....KzZZzK.....",
+"....KzZiiZzK....",
+"....KzZZZzzK....",
+"....KzzZZzzK....",
+"....KzzzzzzK....",
+".....KzzzzK.....",
+"......KKKK......",
+"................",
+"................",
+"................",
+"................",
+],
+'ichiraku_ramen': [
+"................",
+"..........K.....",
+".........KxK....",
+"........KxK.....",
+".......KxKK.....",
+"..KKKKKKKKKKKK..",
+".KtfTtfNtfTftfK.",
+".KfTtfxxtTfTtTK.",
+".KZZZZZZZZZZZZK.",
+"..KzZxZZZxZZzK..",
+"..KzzZZZZZZzzK..",
+"...KzzzzzzzzK...",
+"....KzzzzzzK....",
+".....KKKKKK.....",
+"................",
+"................",
+],
+'jutsu_scroll': [
+"................",
+"..........KKK...",
+".........KOuOK..",
+"........KOuuOK..",
+".......KppPOK...",
+"......KppPpK....",
+".....KpRpPK.....",
+"....KppRPK......",
+"...KpRpPK.......",
+"..KpppPK........",
+".KOuOPK.........",
+".KOuuOK.........",
+"..KOOK..........",
+"................",
+"................",
+"................",
+],
+'raw_chakra_metal': [
+"................",
+"................",
+"................",
+".....KKKK.......",
+"....KcCcmK......",
+"...KcCCcmmKK....",
+"...KcccmmmcmK...",
+"..KmccmmmmcCmK..",
+"..KmcmmmmmccmK..",
+"..KmmmmMmmmmmK..",
+"...KmmMMmmmmK...",
+"....KMMMmmMK....",
+".....KKKKKK.....",
+"................",
+"................",
+"................",
+],
+'chakra_metal_ingot': [
+"................",
+"................",
+"................",
+"................",
+"................",
+".......KKKKKK...",
+".....KKCCCCcK...",
+"...KKCCCcccmK...",
+".KKCCCcccmmmK...",
+".KCCcccmmmmK....",
+".KcccmmmmmK.....",
+".KmmmmmMMK......",
+".KMMMMMKK.......",
+"..KKKKK.........",
+"................",
+"................",
+],
+'chakra_metal_nugget': [
+"................",
+"................",
+"................",
+"................",
+"................",
+"................",
+"......KKK.......",
+".....KCcmK......",
+"....KCcmmK.KK...",
+"....KcmmMKKCmK..",
+".....KMMKKcmMK..",
+"......KK..KKK...",
+"................",
+"................",
+"................",
+"................",
+],
+'ninja_ink': [
+"................",
+"................",
+"......KKKK......",
+"......KOOK......",
+"......KuuK......",
+".....KKKKKK.....",
+"....KeEEEEeK....",
+"...KeEaaaaEeK...",
+"...KeaaaaaaeK...",
+"...KeaaiaaaeK...",
+"...KeaaaaaaeK...",
+"...KeaaaaaaeK...",
+"...KeeaaaaeeK...",
+"....KeeeeeeK....",
+".....KKKKKK.....",
+"................",
+],
+'leaf_map': [
+"................",
+"................",
+"..KKKKKKKKKKKK..",
+"..KpPpppppPppK..",
+"..KpGGpppppPpK..",
+"..KpGLGpPpppPK..",
+"..KpGGppbbpppK..",
+"..KppPpbBbppPK..",
+"..KPppppbppppK..",
+"..KpppRppPpppK..",
+"..KppRRRpppGpK..",
+"..KpppRppPGLpK..",
+"..KpPpppppGGpK..",
+"..KKKKKKKKKKKK..",
+"................",
+"................",
+],
+}
+
+BLOCKS = {
+'chakra_metal_ore': None, 'deepslate_chakra_metal_ore': None,
+}
+
+def grid(rows):
+    im = Image.new('RGBA', (16, 16))
+    for y, row in enumerate(rows):
+        assert len(row) == 16, (row, len(row))
+        for x, ch in enumerate(row):
+            im.putpixel((x, y), PAL[ch])
+    return im
+
+def noise_tile(base, dark, light, seed):
+    import random
+    r = random.Random(seed)
+    im = Image.new('RGBA', (16, 16))
+    for y in range(16):
+        for x in range(16):
+            v = r.random()
+            im.putpixel((x, y), dark if v < 0.22 else light if v > 0.85 else base)
+    return im
+
+ORE_SPOTS = [(3, 3), (4, 3), (3, 4), (10, 5), (11, 5), (11, 6), (10, 6), (5, 10), (6, 10), (6, 11), (12, 11), (12, 12), (13, 12)]
+
+def ore(stone_path):
+    stone = Image.open(stone_path).convert('RGBA') if os.path.exists(stone_path) else None
+    return stone
+
+def blocks():
+    out = {}
+    stone = noise_tile(C('#7d7d7d'), C('#6a6a6a'), C('#919191'), 3)
+    deep = noise_tile(C('#4b4b52'), C('#3a3a40'), C('#5d5d64'), 5)
+    for name, base in (('chakra_metal_ore', stone), ('deepslate_chakra_metal_ore', deep)):
+        im = base.copy()
+        for i, (x, y) in enumerate(ORE_SPOTS):
+            im.putpixel((x, y), PAL['C'] if i % 4 == 0 else PAL['c'] if i % 4 != 3 else PAL['m'])
+            if y + 1 < 16: im.putpixel((x, y + 1), PAL['M'])
+        out[name] = im
+    blk = Image.new('RGBA', (16, 16), PAL['c'])
+    for i in range(16):
+        blk.putpixel((i, 0), PAL['C']); blk.putpixel((0, i), PAL['C'])
+        blk.putpixel((i, 15), PAL['m']); blk.putpixel((15, i), PAL['m'])
+    for y in range(3, 13, 3):
+        for x in range(2, 14):
+            if (x + y) % 5 == 0: blk.putpixel((x, y), PAL['C'])
+    out['chakra_metal_block'] = blk
+    # Ninja Workbench: dark wood frame, a red scroll laid on top, tools hung on the front, chakra metal plates on the side
+    top = noise_tile(PAL['O'], PAL['o'], PAL['u'], 11)
+    for i in range(16):
+        top.putpixel((i, 0), PAL['o']); top.putpixel((0, i), PAL['o']); top.putpixel((i, 15), PAL['n']); top.putpixel((15, i), PAL['n'])
+    for x in range(3, 13):
+        for y in range(5, 11):
+            top.putpixel((x, y), PAL['p'] if 3 < x < 12 else PAL['Q'])
+    for x in range(5, 11):
+        top.putpixel((x, 7), PAL['R']); top.putpixel((x, 8), PAL['R'] if x % 2 else PAL['p'])
+    side = noise_tile(PAL['O'], PAL['o'], PAL['u'], 13)
+    for x in range(16):
+        side.putpixel((x, 0), PAL['n']); side.putpixel((x, 1), PAL['o']); side.putpixel((x, 15), PAL['n'])
+    for y in range(3, 13):
+        side.putpixel((2, y), PAL['c']); side.putpixel((3, y), PAL['m']); side.putpixel((12, y), PAL['c']); side.putpixel((13, y), PAL['m'])
+    front = side.copy()
+    kunai = grid(ITEMS['kunai']).resize((10, 10), Image.NEAREST)
+    shur = grid(ITEMS['shuriken']).resize((8, 8), Image.NEAREST)
+    front.alpha_composite(kunai, (1, 4)); front.alpha_composite(shur, (8, 6))
+    out['ninja_workbench_top'] = top; out['ninja_workbench_side'] = side; out['ninja_workbench_front'] = front
+    return out
+
+def armor_layers():
+    """64x32 vanilla armor layers. layer_1: headband (head), flak vest (body, arms), sandals (feet in the leg area).
+    layer_2: navy shinobi pants with white leg wraps."""
+    L1 = Image.new('RGBA', (64, 32)); L2 = Image.new('RGBA', (64, 32))
+    def box(im, u, v, w, h, d, painter):
+        # vanilla cube UV: top (u+d, v, w, d), bottom (u+d+w, v, w, d), right (u, v+d, d, h), front (u+d, v+d, w, h),
+        # left (u+d+w, v+d, d, h), back (u+2d+w, v+d, w, h)
+        faces = {'top': (u + d, v, w, d), 'bottom': (u + d + w, v, w, d), 'right': (u, v + d, d, h), 'front': (u + d, v + d, w, h),
+                 'left': (u + d + w, v + d, d, h), 'back': (u + 2 * d + w, v + d, w, h)}
+        for f, (x0, y0, fw, fh) in faces.items():
+            for yy in range(fh):
+                for xx in range(fw):
+                    c = painter(f, xx, yy, fw, fh)
+                    if c: im.putpixel((x0 + xx, y0 + yy), c)
+    navy, navy2 = PAL['b'], PAL['B']
+    steel = {0: PAL['h'], 1: PAL['s'], 2: PAL['S'], 3: PAL['d']}
+    def headband(f, x, y, w, h):
+        if f in ('top', 'bottom'): return None
+        if not (2 <= y <= 4): return None
+        if f == 'front' and 1 <= x <= w - 2:
+            if y in (2, 4): return PAL['K']
+            # the plate with the leaf mark engraved
+            mark = {(3, 3), (4, 3), (5, 3)} if False else set()
+            return PAL['d'] if (x in (3, 4) and y == 3) else PAL['s'] if x < w // 2 else PAL['S']
+        if f == 'back' and y == 4 and x in (3, 4): return navy2  # knot tails
+        return navy if (x + y) % 3 else navy2
+    box(L1, 32, 0, 8, 8, 8, headband)  # hat layer (outer head) so it sits over hair
+    def vest(f, x, y, w, h):
+        g, G, Lc = PAL['g'], PAL['G'], PAL['L']
+        if f == 'top':
+            return G if (x < 2 or x > w - 3) else None
+        if f == 'bottom': return g
+        if f == 'front':
+            if x in (w // 2 - 1, w // 2): return PAL['K'] if y > 1 else g  # zip
+            if y in (3, 4, 7, 8) and 1 <= x <= w - 2 and x not in (w // 2 - 2, w // 2 + 1): return Lc if y in (3, 7) else g  # scroll pouches
+            if y >= h - 2: return g
+            return G
+        if f == 'back':
+            if 2 <= y <= 5 and 2 <= x <= w - 3: return PAL['Z'] if (x, y) in ((3, 3), (4, 3), (3, 4), (4, 4)) else g  # red spiral patch
+            return G
+        return G if y < h - 2 else g
+    box(L1, 16, 16, 8, 12, 4, vest)
+    def sleeve(f, x, y, w, h):
+        if y < 4: return PAL['G'] if f != 'bottom' else None  # shoulder pads
+        return None
+    box(L1, 40, 16, 4, 12, 4, sleeve)
+    def sandal(f, x, y, w, h):
+        if f == 'bottom': return PAL['n']
+        if f == 'top': return None
+        if y >= h - 1: return PAL['n']
+        if y >= h - 4: return navy if (f == 'front' and x in (1, 2)) or f != 'front' else None
+        if y >= h - 7 and f != 'front': return navy if y % 2 else None
+        return None
+    box(L1, 0, 16, 4, 12, 4, sandal)
+    def pants(f, x, y, w, h):
+        if f in ('top',): return None
+        if y >= h - 6 and y <= h - 4: return PAL['x'] if (y + x) % 2 else PAL['X']  # leg wraps
+        if y > h - 4: return None
+        return navy if (x + y * 3) % 7 else navy2
+    box(L2, 0, 16, 4, 12, 4, pants)
+    def waist(f, x, y, w, h):
+        if f in ('top', 'bottom'): return None
+        if y >= 8: return navy
+        return None
+    box(L2, 16, 16, 8, 12, 4, waist)
+    return L1, L2
+
+def main():
+    os.makedirs(os.path.join(ROOT, 'item'), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, 'block'), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, 'models', 'armor'), exist_ok=True)
+    made = {}
+    for k, rows in ITEMS.items():
+        im = grid(rows); im.save(os.path.join(ROOT, 'item', k + '.png')); made[k] = im
+    for k, im in blocks().items():
+        im.save(os.path.join(ROOT, 'block', k + '.png')); made['b:' + k] = im
+    L1, L2 = armor_layers()
+    L1.save(os.path.join(ROOT, 'models', 'armor', 'shinobi_layer_1.png'))
+    L2.save(os.path.join(ROOT, 'models', 'armor', 'shinobi_layer_2.png'))
+    if '--preview' in sys.argv:
+        out = sys.argv[sys.argv.index('--preview') + 1]
+        n = len(made); cols = 8; rows = (n + cols - 1) // cols
+        sheet = Image.new('RGBA', (cols * 72, rows * 72 + 140), (58, 60, 66, 255))
+        for i, (k, im) in enumerate(made.items()):
+            sheet.alpha_composite(im.resize((64, 64), Image.NEAREST), ((i % cols) * 72 + 4, (i // cols) * 72 + 4))
+        sheet.alpha_composite(L1.resize((256, 128), Image.NEAREST), (4, rows * 72 + 6))
+        sheet.alpha_composite(L2.resize((256, 128), Image.NEAREST), (270, rows * 72 + 6))
+        sheet.convert('RGB').save(out)
+    print(len(ITEMS), 'items,', len(made) - len(ITEMS), 'block faces, 2 armor layers')
+
+if __name__ == '__main__':
+    main()

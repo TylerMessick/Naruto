@@ -18,6 +18,14 @@ public final class ClientSetup {
     @SubscribeEvent
     static void onRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) {
         e.registerEntityRenderer(com.tylermessick.shinobipath.registry.SpEntities.CLONE.get(), CloneRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.gear.GearReg.THROWN_KUNAI.get(), com.tylermessick.shinobipath.client.gear.ThrownToolRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.gear.GearReg.THROWN_SHURIKEN.get(), com.tylermessick.shinobipath.client.gear.ThrownToolRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.gear.GearReg.TAG_ENTITY.get(), com.tylermessick.shinobipath.client.gear.ExplosiveTagRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.TOWN_NPC.get(), com.tylermessick.shinobipath.client.gear.NinjaNpcRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.BANDIT.get(), com.tylermessick.shinobipath.client.gear.NinjaNpcRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.ROGUE_NINJA.get(), com.tylermessick.shinobipath.client.gear.NinjaNpcRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.SHINOBI.get(), com.tylermessick.shinobipath.client.gear.NinjaNpcRenderer::new);
+        e.registerEntityRenderer(com.tylermessick.shinobipath.gear.GearReg.SMOKE_BOMB_ENTITY.get(), net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         e.registerEntityRenderer(com.tylermessick.shinobipath.registry.ModRegistries.TRAINING_DUMMY.get(),
                 ctx -> new software.bernie.geckolib.renderer.GeoEntityRenderer<>(ctx,
                         new software.bernie.geckolib.model.DefaultedEntityGeoModel<>(ShinobiPath.id("training_dummy"))));
@@ -37,6 +45,11 @@ public final class ClientSetup {
             com.tylermessick.shinobipath.client.spell.kinds.EarthFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.RareFx.register();
         });
+    }
+
+    @SubscribeEvent
+    static void onMenuScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) {
+        e.register(com.tylermessick.shinobipath.gear.GearReg.NINJA_MENU.get(), net.minecraft.client.gui.screens.inventory.CraftingScreen::new);
     }
 
     @SubscribeEvent

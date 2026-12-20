@@ -1,0 +1,281 @@
+package com.tylermessick.shinobipath.village;
+
+import com.tylermessick.shinobipath.gear.GearReg;
+import com.tylermessick.shinobipath.gear.ThrownTool;
+import com.tylermessick.shinobipath.move.NpcCast;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.BossEvent;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.Vec3;
+
+import javax.annotation.Nullable;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.UUID;
+
+/**
+ * Hostile shinobi: bandits (blades and thrown kunai), rogue ninja (tools plus a couple of jutsu), rank exam opponents
+ * (yield at low health) and the Land of Waves pair. Jutsu go through {@link NpcCast} so they look and hit exactly like a
+ * player's.
+ */
+public class NinjaFoe extends Monster implements HasRole {
+    private static final EntityDataAccessor<String> ROLE = SynchedEntityData.defineId(NinjaFoe.class, EntityDataSerializers.STRING);
+    private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(NinjaFoe.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> TIER = SynchedEntityData.defineId(NinjaFoe.class, EntityDataSerializers.INT);
+
+    /** Exam opponents fight only this player and yield instead of dying. */
+    @Nullable public UUID examFor;
+    public int examRank = -1;
+    private int jutsuCd = 60, throwCd = 30, specialCd = 140, subCd = 0;
+    @Nullable private ServerBossEvent bar;
+    private boolean configured;
+    /** A swordsman water clone: one hit bursts it. */
+    public boolean waterClone;
+
+    public NinjaFoe(EntityType<? extends NinjaFoe> type, Level level) {
+        super(type, level);
+        xpReward = 12;
+    }
+
+    public static AttributeSupplier.Builder attributes() {
+        return Monster.createMonsterAttributes().add(Attributes.MAX_HEALTH, 30).add(Attributes.MOVEMENT_SPEED, 0.3)
+                .add(Attributes.ATTACK_DAMAGE, 4).add(Attributes.FOLLOW_RANGE, 32).add(Attributes.ARMOR, 2);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder b) {
+        super.defineSynchedData(b);
+        b.define(ROLE, Role.BANDIT.id());
+        b.define(SKIN, 0);
+        b.define(TIER, 0);
+    }
+
+    public Role role() { return Role.byId(entityData.get(ROLE)); }
+    public int skin() { return entityData.get(SKIN); }
+    public int tier() { return entityData.get(TIER); }
+
+    /** Sets role, look, jutsu tier and the matching health, damage and gear. */
+    public NinjaFoe setup(Role r, int skin, int tier) {
+        configured = true;
+        entityData.set(ROLE, r.id());
+        entityData.set(SKIN, Math.floorMod(skin, r.skins));
+        entityData.set(TIER, tier);
+        double hp, dmg, speed = 0.3;
+        switch (r) {
+            case BANDIT -> { hp = 24; dmg = 4; }
+            case ROGUE -> { hp = 40 + tier * 10; dmg = 5; speed = 0.32; }
+            case SPAR -> { hp = 30 + tier * 30; dmg = 3 + tier * 1.5; speed = 0.32; }
+            case SWORDSMAN -> { hp = 260; dmg = 11; speed = 0.3; }
+            case MIRROR -> { hp = 160; dmg = 6; speed = 0.36; }
+            default -> { hp = 30; dmg = 4; }
+        }
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(dmg);
+        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(speed);
+        if (r.boss()) getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.6);
+        setHealth((float) hp);
+        ItemStack main = switch (r) {
+            case BANDIT -> new ItemStack(skin == 0 ? Items.IRON_SWORD : Items.IRON_AXE);
+            case SWORDSMAN -> new ItemStack(Items.NETHERITE_SWORD);
+            case MIRROR -> ItemStack.EMPTY;
+            default -> new ItemStack(GearReg.KUNAI.get());
+        };
+        setItemSlot(EquipmentSlot.MAINHAND, main);
+        setDropChance(EquipmentSlot.MAINHAND, r == Role.ROGUE ? 0.25f : 0f);
+        if (r == Role.ROGUE || r == Role.SPAR) setItemSlot(EquipmentSlot.HEAD, new ItemStack(GearReg.HEADBAND.get()));
+        setDropChance(EquipmentSlot.HEAD, 0f);
+        setCustomName(Component.translatable(r.langKey()));
+        setCustomNameVisible(r.boss() || r == Role.SPAR);
+        if (r.boss() || r == Role.SPAR) {
+            bar = new ServerBossEvent(getDisplayName(), r.boss() ? BossEvent.BossBarColor.BLUE : BossEvent.BossBarColor.GREEN, BossEvent.BossBarOverlay.NOTCHED_10);
+            setPersistenceRequired();
+        }
+        xpReward = r.boss() ? 200 : r == Role.ROGUE ? 20 : 10;
+        return this;
+    }
+
+    // ------------------------------------------------------------- AI
+
+    @Override
+    protected void registerGoals() {
+        goalSelector.addGoal(0, new FloatGoal(this));
+        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.15, true));
+        goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
+        goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 10f));
+        goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+        targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
+                e -> examFor == null || examFor.equals(e.getUUID())));
+    }
+
+    /** Jutsu this foe knows, by role, look and tier. */
+    List<String> jutsu() {
+        return switch (role()) {
+            case ROGUE -> skin() == 0 ? List.of("great_fireball", "phoenix_flower") : List.of("great_breakthrough", "earth_dragon_bullets");
+            case SPAR -> switch (examRank) {
+                case 1 -> List.of();
+                case 2 -> List.of("great_fireball", "great_breakthrough");
+                case 3 -> List.of("water_dragon", "lightning_current", "earth_dragon_bullets");
+                default -> List.of("vacuum_blade", "water_shark_bomb", "great_fire_annihilation", "lightning_hound");
+            };
+            case SWORDSMAN -> List.of("water_dragon", "exploding_water_shockwave");
+            case MIRROR -> List.of();
+            default -> List.of();
+        };
+    }
+
+    boolean throws_() {
+        return role() != Role.SWORDSMAN;
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (waterClone) { if (bar != null) { bar.removeAllPlayers(); bar = null; } }
+        if (bar != null) bar.setProgress(getHealth() / getMaxHealth());
+        LivingEntity t = getTarget();
+        if (t == null || !t.isAlive()) return;
+        double d = distanceTo(t);
+        if (subCd > 0) subCd--;
+        // thrown tools from range, kept up while closing in
+        if (throws_() && --throwCd <= 0 && d > 5 && d < 20 && hasLineOfSight(t)) {
+            throwAt(t, role() == Role.MIRROR ? 3 : role() == Role.BANDIT ? 1 : 1 + random.nextInt(2));
+            throwCd = role() == Role.MIRROR ? 22 : role() == Role.BANDIT ? 50 : 34;
+        }
+        List<String> js = jutsu();
+        if (!js.isEmpty() && --jutsuCd <= 0 && d > 4 && d < 22 && hasLineOfSight(t)) {
+            NpcCast.cast(this, js.get(random.nextInt(js.size())), t);
+            jutsuCd = role().boss() ? 90 : role() == Role.SPAR ? 110 - Math.min(60, examRank * 12) : 160;
+            getNavigation().stop();
+        }
+        if (role().boss() && !waterClone && --specialCd <= 0) {
+            Bosses.special(this, t);
+            specialCd = role() == Role.SWORDSMAN ? 240 : 200;
+        }
+    }
+
+    void throwAt(LivingEntity t, int n) {
+        boolean star = role() == Role.MIRROR || random.nextBoolean();
+        for (int i = 0; i < n; i++) {
+            ItemStack s = new ItemStack(star ? GearReg.SHURIKEN.get() : GearReg.KUNAI.get());
+            ThrownTool p = new ThrownTool(star ? GearReg.THROWN_SHURIKEN.get() : GearReg.THROWN_KUNAI.get(), this, level(), s);
+            Vec3 aim = t.getEyePosition().add(0, -0.4, 0).subtract(getEyePosition());
+            p.shoot(aim.x, aim.y + aim.horizontalDistance() * 0.08, aim.z, star ? 2.6f : 2.2f, 4f + i * 3f);
+            p.setBaseDamage(star ? 1.0 : 1.6);
+            p.pickup = net.minecraft.world.entity.projectile.AbstractArrow.Pickup.DISALLOWED;
+            level().addFreshEntity(p);
+        }
+        swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+        level().playSound(null, getX(), getY(), getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 0.6f, 1.8f);
+    }
+
+    @Override
+    public boolean hurt(DamageSource src, float amount) {
+        if (waterClone && !level().isClientSide && !isRemoved()) {
+            Bosses.fx((ServerLevel) level(), "water_burst", position().add(0, 0.9, 0), 1.3f, 14, null);
+            discard();
+            return true;
+        }
+        // Substitution: rogue ninja and bosses sometimes swap with a log as a heavy hit lands
+        if (!level().isClientSide && subCd <= 0 && (role() == Role.ROGUE || role().boss() || (role() == Role.SPAR && examRank >= 3))
+                && amount >= 6 && random.nextFloat() < (role().boss() ? 0.3f : 0.2f) && src.getEntity() != null) {
+            subCd = 200;
+            Bosses.substitute(this, src.getEntity());
+            return false;
+        }
+        boolean r = super.hurt(src, amount);
+        if (!level().isClientSide && role() == Role.SPAR && getHealth() <= getMaxHealth() * 0.15f && isAlive()) {
+            Exams.opponentYields(this);
+        }
+        return r;
+    }
+
+    @Override
+    public void die(DamageSource src) {
+        if (role() == Role.SPAR && !level().isClientSide) {
+            Exams.opponentYields(this);
+            return;
+        }
+        super.die(src);
+        if (!level().isClientSide) Missions.onFoeDown(this, src);
+    }
+
+    // ------------------------------------------------------------- boss bar and saving
+
+    @Override
+    public void startSeenByPlayer(ServerPlayer p) {
+        super.startSeenByPlayer(p);
+        if (bar != null) bar.addPlayer(p);
+    }
+
+    @Override
+    public void stopSeenByPlayer(ServerPlayer p) {
+        super.stopSeenByPlayer(p);
+        if (bar != null) bar.removePlayer(p);
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double d) {
+        return examFor == null && !role().boss() && super.removeWhenFarAway(d);
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance diff, MobSpawnType reason, @Nullable SpawnGroupData data) {
+        SpawnGroupData out = super.finalizeSpawn(level, diff, reason, data);
+        if (!configured) {
+            Role r = getType() == VillageReg.ROGUE_NINJA.get() ? Role.ROGUE : Role.BANDIT;
+            setup(r, random.nextInt(r.skins), r == Role.ROGUE ? 1 + random.nextInt(2) : 0);
+        }
+        return out;
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag t) {
+        super.addAdditionalSaveData(t);
+        t.putString("Role", entityData.get(ROLE));
+        t.putInt("Skin", skin());
+        t.putInt("Tier", tier());
+        if (examFor != null) t.putUUID("ExamFor", examFor);
+        t.putInt("ExamRank", examRank);
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag t) {
+        super.readAdditionalSaveData(t);
+        float hp = getHealth();
+        if (t.contains("Role")) setup(Role.byId(t.getString("Role")), t.getInt("Skin"), t.getInt("Tier"));
+        setHealth(hp);
+        if (t.hasUUID("ExamFor")) examFor = t.getUUID("ExamFor");
+        examRank = t.getInt("ExamRank");
+        if (examFor != null) discard(); // an exam does not survive a restart
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        super.remove(reason);
+        if (bar != null) bar.removeAllPlayers();
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "shinobipath:chakra_metal_ingot"
+    }
+  ],
+  "result": {
+    "id": "shinobipath:chakra_metal_nugget",
+    "count": 9
+  }
+}

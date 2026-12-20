@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "shinobipath:chakra_metal_ore",
+    "shinobipath:deepslate_chakra_metal_ore",
+    "shinobipath:chakra_metal_block"
+  ]
+}

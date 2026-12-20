@@ -31,6 +31,8 @@ public final class Net {
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.cast.CastClient.onRejected(p)));
         r.playToClient(S2CBanner.TYPE, S2CBanner.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.hud.Banner.show(p)));
+        r.playToClient(S2CNpcScreen.TYPE, S2CNpcScreen.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.screen.NpcScreen.open(p)));
         r.playToServer(C2SCastRequest.TYPE, C2SCastRequest.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> {
             if (ctx.player() instanceof ServerPlayer sp) com.tylermessick.shinobipath.move.CastPipeline.handle(sp, p);
         }));

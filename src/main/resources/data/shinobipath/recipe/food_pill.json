@@ -1,0 +1,19 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "misc",
+  "pattern": [
+    "SBS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:wheat_seeds"
+    },
+    "B": {
+      "item": "minecraft:bread"
+    }
+  },
+  "result": {
+    "id": "shinobipath:food_pill",
+    "count": 2
+  }
+}

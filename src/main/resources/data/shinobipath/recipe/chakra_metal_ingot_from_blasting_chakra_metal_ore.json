@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "shinobipath:chakra_metal_ore"
+  },
+  "result": {
+    "id": "shinobipath:chakra_metal_ingot"
+  },
+  "experience": 0.8,
+  "cookingtime": 100
+}

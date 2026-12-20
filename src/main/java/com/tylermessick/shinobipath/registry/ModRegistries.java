@@ -40,8 +40,14 @@ public final class ModRegistries {
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("main", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.shinobipath"))
-            .icon(() -> new ItemStack(TRAINING_DUMMY_ITEM.get()))
-            .displayItems((params, out) -> out.accept(TRAINING_DUMMY_ITEM.get()))
+            .icon(() -> new ItemStack(com.tylermessick.shinobipath.gear.GearReg.KUNAI.get()))
+            .displayItems((params, out) -> {
+                out.accept(TRAINING_DUMMY_ITEM.get());
+                for (var it : com.tylermessick.shinobipath.gear.GearReg.tabOrder()) out.accept(it.get());
+                params.holders().lookup(com.tylermessick.shinobipath.data.SpRegistries.JUTSU).ifPresent(reg -> reg.listElements().forEach(h -> {
+                    if (!h.value().isRare()) out.accept(com.tylermessick.shinobipath.gear.JutsuScrollItem.of(h.value().id()));
+                }));
+            })
             .build());
 
     @SubscribeEvent

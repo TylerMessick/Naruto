@@ -1,0 +1,19 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "misc",
+  "pattern": [
+    "SMS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:wheat_seeds"
+    },
+    "M": {
+      "item": "minecraft:glistering_melon_slice"
+    }
+  },
+  "result": {
+    "id": "shinobipath:blood_pill",
+    "count": 2
+  }
+}

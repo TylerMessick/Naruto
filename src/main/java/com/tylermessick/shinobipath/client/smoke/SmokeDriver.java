@@ -160,6 +160,8 @@ public final class SmokeDriver {
         add(10, () -> shot("03_jutsu_scroll"));
         add(10, () -> mc.setScreen(null));
         SmokeScenes.all(mc);
+        GearScene.all(mc);
+        VillageScene.all(mc);
         add(10, () -> verifyJutsu(mc));
         add(10, () -> {
             log("SMOKE OK");

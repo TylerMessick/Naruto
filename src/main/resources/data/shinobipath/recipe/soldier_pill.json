@@ -1,0 +1,19 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "misc",
+  "pattern": [
+    "SNS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:wheat_seeds"
+    },
+    "N": {
+      "item": "shinobipath:chakra_metal_nugget"
+    }
+  },
+  "result": {
+    "id": "shinobipath:soldier_pill",
+    "count": 2
+  }
+}

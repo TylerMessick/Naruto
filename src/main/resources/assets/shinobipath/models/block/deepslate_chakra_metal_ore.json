@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "shinobipath:block/deepslate_chakra_metal_ore"
+  }
+}

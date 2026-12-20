@@ -1,0 +1,172 @@
+package com.tylermessick.shinobipath.village;
+
+import com.tylermessick.shinobipath.core.Actions;
+import com.tylermessick.shinobipath.core.Chakra;
+import com.tylermessick.shinobipath.core.ModAttachments;
+import com.tylermessick.shinobipath.core.Rank;
+import com.tylermessick.shinobipath.core.ShinobiData;
+import com.tylermessick.shinobipath.data.JutsuDef;
+import com.tylermessick.shinobipath.data.SpRegistries;
+import com.tylermessick.shinobipath.gear.GearReg;
+import com.tylermessick.shinobipath.gear.JutsuScrollItem;
+import com.tylermessick.shinobipath.move.Jutsus;
+import com.tylermessick.shinobipath.net.S2CNpcScreen;
+import com.tylermessick.shinobipath.net.S2CNpcScreen.Row;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.function.Consumer;
+
+/**
+ * What each villager offers (GDD: Villages, NPCs): the tool shop, Ichiraku, the sensei (jutsu and styles for Ryo), the
+ * mission desk and the exam proctor. The server builds the rows and does every purchase; the screen only shows them.
+ */
+public final class Services {
+    private Services() {}
+
+    /** A row plus what pressing it does on the server. */
+    record Offer(Row row, Consumer<ServerPlayer> act) {}
+
+    static Offer buy(ItemLike item, int count, int price, ShinobiData d) {
+        ItemStack s = new ItemStack(item, count);
+        Component name = count > 1 ? Component.literal(count + "x ").append(s.getHoverName()) : s.getHoverName();
+        return new Offer(new Row(s, name, Component.translatableWithFallback(s.getItem().getDescriptionId() + ".desc", ""), price,
+                Component.translatable("npc.shinobipath.buy"), d.ryo >= price), p -> {
+            if (!pay(p, price)) return;
+            ItemStack give = new ItemStack(item, count);
+            if (!p.getInventory().add(give)) p.drop(give, false);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.VILLAGER_YES, SoundSource.NEUTRAL, 0.6f, 1.1f);
+        });
+    }
+
+    static boolean pay(ServerPlayer p, int price) {
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        if (d.ryo < price) {
+            p.displayClientMessage(Component.translatable("npc.shinobipath.no_ryo").withStyle(ChatFormatting.RED), true);
+            return false;
+        }
+        d.ryo -= price;
+        Chakra.sync(p, true);
+        return true;
+    }
+
+    static int jutsuPrice(JutsuDef j) {
+        return switch (j.rankReq()) {
+            case ACADEMY -> 40;
+            case GENIN -> 180;
+            case CHUNIN -> 450;
+            case JONIN, ANBU -> 1100;
+            case SANNIN -> 2000;
+            case KAGE -> 3200;
+        };
+    }
+
+    static List<Offer> offers(ServerPlayer p, Entity npc, Role r) {
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        List<Offer> out = new ArrayList<>();
+        switch (r) {
+            case SHOP -> {
+                out.add(buy(GearReg.KUNAI.get(), 4, 40, d));
+                out.add(buy(GearReg.SHURIKEN.get(), 8, 30, d));
+                out.add(buy(GearReg.EXPLOSIVE_TAG.get(), 3, 60, d));
+                out.add(buy(GearReg.SMOKE_BOMB.get(), 2, 45, d));
+                out.add(buy(GearReg.SOLDIER_PILL.get(), 2, 90, d));
+                out.add(buy(GearReg.FOOD_PILL.get(), 2, 35, d));
+                out.add(buy(GearReg.BLOOD_PILL.get(), 2, 70, d));
+                out.add(buy(GearReg.CHAKRA_PAPER.get(), 1, 25, d));
+                out.add(buy(GearReg.LEAF_MAP.get(), 1, 10, d));
+                out.add(buy(GearReg.KATANA.get(), 1, 320, d));
+                out.add(buy(GearReg.SHINOBI_SANDALS.get(), 1, 60, d));
+                out.add(buy(GearReg.SHINOBI_PANTS.get(), 1, 90, d));
+                out.add(buy(GearReg.HEADBAND.get(), 1, 120, d));
+                out.add(buy(GearReg.CHUNIN_VEST.get(), 1, 420, d));
+                out.add(buy(GearReg.JONIN_VEST.get(), 1, 900, d));
+                out.add(buy(GearReg.NINJA_WORKBENCH.get(), 1, 150, d));
+                out.add(buy(GearReg.CHAKRA_METAL_INGOT.get(), 1, 80, d));
+                out.add(buy(GearReg.NINJA_INK.get(), 4, 30, d));
+            }
+            case RAMEN -> {
+                out.add(buy(GearReg.RAMEN.get(), 1, 30, d));
+                out.add(buy(GearReg.RAMEN.get(), 4, 100, d));
+            }
+            case SENSEI -> {
+                if (!d.styles.contains("strong_fist")) {
+                    boolean can = d.rank.tier() >= Rank.GENIN.tier();
+                    out.add(new Offer(new Row(new ItemStack(net.minecraft.world.item.Items.LEATHER_BOOTS), Component.translatable("style.shinobipath.strong_fist"),
+                            can ? Component.translatable("npc.shinobipath.style_desc") : Component.translatable("shinobipath.learn.rank"), 300,
+                            Component.translatable("npc.shinobipath.learn"), can && d.ryo >= 300), sp -> {
+                        if (!pay(sp, 300)) return;
+                        ShinobiData dd = sp.getData(ModAttachments.SHINOBI);
+                        dd.styles.add("strong_fist");
+                        dd.style = "strong_fist";
+                        sp.displayClientMessage(Component.translatable("npc.shinobipath.style_learned", Component.translatable("style.shinobipath.strong_fist")), false);
+                        Chakra.sync(sp, true);
+                    }));
+                }
+                List<JutsuDef> list = new ArrayList<>(SpRegistries.jutsu(p.registryAccess()));
+                list.removeIf(j -> j.isRare() || d.learned.contains(j.id()) || !"0.1".equals(j.version()));
+                list.sort(Comparator.comparingInt((JutsuDef j) -> j.rankReq().tier()).thenComparing(JutsuDef::id));
+                for (JutsuDef j : list) {
+                    String block = Jutsus.learnBlock(p.registryAccess(), d, j);
+                    int price = jutsuPrice(j);
+                    Component detail = block == null ? Component.translatable("npc.shinobipath.jutsu_desc",
+                            Component.translatable(j.rankReq().langKey()), Component.translatable(j.elemental() ? j.element().langKey() : "element.shinobipath.none"))
+                            : Component.translatable("shinobipath.learn." + block);
+                    out.add(new Offer(new Row(JutsuScrollItem.of(j.id()), Component.translatable(j.langKey()), detail, price,
+                            Component.translatable("npc.shinobipath.learn"), block == null && d.ryo >= price), sp -> {
+                        if (Jutsus.learnBlock(sp.registryAccess(), sp.getData(ModAttachments.SHINOBI), j) != null || !pay(sp, price)) return;
+                        Actions.learn(sp, j.id(), false);
+                        sp.level().playSound(null, sp.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5f, 1.4f);
+                    }));
+                }
+            }
+            case CLERK -> out.addAll(Missions.offers(p));
+            case PROCTOR -> out.addAll(Exams.offers(p));
+            default -> {}
+        }
+        return out;
+    }
+
+    static Component header(ServerPlayer p, Role r) {
+        return switch (r) {
+            case CLERK -> Missions.header(p);
+            case PROCTOR -> Exams.header(p);
+            default -> Component.translatable("npc.shinobipath." + r.id() + ".greet");
+        };
+    }
+
+    public static void open(ServerPlayer p, TownNpc npc) {
+        Role r = npc.role();
+        if (r == Role.VILLAGER) {
+            p.displayClientMessage(Component.translatable("npc.shinobipath.villager.line" + (npc.getId() % 4)).withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+        send(p, npc, r);
+    }
+
+    static void send(ServerPlayer p, Entity npc, Role r) {
+        List<Row> rows = new ArrayList<>();
+        for (Offer o : offers(p, npc, r)) rows.add(o.row());
+        PacketDistributor.sendToPlayer(p, new S2CNpcScreen(npc.getId(), r.id(), Component.translatable(r.langKey()), header(p, r), rows));
+    }
+
+    /** A button press from the panel: rebuilds the offers, checks the row is still allowed, does it, then refreshes. */
+    public static void act(ServerPlayer p, int npcId, int index) {
+        Entity e = p.level().getEntity(npcId);
+        if (!(e instanceof TownNpc npc) || e.distanceToSqr(p) > 8 * 8) return;
+        List<Offer> list = offers(p, npc, npc.role());
+        if (index < 0 || index >= list.size() || !list.get(index).row().enabled()) return;
+        list.get(index).act().accept(p);
+        if (p.containerMenu == p.inventoryMenu) send(p, npc, npc.role());
+    }
+}

@@ -25,6 +25,22 @@ public final class CommonFx {
             }
             c.sprite(FxTex.SOFT, 0, true, ORIGIN, s * 1.3f, 0, argb(0.25f * (1 - p), 0xFFFFFF));
         });
+        // a smoke bomb's cloud: pops out fast, then hangs thick and rolls slowly until the last third, where it thins away
+        SpellKinds.register("smoke_cloud", (fx, c) -> {
+            float p = c.life01(), s = Math.max(1f, c.size());
+            float grow = ease(Math.min(1f, c.age / 8f));
+            float a = 1 - smooth((p - 0.65f) / 0.35f);
+            int n = 30;
+            for (int i = 0; i < n; i++) {
+                Vec3 d = sphere(i, n);
+                double up = Math.abs(d.y) * 0.75 + 0.15;
+                float drift = c.age * 0.004f * (0.5f + c.h(i + 7));
+                Vec3 at = new Vec3(d.x, up, d.z).scale(s * (0.35 + 0.65 * grow) * (0.55 + 0.45 * c.h(i))).add(d.x * drift * s, drift * s * 0.6, d.z * drift * s);
+                float r = s * (0.55f + 0.3f * c.h(i + 3)) * (0.6f + 0.4f * grow);
+                int tone = i % 3 == 0 ? 0xDADAE2 : 0xF2F2F6;
+                c.sprite(FxTex.SMOKE, i, false, at, r, c.h(i) * 360 + c.age * (c.h(i + 1) - 0.5f) * 1.6f, argb(0.92f * a, tone));
+            }
+        });
         // the log left behind by Substitution: a short barked trunk drawn as a box that tips over and fades
         SpellKinds.register("sub_log", (fx, c) -> {
             float fall = ease(c.age / 10f), fade = 1 - smooth((c.life01() - 0.7f) / 0.3f);
