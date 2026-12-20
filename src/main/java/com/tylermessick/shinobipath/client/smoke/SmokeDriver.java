@@ -52,6 +52,7 @@ public final class SmokeDriver {
     private static final Deque<Step> STEPS = new ArrayDeque<>();
     private static final Set<String> CAST = new HashSet<>();
     private static int titleTicks;
+    private static int heldTicks;
 
     @SubscribeEvent
     static void onTick(ClientTickEvent.Post e) {
@@ -71,7 +72,17 @@ public final class SmokeDriver {
         }
         // the scene opens its own screens (card, jutsu scroll); any other screen holds it
         boolean ours = mc.screen != null && mc.screen.getClass().getName().startsWith("com.tylermessick.shinobipath.");
-        if (mc.level == null || mc.player == null || (mc.screen != null && !ours)) return;
+        if (mc.level == null || mc.player == null || (mc.screen != null && !ours)) {
+            // held: say by what, and give up after five minutes instead of hanging until the CI timeout
+            if (++heldTicks % 200 == 0) log("SMOKE held by " + (mc.screen == null ? "no screen" : mc.screen.getClass().getName())
+                    + (mc.screen == null ? "" : " '" + mc.screen.getTitle().getString() + "'") + " level=" + (mc.level != null));
+            if (heldTicks > 6000) {
+                log("SMOKE FAIL held too long by " + (mc.screen == null ? "no screen" : mc.screen.getClass().getName()));
+                mc.stop();
+            }
+            return;
+        }
+        heldTicks = 0;
         if (inWorldTicks < 0) {
             inWorldTicks = 0;
             log("SMOKE in world");

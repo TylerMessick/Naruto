@@ -46,4 +46,16 @@ if missing: report.append('not cast: ' + ', '.join(missing))
 report += (['PROBLEMS:'] + problems) if problems else ['smoke OK']
 open(os.path.join(run, 'smoke-check.txt'), 'w').write('\n'.join(report) + '\n')
 print('\n'.join(report))
+# make the cause readable from the job log itself
+cr = os.path.join(run, 'crash-reports')
+if os.path.isdir(cr):
+    for f in sorted(os.listdir(cr))[:2]:
+        print('==== crash report ' + f)
+        print(''.join(open(os.path.join(cr, f), encoding='utf-8', errors='replace').readlines()[:90]))
+if problems and text:
+    print('==== smoke.log tail')
+    print('\n'.join(text.splitlines()[-30:]))
+if problems and log:
+    print('==== latest.log tail')
+    print('\n'.join(log.splitlines()[-80:]))
 sys.exit(1 if problems else 0)
