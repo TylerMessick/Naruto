@@ -960,5 +960,11 @@
   "combo.shinobipath.mud_flood": "Mud Flood",
   "combo.shinobipath.lava_burst": "Lava Burst",
   "combo.shinobipath.thunder_gale": "Thunder Gale",
-  "arc.shinobipath.akatsuki.hideout": "A rock door with a paper seal. Behind it, a stone giant with nine pillars at its feet, and two coats with red clouds."
+  "arc.shinobipath.akatsuki.hideout": "A rock door with a paper seal. Behind it, a stone giant with nine pillars at its feet, and two coats with red clouds.",
+  "arc.shinobipath.clan.found": "Stairs lead down under the ground. Red light shows at the bottom.",
+  "arc.shinobipath.clan.locked": "A door of red stone, carved with the clan mark. It does not move for ordinary eyes. Turn on your Sharingan.",
+  "arc.shinobipath.clan.door": "Your Sharingan meets the mark and the red stone crumbles away.",
+  "arc.shinobipath.clan.tablet": "The clan tablet. With your Sharingan its hidden lines show: the eye can change again, once grief or loss pushes it far enough.",
+  "mission.shinobipath.clan_hideout": "The Clan Hideout",
+  "mission.shinobipath.goal.clan_hideout": "Find the hidden stairs near %s, %s and read the clan tablet at the bottom"
 }
