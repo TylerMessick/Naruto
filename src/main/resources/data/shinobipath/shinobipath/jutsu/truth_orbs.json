@@ -8,8 +8,8 @@
   "sign_master_t": 2,
   "signless_tier": 0,
   "input": "instant",
-  "chakra": 30,
-  "cooldown_t": 100,
+  "chakra": 60,
+  "cooldown_t": 240,
   "executor": "truth_orbs",
   "params": {
     "need_six": 1,

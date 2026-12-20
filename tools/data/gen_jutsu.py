@@ -14,6 +14,12 @@ BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lang_base.json'
 BALANCE = {'fox_fire': 0.72, 'acid_bubbles': 0.75, 'will_o_wisp': 0.75, 'laser_circus': 0.75, 'iron_sand_drizzle': 0.8,
            'lava_spit': 0.75, 'clay_spiders': 0.75, 'exploding_clay_birds': 0.85}
 
+# 1.2.0 balance pass. Measured as damage per point of chakra and per second of cooldown against the median of the same
+# rank: these were the ones still 2.5x or more above it (or, for the Kage sage arts, 4x to 15x).
+BALANCE.update({'finger_bullets': 0.8, 'ice_senbon': 0.8})
+COST_120 = {'truth_orbs': 60, 'sage_rasengan': 55, 'six_rasengan': 80, 'asura_path': 80}
+COOLDOWN_120 = {'truth_orbs': 240, 'lava_spit': 300, 'clay_spiders': 220, 'vacuum_blade': 120}
+
 # 1.1.6: dedicated cast clips for families that shared the generic ones
 ANIM_OVERRIDE = {
     **{j: 'eye_focus' for j in ['amaterasu', 'kamui', 'kotoamatsukami', 'tsukuyomi', 'tomoe_genjutsu', 'sharingan', 'sharingan_copy', 'byakugan', 'jogan_sight']},
@@ -41,9 +47,9 @@ def J(id, name, category, rank, executor, input, chakra, cooldown, signs, anim, 
     if signless != 9: d['signless_tier'] = signless
     d['input'] = input
     if charge: d['charge_t'] = charge
-    d['chakra'] = chakra
+    d['chakra'] = COST_120.get(id, chakra)
     if per_s: d['chakra_per_s'] = per_s
-    d['cooldown_t'] = cooldown
+    d['cooldown_t'] = COOLDOWN_120.get(id, cooldown)
     d['executor'] = executor
     if params:
         params = dict(params)
