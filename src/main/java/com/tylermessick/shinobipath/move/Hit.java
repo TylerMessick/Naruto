@@ -110,6 +110,11 @@ public final class Hit {
         if (!tags.contains(RAW) && !prescaled && attacker instanceof Player p && jutsu != null) {
             dmg *= Jutsus.powerMult(p.getData(ModAttachments.SHINOBI), jutsu);
         }
+        // Lightning peaks (GDD: biomes): lightning jutsu hit 15% harder on the mountains and in thunderstorms
+        if (!tags.contains(RAW) && attacker != null && jutsu != null && jutsu.elemental() && jutsu.element() == com.tylermessick.shinobipath.core.Element.LIGHTNING
+                && (attacker.level().isThundering() || attacker.level().getBiome(attacker.blockPosition()).is(net.minecraft.tags.BiomeTags.IS_MOUNTAIN))) {
+            dmg *= 1.15f;
+        }
         dmg = pvp(attacker, living, jutsu, dmg);
         if (dmg <= 0) return 0f;
         Info info = new Info(attacker, living, jutsu, dmg, Set.copyOf(tags));
