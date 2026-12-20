@@ -69,7 +69,9 @@ public final class SmokeDriver {
             }
             return;
         }
-        if (mc.level == null || mc.player == null || mc.screen != null) return;
+        // the scene opens its own screens (card, jutsu scroll); any other screen holds it
+        boolean ours = mc.screen != null && mc.screen.getClass().getName().startsWith("com.tylermessick.shinobipath.");
+        if (mc.level == null || mc.player == null || (mc.screen != null && !ours)) return;
         if (inWorldTicks < 0) {
             inWorldTicks = 0;
             log("SMOKE in world");
