@@ -53,7 +53,7 @@ public final class AkatsukiFoes {
      * a second, so it can be dodged, then thrusts 12 blocks straight ahead; whoever it runs through is sealed: heavy
      * damage, half their chakra drained, and slowed and weakened for four seconds.
      */
-    static void totsuka(ServerLevel sl, NinjaFoe f, LivingEntity t) {
+    public static void totsuka(ServerLevel sl, NinjaFoe f, LivingEntity t) {
         Vec3 dir = t.getEyePosition().subtract(f.getEyePosition()).multiply(1, 0.4, 1).normalize();
         Vec3 from = f.position().add(0, 2.2, 0);
         SpellFx s = SpellFx.create(sl, "totsuka", "akatsuki", from);

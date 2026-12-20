@@ -194,4 +194,53 @@ public final class ShinobiTests {
         }
         fight(h, foes, p, 200, "beasts failed");
     }
+    /** Every boss in Hard Mode: the extra jutsu each named rogue gets in Hard Mode cast without errors. */
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "hard")
+    public static void hardBossesFight(GameTestHelper h) {
+        Mob p = target(h);
+        List<Mob> foes = new ArrayList<>();
+        int k = 0;
+        for (Role r : Role.values()) {
+            if (!r.foe || !r.boss() || r == Role.EMPRESS) continue;
+            NinjaFoe f = VillageReg.SHINOBI.get().create(h.getLevel());
+            if (f == null) continue;
+            f.setup(r, 0, 5);
+            BlockPos abs = h.absolutePos(new BlockPos(k % 3, 2, (k / 3) % 3));
+            f.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, 0, 0);
+            f.setTarget(p);
+            h.getLevel().addFreshEntity(f);
+            f.makeHard();
+            foes.add(f);
+            k++;
+        }
+        fight(h, foes, p, 200, "hard bosses failed");
+    }
+
+    /** The Crow's Totsuka Blade thrusts and seals without errors, and elemental natures read right. */
+    @GameTest(template = "empty", timeoutTicks = 120, batch = "hard")
+    public static void totsukaAndNature(GameTestHelper h) {
+        Mob p = target(h);
+        NinjaFoe crow = VillageReg.SHINOBI.get().create(h.getLevel());
+        NinjaFoe sword = VillageReg.SHINOBI.get().create(h.getLevel());
+        List<String> bad = new ArrayList<>();
+        if (crow == null || sword == null) { h.fail("no foe"); return; }
+        crow.setup(Role.CROW, 0, 5);
+        sword.setup(Role.SWORDSMAN, 0, 5);
+        BlockPos abs = h.absolutePos(new BlockPos(1, 2, 2));
+        crow.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 3.5, 180, 0);
+        sword.moveTo(abs.getX() + 2.5, abs.getY(), abs.getZ() + 0.5, 0, 0);
+        crow.setNoAi(true);
+        sword.setNoAi(true);
+        h.getLevel().addFreshEntity(crow);
+        h.getLevel().addFreshEntity(sword);
+        if (com.tylermessick.shinobipath.move.Hit.nature(sword) != com.tylermessick.shinobipath.core.Element.WATER) bad.add("swordsman nature " + com.tylermessick.shinobipath.move.Hit.nature(sword));
+        if (com.tylermessick.shinobipath.move.Hit.nature(p) != com.tylermessick.shinobipath.core.Element.NONE) bad.add("golem has a nature");
+        com.tylermessick.shinobipath.invasion.AkatsukiFoes.totsuka(h.getLevel(), crow, p);
+        h.runAfterDelay(60, () -> {
+            crow.discard();
+            sword.discard();
+            p.discard();
+            report(h, "totsuka or nature failed", bad);
+        });
+    }
 }
