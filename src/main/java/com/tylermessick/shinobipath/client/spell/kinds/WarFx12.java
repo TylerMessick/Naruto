@@ -40,6 +40,23 @@ public final class WarFx12 {
                 for (int i = 1; i <= 3; i++)
                     c.voxel(Layer.GLOW, at.add(k * (0.12 + i * 0.12), flap * i * 0.35, 0), 0.06f, 0, argb(a, i == 3 ? 0x4A2A14 : body));
         });
+        // Totsuka Blade: a long straight blade of pale red-orange cubes rising from a gourd, raised then thrust along aim
+        SpellKinds.register("totsuka", (fx, c) -> {
+            Vec3 f = fx.aimDir().normalize();
+            float t = c.age, a = t < 30 ? 1 : (34 - t) / 4f;
+            float out = t < 20 ? 0.25f + 0.1f * t / 20f : Math.min(1f, 0.35f + (t - 20) / 3f * 0.65f);
+            int len = Math.round(c.size() * 2.5f);
+            float rise = t < 20 ? 1.2f * (1 - t / 20f) : 0;
+            for (int i = 0; i < len; i++) {
+                Vec3 at = f.scale(i * 0.4 * out).add(0, rise, 0);
+                float w = i < 2 ? 0.16f : 0.11f * (1 - (float) i / len * 0.5f);
+                c.voxel(Layer.GLOW, at, w, 0, argb(0.75f * a, i % 3 == 0 ? 0xFF9A5A : 0xFFC08A));
+                c.voxel(Layer.HOT, at, w * 0.45f, 0, argb(0.9f * a, 0xFFF0D8));
+            }
+            // the gourd at the hilt
+            c.voxel(Layer.GLOW, f.scale(-0.4).add(0, rise - 0.1, 0), 0.22f, 0, argb(a, 0x8A2A3A));
+            c.voxel(Layer.GLOW, f.scale(-0.4).add(0, rise + 0.22, 0), 0.13f, 0, argb(a, 0x8A2A3A));
+        });
         // dash kick-off: a square of grey-white cubes that rise and shrink
         SpellKinds.register("step_puff", (fx, c) -> {
             float p = c.life01(), a = 1 - p, s = 0.09f * (1 - p * 0.6f), off = c.size() * (0.35f + p * 0.4f);

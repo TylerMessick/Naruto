@@ -1039,5 +1039,7 @@
   "hawk.shinobipath.sent": "Your hawk takes off for %s.",
   "hawk.shinobipath.sent_offline": "%s is away. Your hawk will wait and land when they return.",
   "hawk.shinobipath.landed": "A hawk lands with a message from %s:",
-  "hawk.shinobipath.parcel": "It carried %s x%s."
+  "hawk.shinobipath.parcel": "It carried %s x%s.",
+  "akatsuki.shinobipath.crow.totsuka": "Ugetsu's warrior draws a long red blade from a gourd. Get out of its line.",
+  "crow.shinobipath.sealed": "Run through by the Totsuka Blade: your chakra is half sealed away."
 }

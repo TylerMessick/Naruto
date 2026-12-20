@@ -48,6 +48,39 @@ public final class AkatsukiFoes {
         sl.addFreshEntity(f);
     }
 
+    /**
+     * The Totsuka Blade (GDD: the Crow's Susanoo): a long liquid blade drawn from the Susanoo's gourd. It is raised for
+     * a second, so it can be dodged, then thrusts 12 blocks straight ahead; whoever it runs through is sealed: heavy
+     * damage, half their chakra drained, and slowed and weakened for four seconds.
+     */
+    static void totsuka(ServerLevel sl, NinjaFoe f, LivingEntity t) {
+        Vec3 dir = t.getEyePosition().subtract(f.getEyePosition()).multiply(1, 0.4, 1).normalize();
+        Vec3 from = f.position().add(0, 2.2, 0);
+        SpellFx s = SpellFx.create(sl, "totsuka", "akatsuki", from);
+        s.setSize(12f).setLife(34);
+        s.setDir(dir);
+        sl.addFreshEntity(s);
+        say(sl, f, "crow.totsuka", ChatFormatting.DARK_PURPLE);
+        f.getNavigation().stop();
+        Fx.root(f, 34);
+        com.tylermessick.shinobipath.move.Scheduler.schedule(f.getUUID(), 20, () -> {
+            if (!f.isAlive()) return;
+            sl.playSound(null, f.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.HOSTILE, 1.4f, 0.7f);
+            for (LivingEntity e : Fx.line(sl, from, from.add(dir.scale(12)), 1.4, f)) {
+                if (e instanceof NinjaFoe nf && nf.allyOf == null) continue;
+                com.tylermessick.shinobipath.move.Hit.strike(f, null, e, f.hard() ? 26f : 18f, List.of(com.tylermessick.shinobipath.move.Hit.PIERCE));
+                e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2));
+                e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
+                if (e instanceof ServerPlayer p) {
+                    ShinobiData d = p.getData(ModAttachments.SHINOBI);
+                    d.chakra *= 0.5f;
+                    Chakra.sync(p, true);
+                    p.displayClientMessage(Component.translatable("crow.shinobipath.sealed").withStyle(ChatFormatting.DARK_RED), true);
+                }
+            }
+        });
+    }
+
     static void say(ServerLevel sl, NinjaFoe f, String key, ChatFormatting col) {
         for (ServerPlayer p : sl.getEntitiesOfClass(ServerPlayer.class, f.getBoundingBox().inflate(48)))
             p.displayClientMessage(Component.translatable("akatsuki.shinobipath." + key).withStyle(col), false);
@@ -179,7 +212,8 @@ public final class AkatsukiFoes {
                     say(sl, f, "crow.susanoo", ChatFormatting.DARK_PURPLE);
                     return;
                 }
-                switch (f.getRandom().nextInt(3)) {
+                switch (f.getRandom().nextInt(tg.getBoolean("susanoo") ? 4 : 3)) {
+                    case 3 -> totsuka(sl, f, t);
                     case 0 -> {
                         // genjutsu crows: a burst of blocky crows; everyone near is blinded and turned around
                         fx(sl, "crow_swarm", f.position().add(0, 1, 0), 4f, 30, null);
