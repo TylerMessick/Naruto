@@ -271,6 +271,7 @@ CAST = {
     'reanimated_0': Char(skin='#b8b0a4', hair='#3a2a22', style='spiky', top='#3a2a22', vest='#5a6a3a', pants='#2a2a30', shoes='#1a1a20', extra=['paint', 'headband'], accent='#2a2420', eyes='#e8e0a0'),
     'reanimated_1': Char(skin='#b0aca6', hair='#c8c8d0', style='long', top='#2a3a5a', pants='#22283a', shoes='#181c28', extra=['paint', 'wraps'], accent='#24201c', eyes='#e8e0a0'),
     'reanimated_2': Char(skin='#bab2a6', hair='#5a3a22', style='ponytail', top='#5a3a22', vest='#8a6a3a', pants='#3a2a1e', shoes='#20160e', extra=['paint'], accent='#2a2420', eyes='#e8e0a0'),
+    'sentinel_0': Char(skin='#e8e4dc', hair='#f4f0e8', style='long', top='#f4f0e8', vest='#d8d0c0', pants='#e0d8c8', shoes='#a89880', belt='#b8a0e8', extra=['kimono'], eyes='#b8a0e8', accent='#7a5ac8'),
 }
 
 def main():

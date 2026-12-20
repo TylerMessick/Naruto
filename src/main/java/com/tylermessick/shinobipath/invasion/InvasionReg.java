@@ -120,6 +120,8 @@ public final class InvasionReg {
     public static final DeferredItem<War08.AncientFan> ANCIENT_FAN = item("ancient_fan", () -> new War08.AncientFan(sword(9, -2.6f)));
     public static final DeferredItem<War08.AlliedHeadband> ALLIED_HEADBAND = item("allied_headband", () -> new War08.AlliedHeadband(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
+    public static final DeferredItem<Ruins09.Tablet> OTSUTSUKI_TABLET = item("otsutsuki_tablet", () -> new Ruins09.Tablet(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
     public static final DeferredItem<Item> WAR_SCROLL = ITEMS.register("war_scroll", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static List<Supplier<? extends ItemLike>> tabOrder() { return TAB; }
@@ -152,6 +154,7 @@ public final class InvasionReg {
             com.tylermessick.shinobipath.move.kage.KageExecs.register();
             com.tylermessick.shinobipath.move.war.WarExecs.register();
             com.tylermessick.shinobipath.move.war.WarExecs08.register();
+            com.tylermessick.shinobipath.move.war.WarExecs09.register();
             com.tylermessick.shinobipath.move.akatsuki.MangekyoExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.SageExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.ScorchExecs.register();

@@ -1062,6 +1062,26 @@ ITEMS.update({
 "................"],
 })
 
+ITEMS.update({
+'otsutsuki_tablet': [
+"................",
+"...KKKKKKKKKK...",
+"..KxxxxxxxxxxK..",
+"..KxXxxxxxxXxK..",
+"..KxXXxxxxXXxK..",
+"..KxxXxqqxXxxK..",
+"..KxxxqjjqxxxK..",
+"..KxxxqjjqxxxK..",
+"..KxxxxqqxxxxK..",
+"..KxXxxxxxxXxK..",
+"..KxxXXXXXXxxK..",
+"..KxxxxxxxxxxK..",
+"..KxXxXxXxXxxK..",
+"..KxxxxxxxxxxK..",
+"...KKKKKKKKKK...",
+"................"],
+})
+
 def kage_layer():
     # a broad white hat with a red crown and band, on the head's outer layer (our own pixel layout)
     im = Image.new('RGBA', (64, 32))

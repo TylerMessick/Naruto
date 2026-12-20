@@ -1,0 +1,32 @@
+{
+  "id": "steel_spear",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.9",
+  "requires": {
+    "rare": "steel_release",
+    "rare_stage": 3
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 50,
+  "cooldown_t": 500,
+  "executor": "steel_spear",
+  "params": {
+    "range": 10.0,
+    "range_master": 14.0,
+    "damage": 22.0,
+    "damage_master": 32.0
+  },
+  "anim": {
+    "cast": "rising_kick"
+  },
+  "vfx": "steel_spear",
+  "sounds": {
+    "cast": "minecraft:entity.player.attack.strong",
+    "impact": "minecraft:block.anvil.land"
+  }
+}

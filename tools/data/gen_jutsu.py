@@ -691,7 +691,33 @@ JUTSU += [
 RARES.update({
     'rinnegan': ({'tier': 'mythic', 'weight': 1, 'version': '0.8', 'palette': {'mid': '#b8a0e8', 'light': '#e8e0ff', 'dark': '#3a2a5a', 'accent': '#7a5ac8'},
                   'stages': [{'rank': 'chunin', 'jutsu': ['almighty_push', 'universal_pull']}, {'rank': 'jonin', 'jutsu': ['asura_path', 'human_path', 'animal_path']},
-                             {'rank': 'kage', 'jutsu': ['preta_path', 'naraka_path']}]}, 'Rinnegan'),
+                             {'rank': 'kage', 'jutsu': ['preta_path', 'naraka_path', 'chibaku_tensei']}]}, 'Rinnegan'),
+})
+
+
+# ---------------------------------------------------------------- 0.9: Toward the end
+RARE_JUTSU += [
+    J('chibaku_tensei', 'Chibaku Tensei', 'rare', 'kage', 'chibaku_tensei', 'charge', 220, 6000, ['ram', 'snake', 'tiger', 'dog', 'ox'], 'sky_call', novice=20, master=6, charge=50,
+      requires={'rare': 'rinnegan', 'rare_stage': 3},
+      params={'range': 40, 'height': 16, 'radius': 6.0, 'radius_master': 9.0, 'damage': 4.0, 'damage_master': 6.0, 'crush': 30.0, 'crush_master': 44.0, 'life_t': 100},
+      sounds=S('minecraft:block.beacon.power_select', 'minecraft:block.respawn_anchor.ambient', 'minecraft:entity.generic.explode'), version='0.9',
+      desc='Throw a black core into the sky over your target. It tears the ground loose and drags everyone near it up into a ball of rock, then crushes them. The land heals later.'),
+    J('steel_skin', 'Steel Skin', 'rare', 'genin', 'steel_skin', 'toggle', 0, 100, ['ox', 'boar'], 'power_flex', novice=8, master=2, per_s=2.0,
+      requires={'rare': 'steel_release', 'rare_stage': 1},
+      sounds=S('minecraft:block.anvil.place', '', 'minecraft:block.anvil.land'), version='0.9',
+      desc='Your skin turns to dark steel. Stand still and nothing hurts you; on the move you take a third less damage, but you\'re slower.'),
+    J('steel_limbs', 'Steel Limbs', 'rare', 'chunin', 'steel_limbs', 'instant', 40, 600, ['ox', 'tiger'], 'power_flex', novice=8, master=2,
+      requires={'rare': 'steel_release', 'rare_stage': 2}, params={'damage': 5.0, 'damage_master': 8.0, 'life_t': 400, 'life_t_master': 600},
+      sounds=S('minecraft:block.anvil.use', '', ''), version='0.9',
+      desc='Your arms and legs harden into steel for a while: much heavier blows that throw foes back, and more armor.'),
+    J('steel_spear', 'Steel Spear Kick', 'rare', 'jonin', 'steel_spear', 'instant', 50, 500, [], 'rising_kick', signless=0,
+      requires={'rare': 'steel_release', 'rare_stage': 3}, params={'range': 10.0, 'range_master': 14.0, 'damage': 22.0, 'damage_master': 32.0},
+      sounds=S('minecraft:entity.player.attack.strong', '', 'minecraft:block.anvil.land'), version='0.9',
+      desc='A straight lunge that drives a steel leg through the first foe in the way and launches them.'),
+]
+RARES.update({
+    'steel_release': ({'tier': 'legendary', 'weight': 4, 'version': '0.9', 'palette': {'mid': '#5a6068', 'light': '#c8d0d8', 'dark': '#1a1c22', 'accent': '#8a96a8'},
+                       'stages': [{'rank': 'genin', 'jutsu': ['steel_skin']}, {'rank': 'chunin', 'jutsu': ['steel_limbs']}, {'rank': 'jonin', 'jutsu': ['steel_spear']}]}, 'Steel Release'),
 })
 
 def main():

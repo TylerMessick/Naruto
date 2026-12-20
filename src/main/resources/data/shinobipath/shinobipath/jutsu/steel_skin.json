@@ -1,0 +1,29 @@
+{
+  "id": "steel_skin",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.9",
+  "requires": {
+    "rare": "steel_release",
+    "rare_stage": 1
+  },
+  "signs": [
+    "ox",
+    "boar"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "toggle",
+  "chakra": 0,
+  "chakra_per_s": 2.0,
+  "cooldown_t": 100,
+  "executor": "steel_skin",
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "steel_skin",
+  "sounds": {
+    "cast": "minecraft:block.anvil.place",
+    "impact": "minecraft:block.anvil.land"
+  }
+}

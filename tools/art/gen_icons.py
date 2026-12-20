@@ -730,6 +730,24 @@ def ICONS():
         d.rectangle([24, 18, 28, 22], fill=C('#c8141e')); d.rectangle([36, 18, 40, 22], fill=C('#c8141e'))
         d.rectangle([28, 34, 36, 58], fill=C('#5a3a8a')); d.rectangle([10, 40, 54, 44], fill=INK)
 
+    # ---- 0.9
+    @reg('chibaku_tensei')
+    def _(d):
+        d.rectangle([20, 8, 44, 32], fill=C('#5a4a3a')); d.rectangle([24, 12, 40, 28], fill=C('#7a6a5a')); d.rectangle([29, 17, 35, 23], fill=C('#0a0610'))
+        for (x, y) in ((10, 50), (22, 44), (40, 46), (52, 52)): d.rectangle([x, y, x + 6, y + 6], fill=C('#7a6a5a'))
+        for x in (14, 26, 44): d.line([(x + 2, 44), (30, 32)], fill=C('#b8a0e8'), width=1)
+    @reg('steel_skin')
+    def _(d):
+        figure(d, 32, 36, 1.2, C('#5a6068'))
+        for (x, y) in ((20, 22), (40, 26), (28, 44)): d.rectangle([x, y, x + 4, y + 4], fill=C('#c8d0d8'))
+    @reg('steel_limbs')
+    def _(d):
+        d.rectangle([10, 26, 40, 38], fill=C('#5a6068')); d.rectangle([40, 22, 54, 42], fill=C('#8a96a8')); d.rectangle([44, 26, 50, 30], fill=C('#c8d0d8'))
+    @reg('steel_spear')
+    def _(d):
+        for i in range(6): d.rectangle([6 + i * 8, 44 - i * 6, 14 + i * 8, 50 - i * 6], fill=C('#8a96a8') if i % 2 else C('#5a6068'))
+        d.polygon([(52, 6), (60, 10), (54, 18)], fill=C('#c8d0d8'))
+
     return I
 
 def finish(im):
