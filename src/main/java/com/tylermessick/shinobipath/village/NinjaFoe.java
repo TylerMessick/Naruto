@@ -235,6 +235,7 @@ public class NinjaFoe extends Monster implements HasRole {
                 discard();
                 return;
             }
+            Squad.keepUp(this, owner);
             LivingEntity want = owner.getLastHurtMob() != null && owner.getLastHurtMob().isAlive() ? owner.getLastHurtMob()
                     : owner.getLastHurtByMob() != null && owner.getLastHurtByMob().isAlive() ? owner.getLastHurtByMob() : null;
             if (want == this || (want instanceof NinjaFoe nf && allyOf.equals(nf.allyOf))) want = null;

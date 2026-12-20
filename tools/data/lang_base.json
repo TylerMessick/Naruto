@@ -968,5 +968,9 @@
   "mission.shinobipath.clan_hideout": "The Clan Hideout",
   "mission.shinobipath.goal.clan_hideout": "Find the hidden stairs near %s, %s and read the clan tablet at the bottom",
   "mission.shinobipath.akatsuki_hideout": "Raid the Akatsuki Hideout",
-  "mission.shinobipath.goal.akatsuki_hideout": "Find the hideout under the mound near %s, %s and defeat the two members inside"
+  "mission.shinobipath.goal.akatsuki_hideout": "Find the hideout under the mound near %s, %s and defeat the two members inside",
+  "npc.shinobipath.squad.haru": "Haru",
+  "npc.shinobipath.squad.mika": "Mika",
+  "npc.shinobipath.squad.haru.join": "Haru: \"A mission? Finally! I'll take the front, you just keep up!\"",
+  "npc.shinobipath.squad.mika.join": "Mika: \"I'll cover you from the back. Try not to run straight into a trap this time, Haru.\""
 }

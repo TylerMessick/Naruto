@@ -148,6 +148,7 @@ public final class Missions {
                     Component.translatable("npc.shinobipath.abandon_desc"), 0, Component.translatable("npc.shinobipath.abandon"), true), sp -> {
                 setActive(sp, null);
                 sp.displayClientMessage(Component.translatable("npc.shinobipath.abandoned"), true);
+                Squad.dismiss(sp);
             }));
             return out;
         }
@@ -179,6 +180,7 @@ public final class Missions {
         }
         setActive(p, t);
         p.displayClientMessage(Component.translatable("npc.shinobipath.accepted", m.name()).withStyle(ChatFormatting.GOLD), false);
+        Squad.join(p);
         p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 1f);
     }
 
@@ -198,6 +200,7 @@ public final class Missions {
         d.ryo += com.tylermessick.shinobipath.invasion.Factions.pay(d, m.ryo());
         d.missionsDone++;
         setActive(p, null);
+        Squad.dismiss(p);
         Progression.addXp(p, m.xp());
         if (ArcMissions.arc(m.kind())) ArcMissions.reward(p, m.kind());
         if (m.kind().equals("hideout")) {
