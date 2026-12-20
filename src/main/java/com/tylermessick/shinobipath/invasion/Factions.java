@@ -52,6 +52,8 @@ public final class Factions {
         d.faction = ANBU;
         ItemStack mask = new ItemStack(InvasionReg.ANBU_MASK.get());
         if (!p.getInventory().add(mask)) p.drop(mask, false);
+        ItemStack vest = new ItemStack(InvasionReg.ANBU_VEST.get());
+        if (!p.getInventory().add(vest)) p.drop(vest, false);
         p.displayClientMessage(Component.translatable("faction.shinobipath.anbu.joined").withStyle(ChatFormatting.DARK_AQUA), false);
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.6f, 0.8f);
         Chakra.sync(p, true);

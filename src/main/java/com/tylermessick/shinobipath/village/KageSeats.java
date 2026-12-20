@@ -128,6 +128,8 @@ public final class KageSeats extends SavedData {
         d.rank = Rank.KAGE;
         ItemStack hat = new ItemStack(InvasionReg.KAGE_HAT.get());
         if (!p.getInventory().add(hat)) p.drop(hat, false);
+        ItemStack robe = new ItemStack(InvasionReg.KAGE_ROBE.get());
+        if (!p.getInventory().add(robe)) p.drop(robe, false);
         for (ServerPlayer o : p.server.getPlayerList().getPlayers()) {
             o.displayClientMessage(Component.translatable("kage.shinobipath.crowned", p.getDisplayName(), title(v)).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
             o.level().playSound(null, o.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.6f, 0.8f);
@@ -200,6 +202,21 @@ public final class KageSeats extends SavedData {
     }
 
     /** The Kage hat: a broad hat with the village's mark. Only a sitting Kage can wear it. */
+    /** The Kage robe: worn only by a sitting Kage, like the hat. */
+    public static final class RobeItem extends ArmorItem {
+        public RobeItem(Properties p) { super(com.tylermessick.shinobipath.gear.GearReg.KAGE, Type.CHESTPLATE, p.durability(Type.CHESTPLATE.getDurability(40))); }
+
+        @Override
+        public void inventoryTick(ItemStack stack, Level level, Entity e, int slot, boolean selected) {
+            if (level.isClientSide || !(e instanceof ServerPlayer p) || p.tickCount % 40 != 0) return;
+            if (p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.CHEST) == stack && p.getData(ModAttachments.SHINOBI).kage.isEmpty()) {
+                p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST, ItemStack.EMPTY);
+                if (!p.getInventory().add(stack)) p.drop(stack, false);
+                p.displayClientMessage(Component.translatable("kage.shinobipath.hat.only"), true);
+            }
+        }
+    }
+
     public static final class HatItem extends ArmorItem {
         public HatItem(Properties p) { super(com.tylermessick.shinobipath.gear.GearReg.KAGE, Type.HELMET, p.durability(Type.HELMET.getDurability(40))); }
 

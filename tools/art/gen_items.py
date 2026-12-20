@@ -728,6 +728,23 @@ def faction_layers():
         if f == 'back' and y in (3, 4): return PAL['a']
         return None
     out['anbu'] = mk(mask)
+    # ANBU body armor: grey vest plates over black, metal arm guards
+    def body(im, u, v, w, h, d, painter):
+        faces = {'right': (u, v + d, d, h), 'front': (u + d, v + d, w, h), 'left': (u + d + w, v + d, d, h), 'back': (u + 2 * d + w, v + d, w, h)}
+        for f, (x0, y0, fw, fh) in faces.items():
+            for yy in range(fh):
+                for xx in range(fw):
+                    c = painter(f, xx, yy, fw, fh)
+                    if c: im.putpixel((x0 + xx, y0 + yy), c)
+    def vest(f, x, y, w, h):
+        if f in ('front', 'back') and 1 <= y <= 7 and 1 <= x <= w - 2: return PAL['X'] if (x + y) % 4 else PAL['x']
+        if y >= 9 and y <= 10: return PAL['a']
+        return PAL['K']
+    body(out['anbu'], 16, 16, 8, 12, 4, vest)
+    def guard(f, x, y, w, h):
+        if 5 <= y <= 10: return PAL['S'] if (x + y) % 3 else PAL['s']
+        return PAL['K'] if y > 10 or y < 2 else None
+    body(out['anbu'], 40, 16, 4, 12, 4, guard)
     def band(f, x, y, w, h):
         if f == 'top' or not (2 <= y <= 4): return None
         if f == 'front' and 1 <= x <= w - 2:
@@ -1260,6 +1277,43 @@ ITEMS.update({
 "................"],
 })
 
+ITEMS.update({
+'kage_robe': [
+"................",
+"....xxxRRxxx....",
+"...xxxxRRxxxx...",
+"..xxxxXRRXxxxx..",
+"..xxx.xXXx.xxx..",
+"..xxx.xXXx.xxx..",
+"..RRx.xXXx.xRR..",
+"......xXXx......",
+"......xXXx......",
+"......xXXx......",
+".....xxXXxx.....",
+".....xxXXxx.....",
+".....xxXXxx.....",
+".....RRRRRR.....",
+"................",
+"................"],
+'anbu_vest': [
+"................",
+"....KK....KK....",
+"...KXXK..KXXK...",
+"..KXxXXKKXXxXK..",
+"..KXxXXXXXXxXK..",
+"..SSKXxXXxXKSS..",
+"..SsKXxXXxXKsS..",
+"..SSKXXXXXXKSS..",
+"....KXxXXxXK....",
+"....KXxXXxXK....",
+"....KaaaaaaK....",
+"....KXXXXXXK....",
+"....KKKKKKKK....",
+"................",
+"................",
+"................"],
+})
+
 def kage_layer():
     # a broad white hat with a red crown and band, on the head's outer layer (our own pixel layout)
     im = Image.new('RGBA', (64, 32))
@@ -1281,6 +1335,19 @@ def kage_layer():
         return None
     put(32, 0, 8, 8, 8, hat)
     put(0, 0, 8, 8, 8, lambda f, x, y, w, h: (red if f == 'top' else None))
+    # the Kage robe: long white coat with a red collar and a red band at the hem, white sleeves with red cuffs
+    def robe(f, x, y, w, h):
+        if f in ('top', 'bottom'): return None
+        if y <= 1 and f == 'front' and x in (2, 3, 4, 5): return red
+        if y >= h - 2: return red
+        if f == 'front' and x in (3, 4) and 2 <= y < h - 2: return shade
+        return white if (x + y) % 6 else shade
+    put(16, 16, 8, 12, 4, robe)
+    def sleeve(f, x, y, w, h):
+        if f in ('top', 'bottom'): return None
+        if y >= h - 2: return red
+        return white if (x + y) % 5 else shade
+    put(40, 16, 4, 12, 4, sleeve)
     return im
 
 def grid(rows):

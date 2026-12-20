@@ -986,5 +986,9 @@
   "arc.shinobipath.hard": "Hard Mode: you have beaten this foe before. It is stronger now, and the reward is doubled.",
   "duel.shinobipath.wager": "The challenge has a wager: %s Ryo each. The winner takes both.",
   "duel.shinobipath.wager_short": "Not enough Ryo for a %s Ryo wager.",
-  "duel.shinobipath.pot": "You take the pot: %s Ryo."
+  "duel.shinobipath.pot": "You take the pot: %s Ryo.",
+  "item.shinobipath.kage_robe": "Kage Robe",
+  "item.shinobipath.kage_robe.desc": "The long white robe of a village leader. Only a sitting Kage can wear it.",
+  "item.shinobipath.anbu_vest": "ANBU Armor",
+  "item.shinobipath.anbu_vest.desc": "Grey plates and metal arm guards, issued with the mask."
 }

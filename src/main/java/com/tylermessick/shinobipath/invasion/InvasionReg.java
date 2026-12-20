@@ -121,6 +121,10 @@ public final class InvasionReg {
     public static final DeferredItem<MistSwords.Nuibari> NUIBARI = item("nuibari", () -> new MistSwords.Nuibari(sword(5, -2.2f)));
     public static final DeferredItem<MistSwords.Kabutowari> KABUTOWARI = item("kabutowari", () -> new MistSwords.Kabutowari(sword(8, -3.1f)));
     public static final DeferredItem<com.tylermessick.shinobipath.village.RainVillage.Fragment> RINNEGAN_FRAGMENT = item("rinnegan_fragment", () -> new com.tylermessick.shinobipath.village.RainVillage.Fragment(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+    public static final DeferredItem<com.tylermessick.shinobipath.village.KageSeats.RobeItem> KAGE_ROBE = item("kage_robe", () -> new com.tylermessick.shinobipath.village.KageSeats.RobeItem(
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final DeferredItem<FactionArmorItem> ANBU_VEST = item("anbu_vest", () -> new FactionArmorItem(com.tylermessick.shinobipath.gear.GearReg.ANBU, net.minecraft.world.item.ArmorItem.Type.CHESTPLATE, Factions.ANBU,
+            new Item.Properties().stacksTo(1).durability(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE.getDurability(30))));
     public static final DeferredItem<com.tylermessick.shinobipath.village.KageSeats.HatItem> KAGE_HAT = item("kage_hat", () -> new com.tylermessick.shinobipath.village.KageSeats.HatItem(
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
