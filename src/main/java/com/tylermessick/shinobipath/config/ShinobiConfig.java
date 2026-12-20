@@ -48,7 +48,7 @@ public final class ShinobiConfig {
         SCREEN_SHAKE_SCALE = c.defineInRange("screen_shake_scale", 1.0, 0.0, 1.5);
         DAMAGE_NUMBERS = c.comment("Show element-colored damage numbers on your jutsu hits.").define("damage_numbers", true);
         EFFECTS_QUALITY = c.comment("Jutsu effects: low (fewest blocks, short view range), medium, high (every block, far range).")
-                .defineInList("effects_quality", "medium", java.util.List.of("low", "medium", "high"));
+                .defineInList("effects_quality", "medium", java.util.Arrays.asList("low", "medium", "high"));
         FIRST_PERSON_SIGNS = c.comment("Draw your own hand signs in first person.").define("first_person_signs", true);
         CLIENT_SPEC = c.build();
     }
