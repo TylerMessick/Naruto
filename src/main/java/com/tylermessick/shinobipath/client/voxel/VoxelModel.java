@@ -17,6 +17,7 @@ import java.util.List;
  * hand-painted Minecraft look and catch the world's light.
  */
 public final class VoxelModel {
+    private static final Vector3f NORMAL = new Vector3f();
     public static final class Box {
         final float x0, y0, z0, x1, y1, z1;
         final int rgb;
@@ -116,9 +117,12 @@ public final class VoxelModel {
                              float su, float sv) {
         Matrix4f m = pose.pose();
         float u1 = su, v1 = sv;
-        vc.addVertex(m, ax, ay, az).setColor(r, g, b, a).setUv(0, 0).setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
-        vc.addVertex(m, bx, by, bz).setColor(r, g, b, a).setUv(u1, 0).setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
-        vc.addVertex(m, cx, cy, cz).setColor(r, g, b, a).setUv(u1, v1).setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
-        vc.addVertex(m, dx, dy, dz).setColor(r, g, b, a).setUv(0, v1).setOverlay(overlay).setLight(light).setNormal(pose, nx, ny, nz);
+        // the face normal is turned once, not once per corner
+        Vector3f n = pose.transformNormal(nx, ny, nz, NORMAL);
+        float tx = n.x(), ty = n.y(), tz = n.z();
+        vc.addVertex(m, ax, ay, az).setColor(r, g, b, a).setUv(0, 0).setOverlay(overlay).setLight(light).setNormal(tx, ty, tz);
+        vc.addVertex(m, bx, by, bz).setColor(r, g, b, a).setUv(u1, 0).setOverlay(overlay).setLight(light).setNormal(tx, ty, tz);
+        vc.addVertex(m, cx, cy, cz).setColor(r, g, b, a).setUv(u1, v1).setOverlay(overlay).setLight(light).setNormal(tx, ty, tz);
+        vc.addVertex(m, dx, dy, dz).setColor(r, g, b, a).setUv(0, v1).setOverlay(overlay).setLight(light).setNormal(tx, ty, tz);
     }
 }

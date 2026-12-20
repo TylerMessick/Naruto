@@ -12,7 +12,7 @@
   "sign_master_t": 3,
   "input": "instant",
   "chakra": 25,
-  "cooldown_t": 80,
+  "cooldown_t": 120,
   "executor": "projectile",
   "params": {
     "shape": "crescent",

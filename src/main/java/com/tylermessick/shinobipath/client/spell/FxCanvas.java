@@ -41,6 +41,10 @@ public final class FxCanvas {
     public final Vec3 world;
     public final int light;
     private final Matrix4f m;
+    /** The pose matrix's rows, read once: every vertex is transformed here with plain floats (no per-vertex objects). */
+    private final float m00, m10, m20, m30, m01, m11, m21, m31, m02, m12, m22, m32;
+    /** True when the shape is far enough for the thinning rule (checked once, not per block). */
+    private final boolean far;
     private final MultiBufferSource buffers;
     private final Vec3 fwd, right, up;
     private final Vector3f camLeft, camUp;
@@ -55,6 +59,10 @@ public final class FxCanvas {
         this.cam = camera.getPosition().subtract(world);
         this.light = light;
         this.m = pose.last().pose();
+        this.m00 = m.m00(); this.m10 = m.m10(); this.m20 = m.m20(); this.m30 = m.m30();
+        this.m01 = m.m01(); this.m11 = m.m11(); this.m21 = m.m21(); this.m31 = m.m31();
+        this.m02 = m.m02(); this.m12 = m.m12(); this.m22 = m.m22(); this.m32 = m.m32();
+        this.far = this.cam.lengthSqr() > 32 * 32;
         this.buffers = buffers;
         // the aim frame is the columns of Ry(+yaw) * Rx(pitch): a model built facing +Z, turned exactly as a renderer
         // using Axis.YP.rotationDegrees(yaw) then Axis.XP.rotationDegrees(pitch) would turn it
@@ -123,7 +131,12 @@ public final class FxCanvas {
     }
 
     private void v(VertexConsumer vc, Vec3 p, float r, float g, float b, float a) {
-        vc.addVertex(m, (float) p.x, (float) p.y, (float) p.z).setColor(r, g, b, a);
+        pv(vc, (float) p.x, (float) p.y, (float) p.z, r, g, b, a);
+    }
+
+    /** One vertex from a shape-space point. */
+    private void pv(VertexConsumer vc, float x, float y, float z, float r, float g, float b, float a) {
+        vc.addVertex(m00 * x + m10 * y + m20 * z + m30, m01 * x + m11 * y + m21 * z + m31, m02 * x + m12 * y + m22 * z + m32).setColor(r, g, b, a);
     }
 
     /** One quad (both sides draw; FX types do not cull). */
@@ -163,10 +176,12 @@ public final class FxCanvas {
         int n = Math.max(6, (int) (Math.PI * 2 * radius / Math.max(0.2f, width * 1.2f)));
         for (int i = 0; i < n; i++) {
             double t = i * Math.PI * 2 / n;
-            Vec3 p = center.add(Math.cos(t) * radius, 0, Math.sin(t) * radius);
+            double ct = Math.cos(t), st = Math.sin(t);
+            Vec3 p = center.add(ct * radius, 0, st * radius);
             if (ground) p = onGround(p, width * 0.3f);
-            box(l, p, new Vec3(Math.cos(t), 0, Math.sin(t)).scale(width * 0.4), new Vec3(0, width * 0.3, 0),
-                    new Vec3(-Math.sin(t), 0, Math.cos(t)).scale(width * 0.4), argb);
+            float w4 = width * 0.4f;
+            boxF(l, (float) p.x, (float) p.y, (float) p.z, (float) ct * w4, 0, (float) st * w4, 0, width * 0.3f, 0,
+                    (float) -st * w4, 0, (float) ct * w4, argb);
         }
     }
 
@@ -182,22 +197,14 @@ public final class FxCanvas {
         rod(Layer.HOT, a, b, radius * 0.6f, argb(alpha * 0.8f, core));
     }
 
-    /** An axis-aligned box from {@code min} to {@code max} (six faces). */
+    /** An axis-aligned box from {@code min} to {@code max} (six faces, one flat colour). */
     public void cube(Layer l, Vec3 min, Vec3 max, int argb) {
-        double x0 = min.x, y0 = min.y, z0 = min.z, x1 = max.x, y1 = max.y, z1 = max.z;
-        quad(l, new Vec3(x0, y0, z0), new Vec3(x1, y0, z0), new Vec3(x1, y1, z0), new Vec3(x0, y1, z0), argb);
-        quad(l, new Vec3(x0, y0, z1), new Vec3(x0, y1, z1), new Vec3(x1, y1, z1), new Vec3(x1, y0, z1), argb);
-        quad(l, new Vec3(x0, y0, z0), new Vec3(x0, y1, z0), new Vec3(x0, y1, z1), new Vec3(x0, y0, z1), argb);
-        quad(l, new Vec3(x1, y0, z0), new Vec3(x1, y0, z1), new Vec3(x1, y1, z1), new Vec3(x1, y1, z0), argb);
-        quad(l, new Vec3(x0, y1, z0), new Vec3(x1, y1, z0), new Vec3(x1, y1, z1), new Vec3(x0, y1, z1), argb);
-        quad(l, new Vec3(x0, y0, z0), new Vec3(x0, y0, z1), new Vec3(x1, y0, z1), new Vec3(x1, y0, z0), argb);
+        float hx = (float) (max.x - min.x) / 2, hy = (float) (max.y - min.y) / 2, hz = (float) (max.z - min.z) / 2;
+        emit(l, (float) (min.x + max.x) / 2, (float) (min.y + max.y) / 2, (float) (min.z + max.z) / 2,
+                hx, 0, 0, 0, hy, 0, 0, 0, hz, argb, false);
     }
 
     // ---------------------------------------------------------------- textured layers (FxTex)
-
-    private void tv(VertexConsumer vc, Vec3 p, float u, float v, float r, float g, float b, float a) {
-        vc.addVertex(m, (float) p.x, (float) p.y, (float) p.z).setUv(u, v).setColor(r, g, b, a);
-    }
 
     /**
      * Voxel style: what used to be a soft textured sprite is drawn as a cube about the sprite's visible size, so every
@@ -281,9 +288,11 @@ public final class FxCanvas {
                 if (((c >>> 24) & 255) < 2) continue;
                 // a slight twist down the chain keeps it from looking like a pipe
                 double tw = (i * 7 + s) * 0.35 + phase;
-                Vec3 ax = sx.scale(Math.cos(tw)).add(sy.scale(Math.sin(tw)));
-                Vec3 ay = sy.scale(Math.cos(tw)).subtract(sx.scale(Math.sin(tw)));
-                box(l, a.add(d.scale(tt)), f.scale(Math.min(h, len / m * 0.55)), ax.scale(h), ay.scale(h), c);
+                double ct = Math.cos(tw) * h, st = Math.sin(tw) * h, fl = Math.min(h, len / m * 0.55);
+                boxF(l, (float) (a.x + d.x * tt), (float) (a.y + d.y * tt), (float) (a.z + d.z * tt),
+                        (float) (f.x * fl), (float) (f.y * fl), (float) (f.z * fl),
+                        (float) (sx.x * ct + sy.x * st), (float) (sx.y * ct + sy.y * st), (float) (sx.z * ct + sy.z * st),
+                        (float) (sy.x * ct - sx.x * st), (float) (sy.y * ct - sx.y * st), (float) (sy.z * ct - sx.z * st), c);
             }
         }
     }
@@ -303,54 +312,133 @@ public final class FxCanvas {
     public void voxel(Layer l, Vec3 at, float half, float spinDeg, int argb) {
         if (half <= 0.005f) return;
         double y = Math.toRadians(spinDeg), x = Math.toRadians(25 + (spinDeg * 0.37) % 40);
-        Vec3 ax = new Vec3(Math.cos(y), 0, -Math.sin(y));
-        Vec3 az0 = new Vec3(Math.sin(y), 0, Math.cos(y));
-        Vec3 ay = new Vec3(0, Math.cos(x), 0).add(az0.scale(-Math.sin(x)));
-        Vec3 az = az0.scale(Math.cos(x)).add(0, Math.sin(x), 0);
-        box(l, at, ax.scale(half), ay.scale(half), az.scale(half), argb);
+        float cy = (float) Math.cos(y), sy = (float) Math.sin(y), cx = (float) Math.cos(x), sx = (float) Math.sin(x);
+        // ax = (cos y, 0, -sin y); ay = (-sin y sin x, cos x, -cos y sin x); az = (sin y cos x, sin x, cos y cos x)
+        boxF(l, (float) at.x, (float) at.y, (float) at.z,
+                cy * half, 0, -sy * half,
+                -sy * sx * half, cx * half, -cy * sx * half,
+                sy * cx * half, sx * half, cy * cx * half, argb);
     }
 
     /** A square rod from {@code a} to {@code b}, {@code thick} across. */
     public void rod(Layer l, Vec3 a, Vec3 b, float thick, int argb) {
-        Vec3 d = b.subtract(a);
-        double len = d.length();
+        double dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+        double len = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (len < 1e-5) return;
-        Vec3 f = d.scale(1 / len);
-        Vec3 upv = Math.abs(f.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
-        Vec3 sx = f.cross(upv).normalize(), sy = sx.cross(f).normalize();
-        box(l, a.add(d.scale(0.5)), d.scale(0.5), sx.scale(thick / 2), sy.scale(thick / 2), argb);
+        double fx = dx / len, fy = dy / len, fz = dz / len;
+        // sx = f x up, sy = sx x f (up is +X for near-vertical rods, +Y otherwise)
+        double ux = Math.abs(fy) > 0.9 ? 1 : 0, uy = Math.abs(fy) > 0.9 ? 0 : 1;
+        double sxx = -fz * uy, sxy = fz * ux, sxz = fx * uy - fy * ux;
+        double sl = Math.sqrt(sxx * sxx + sxy * sxy + sxz * sxz);
+        if (sl < 1e-9) return;
+        sxx /= sl; sxy /= sl; sxz /= sl;
+        double syx = sxy * fz - sxz * fy, syy = sxz * fx - sxx * fz, syz = sxx * fy - sxy * fx;
+        double h = thick / 2;
+        boxF(l, (float) (a.x + dx / 2), (float) (a.y + dy / 2), (float) (a.z + dz / 2),
+                (float) (dx / 2), (float) (dy / 2), (float) (dz / 2),
+                (float) (sxx * h), (float) (sxy * h), (float) (sxz * h),
+                (float) (syx * h), (float) (syy * h), (float) (syz * h), argb);
     }
 
-    /**
-     * An oriented box centred at {@code c} with half-extent axes {@code ax}, {@code ay}, {@code az}. Faces are shaded
-     * like Minecraft blocks (top brightest, bottom darkest) by how they face up, so solid colours still read as 3D.
-     */
     /** Boxes drawn this frame across every effect, and the frame they belong to (see {@link #newFrame}). */
     static int frameBoxes;
     static int budget = 6000;
     private int own;
     private final boolean thin = com.tylermessick.shinobipath.config.ShinobiConfig.fxQuality() < 2;
 
+    // ---- measuring (the CI scene logs these per jutsu, so heavy effects are found from numbers, not by eye)
+    static int frameWanted, peakBoxes, peakWanted, frames;
+    static long lastFrameNs, sumNs, maxNs;
+
+    /** Starts a new measurement window. */
+    public static void perfReset() { peakBoxes = peakWanted = frames = 0; sumNs = maxNs = 0; }
+
+    /** "boxes=<most blocks drawn in a frame> wanted=<most asked for> avg_ms=.. max_ms=.." since {@link #perfReset}. */
+    public static String perfLine() {
+        return "boxes=" + peakBoxes + " wanted=" + peakWanted + " avg_ms=" + String.format(java.util.Locale.ROOT, "%.1f", frames == 0 ? 0 : sumNs / 1e6 / frames)
+                + " max_ms=" + String.format(java.util.Locale.ROOT, "%.1f", maxNs / 1e6);
+    }
+
     /** Called once per frame: resets the shared block budget from the effects quality setting. */
     public static void newFrame() {
+        long now = System.nanoTime();
+        if (lastFrameNs != 0) { long dt = now - lastFrameNs; sumNs += dt; frames++; if (dt > maxNs) maxNs = dt; }
+        lastFrameNs = now;
+        if (frameBoxes > peakBoxes) peakBoxes = frameBoxes;
+        if (frameWanted > peakWanted) peakWanted = frameWanted;
+        frameWanted = 0;
         frameBoxes = 0;
         int q = com.tylermessick.shinobipath.config.ShinobiConfig.fxQuality();
         budget = q == 0 ? 2500 : q == 1 ? 6000 : 16000;
     }
 
+    /**
+     * An oriented box centred at {@code c} with half-extent axes {@code ax}, {@code ay}, {@code az}. Faces are shaded
+     * like Minecraft blocks (top brightest, bottom darkest) by how they face up, so solid colours still read as 3D.
+     */
     public void box(Layer l, Vec3 c, Vec3 ax, Vec3 ay, Vec3 az, int argb) {
+        boxF(l, (float) c.x, (float) c.y, (float) c.z, (float) ax.x, (float) ax.y, (float) ax.z,
+                (float) ay.x, (float) ay.y, (float) ay.z, (float) az.x, (float) az.y, (float) az.z, argb);
+    }
+
+    /** {@link #box} on plain floats: the path every block of every effect takes, so it makes no objects at all. */
+    public void boxF(Layer l, float cx, float cy, float cz, float ax, float ay, float az,
+                     float bx, float by, float bz, float dx, float dy, float dz, int argb) {
         // the budget keeps a screen full of jutsu from dropping frames; far effects draw every other block below high
+        frameWanted++;
         if (frameBoxes >= budget) return;
-        if (thin && (own++ & 1) == 1 && cam.lengthSqr() > 32 * 32) return;
+        if (thin && (own++ & 1) == 1 && far) return;
         frameBoxes++;
-        Vec3[] axes = {ax, ay, az};
+        emit(l, cx, cy, cz, ax, ay, az, bx, by, bz, dx, dy, dz, argb, true);
+    }
+
+    private VertexConsumer vcOf(Layer l) {
+        // fetched per box, never cached across boxes: Layer.block() draws through the same buffer source between them
+        return vc(l);
+    }
+
+    /** Six faces of an oriented box. {@code shaded}: block-style face shading; otherwise one flat colour. */
+    private void emit(Layer l, float cx, float cy, float cz, float ax, float ay, float az,
+                      float bx, float by, float bz, float dx, float dy, float dz, int argb, boolean shaded) {
+        float al = ((argb >>> 24) & 255) / 255f;
+        boolean hot = l == Layer.HOT;
+        if (hot) al = Math.min(al, HOT_MAX_A);
+        if (al <= 0.003f) return;
+        int cr = (argb >> 16) & 255, cg = (argb >> 8) & 255, cb = argb & 255;
+        // a nearly opaque block hides its own far side: only the faces turned toward the camera are sent
+        boolean cull = !hot && al >= 0.9f;
+        float ex = (float) cam.x - cx, ey = (float) cam.y - cy, ez = (float) cam.z - cz;
+        VertexConsumer vc = vcOf(l);
         for (int i = 0; i < 3; i++) {
-            Vec3 n = axes[i], u = axes[(i + 1) % 3], v = axes[(i + 2) % 3];
+            float nx, ny, nz, ux, uy, uz, vx, vy, vz;
+            if (i == 0) { nx = ax; ny = ay; nz = az; ux = bx; uy = by; uz = bz; vx = dx; vy = dy; vz = dz; }
+            else if (i == 1) { nx = bx; ny = by; nz = bz; ux = dx; uy = dy; uz = dz; vx = ax; vy = ay; vz = az; }
+            else { nx = dx; ny = dy; nz = dz; ux = ax; uy = ay; uz = az; vx = bx; vy = by; vz = bz; }
+            float n2 = nx * nx + ny * ny + nz * nz;
+            float inv = n2 < 1e-12f ? 0f : (float) (1.0 / Math.sqrt(n2));
+            float uny = ny * inv, unx = nx * inv;
+            // which side faces the camera: sign of n . (camera - centre), compared against the face offset |n|^2
+            float d = nx * ex + ny * ey + nz * ez;
             for (int sgn = -1; sgn <= 1; sgn += 2) {
-                Vec3 fc = c.add(n.scale(sgn));
-                double ny = n.lengthSqr() < 1e-12 ? 0 : n.normalize().y * sgn;
-                float shade = (float) (ny > 0.5 ? 1.0 : ny < -0.5 ? 0.55 : 0.8 - 0.1 * Math.abs(n.normalize().x * sgn));
-                quad(l, fc.subtract(u).subtract(v), fc.add(u).subtract(v), fc.add(u).add(v), fc.subtract(u).add(v), shadeOf(argb, l == Layer.HOT ? 0.75f + shade * 0.25f : shade));
+                if (cull && d * sgn - n2 <= 0) continue;
+                float r, g, b;
+                if (shaded) {
+                    float yy = uny * sgn;
+                    float shade = yy > 0.5f ? 1.0f : yy < -0.5f ? 0.55f : 0.8f - 0.1f * Math.abs(unx);
+                    float k = hot ? 0.75f + shade * 0.25f : shade;
+                    r = (int) (cr * k) / 255f; g = (int) (cg * k) / 255f; b = (int) (cb * k) / 255f;
+                } else {
+                    r = cr / 255f; g = cg / 255f; b = cb / 255f;
+                }
+                if (hot) {
+                    float mx = Math.max(r, Math.max(g, b));
+                    if (mx > HOT_MAX) { float k = HOT_MAX / mx; r *= k; g *= k; b *= k; }
+                }
+                float fx = cx + nx * sgn, fy = cy + ny * sgn, fz = cz + nz * sgn;
+                pv(vc, fx - ux - vx, fy - uy - vy, fz - uz - vz, r, g, b, al);
+                pv(vc, fx + ux - vx, fy + uy - vy, fz + uz - vz, r, g, b, al);
+                pv(vc, fx + ux + vx, fy + uy + vy, fz + uz + vz, r, g, b, al);
+                pv(vc, fx - ux + vx, fy - uy + vy, fz - uz + vz, r, g, b, al);
             }
         }
     }

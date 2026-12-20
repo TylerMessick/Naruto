@@ -9,7 +9,7 @@
   "signless_tier": 0,
   "input": "charge",
   "charge_t": 30,
-  "chakra": 40,
+  "chakra": 55,
   "cooldown_t": 300,
   "executor": "rasengan",
   "params": {

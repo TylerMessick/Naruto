@@ -89,7 +89,7 @@
   "screen.shinobipath.rare_stage": "%s, stage %s",
   "screen.shinobipath.style": "Taijutsu style",
   "screen.shinobipath.scroll": "Jutsu Scroll",
-  "screen.shinobipath.scroll_hint": "Click a jutsu, then a slot. Right-click a slot to clear it.",
+  "screen.shinobipath.scroll_hint": "Hover a jutsu or a card to see what it does. Click a jutsu, then a card, to equip it.",
   "screen.shinobipath.loadout": "Loadout %s",
   "screen.shinobipath.jutsu_line": "%s, %s",
   "screen.shinobipath.cost_line": "Chakra %s, cooldown %ss",
@@ -1155,5 +1155,12 @@
   "eye.shinobipath.fail.unknown": "This eye has no power left",
   "eye.shinobipath.fail.mythic": "Another shinobi holds this eye's power",
   "eye.shinobipath.lost": "Your transplanted %s faded: another shinobi now holds its power",
-  "item.shinobipath.akatsuki_ring.taken": "This ring is bound to another member"
+  "item.shinobipath.akatsuki_ring.taken": "This ring is bound to another member",
+  "screen.shinobipath.all": "All jutsu",
+  "screen.shinobipath.none_learned": "You haven't learned a jutsu yet. A sensei in any village teaches them.",
+  "screen.shinobipath.none_match": "No jutsu match.",
+  "screen.shinobipath.scroll_keys": "Click a jutsu, then a card to equip it. Right-click a card to clear it. Scroll to see more.",
+  "screen.shinobipath.xp_line": "XP %s / %s",
+  "screen.shinobipath.xp_ready": "XP %s (exam ready)",
+  "screen.shinobipath.none_equipped": "Nothing equipped yet. Open the Jutsu Scroll to fill your loadout."
 }

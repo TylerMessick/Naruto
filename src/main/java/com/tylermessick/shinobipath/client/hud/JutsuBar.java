@@ -152,15 +152,26 @@ public final class JutsuBar implements LayeredDraw.Layer {
         }
     }
 
-    /** A clockwise radial shade over a square, covering {@code frac} of a turn from 12 o'clock. */
+    /** Each pixel's angle from 12 o'clock as a 0..1 turn, for a 16 px slot: worked out once, not every frame. */
+    private static final float[] TURN = new float[16 * 16];
+    static {
+        for (int py = 0; py < 16; py++) for (int px = 0; px < 16; px++) {
+            double a = Math.atan2(px + 0.5 - 8, -(py + 0.5 - 8));
+            if (a < 0) a += Math.PI * 2;
+            TURN[py * 16 + px] = (float) (a / (Math.PI * 2));
+        }
+    }
+
+    /** A clockwise radial shade over a square, covering {@code frac} of a turn from 12 o'clock (drawn as row runs). */
     static void sweep(GuiGraphics g, int x, int y, int s, float frac) {
         if (frac <= 0) return;
-        float cx = x + s / 2f, cy = y + s / 2f;
+        if (frac >= 1f) { g.fill(x, y, x + s, y + s, 0xA0000000); return; }
         for (int py = 0; py < s; py++) {
-            for (int px = 0; px < s; px++) {
-                double a = Math.atan2(px + 0.5 - s / 2.0, -(py + 0.5 - s / 2.0));
-                if (a < 0) a += Math.PI * 2;
-                if (a / (Math.PI * 2) < frac) g.fill(x + px, y + py, x + px + 1, y + py + 1, 0xA0000000);
+            int run = -1;
+            for (int px = 0; px <= s; px++) {
+                boolean in = px < s && TURN[(py * 16 / s) * 16 + px * 16 / s] < frac;
+                if (in && run < 0) run = px;
+                else if (!in && run >= 0) { g.fill(x + run, y + py, x + px, y + py + 1, 0xA0000000); run = -1; }
             }
         }
     }
