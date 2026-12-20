@@ -23,6 +23,7 @@ public final class ShinobiConfig {
     public static ModConfigSpec.BooleanValue KANJI_TITLES;
     public static ModConfigSpec.DoubleValue SCREEN_SHAKE_SCALE;
     public static ModConfigSpec.BooleanValue DAMAGE_NUMBERS;
+    public static ModConfigSpec.BooleanValue FIRST_PERSON_SIGNS;
 
     private static final List<String> OFF_TEMP_PERM = Arrays.asList("off", "temporary", "permanent");
     private static final List<String> CINE = Arrays.asList("full", "short", "off");
@@ -42,6 +43,7 @@ public final class ShinobiConfig {
         KANJI_TITLES = c.comment("Show the kanji title card on big jutsu.").define("kanji_titles", true);
         SCREEN_SHAKE_SCALE = c.defineInRange("screen_shake_scale", 1.0, 0.0, 1.5);
         DAMAGE_NUMBERS = c.comment("Show element-colored damage numbers on your jutsu hits.").define("damage_numbers", true);
+        FIRST_PERSON_SIGNS = c.comment("Draw your own hand signs in first person.").define("first_person_signs", true);
         CLIENT_SPEC = c.build();
     }
 

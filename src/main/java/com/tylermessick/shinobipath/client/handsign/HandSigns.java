@@ -110,6 +110,7 @@ public final class HandSigns {
     static void onRenderHand(RenderHandEvent e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
+        if (com.tylermessick.shinobipath.config.ShinobiConfig.CLIENT_SPEC.isLoaded() && !com.tylermessick.shinobipath.config.ShinobiConfig.FIRST_PERSON_SIGNS.get()) return;
         int id = mc.player.getId();
         float a = alpha(id, e.getPartialTick());
         if (a <= 0) return;
