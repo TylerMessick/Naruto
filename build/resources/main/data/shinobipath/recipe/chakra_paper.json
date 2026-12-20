@@ -1,0 +1,21 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "PNP",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "N": {
+      "item": "shinobipath:chakra_metal_nugget"
+    }
+  },
+  "result": {
+    "id": "shinobipath:chakra_paper",
+    "count": 8
+  }
+}

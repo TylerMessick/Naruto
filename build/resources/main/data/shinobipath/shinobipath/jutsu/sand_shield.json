@@ -1,0 +1,27 @@
+{
+  "id": "sand_shield",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.3",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "toggle",
+  "chakra": 0,
+  "chakra_per_s": 0.5,
+  "cooldown_t": 60,
+  "executor": "sand_shield",
+  "tags": [
+    "bijuu_shukaku"
+  ],
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "sand_shield",
+  "sounds": {
+    "cast": "minecraft:block.sand.break",
+    "travel": "minecraft:block.sand.step",
+    "impact": "minecraft:block.sand.fall"
+  }
+}

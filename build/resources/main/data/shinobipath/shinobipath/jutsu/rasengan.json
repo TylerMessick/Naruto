@@ -1,0 +1,41 @@
+{
+  "id": "rasengan",
+  "category": "none",
+  "rank": "genin",
+  "version": "0.1",
+  "requires": {
+    "control": 40
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "charge",
+  "charge_t": 30,
+  "chakra": 30,
+  "cooldown_t": 160,
+  "executor": "rasengan",
+  "params": {
+    "damage": 14.0,
+    "damage_master": 24.0,
+    "radius": 0.35,
+    "radius_master": 0.9,
+    "lunge": 1.1,
+    "knock": 2.2,
+    "knock_master": 3.4,
+    "grind_t": 8
+  },
+  "tags": [
+    "melee"
+  ],
+  "anim": {
+    "cast": "orb_thrust",
+    "hold": "orb_hold"
+  },
+  "vfx": "rasengan",
+  "sounds": {
+    "cast": "minecraft:block.beacon.activate",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

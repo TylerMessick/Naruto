@@ -1,0 +1,31 @@
+{
+  "id": "sharingan",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.2",
+  "requires": {
+    "rare": "sharingan",
+    "rare_stage": 1
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "toggle",
+  "chakra": 10,
+  "chakra_per_s": 2,
+  "cooldown_t": 100,
+  "executor": "sharingan",
+  "params": {
+    "dodge": 0.25,
+    "dodge_master": 0.45,
+    "copy_range": 24.0
+  },
+  "anim": {
+    "cast": "eye_focus"
+  },
+  "vfx": "sharingan",
+  "sounds": {
+    "cast": "minecraft:block.beacon.activate"
+  }
+}

@@ -1,0 +1,316 @@
+[20Dec2026 19:42:30.042] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430]
+[20Dec2026 19:42:30.043] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[20Dec2026 19:42:30.044] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[20Dec2026 19:42:30.128] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[20Dec2026 19:42:30.150] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[20Dec2026 19:42:30.314] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[20Dec2026 19:42:30.316] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Epic Fight 21.17.3.1 (epicfight)
+		GeckoLib 4 4.9.6 (geckolib)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+		Shinobi Path 1.1.9 (shinobipath)
+[20Dec2026 19:42:30.813] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[20Dec2026 19:42:30.815] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[20Dec2026 19:42:30.835] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[20Dec2026 19:42:30.883] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 19:42:30.885] [main/WARN] [mixin/]: Reference map 'epicfight.mixins.refmap.json' for epicfight.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 19:42:31.887] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[20Dec2026 19:42:35.883] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[20Dec2026 19:42:35.884] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[20Dec2026 19:42:35.886] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[20Dec2026 19:42:35.887] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[20Dec2026 19:42:35.888] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[20Dec2026 19:42:35.937] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[20Dec2026 19:42:36.080] [modloading-worker-0/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: Shinobi Path loading
+[20Dec2026 19:42:36.312] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:combo_attacks
+[20Dec2026 19:42:36.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:guard
+[20Dec2026 19:42:36.313] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:impact_guard
+[20Dec2026 19:42:36.315] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:parry_motion_counter, epicfight:last_active, epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:parrying
+[20Dec2026 19:42:36.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:resisting_damage_type, epicfight:stacks, epicfight:tick_record] for epicfight:adaptive_skin
+[20Dec2026 19:42:36.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[20Dec2026 19:42:36.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:entity_id, epicfight:stacks] for epicfight:bonebreaker
+[20Dec2026 19:42:36.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:entity_id, epicfight:tick_record] for epicfight:vengeance
+[20Dec2026 19:42:36.316] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[20Dec2026 19:42:36.318] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks] for epicfight:revelation
+[20Dec2026 19:42:36.319] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[20Dec2026 19:42:36.319] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:jump_count, epicfight:jump_key_pressed_last_tick, epicfight:slam_protect_next_fall] for epicfight:phantom_ascent
+[20Dec2026 19:42:36.319] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[20Dec2026 19:42:36.319] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[20Dec2026 19:42:36.319] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[20Dec2026 19:42:36.319] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[20Dec2026 19:42:36.319] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[20Dec2026 19:42:36.416] [modloading-sync-worker/WARN] [com.tylermessick.shinobipath.ShinobiPath/]: executor 'iron_spikes' registered twice; the later registration wins
+[20Dec2026 19:42:36.542] [main/ERROR] [net.minecraft.server.dedicated.Settings/]: Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?]
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?]
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?]
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261) ~[?:?]
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380) ~[?:?]
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432) ~[?:?]
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420) ~[?:?]
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:38) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:132) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:125) ~[neoforge-21.1.268.jar%23125!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeServerDevLaunchHandler.runService(NeoForgeServerDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2382!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[20Dec2026 19:42:36.567] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[20Dec2026 19:42:36.613] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Naruto/Naruto/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[20Dec2026 19:42:36.614] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Naruto/Naruto/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[20Dec2026 19:42:36.620] [main/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [shinobipath]
+[20Dec2026 19:42:37.368] [Worker-Main-2/INFO] [epicfight/]: Generated conditional modifier: epicfight:bokken/generated/modifier/ochs
+[20Dec2026 19:42:37.369] [Worker-Main-2/INFO] [epicfight/]: Generated moveset modifier: epicfight:bokken/generated/modifier/ochs
+[20Dec2026 19:42:37.442] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe shinobipath:bo_staff_chakra
+com.google.gson.JsonParseException: Item stack with stack size of 2 was larger than maximum: 1
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287) ~[datafixerupper-8.0.16.jar%2379!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.crafting.RecipeManager.apply(RecipeManager.java:60) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.crafting.RecipeManager.apply(RecipeManager.java:36) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[neoforge-21.1.268.jar%23125!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.Util.blockUntilDone(Util.java:872) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.Util.blockUntilDone(Util.java:861) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.create(GameTestServer.java:93) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.lambda$main$0(Main.java:195) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.spin(MinecraftServer.java:273) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:195) ~[neoforge-21.1.268.jar%23125!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeServerDevLaunchHandler.runService(NeoForgeServerDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2382!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[20Dec2026 19:42:37.468] [main/ERROR] [net.minecraft.world.item.crafting.RecipeManager/]: Parsing error loading recipe shinobipath:chakra_receiver
+com.google.gson.JsonParseException: Item stack with stack size of 6 was larger than maximum: 1
+	at MC-BOOTSTRAP/datafixerupper@8.0.16/com.mojang.serialization.DataResult$Error.getOrThrow(DataResult.java:287) ~[datafixerupper-8.0.16.jar%2379!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.crafting.RecipeManager.apply(RecipeManager.java:60) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.item.crafting.RecipeManager.apply(RecipeManager.java:36) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[neoforge-21.1.268.jar%23125!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.Util.blockUntilDone(Util.java:872) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.Util.blockUntilDone(Util.java:861) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.create(GameTestServer.java:93) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.lambda$main$0(Main.java:195) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.spin(MinecraftServer.java:273) ~[neoforge-21.1.268.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:195) ~[neoforge-21.1.268.jar%23125!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeServerDevLaunchHandler.runService(NeoForgeServerDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23102!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2382!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2382!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[20Dec2026 19:42:37.475] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1366 recipes
+[20Dec2026 19:42:37.569] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1431 advancements
+[20Dec2026 19:42:37.880] [main/WARN] [epicfight/]: Skill epicfight:air_slash doesn't exist in the registry.
+[20Dec2026 19:42:37.882] [main/INFO] [epicfight/]: Pulling epicfight:shovel from register
+[20Dec2026 19:42:37.883] [main/INFO] [epicfight/]: Pulling epicfight:shield from register
+[20Dec2026 19:42:37.883] [main/INFO] [epicfight/]: Pulling epicfight:uchigatana from register
+[20Dec2026 19:42:37.883] [main/INFO] [epicfight/]: Pulling epicfight:tachi from register
+[20Dec2026 19:42:37.883] [main/INFO] [epicfight/]: Pulling epicfight:trident from register
+[20Dec2026 19:42:37.883] [main/INFO] [epicfight/]: Pulling epicfight:map from register
+[20Dec2026 19:42:37.883] [main/INFO] [epicfight/]: Pulling epicfight:sword from register
+[20Dec2026 19:42:37.884] [main/INFO] [epicfight/]: Pulling epicfight:bokken from register
+[20Dec2026 19:42:37.884] [main/INFO] [epicfight/]: Pulling epicfight:bow from register
+[20Dec2026 19:42:37.884] [main/INFO] [epicfight/]: Pulling epicfight:crossbow from register
+[20Dec2026 19:42:37.884] [main/INFO] [epicfight/]: Pulling epicfight:longsword from register
+[20Dec2026 19:42:37.884] [main/INFO] [epicfight/]: Pulling epicfight:armor from register
+[20Dec2026 19:42:37.884] [main/INFO] [epicfight/]: Pulling epicfight:axe from register
+[20Dec2026 19:42:37.884] [main/INFO] [epicfight/]: Pulling epicfight:fist from register
+[20Dec2026 19:42:37.885] [main/INFO] [epicfight/]: Pulling epicfight:spear from register
+[20Dec2026 19:42:37.885] [main/INFO] [epicfight/]: Pulling epicfight:hoe from register
+[20Dec2026 19:42:37.885] [main/INFO] [epicfight/]: Pulling epicfight:pickaxe from register
+[20Dec2026 19:42:37.885] [main/INFO] [epicfight/]: Pulling epicfight:dagger from register
+[20Dec2026 19:42:37.885] [main/INFO] [epicfight/]: Pulling epicfight:greatsword from register
+[20Dec2026 19:42:37.894] [main/WARN] [epicfight/]: Error while deserializing datapack for minecraft:wooden_sword: No value present
+[20Dec2026 19:42:38.529] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[20Dec2026 19:42:38.562] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[20Dec2026 19:42:38.724] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 195 ms
+[20Dec2026 19:42:38.731] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Started game test server
+[20Dec2026 19:42:38.745] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[20Dec2026 19:42:38.806] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 8 tests are now running at position -2818908, -59, 2303594!
+[20Dec2026 19:42:39.001] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'screens:0' (1 tests)...
+[20Dec2026 19:42:39.049] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [        ]
+[20Dec2026 19:42:39.075] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [        ]
+[20Dec2026 19:42:39.169] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: test-mock-player[embedded] logged in with entity id 1 at (-7.5, -60.0, -9.5)
+[20Dec2026 19:42:39.243] [Server thread/ERROR] [net.neoforged.bus.EventBus/EVENTBUS]: Exception caught during firing event: Payload epicfight:client_bound_sycn_datapack may not be sent to the client!
+	Index: 1
+	Listeners:
+		0: net.neoforged.bus.EventListenerFactory$onDpSync/0x00007f0278cc9000@62bb87ec
+		1: net.neoforged.bus.EventListenerFactory$onDatapackSync/0x00007f0278d28c00@65a57c8a
+java.lang.UnsupportedOperationException: Payload epicfight:client_bound_sycn_datapack may not be sent to the client!
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.network.registration.NetworkRegistry.checkPacket(NetworkRegistry.java:451)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.network.ServerCommonPacketListenerImpl.send(ServerCommonPacketListenerImpl.java:178)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.network.ServerCommonPacketListenerImpl.send(ServerCommonPacketListenerImpl.java:173)
+	at TRANSFORMER/neoforge@21.1.268/net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(PacketDistributor.java:51)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.network.EpicFightNetworkManager.sendToPlayer(EpicFightNetworkManager.java:276)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeWorldEvent.lambda$sendLevelData$5(NeoForgeWorldEvent.java:75)
+	at java.base/java.util.Optional.ifPresent(Optional.java:178)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeWorldEvent.sendLevelData(NeoForgeWorldEvent.java:63)
+	at TRANSFORMER/epicfight@21.17.3.1/yesman.epicfight.platform.neoforge.event.NeoForgeWorldEvent.onDatapackSync(NeoForgeWorldEvent.java:44)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360)
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.players.PlayerList.placeNewPlayer(PlayerList.java:205)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestHelper.makeMockServerPlayerInLevel(GameTestHelper.java:315)
+	at TRANSFORMER/shinobipath@1.1.9/com.tylermessick.shinobipath.test.ShinobiTests.npcScreensFit(ShinobiTests.java:252)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestRegistry.lambda$turnMethodIntoConsumer$5(GameTestRegistry.java:157)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.TestFunction.run(TestFunction.java:22)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.startTest(GameTestInfo.java:162)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tickInternal(GameTestInfo.java:124)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestInfo.tick(GameTestInfo.java:107)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.lambda$tick$0(GameTestTicker.java:42)
+	at java.base/java.util.concurrent.CopyOnWriteArrayList.forEach(CopyOnWriteArrayList.java:891)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestTicker.tick(GameTestTicker.java:42)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1055)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:917)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.gametest.framework.GameTestServer.tickServer(GameTestServer.java:168)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707)
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+[20Dec2026 19:42:39.254] [Server thread/ERROR] [net.minecraft.gametest.framework.LogTestReporter/]: npcscreensfit failed at -2818908, -60, 2303594! no test player: java.lang.UnsupportedOperationException: Payload epicfight:client_bound_sycn_datapack may not be sent to the client!
+[20Dec2026 19:42:39.271] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'defaultBatch:0' (2 tests)...
+[20Dec2026 19:42:39.284] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X       ]
+[20Dec2026 19:42:39.297] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X       ]
+[20Dec2026 19:42:39.353] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+_     ]
+[20Dec2026 19:42:39.366] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+_     ]
+[20Dec2026 19:42:39.376] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+_     ]
+[20Dec2026 19:42:39.384] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'foes:0' (1 tests)...
+[20Dec2026 19:42:39.409] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++     ]
+[20Dec2026 19:42:39.421] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++     ]
+[20Dec2026 19:42:39.570] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++_    ]
+[20Dec2026 19:42:39.763] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++_    ]
+[20Dec2026 19:42:39.897] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++_    ]
+[20Dec2026 19:42:40.002] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++_    ]
+[20Dec2026 19:42:40.074] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++_    ]
+[20Dec2026 19:42:40.116] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Bandit'/62, l='ServerLevel[Test Level]', x=-2818874.00, y=-58.00, z=2303595.13] died: Bandit was struck down by a jutsu
+[20Dec2026 19:42:40.121] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Puppeteer'/70, l='ServerLevel[Test Level]', x=-2818874.29, y=-58.00, z=2303595.39] died: Puppeteer was struck down by a jutsu
+[20Dec2026 19:42:40.122] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Dream Echo'/93, l='ServerLevel[Test Level]', x=-2818874.61, y=-58.00, z=2303594.78] died: Dream Echo was struck down by a jutsu
+[20Dec2026 19:42:40.181] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++_    ]
+[20Dec2026 19:42:40.262] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Sand Shinobi'/76, l='ServerLevel[Test Level]', x=-2818873.30, y=-58.00, z=2303596.72] died: Sand Shinobi was slain by Hollow Elder
+[20Dec2026 19:42:40.264] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++_    ]
+[20Dec2026 19:42:40.333] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Spore Clone'/88, l='ServerLevel[Test Level]', x=-2818877.23, y=-58.00, z=2303596.72] died: Spore Clone was struck down by a jutsu
+[20Dec2026 19:42:40.334] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Rain Shinobi'/85, l='ServerLevel[Test Level]', x=-2818874.94, y=-58.00, z=2303595.37] died: Rain Shinobi was struck down by a jutsu
+[20Dec2026 19:42:40.334] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Rogue Ninja'/63, l='ServerLevel[Test Level]', x=-2818875.31, y=-58.00, z=2303596.44] died: Rogue Ninja was struck down by a jutsu
+[20Dec2026 19:42:40.335] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Exam rival'/67, l='ServerLevel[Test Level]', x=-2818873.30, y=-58.00, z=2303594.30] died: Exam rival was struck down by a jutsu
+[20Dec2026 19:42:40.336] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Sound Ninja'/69, l='ServerLevel[Test Level]', x=-2818873.30, y=-58.00, z=2303594.48] died: Sound Ninja was struck down by a jutsu
+[20Dec2026 19:42:40.348] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++_    ]
+[20Dec2026 19:42:40.367] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Sound Elite'/71, l='ServerLevel[Test Level]', x=-2818873.96, y=-58.00, z=2303596.52] died: Sound Elite was pierced by a jutsu
+[20Dec2026 19:42:40.493] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++_    ]
+[20Dec2026 19:42:40.513] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Yukine of the Ice Mirrors'/66, l='ServerLevel[Test Level]', x=-2818873.33, y=-60.00, z=2303596.73] died: Yukine of the Ice Mirrors was struck down by a jutsu
+[20Dec2026 19:42:40.539] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Dark Self'/86, l='ServerLevel[Test Level]', x=-2818875.45, y=-58.00, z=2303594.97] died: Dark Self was struck down by a jutsu
+[20Dec2026 19:42:40.551] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++_    ]
+[20Dec2026 19:42:40.566] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Raizen, Demon of the Mist'/65, l='ServerLevel[Test Level]', x=-2818876.83, y=-57.88, z=2303598.28] died: Raizen, Demon of the Mist was struck down by a jutsu
+[20Dec2026 19:42:40.577] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Vessel'/83, l='ServerLevel[Test Level]', x=-2818877.70, y=-58.00, z=2303594.46] died: Vessel was killed by Hollow Heir using magic
+[20Dec2026 19:42:40.596] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'hard:0' (2 tests)...
+[20Dec2026 19:42:40.604] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++    ]
+[20Dec2026 19:42:40.611] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++    ]
+[20Dec2026 19:42:40.622] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++    ]
+[20Dec2026 19:42:40.651] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++__  ]
+[20Dec2026 19:42:40.686] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++__  ]
+[20Dec2026 19:42:40.719] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++__  ]
+[20Dec2026 19:42:40.763] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++_+  ]
+[20Dec2026 19:42:40.791] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++_+  ]
+[20Dec2026 19:42:40.826] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++_+  ]
+[20Dec2026 19:42:40.852] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++_+  ]
+[20Dec2026 19:42:40.893] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++_+  ]
+[20Dec2026 19:42:40.963] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++_+  ]
+[20Dec2026 19:42:41.005] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++_+  ]
+[20Dec2026 19:42:41.023] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'beasts:0' (1 tests)...
+[20Dec2026 19:42:41.053] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++  ]
+[20Dec2026 19:42:41.095] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++_ ]
+[20Dec2026 19:42:41.146] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++_ ]
+[20Dec2026 19:42:41.200] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++_ ]
+[20Dec2026 19:42:41.253] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++_ ]
+[20Dec2026 19:42:41.302] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++_ ]
+[20Dec2026 19:42:41.355] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++_ ]
+[20Dec2026 19:42:41.407] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++_ ]
+[20Dec2026 19:42:41.455] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++_ ]
+[20Dec2026 19:42:41.501] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++_ ]
+[20Dec2026 19:42:41.548] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++_ ]
+[20Dec2026 19:42:41.576] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'late_phases:0' (1 tests)...
+[20Dec2026 19:42:41.578] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++ ]
+[20Dec2026 19:42:41.851] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++_]
+[20Dec2026 19:42:41.881] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++_]
+[20Dec2026 19:42:41.946] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++_]
+[20Dec2026 19:42:41.976] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Yukine of the Ice Mirrors'/661, l='ServerLevel[Test Level]', x=-2818833.94, y=-60.00, z=2303592.65] died: Yukine of the Ice Mirrors was blown up by The Old Ghost, Sage of Six Paths
+[20Dec2026 19:42:41.989] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++_]
+[20Dec2026 19:42:42.018] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++_]
+[20Dec2026 19:42:42.029] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Vessel'/673, l='ServerLevel[Test Level]', x=-2818835.30, y=-59.75, z=2303595.93] died: Vessel was struck down by a jutsu
+[20Dec2026 19:42:42.030] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['The Serpent Sage'/663, l='ServerLevel[Test Level]', x=-2818835.33, y=-60.00, z=2303594.80] died: The Serpent Sage was struck down by a jutsu
+[20Dec2026 19:42:42.031] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Bone Wraith'/665, l='ServerLevel[Test Level]', x=-2818834.83, y=-59.00, z=2303592.50] died: Bone Wraith was struck down by a jutsu
+[20Dec2026 19:42:42.042] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Crow'/671, l='ServerLevel[Test Level]', x=-2818834.39, y=-58.40, z=2303598.70] died: Crow was struck down by a jutsu
+[20Dec2026 19:42:42.043] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['The Spiral Mask, Vessel of the Ten-Tails'/675, l='ServerLevel[Test Level]', x=-2818835.30, y=-59.60, z=2303596.70] died: The Spiral Mask, Vessel of the Ten-Tails was struck down by a jutsu
+[20Dec2026 19:42:42.044] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Zealot'/670, l='ServerLevel[Test Level]', x=-2818833.30, y=-58.34, z=2303595.03] died: Zealot was struck down by a jutsu
+[20Dec2026 19:42:42.044] [Server thread/INFO] [net.minecraft.world.entity.LivingEntity/]: Named entity NinjaFoe['Clay Artist'/668, l='ServerLevel[Test Level]', x=-2818836.19, y=-59.92, z=2303595.31] died: Clay Artist was struck down by a jutsu
+[20Dec2026 19:42:42.060] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++_]
+[20Dec2026 19:42:42.083] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++_]
+[20Dec2026 19:42:42.093] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++_]
+[20Dec2026 19:42:42.112] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++_]
+[20Dec2026 19:42:42.126] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X++++++_]
+[20Dec2026 19:42:42.132] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: [X+++++++]
+[20Dec2026 19:42:42.133] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ========= 8 GAME TESTS COMPLETE IN 3.326 s ======================
+[20Dec2026 19:42:42.133] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: 1 required tests failed :(
+[20Dec2026 19:42:42.134] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]:    - npcscreensfit
+[20Dec2026 19:42:42.134] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: ====================================================
+[20Dec2026 19:42:42.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[20Dec2026 19:42:42.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[20Dec2026 19:42:42.141] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[20Dec2026 19:42:42.536] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[20Dec2026 19:42:43.348] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[20Dec2026 19:42:43.350] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[20Dec2026 19:42:43.357] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[20Dec2026 19:42:43.357] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20Dec2026 19:42:43.357] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20Dec2026 19:42:43.357] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[20Dec2026 19:42:43.392] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestServer/]: Game test server shutting down

@@ -1,0 +1,19 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "misc",
+  "pattern": [
+    "LNL"
+  ],
+  "key": {
+    "L": {
+      "tag": "minecraft:logs"
+    },
+    "N": {
+      "item": "shinobipath:chakra_metal_nugget"
+    }
+  },
+  "result": {
+    "id": "shinobipath:chakra_wood",
+    "count": 3
+  }
+}

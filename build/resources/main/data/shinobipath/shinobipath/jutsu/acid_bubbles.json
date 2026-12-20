@@ -1,0 +1,41 @@
+{
+  "id": "acid_bubbles",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.6",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 25,
+  "cooldown_t": 140,
+  "executor": "volley",
+  "params": {
+    "shape": "acid_bubble",
+    "count": 6,
+    "count_master": 10,
+    "speed": 0.7,
+    "radius": 0.8,
+    "damage": 3.8,
+    "damage_master": 6.0,
+    "blast": 2.4,
+    "spread": 34,
+    "home": 0.08,
+    "range": 28,
+    "interval_t": 2,
+    "slow_t": 80,
+    "slow": 1
+  },
+  "tags": [
+    "bijuu_saiken"
+  ],
+  "anim": {
+    "cast": "palm_push"
+  },
+  "vfx": "acid_bubbles",
+  "sounds": {
+    "cast": "minecraft:entity.slime.squish",
+    "impact": "minecraft:entity.slime.squish_small"
+  }
+}

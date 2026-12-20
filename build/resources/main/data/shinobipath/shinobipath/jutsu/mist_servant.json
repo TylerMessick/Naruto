@@ -1,0 +1,34 @@
+{
+  "id": "mist_servant",
+  "category": "genjutsu",
+  "rank": "genin",
+  "version": "0.2",
+  "signs": [
+    "tiger",
+    "snake",
+    "boar"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 25,
+  "cooldown_t": 300,
+  "executor": "mist_servant",
+  "params": {
+    "range": 16.0,
+    "count": 3,
+    "count_master": 5,
+    "life_t": 160,
+    "life_t_master": 240,
+    "radius": 10.0,
+    "confuse_t": 80
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "mist_servant",
+  "sounds": {
+    "cast": "minecraft:block.amethyst_block.resonate",
+    "impact": "minecraft:entity.illusioner.mirror_move"
+  }
+}

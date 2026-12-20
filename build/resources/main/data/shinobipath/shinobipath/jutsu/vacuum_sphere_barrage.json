@@ -1,0 +1,43 @@
+{
+  "id": "vacuum_sphere_barrage",
+  "category": "wind",
+  "rank": "jonin",
+  "version": "0.1",
+  "signs": [
+    "tiger",
+    "horse",
+    "dog",
+    "bird"
+  ],
+  "sign_novice_t": 16,
+  "sign_master_t": 4,
+  "input": "channel",
+  "chakra": 15,
+  "chakra_per_s": 14,
+  "cooldown_t": 300,
+  "executor": "volley",
+  "params": {
+    "shape": "air_bullet",
+    "count": 999,
+    "speed": 2.2,
+    "radius": 0.4,
+    "damage": 3.0,
+    "damage_master": 5.0,
+    "blast": 0.8,
+    "spread": 4,
+    "home": 0,
+    "range": 36,
+    "interval_t": 2,
+    "max_t": 80
+  },
+  "anim": {
+    "cast": "fire_breath",
+    "hold": "fire_stream"
+  },
+  "vfx": "vacuum_sphere_barrage",
+  "sounds": {
+    "cast": "minecraft:entity.breeze.shoot",
+    "travel": "minecraft:entity.breeze.wind_burst",
+    "impact": "minecraft:entity.breeze.wind_burst"
+  }
+}

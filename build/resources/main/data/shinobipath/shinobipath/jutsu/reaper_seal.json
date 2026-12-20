@@ -1,0 +1,40 @@
+{
+  "id": "reaper_seal",
+  "category": "none",
+  "rank": "kage",
+  "version": "0.8",
+  "signs": [
+    "snake",
+    "boar",
+    "ram",
+    "hare",
+    "dog",
+    "rat",
+    "bird",
+    "horse",
+    "snake"
+  ],
+  "sign_novice_t": 30,
+  "sign_master_t": 10,
+  "input": "instant",
+  "chakra": 100,
+  "cooldown_t": 36000,
+  "executor": "reaper_seal",
+  "params": {
+    "range": 8.0,
+    "boss_cut": 0.4
+  },
+  "tags": [
+    "fuinjutsu",
+    "forbidden"
+  ],
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "reaper_seal",
+  "sounds": {
+    "cast": "minecraft:block.sculk_shrieker.shriek",
+    "travel": "minecraft:ambient.soul_sand_valley.mood",
+    "impact": "minecraft:entity.wither.death"
+  }
+}

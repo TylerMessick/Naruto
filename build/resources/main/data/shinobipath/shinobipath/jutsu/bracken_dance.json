@@ -1,0 +1,36 @@
+{
+  "id": "bracken_dance",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.3",
+  "requires": {
+    "rare": "dead_bone_pulse",
+    "rare_stage": 3
+  },
+  "signs": [
+    "ram"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 70,
+  "cooldown_t": 800,
+  "executor": "bracken_dance",
+  "params": {
+    "length": 20,
+    "length_master": 28,
+    "width": 4.0,
+    "damage": 22.0,
+    "damage_master": 32.0,
+    "root_t": 50,
+    "restore_t": 400
+  },
+  "anim": {
+    "cast": "ground_slam"
+  },
+  "vfx": "bracken_dance",
+  "sounds": {
+    "cast": "minecraft:block.bone_block.place",
+    "impact": "minecraft:block.bone_block.break"
+  }
+}

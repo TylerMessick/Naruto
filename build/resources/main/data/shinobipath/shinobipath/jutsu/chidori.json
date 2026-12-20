@@ -1,0 +1,41 @@
+{
+  "id": "chidori",
+  "category": "lightning",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [
+    "ox",
+    "hare",
+    "monkey"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "charge",
+  "charge_t": 24,
+  "chakra": 35,
+  "cooldown_t": 200,
+  "executor": "chidori",
+  "params": {
+    "damage": 16.0,
+    "damage_master": 26.0,
+    "dash": 9.0,
+    "dash_master": 13.0,
+    "pierce_blocks": 1,
+    "spear_len": 0.0,
+    "spear_len_master": 6.0
+  },
+  "tags": [
+    "melee",
+    "pierce"
+  ],
+  "anim": {
+    "cast": "chidori_lunge",
+    "hold": "chidori_hold"
+  },
+  "vfx": "chidori",
+  "sounds": {
+    "cast": "minecraft:entity.lightning_bolt.thunder",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.lightning_bolt.impact"
+  }
+}

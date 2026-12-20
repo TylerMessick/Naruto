@@ -1,0 +1,32 @@
+{
+  "id": "lava_release",
+  "tier": "uncommon",
+  "weight": 22,
+  "version": "0.4",
+  "palette": {
+    "mid": "#e0501a",
+    "light": "#ffb040",
+    "dark": "#4a1a0a",
+    "accent": "#f0e0c0"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "quicklime"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "lava_spit"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "melting_apparition"
+      ]
+    }
+  ]
+}

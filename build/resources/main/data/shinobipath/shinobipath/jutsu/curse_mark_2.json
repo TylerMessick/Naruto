@@ -1,0 +1,33 @@
+{
+  "id": "curse_mark_2",
+  "category": "none",
+  "rank": "jonin",
+  "version": "0.4",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "toggle",
+  "chakra": 0,
+  "chakra_per_s": 2,
+  "cooldown_t": 800,
+  "executor": "curse_mark",
+  "params": {
+    "damage": 0.6,
+    "speed": 0.35,
+    "hp_per_s": 1.5,
+    "stage": 2,
+    "weak_t": 200
+  },
+  "tags": [
+    "curse_mark",
+    "curse_2"
+  ],
+  "anim": {
+    "cast": "beast_roar"
+  },
+  "vfx": "curse_mark_2",
+  "sounds": {
+    "cast": "minecraft:entity.wither.spawn"
+  }
+}

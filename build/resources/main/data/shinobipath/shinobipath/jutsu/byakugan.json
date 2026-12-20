@@ -1,0 +1,32 @@
+{
+  "id": "byakugan",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.2",
+  "requires": {
+    "rare": "byakugan",
+    "rare_stage": 1
+  },
+  "signs": [
+    "ram"
+  ],
+  "sign_novice_t": 4,
+  "sign_master_t": 1,
+  "signless_tier": 2,
+  "input": "toggle",
+  "chakra": 10,
+  "chakra_per_s": 1.5,
+  "cooldown_t": 100,
+  "executor": "byakugan",
+  "params": {
+    "range": 48.0,
+    "range_master": 80.0
+  },
+  "anim": {
+    "cast": "eye_focus"
+  },
+  "vfx": "byakugan",
+  "sounds": {
+    "cast": "minecraft:block.beacon.activate"
+  }
+}

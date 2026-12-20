@@ -1,0 +1,40 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="shinobipath"
+version="1.1.9"
+displayName="Shinobi Path"
+authors="Messick Media"
+description='''
+Shinobi Path: a Naruto mod. Chakra, nature elements, hand-sign jutsu, ninja ranks, rare abilities and Epic Fight taijutsu.
+'''
+
+[[mixins]]
+config="shinobipath.mixins.json"
+
+[[dependencies.shinobipath]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.shinobipath]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1]"
+    ordering="NONE"
+    side="BOTH"
+[[dependencies.shinobipath]]
+    modId="geckolib"
+    type="required"
+    versionRange="[4.7,)"
+    ordering="AFTER"
+    side="BOTH"
+[[dependencies.shinobipath]]
+    modId="epicfight"
+    type="required"
+    versionRange="[0,)"
+    ordering="AFTER"
+    side="BOTH"

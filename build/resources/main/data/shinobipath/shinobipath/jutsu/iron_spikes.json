@@ -1,0 +1,33 @@
+{
+  "id": "iron_spikes",
+  "category": "rare",
+  "rank": "genin",
+  "version": "1.1",
+  "requires": {
+    "rare": "iron_sand",
+    "rare_stage": 1
+  },
+  "signs": [
+    "ox",
+    "dog"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 160,
+  "executor": "iron_spikes",
+  "params": {
+    "range": 12.0,
+    "range_master": 18.0,
+    "damage": 9.0,
+    "damage_master": 14.0
+  },
+  "anim": {
+    "cast": "ground_slam"
+  },
+  "vfx": "iron_spikes",
+  "sounds": {
+    "cast": "minecraft:block.chain.place"
+  }
+}

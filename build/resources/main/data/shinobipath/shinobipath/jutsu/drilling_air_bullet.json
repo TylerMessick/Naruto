@@ -1,0 +1,37 @@
+{
+  "id": "drilling_air_bullet",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.3",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 35,
+  "cooldown_t": 160,
+  "executor": "projectile",
+  "params": {
+    "shape": "air_bullet",
+    "speed": 1.8,
+    "radius": 1.4,
+    "radius_master": 1.8,
+    "damage": 18.0,
+    "damage_master": 26.0,
+    "blast": 3.0,
+    "range": 40,
+    "knock": 3.0
+  },
+  "tags": [
+    "bijuu_shukaku",
+    "bond_1"
+  ],
+  "anim": {
+    "cast": "palm_push"
+  },
+  "vfx": "drilling_air_bullet",
+  "sounds": {
+    "cast": "minecraft:entity.breeze.shoot",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

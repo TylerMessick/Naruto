@@ -1,0 +1,29 @@
+{
+  "id": "white_snake",
+  "category": "sage",
+  "rank": "genin",
+  "version": "0.6",
+  "signs": [
+    "snake"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 900,
+  "executor": "white_snake",
+  "params": {
+    "heal": 16.0,
+    "heal_master": 24.0
+  },
+  "tags": [
+    "sage_snake"
+  ],
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "white_snake",
+  "sounds": {
+    "cast": "minecraft:entity.silverfish.ambient"
+  }
+}

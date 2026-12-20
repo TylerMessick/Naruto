@@ -1,0 +1,34 @@
+{
+  "id": "kotoamatsukami",
+  "category": "mangekyo",
+  "rank": "genin",
+  "version": "0.7",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 60,
+  "cooldown_t": 1800,
+  "executor": "kotoamatsukami",
+  "params": {
+    "range": 16,
+    "turn_t": 1200,
+    "turn_t_master": 1800,
+    "stun_t": 60,
+    "stun_t_master": 100,
+    "eyesight": 20
+  },
+  "tags": [
+    "mangekyo_kotoamatsukami"
+  ],
+  "anim": {
+    "cast": "eye_focus"
+  },
+  "vfx": "kotoamatsukami",
+  "sounds": {
+    "cast": "minecraft:block.beacon.deactivate",
+    "travel": "minecraft:block.respawn_anchor.charge",
+    "impact": "minecraft:entity.wither.shoot"
+  }
+}

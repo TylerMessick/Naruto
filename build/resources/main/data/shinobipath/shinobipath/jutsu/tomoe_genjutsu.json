@@ -1,0 +1,31 @@
+{
+  "id": "tomoe_genjutsu",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "1.1",
+  "requires": {
+    "rare": "sharingan",
+    "rare_stage": 3
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 400,
+  "executor": "tomoe_genjutsu",
+  "params": {
+    "range": 20.0,
+    "range_master": 28.0,
+    "life_t": 50,
+    "life_t_master": 90
+  },
+  "anim": {
+    "cast": "eye_focus"
+  },
+  "vfx": "tomoe_genjutsu",
+  "sounds": {
+    "cast": "minecraft:block.beacon.power_select"
+  }
+}

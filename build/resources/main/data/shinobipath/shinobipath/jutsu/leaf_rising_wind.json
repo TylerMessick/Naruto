@@ -1,0 +1,33 @@
+{
+  "id": "leaf_rising_wind",
+  "category": "taijutsu",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 6,
+  "cooldown_t": 100,
+  "executor": "taijutsu",
+  "params": {
+    "move": "rising",
+    "damage": 7.0,
+    "damage_master": 11.0,
+    "reach": 3.2,
+    "launch": 9.0
+  },
+  "tags": [
+    "melee",
+    "strong_fist"
+  ],
+  "anim": {
+    "cast": "rising_kick"
+  },
+  "vfx": "leaf_rising_wind",
+  "sounds": {
+    "cast": "minecraft:entity.player.attack.strong",
+    "impact": "minecraft:entity.player.attack.knockback"
+  }
+}

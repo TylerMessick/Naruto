@@ -1,0 +1,29 @@
+{
+  "id": "six_heal",
+  "category": "sage",
+  "rank": "kage",
+  "version": "1.0",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 300,
+  "executor": "six_heal",
+  "params": {
+    "heal": 20.0,
+    "heal_master": 30.0,
+    "range": 16
+  },
+  "tags": [
+    "six_paths"
+  ],
+  "anim": {
+    "cast": "palm_hold"
+  },
+  "vfx": "six_heal",
+  "sounds": {
+    "cast": "minecraft:block.amethyst_block.chime"
+  }
+}

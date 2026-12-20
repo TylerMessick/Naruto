@@ -1,0 +1,41 @@
+{
+  "id": "rasenshuriken",
+  "category": "wind",
+  "rank": "jonin",
+  "version": "0.1",
+  "requires": {
+    "mastery_tier": {
+      "rasengan": 4
+    }
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "charge",
+  "charge_t": 40,
+  "chakra": 120,
+  "cooldown_t": 600,
+  "executor": "rasenshuriken",
+  "params": {
+    "speed": 1.1,
+    "damage": 30.0,
+    "damage_master": 46.0,
+    "dome": 5.0,
+    "dome_master": 8.0,
+    "dome_t": 40,
+    "tick_damage": 2.5,
+    "range": 40,
+    "self_damage": 6.0
+  },
+  "anim": {
+    "cast": "throw_overhand",
+    "hold": "orb_hold"
+  },
+  "vfx": "rasenshuriken",
+  "sounds": {
+    "cast": "minecraft:block.beacon.power_select",
+    "travel": "minecraft:entity.breeze.idle_air",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

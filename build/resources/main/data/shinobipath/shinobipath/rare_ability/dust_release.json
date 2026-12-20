@@ -1,0 +1,26 @@
+{
+  "id": "dust_release",
+  "tier": "mythic",
+  "weight": 2,
+  "version": "0.6",
+  "palette": {
+    "mid": "#e8eef2",
+    "light": "#ffffff",
+    "dark": "#7a8a96",
+    "accent": "#a0e0ff"
+  },
+  "stages": [
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "dust_cube"
+      ]
+    },
+    {
+      "rank": "kage",
+      "jutsu": [
+        "primitive_world"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "kamui",
+  "category": "mangekyo",
+  "rank": "genin",
+  "version": "0.7",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 300,
+  "executor": "kamui",
+  "params": {
+    "range": 24,
+    "hold_t": 200,
+    "hold_t_master": 300,
+    "phase_t": 60,
+    "phase_t_master": 90,
+    "damage": 18.0,
+    "damage_master": 28.0,
+    "eyesight": 5
+  },
+  "tags": [
+    "mangekyo_kamui"
+  ],
+  "anim": {
+    "cast": "eye_focus"
+  },
+  "vfx": "kamui",
+  "sounds": {
+    "cast": "minecraft:entity.enderman.teleport",
+    "travel": "minecraft:block.portal.ambient"
+  }
+}

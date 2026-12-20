@@ -1,0 +1,35 @@
+{
+  "id": "wing_gust",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.6",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 20,
+  "cooldown_t": 120,
+  "executor": "claw_swipe",
+  "params": {
+    "reach": 14.0,
+    "reach_master": 18.0,
+    "angle": 50,
+    "damage": 8.0,
+    "damage_master": 12.0,
+    "knock": 3.0,
+    "fx": "wing_gust"
+  },
+  "tags": [
+    "bijuu_chomei"
+  ],
+  "anim": {
+    "cast": "gust_sweep"
+  },
+  "vfx": "wing_gust",
+  "sounds": {
+    "cast": "minecraft:entity.breeze.shoot",
+    "travel": "minecraft:entity.breeze.wind_burst",
+    "impact": "minecraft:entity.breeze.wind_burst"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "morning_peacock",
+  "category": "taijutsu",
+  "rank": "jonin",
+  "version": "0.4",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 0,
+  "cooldown_t": 500,
+  "executor": "peacock",
+  "params": {
+    "reach": 7.0,
+    "cone": 40,
+    "hits": 12,
+    "damage": 4.0,
+    "damage_master": 6.5,
+    "burn_t": 60,
+    "self_hp": 3.0
+  },
+  "tags": [
+    "melee",
+    "strong_fist"
+  ],
+  "anim": {
+    "cast": "peacock_flurry"
+  },
+  "vfx": "morning_peacock",
+  "sounds": {
+    "cast": "minecraft:entity.player.attack.strong",
+    "travel": "minecraft:entity.blaze.shoot",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

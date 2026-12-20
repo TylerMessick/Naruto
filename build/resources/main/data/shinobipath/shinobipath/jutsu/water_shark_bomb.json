@@ -1,0 +1,41 @@
+{
+  "id": "water_shark_bomb",
+  "category": "water",
+  "rank": "jonin",
+  "version": "0.1",
+  "signs": [
+    "tiger",
+    "ox",
+    "rat",
+    "hare"
+  ],
+  "sign_novice_t": 16,
+  "sign_master_t": 4,
+  "input": "instant",
+  "chakra": 60,
+  "cooldown_t": 260,
+  "executor": "projectile",
+  "params": {
+    "shape": "shark",
+    "speed": 1.0,
+    "radius": 1.2,
+    "radius_master": 1.8,
+    "damage": 18.0,
+    "damage_master": 27.0,
+    "blast": 3.5,
+    "range": 40,
+    "home": 0.06,
+    "drain": 25.0,
+    "drain_master": 45.0,
+    "knock": 1.6
+  },
+  "anim": {
+    "cast": "dragon_release"
+  },
+  "vfx": "water_shark_bomb",
+  "sounds": {
+    "cast": "minecraft:entity.player.splash.high_speed",
+    "travel": "minecraft:block.water.ambient",
+    "impact": "minecraft:entity.generic.splash"
+  }
+}

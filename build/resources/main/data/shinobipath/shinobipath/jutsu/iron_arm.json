@@ -1,0 +1,34 @@
+{
+  "id": "iron_arm",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "1.1",
+  "requires": {
+    "rare": "iron_sand",
+    "rare_stage": 2
+  },
+  "signs": [
+    "ox",
+    "tiger"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 50,
+  "cooldown_t": 300,
+  "executor": "iron_arm",
+  "params": {
+    "reach": 7.0,
+    "reach_master": 9.0,
+    "damage": 15.0,
+    "damage_master": 22.0
+  },
+  "anim": {
+    "cast": "slash_wide"
+  },
+  "vfx": "iron_arm",
+  "sounds": {
+    "cast": "minecraft:block.chain.break",
+    "impact": "minecraft:entity.player.attack.sweep"
+  }
+}

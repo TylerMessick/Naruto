@@ -1,0 +1,26 @@
+{
+  "id": "storm_release",
+  "tier": "rare",
+  "weight": 10,
+  "version": "0.5",
+  "palette": {
+    "mid": "#5aa8ff",
+    "light": "#e0f0ff",
+    "dark": "#1a2a5a",
+    "accent": "#40e0d0"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "laser_circus"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "storm_dragon"
+      ]
+    }
+  ]
+}

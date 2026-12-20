@@ -1,0 +1,35 @@
+{
+  "id": "rift_gate",
+  "category": "rare",
+  "rank": "kage",
+  "version": "1.0",
+  "requires": {
+    "rare": "jogan",
+    "rare_stage": 3
+  },
+  "signs": [
+    "ox",
+    "dragon",
+    "ram"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 4,
+  "input": "instant",
+  "chakra": 100,
+  "cooldown_t": 1800,
+  "executor": "rift_gate",
+  "params": {
+    "range": 48.0,
+    "range_master": 64.0,
+    "life_t": 200,
+    "life_t_master": 300
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "rift_gate",
+  "sounds": {
+    "cast": "minecraft:block.portal.trigger",
+    "travel": "minecraft:block.portal.ambient"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "quicklime",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.4",
+  "requires": {
+    "rare": "lava_release",
+    "rare_stage": 1
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 25,
+  "cooldown_t": 140,
+  "executor": "volley",
+  "params": {
+    "shape": "quicklime",
+    "count": 4,
+    "count_master": 7,
+    "speed": 1.0,
+    "radius": 0.6,
+    "damage": 4.0,
+    "damage_master": 6.0,
+    "blast": 1.5,
+    "spread": 16,
+    "range": 24,
+    "interval_t": 3,
+    "slow_t": 60,
+    "slow": 3,
+    "root_t": 30
+  },
+  "anim": {
+    "cast": "fire_breath"
+  },
+  "vfx": "quicklime",
+  "sounds": {
+    "cast": "minecraft:entity.slime.squish",
+    "impact": "minecraft:block.stone.place"
+  }
+}

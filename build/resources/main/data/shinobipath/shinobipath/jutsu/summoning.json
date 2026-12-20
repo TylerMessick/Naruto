@@ -1,0 +1,30 @@
+{
+  "id": "summoning",
+  "category": "none",
+  "rank": "chunin",
+  "version": "0.3",
+  "signs": [
+    "boar",
+    "dog",
+    "bird",
+    "monkey",
+    "ram"
+  ],
+  "sign_novice_t": 14,
+  "sign_master_t": 4,
+  "input": "instant",
+  "chakra": 50,
+  "cooldown_t": 400,
+  "executor": "summon",
+  "tags": [
+    "summoning"
+  ],
+  "anim": {
+    "cast": "kneel_palm"
+  },
+  "vfx": "summoning",
+  "sounds": {
+    "cast": "minecraft:entity.firework_rocket.blast",
+    "impact": "minecraft:entity.firework_rocket.blast"
+  }
+}

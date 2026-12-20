@@ -1,0 +1,29 @@
+{
+  "id": "sage_mode",
+  "category": "sage",
+  "rank": "jonin",
+  "version": "0.5",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "toggle",
+  "chakra": 0,
+  "cooldown_t": 200,
+  "executor": "sage_mode",
+  "params": {
+    "damage": 0.3,
+    "reach": 1.5,
+    "drain_per_s": 1.5
+  },
+  "tags": [
+    "sage_toad"
+  ],
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "sage_mode",
+  "sounds": {
+    "cast": "minecraft:block.amethyst_block.resonate"
+  }
+}

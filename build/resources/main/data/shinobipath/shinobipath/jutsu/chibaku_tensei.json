@@ -1,0 +1,44 @@
+{
+  "id": "chibaku_tensei",
+  "category": "rare",
+  "rank": "kage",
+  "version": "0.9",
+  "requires": {
+    "rare": "rinnegan",
+    "rare_stage": 3
+  },
+  "signs": [
+    "ram",
+    "snake",
+    "tiger",
+    "dog",
+    "ox"
+  ],
+  "sign_novice_t": 20,
+  "sign_master_t": 6,
+  "input": "charge",
+  "charge_t": 50,
+  "chakra": 220,
+  "cooldown_t": 6000,
+  "executor": "chibaku_tensei",
+  "params": {
+    "range": 40,
+    "height": 16,
+    "radius": 6.0,
+    "radius_master": 9.0,
+    "damage": 4.0,
+    "damage_master": 6.0,
+    "crush": 30.0,
+    "crush_master": 44.0,
+    "life_t": 100
+  },
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "chibaku_tensei",
+  "sounds": {
+    "cast": "minecraft:block.beacon.power_select",
+    "travel": "minecraft:block.respawn_anchor.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

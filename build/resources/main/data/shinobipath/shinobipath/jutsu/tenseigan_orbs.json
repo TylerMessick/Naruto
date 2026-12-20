@@ -1,0 +1,33 @@
+{
+  "id": "tenseigan_orbs",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "1.0",
+  "requires": {
+    "rare": "tenseigan",
+    "rare_stage": 1
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 300,
+  "executor": "truth_orbs",
+  "params": {
+    "count": 2,
+    "count_master": 4,
+    "damage": 8.0,
+    "damage_master": 12.0,
+    "range": 28,
+    "root_t": 15
+  },
+  "anim": {
+    "cast": "throw_overhand"
+  },
+  "vfx": "tenseigan_orbs",
+  "sounds": {
+    "cast": "minecraft:entity.ender_eye.launch"
+  }
+}

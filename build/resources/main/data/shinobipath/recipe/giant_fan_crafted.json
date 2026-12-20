@@ -1,0 +1,21 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WWW",
+    "WSW",
+    " S "
+  ],
+  "key": {
+    "W": {
+      "item": "shinobipath:chakra_wood"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "shinobipath:giant_fan",
+    "count": 1
+  }
+}

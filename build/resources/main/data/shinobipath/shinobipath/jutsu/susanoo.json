@@ -1,0 +1,30 @@
+{
+  "id": "susanoo",
+  "category": "mangekyo",
+  "rank": "genin",
+  "version": "0.5",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "toggle",
+  "chakra": 30,
+  "chakra_per_s": 4,
+  "cooldown_t": 600,
+  "executor": "susanoo",
+  "params": {
+    "eyesight_per_s": 0.25
+  },
+  "tags": [
+    "mangekyo_susanoo"
+  ],
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "susanoo",
+  "sounds": {
+    "cast": "minecraft:block.respawn_anchor.charge",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.player.attack.sweep"
+  }
+}

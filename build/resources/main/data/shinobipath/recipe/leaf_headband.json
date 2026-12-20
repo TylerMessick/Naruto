@@ -1,0 +1,19 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WIW"
+  ],
+  "key": {
+    "W": {
+      "item": "minecraft:blue_wool"
+    },
+    "I": {
+      "item": "shinobipath:chakra_metal_ingot"
+    }
+  },
+  "result": {
+    "id": "shinobipath:leaf_headband",
+    "count": 1
+  }
+}

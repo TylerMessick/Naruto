@@ -1,0 +1,35 @@
+{
+  "id": "rotation",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.2",
+  "requires": {
+    "rare": "byakugan",
+    "rare_stage": 3
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 35,
+  "cooldown_t": 240,
+  "executor": "rotation",
+  "params": {
+    "radius": 3.5,
+    "radius_master": 5.0,
+    "damage": 6.0,
+    "damage_master": 10.0,
+    "knock": 2.6,
+    "spin_t": 24
+  },
+  "anim": {
+    "cast": "spin_kick"
+  },
+  "vfx": "rotation",
+  "sounds": {
+    "cast": "minecraft:entity.breeze.wind_burst",
+    "travel": "minecraft:entity.breeze.idle_air",
+    "impact": "minecraft:entity.player.attack.knockback"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "shell_spin",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.6",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 200,
+  "executor": "beast_ram",
+  "params": {
+    "length": 12,
+    "length_master": 16,
+    "damage": 14.0,
+    "damage_master": 20.0,
+    "knock": 2.6,
+    "trail": "shell",
+    "fx": "shell_spin"
+  },
+  "tags": [
+    "bijuu_isobu",
+    "melee"
+  ],
+  "anim": {
+    "cast": "chidori_lunge"
+  },
+  "vfx": "shell_spin",
+  "sounds": {
+    "cast": "minecraft:entity.turtle.shamble",
+    "impact": "minecraft:entity.player.attack.knockback"
+  }
+}

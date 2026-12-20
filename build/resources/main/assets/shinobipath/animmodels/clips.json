@@ -1,0 +1,240 @@
+{
+  "beast_roar": {
+    "contact": 10,
+    "kind": "FULL",
+    "length": 22,
+    "lock": 14,
+    "transition": 0.08
+  },
+  "burrow": {
+    "contact": 10,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 16,
+    "transition": 0.08
+  },
+  "chidori_hold": {
+    "contact": 0,
+    "kind": "UPPER_LOOP",
+    "length": 20,
+    "lock": 0,
+    "transition": 0.08
+  },
+  "chidori_lunge": {
+    "contact": 5,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 10,
+    "transition": 0.08
+  },
+  "clay_toss": {
+    "contact": 7,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 8,
+    "transition": 0.08
+  },
+  "dragon_release": {
+    "contact": 8,
+    "kind": "FULL",
+    "length": 20,
+    "lock": 12,
+    "transition": 0.08
+  },
+  "eye_focus": {
+    "contact": 5,
+    "kind": "UPPER",
+    "length": 14,
+    "lock": 0,
+    "transition": 0.08
+  },
+  "fire_breath": {
+    "contact": 7,
+    "kind": "FULL",
+    "length": 18,
+    "lock": 12,
+    "transition": 0.08
+  },
+  "fire_stream": {
+    "contact": 0,
+    "kind": "UPPER_LOOP",
+    "length": 20,
+    "lock": 0,
+    "transition": 0.08
+  },
+  "gate_burst": {
+    "contact": 8,
+    "kind": "FULL",
+    "length": 20,
+    "lock": 12,
+    "transition": 0.08
+  },
+  "gentle_strike": {
+    "contact": 7,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 10,
+    "transition": 0.08
+  },
+  "ground_slam": {
+    "contact": 9,
+    "kind": "FULL",
+    "length": 20,
+    "lock": 14,
+    "transition": 0.08
+  },
+  "gust_sweep": {
+    "contact": 6,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 10,
+    "transition": 0.08
+  },
+  "hand_signs": {
+    "contact": 0,
+    "kind": "UPPER_LOOP",
+    "length": 16,
+    "lock": 0,
+    "transition": 0.05
+  },
+  "kneel_palm": {
+    "contact": 9,
+    "kind": "FULL",
+    "length": 20,
+    "lock": 14,
+    "transition": 0.08
+  },
+  "lotus_slam": {
+    "contact": 16,
+    "kind": "FULL",
+    "length": 24,
+    "lock": 20,
+    "transition": 0.08
+  },
+  "mind_frame": {
+    "contact": 5,
+    "kind": "UPPER",
+    "length": 14,
+    "lock": 0,
+    "transition": 0.08
+  },
+  "ninja_run": {
+    "contact": 0,
+    "kind": "UPPER_LOOP",
+    "length": 10,
+    "lock": 0,
+    "transition": 0.12
+  },
+  "orb_hold": {
+    "contact": 0,
+    "kind": "UPPER_LOOP",
+    "length": 20,
+    "lock": 0,
+    "transition": 0.08
+  },
+  "orb_thrust": {
+    "contact": 5,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 10,
+    "transition": 0.08
+  },
+  "palm_hold": {
+    "contact": 0,
+    "kind": "UPPER_LOOP",
+    "length": 20,
+    "lock": 0,
+    "transition": 0.08
+  },
+  "palm_push": {
+    "contact": 6,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 10,
+    "transition": 0.08
+  },
+  "peacock_flurry": {
+    "contact": 8,
+    "kind": "FULL",
+    "length": 24,
+    "lock": 18,
+    "transition": 0.08
+  },
+  "point_forward": {
+    "contact": 4,
+    "kind": "UPPER",
+    "length": 12,
+    "lock": 0,
+    "transition": 0.08
+  },
+  "power_flex": {
+    "contact": 9,
+    "kind": "FULL",
+    "length": 20,
+    "lock": 12,
+    "transition": 0.08
+  },
+  "pulse_crouch": {
+    "contact": 6,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 10,
+    "transition": 0.08
+  },
+  "rising_kick": {
+    "contact": 6,
+    "kind": "FULL",
+    "length": 14,
+    "lock": 10,
+    "transition": 0.08
+  },
+  "seal_release": {
+    "contact": 4,
+    "kind": "UPPER",
+    "length": 12,
+    "lock": 0,
+    "transition": 0.08
+  },
+  "shadow_kneel": {
+    "contact": 7,
+    "kind": "FULL",
+    "length": 18,
+    "lock": 12,
+    "transition": 0.08
+  },
+  "sky_call": {
+    "contact": 18,
+    "kind": "FULL",
+    "length": 30,
+    "lock": 24,
+    "transition": 0.08
+  },
+  "slash_wide": {
+    "contact": 5,
+    "kind": "UPPER",
+    "length": 12,
+    "lock": 0,
+    "transition": 0.08
+  },
+  "spin_kick": {
+    "contact": 6,
+    "kind": "FULL",
+    "length": 14,
+    "lock": 10,
+    "transition": 0.08
+  },
+  "throw_overhand": {
+    "contact": 7,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 10,
+    "transition": 0.08
+  },
+  "tiger_fist": {
+    "contact": 11,
+    "kind": "FULL",
+    "length": 22,
+    "lock": 16,
+    "transition": 0.08
+  }
+}

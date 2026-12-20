@@ -1,0 +1,35 @@
+{
+  "id": "mind_transfer",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.1",
+  "requires": {
+    "rare": "mind_transfer",
+    "rare_stage": 2
+  },
+  "signs": [
+    "ram",
+    "horse"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "toggle",
+  "chakra": 40,
+  "chakra_per_s": 5,
+  "cooldown_t": 600,
+  "executor": "mind_transfer",
+  "params": {
+    "range": 20.0,
+    "max_t": 400,
+    "max_t_master": 800,
+    "player_t": 60
+  },
+  "anim": {
+    "cast": "mind_frame"
+  },
+  "vfx": "mind_transfer",
+  "sounds": {
+    "cast": "minecraft:block.amethyst_block.chime",
+    "impact": "minecraft:entity.allay.item_given"
+  }
+}

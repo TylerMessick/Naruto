@@ -1,0 +1,34 @@
+{
+  "id": "animal_path",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.8",
+  "requires": {
+    "rare": "rinnegan",
+    "rare_stage": 2
+  },
+  "signs": [
+    "boar",
+    "dog",
+    "bird",
+    "monkey",
+    "ram"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 60,
+  "cooldown_t": 1200,
+  "executor": "animal_path",
+  "params": {
+    "life_t": 600,
+    "life_t_master": 900
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "animal_path",
+  "sounds": {
+    "cast": "minecraft:entity.evoker.prepare_summon"
+  }
+}

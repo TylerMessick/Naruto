@@ -1,0 +1,35 @@
+{
+  "id": "reverse_lotus",
+  "category": "taijutsu",
+  "rank": "chunin",
+  "version": "0.2",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 0,
+  "cooldown_t": 600,
+  "executor": "reverse_lotus",
+  "params": {
+    "damage": 26.0,
+    "damage_master": 40.0,
+    "reach": 3.0,
+    "height": 12.0,
+    "hits": 6,
+    "self_hp": 4.0
+  },
+  "tags": [
+    "melee",
+    "strong_fist"
+  ],
+  "anim": {
+    "cast": "lotus_slam"
+  },
+  "vfx": "reverse_lotus",
+  "sounds": {
+    "cast": "minecraft:entity.player.attack.strong",
+    "travel": "minecraft:entity.breeze.wind_burst",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

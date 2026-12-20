@@ -1,0 +1,32 @@
+{
+  "id": "larch_dance",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.3",
+  "requires": {
+    "rare": "dead_bone_pulse",
+    "rare_stage": 2
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 200,
+  "executor": "larch_dance",
+  "params": {
+    "radius": 3.5,
+    "radius_master": 4.5,
+    "damage": 12.0,
+    "damage_master": 18.0,
+    "root_t": 20
+  },
+  "anim": {
+    "cast": "spin_kick"
+  },
+  "vfx": "larch_dance",
+  "sounds": {
+    "cast": "minecraft:entity.skeleton.hurt"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "sand_coffin",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.3",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 200,
+  "executor": "sand_coffin",
+  "params": {
+    "range": 24,
+    "hold_t": 60,
+    "hold_t_master": 80,
+    "damage": 2.0,
+    "damage_master": 3.0
+  },
+  "tags": [
+    "bijuu_shukaku"
+  ],
+  "anim": {
+    "cast": "point_forward"
+  },
+  "vfx": "sand_coffin",
+  "sounds": {
+    "cast": "minecraft:block.sand.break",
+    "travel": "minecraft:block.sand.step",
+    "impact": "minecraft:block.sand.fall"
+  }
+}

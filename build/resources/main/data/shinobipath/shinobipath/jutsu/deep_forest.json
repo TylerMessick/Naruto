@@ -1,0 +1,37 @@
+{
+  "id": "deep_forest",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.4",
+  "requires": {
+    "rare": "wood_release",
+    "rare_stage": 2
+  },
+  "signs": [
+    "snake",
+    "tiger"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 50,
+  "cooldown_t": 400,
+  "executor": "deep_forest",
+  "params": {
+    "range": 24,
+    "radius": 7.0,
+    "radius_master": 10.0,
+    "damage": 10.0,
+    "damage_master": 16.0,
+    "root_t": 60,
+    "restore_t": 400
+  },
+  "anim": {
+    "cast": "kneel_palm"
+  },
+  "vfx": "deep_forest",
+  "sounds": {
+    "cast": "minecraft:block.wood.place",
+    "impact": "minecraft:block.wood.break"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "L L",
+    "GIG",
+    "GGG"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "G": {
+      "item": "minecraft:green_wool"
+    },
+    "I": {
+      "item": "shinobipath:chakra_metal_ingot"
+    }
+  },
+  "result": {
+    "id": "shinobipath:chunin_vest",
+    "count": 1
+  }
+}

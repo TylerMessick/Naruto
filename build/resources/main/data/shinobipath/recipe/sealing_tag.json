@@ -1,0 +1,21 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    " P ",
+    "PIP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:paper"
+    },
+    "I": {
+      "item": "shinobipath:ninja_ink"
+    }
+  },
+  "result": {
+    "id": "shinobipath:sealing_tag",
+    "count": 4
+  }
+}

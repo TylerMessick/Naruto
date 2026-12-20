@@ -1,0 +1,40 @@
+{
+  "id": "wood_release",
+  "tier": "legendary",
+  "weight": 4,
+  "version": "0.4",
+  "palette": {
+    "mid": "#8a6a3a",
+    "light": "#c8a066",
+    "dark": "#3e2a14",
+    "accent": "#5a9a3a"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "four_pillar_house"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "deep_forest",
+        "wood_clone"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "wood_dragon"
+      ]
+    },
+    {
+      "rank": "kage",
+      "jutsu": [
+        "wood_golem",
+        "thousand_arms"
+      ]
+    }
+  ]
+}

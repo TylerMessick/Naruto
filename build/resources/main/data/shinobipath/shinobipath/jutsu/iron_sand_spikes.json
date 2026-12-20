@@ -1,0 +1,33 @@
+{
+  "id": "iron_sand_spikes",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.3",
+  "requires": {
+    "rare": "magnet_release",
+    "rare_stage": 2
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 35,
+  "cooldown_t": 200,
+  "executor": "iron_spikes",
+  "params": {
+    "length": 12,
+    "length_master": 16,
+    "width": 2.5,
+    "damage": 12.0,
+    "damage_master": 18.0,
+    "root_t": 30
+  },
+  "anim": {
+    "cast": "ground_slam"
+  },
+  "vfx": "iron_sand_spikes",
+  "sounds": {
+    "cast": "minecraft:block.anvil.place"
+  }
+}

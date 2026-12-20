@@ -1,0 +1,45 @@
+{
+  "id": "phoenix_flower",
+  "category": "fire",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [
+    "rat",
+    "tiger",
+    "dog",
+    "ox",
+    "hare",
+    "tiger"
+  ],
+  "sign_novice_t": 22,
+  "sign_master_t": 6,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 160,
+  "executor": "volley",
+  "params": {
+    "shape": "ember",
+    "count": 5,
+    "count_master": 8,
+    "speed": 0.9,
+    "radius": 0.45,
+    "damage": 4.5,
+    "damage_master": 7.0,
+    "blast": 1.2,
+    "spread": 22,
+    "home": 0.1,
+    "range": 36,
+    "ignite": 1,
+    "burn_t": 60,
+    "interval_t": 2
+  },
+  "anim": {
+    "cast": "fire_breath"
+  },
+  "vfx": "phoenix_flower",
+  "sounds": {
+    "cast": "minecraft:entity.blaze.shoot",
+    "travel": "minecraft:block.fire.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

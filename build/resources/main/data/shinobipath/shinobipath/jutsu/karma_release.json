@@ -1,0 +1,31 @@
+{
+  "id": "karma_release",
+  "category": "none",
+  "rank": "jonin",
+  "version": "1.1",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 200,
+  "executor": "karma_release",
+  "params": {
+    "damage": 10.0,
+    "damage_master": 14.0,
+    "ratio": 1.2,
+    "range": 24.0,
+    "range_master": 32.0
+  },
+  "tags": [
+    "karma"
+  ],
+  "anim": {
+    "cast": "palm_push"
+  },
+  "vfx": "karma_release",
+  "sounds": {
+    "cast": "minecraft:entity.warden.sonic_boom"
+  }
+}

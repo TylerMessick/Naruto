@@ -1,0 +1,36 @@
+{
+  "id": "mystical_palm",
+  "category": "medical",
+  "rank": "genin",
+  "version": "0.2",
+  "requires": {
+    "control": 20
+  },
+  "signs": [
+    "snake",
+    "ram"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "channel",
+  "chakra": 10,
+  "chakra_per_s": 6,
+  "cooldown_t": 100,
+  "executor": "heal",
+  "params": {
+    "reach": 4.0,
+    "heal": 1.0,
+    "heal_master": 2.0,
+    "every_t": 10,
+    "max_t": 200
+  },
+  "anim": {
+    "cast": "palm_push",
+    "hold": "palm_hold"
+  },
+  "vfx": "mystical_palm",
+  "sounds": {
+    "cast": "minecraft:block.amethyst_block.chime",
+    "travel": "minecraft:block.beacon.ambient"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "multi_shadow_clone",
+  "category": "none",
+  "rank": "chunin",
+  "version": "0.3",
+  "requires": {
+    "mastery_tier": {
+      "shadow_clone": 2
+    }
+  },
+  "signs": [
+    "cross"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 120,
+  "cooldown_t": 900,
+  "executor": "shadow_clone",
+  "params": {
+    "count": 8,
+    "count_master": 16,
+    "life_t": 600,
+    "life_t_master": 900,
+    "damage": 4.0,
+    "damage_master": 6.0
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "multi_shadow_clone",
+  "sounds": {
+    "cast": "minecraft:entity.firework_rocket.blast",
+    "impact": "minecraft:entity.firework_rocket.blast"
+  }
+}

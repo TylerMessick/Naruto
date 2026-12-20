@@ -1,0 +1,39 @@
+{
+  "id": "ice_mirrors",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.2",
+  "requires": {
+    "rare": "ice_release",
+    "rare_stage": 2
+  },
+  "signs": [
+    "ram",
+    "snake",
+    "bird"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 50,
+  "cooldown_t": 500,
+  "executor": "ice_mirrors",
+  "params": {
+    "range": 18.0,
+    "mirrors": 6,
+    "mirrors_master": 8,
+    "volleys": 8,
+    "volleys_master": 12,
+    "damage": 2.5,
+    "damage_master": 4.0,
+    "life_t": 200
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "ice_mirrors",
+  "sounds": {
+    "cast": "minecraft:block.glass.place",
+    "impact": "minecraft:block.glass.break"
+  }
+}

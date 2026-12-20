@@ -1,0 +1,29 @@
+{
+  "id": "transformation",
+  "category": "none",
+  "rank": "academy",
+  "version": "0.1",
+  "signs": [
+    "dog",
+    "boar",
+    "ram"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "toggle",
+  "chakra": 10,
+  "chakra_per_s": 1,
+  "cooldown_t": 60,
+  "executor": "transformation",
+  "params": {
+    "range": 16
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "transformation",
+  "sounds": {
+    "cast": "minecraft:entity.firework_rocket.blast",
+    "impact": "minecraft:entity.firework_rocket.blast"
+  }
+}

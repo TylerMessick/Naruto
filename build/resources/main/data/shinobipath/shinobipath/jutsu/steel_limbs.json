@@ -1,0 +1,33 @@
+{
+  "id": "steel_limbs",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.9",
+  "requires": {
+    "rare": "steel_release",
+    "rare_stage": 2
+  },
+  "signs": [
+    "ox",
+    "tiger"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 600,
+  "executor": "steel_limbs",
+  "params": {
+    "damage": 5.0,
+    "damage_master": 8.0,
+    "life_t": 400,
+    "life_t_master": 600
+  },
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "steel_limbs",
+  "sounds": {
+    "cast": "minecraft:block.anvil.use"
+  }
+}

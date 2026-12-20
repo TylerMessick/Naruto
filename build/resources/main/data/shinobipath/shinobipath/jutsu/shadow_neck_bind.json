@@ -1,0 +1,40 @@
+{
+  "id": "shadow_neck_bind",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.1",
+  "requires": {
+    "rare": "shadow_possession",
+    "rare_stage": 2
+  },
+  "signs": [
+    "rat",
+    "snake"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 2,
+  "input": "channel",
+  "chakra": 20,
+  "chakra_per_s": 8,
+  "cooldown_t": 300,
+  "executor": "shadow_neck_bind",
+  "params": {
+    "range": 14.0,
+    "damage": 2.0,
+    "damage_master": 3.5,
+    "hit_every_t": 10,
+    "max_t": 120
+  },
+  "anim": {
+    "cast": "shadow_kneel",
+    "hold": "palm_hold"
+  },
+  "vfx": "shadow_neck_bind",
+  "sounds": {
+    "cast": "minecraft:block.sculk.spread",
+    "impact": "minecraft:entity.player.hurt"
+  },
+  "pvp": {
+    "cc_cap_t": 40
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "earth_wall",
+  "category": "earth",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [
+    "tiger",
+    "hare",
+    "boar",
+    "dog"
+  ],
+  "sign_novice_t": 16,
+  "sign_master_t": 4,
+  "input": "placed",
+  "chakra": 25,
+  "cooldown_t": 200,
+  "executor": "earth_wall",
+  "params": {
+    "width": 7,
+    "width_master": 11,
+    "height": 4,
+    "height_master": 6,
+    "life_t": 400,
+    "life_t_master": 800,
+    "range": 10,
+    "rampart": 0
+  },
+  "anim": {
+    "cast": "kneel_palm"
+  },
+  "vfx": "earth_wall",
+  "sounds": {
+    "cast": "minecraft:block.rooted_dirt.break",
+    "travel": "minecraft:block.gravel.step",
+    "impact": "minecraft:block.stone.break"
+  }
+}

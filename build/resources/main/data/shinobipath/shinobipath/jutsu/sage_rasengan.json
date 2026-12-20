@@ -1,0 +1,40 @@
+{
+  "id": "sage_rasengan",
+  "category": "sage",
+  "rank": "jonin",
+  "version": "0.5",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "charge",
+  "charge_t": 30,
+  "chakra": 40,
+  "cooldown_t": 300,
+  "executor": "rasengan",
+  "params": {
+    "damage": 34.0,
+    "damage_master": 50.0,
+    "radius": 1.4,
+    "radius_master": 2.0,
+    "lunge": 1.3,
+    "knock": 3.6,
+    "knock_master": 4.6,
+    "grind_t": 12
+  },
+  "tags": [
+    "sage_toad",
+    "melee",
+    "in_sage_mode"
+  ],
+  "anim": {
+    "cast": "orb_thrust",
+    "hold": "orb_hold"
+  },
+  "vfx": "sage_rasengan",
+  "sounds": {
+    "cast": "minecraft:block.beacon.activate",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

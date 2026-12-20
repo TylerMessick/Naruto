@@ -1,0 +1,37 @@
+{
+  "id": "twin_lion_fists",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "1.1",
+  "requires": {
+    "rare": "byakugan",
+    "rare_stage": 3
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 45,
+  "cooldown_t": 500,
+  "executor": "twin_lion",
+  "params": {
+    "range": 4.5,
+    "damage": 11.0,
+    "damage_master": 17.0,
+    "seal_t": 120,
+    "seal_t_master": 200,
+    "drain": 25.0
+  },
+  "tags": [
+    "melee"
+  ],
+  "anim": {
+    "cast": "gentle_strike"
+  },
+  "vfx": "twin_lion_fists",
+  "sounds": {
+    "cast": "minecraft:entity.ravager.roar",
+    "impact": "minecraft:entity.player.attack.strong"
+  }
+}

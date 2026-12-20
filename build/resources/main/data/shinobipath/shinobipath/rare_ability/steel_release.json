@@ -1,0 +1,32 @@
+{
+  "id": "steel_release",
+  "tier": "legendary",
+  "weight": 4,
+  "version": "0.9",
+  "palette": {
+    "mid": "#5a6068",
+    "light": "#c8d0d8",
+    "dark": "#1a1c22",
+    "accent": "#8a96a8"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "steel_skin"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "steel_limbs"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "steel_spear"
+      ]
+    }
+  ]
+}

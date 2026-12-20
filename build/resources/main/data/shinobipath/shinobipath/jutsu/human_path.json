@@ -1,0 +1,31 @@
+{
+  "id": "human_path",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.8",
+  "requires": {
+    "rare": "rinnegan",
+    "rare_stage": 2
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 50,
+  "cooldown_t": 700,
+  "executor": "human_path",
+  "params": {
+    "reach": 4.0,
+    "damage": 16.0,
+    "damage_master": 24.0,
+    "drain": 40.0
+  },
+  "anim": {
+    "cast": "palm_hold"
+  },
+  "vfx": "human_path",
+  "sounds": {
+    "cast": "minecraft:block.sculk_shrieker.shriek"
+  }
+}

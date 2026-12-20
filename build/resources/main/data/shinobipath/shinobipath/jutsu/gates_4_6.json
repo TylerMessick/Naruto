@@ -1,0 +1,36 @@
+{
+  "id": "gates_4_6",
+  "category": "taijutsu",
+  "rank": "jonin",
+  "version": "0.4",
+  "requires": {
+    "mastery_tier": {
+      "eight_gates": 2
+    }
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "toggle",
+  "chakra": 0,
+  "cooldown_t": 600,
+  "executor": "gates",
+  "params": {
+    "speed": 0.45,
+    "damage": 0.6,
+    "hp_per_s": 1.5,
+    "high": 1
+  },
+  "tags": [
+    "strong_fist"
+  ],
+  "anim": {
+    "cast": "gate_burst"
+  },
+  "vfx": "gates_4_6",
+  "sounds": {
+    "cast": "minecraft:entity.warden.heartbeat",
+    "travel": "minecraft:block.fire.ambient"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "magnet_release",
+  "tier": "rare",
+  "weight": 12,
+  "version": "0.3",
+  "palette": {
+    "mid": "#3a3a44",
+    "light": "#8a8a9a",
+    "dark": "#101014",
+    "accent": "#c0a060"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "iron_sand_drizzle"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "iron_sand_spikes"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "iron_sand_world_order"
+      ]
+    }
+  ]
+}

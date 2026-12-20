@@ -1,0 +1,39 @@
+{
+  "id": "wood_dragon",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.4",
+  "requires": {
+    "rare": "wood_release",
+    "rare_stage": 3
+  },
+  "signs": [
+    "dragon",
+    "snake",
+    "tiger"
+  ],
+  "sign_novice_t": 14,
+  "sign_master_t": 4,
+  "input": "instant",
+  "chakra": 80,
+  "cooldown_t": 900,
+  "executor": "wood_dragon",
+  "params": {
+    "range": 30,
+    "speed": 0.9,
+    "damage": 24.0,
+    "damage_master": 34.0,
+    "hold_t": 80,
+    "drain": 3.0,
+    "life_t": 120
+  },
+  "anim": {
+    "cast": "dragon_release"
+  },
+  "vfx": "wood_dragon",
+  "sounds": {
+    "cast": "minecraft:block.wood.place",
+    "travel": "minecraft:block.bamboo_wood.step",
+    "impact": "minecraft:block.wood.break"
+  }
+}

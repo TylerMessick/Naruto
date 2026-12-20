@@ -1,0 +1,23 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    " I",
+    "NS"
+  ],
+  "key": {
+    "I": {
+      "item": "shinobipath:chakra_metal_ingot"
+    },
+    "N": {
+      "item": "shinobipath:chakra_metal_nugget"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "shinobipath:chakra_blade",
+    "count": 1
+  }
+}

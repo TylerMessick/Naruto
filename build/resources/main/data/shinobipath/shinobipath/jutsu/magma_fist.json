@@ -1,0 +1,36 @@
+{
+  "id": "magma_fist",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.6",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 200,
+  "executor": "beast_ram",
+  "params": {
+    "length": 10,
+    "length_master": 14,
+    "damage": 16.0,
+    "damage_master": 22.0,
+    "knock": 2.8,
+    "trail": "magma",
+    "fx": "magma_fist"
+  },
+  "tags": [
+    "bijuu_son_goku",
+    "melee"
+  ],
+  "anim": {
+    "cast": "chidori_lunge"
+  },
+  "vfx": "magma_fist",
+  "sounds": {
+    "cast": "minecraft:entity.blaze.shoot",
+    "travel": "minecraft:block.fire.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

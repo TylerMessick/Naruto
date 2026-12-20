@@ -1,0 +1,43 @@
+{
+  "id": "lava_spit",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.4",
+  "requires": {
+    "rare": "lava_release",
+    "rare_stage": 2
+  },
+  "signs": [
+    "ox",
+    "dragon"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 35,
+  "cooldown_t": 220,
+  "executor": "volley",
+  "params": {
+    "shape": "lava_glob",
+    "count": 5,
+    "count_master": 8,
+    "speed": 0.9,
+    "radius": 0.7,
+    "damage": 6.8,
+    "damage_master": 9.8,
+    "blast": 2.0,
+    "spread": 22,
+    "range": 28,
+    "interval_t": 3,
+    "burn_t": 100,
+    "magma": 1
+  },
+  "anim": {
+    "cast": "fire_breath"
+  },
+  "vfx": "lava_spit",
+  "sounds": {
+    "cast": "minecraft:item.bucket.empty_lava",
+    "impact": "minecraft:block.lava.extinguish"
+  }
+}

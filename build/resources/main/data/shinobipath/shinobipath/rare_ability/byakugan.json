@@ -1,0 +1,34 @@
+{
+  "id": "byakugan",
+  "tier": "rare",
+  "weight": 15,
+  "version": "0.2",
+  "palette": {
+    "mid": "#c9c2e8",
+    "light": "#f6f3ff",
+    "dark": "#5a4f8a",
+    "accent": "#a7d8ff"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "byakugan"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "sixty_four_palms",
+        "vacuum_palm"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "rotation",
+        "twin_lion_fists"
+      ]
+    }
+  ]
+}

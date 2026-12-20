@@ -1,0 +1,30 @@
+{
+  "id": "karma_mark",
+  "category": "none",
+  "rank": "jonin",
+  "version": "1.1",
+  "signs": [
+    "ram",
+    "tiger"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 60,
+  "cooldown_t": 1800,
+  "executor": "karma_mark",
+  "params": {
+    "life_t": 600,
+    "life_t_master": 800
+  },
+  "tags": [
+    "karma"
+  ],
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "karma_mark",
+  "sounds": {
+    "cast": "minecraft:entity.wither.ambient"
+  }
+}

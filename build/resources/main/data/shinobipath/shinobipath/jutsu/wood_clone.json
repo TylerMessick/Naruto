@@ -1,0 +1,34 @@
+{
+  "id": "wood_clone",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "1.1",
+  "requires": {
+    "rare": "wood_release",
+    "rare_stage": 2
+  },
+  "signs": [
+    "snake"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 400,
+  "executor": "shadow_clone",
+  "params": {
+    "count": 1,
+    "count_master": 2,
+    "life_t": 1200,
+    "life_t_master": 1800,
+    "damage": 6.0,
+    "damage_master": 8.0
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "wood_clone",
+  "sounds": {
+    "cast": "minecraft:block.wood.place"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "six_paths_mode",
+  "category": "sage",
+  "rank": "kage",
+  "version": "1.0",
+  "signs": [
+    "ram",
+    "tiger",
+    "dragon"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 4,
+  "input": "instant",
+  "chakra": 200,
+  "cooldown_t": 12000,
+  "executor": "six_paths_mode",
+  "params": {
+    "life_t": 1200
+  },
+  "tags": [
+    "six_paths"
+  ],
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "six_paths_mode",
+  "sounds": {
+    "cast": "minecraft:block.beacon.activate",
+    "impact": "minecraft:block.beacon.deactivate"
+  }
+}

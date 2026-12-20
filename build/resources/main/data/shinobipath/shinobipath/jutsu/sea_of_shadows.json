@@ -1,0 +1,33 @@
+{
+  "id": "sea_of_shadows",
+  "category": "genjutsu",
+  "rank": "jonin",
+  "version": "1.1",
+  "signs": [
+    "snake",
+    "tiger",
+    "ox",
+    "ram"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 50,
+  "cooldown_t": 600,
+  "executor": "sea_shadows",
+  "params": {
+    "radius": 8.0,
+    "radius_master": 12.0,
+    "life_t": 100,
+    "life_t_master": 160,
+    "damage": 2.0,
+    "damage_master": 4.0
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "sea_of_shadows",
+  "sounds": {
+    "cast": "minecraft:entity.warden.emerge"
+  }
+}

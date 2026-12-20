@@ -1,0 +1,19 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.tylermessick.shinobipath.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PrimaryLevelDataMixin",
+    "WorldDimensionsMixin"
+  ],
+  "client": [
+    "WorldOpenFlowsMixin",
+    "client.CameraMixin",
+    "client.LivingEntityRendererMixin",
+    "client.ByakuganGlowMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

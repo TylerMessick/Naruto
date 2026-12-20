@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "shinobipath:block/ninja_workbench_front",
+    "north": "shinobipath:block/ninja_workbench_front",
+    "south": "shinobipath:block/ninja_workbench_front",
+    "east": "shinobipath:block/ninja_workbench_side",
+    "west": "shinobipath:block/ninja_workbench_side",
+    "up": "shinobipath:block/ninja_workbench_top",
+    "down": "minecraft:block/dark_oak_planks"
+  }
+}

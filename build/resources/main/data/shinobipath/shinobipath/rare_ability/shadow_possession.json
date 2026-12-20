@@ -1,0 +1,32 @@
+{
+  "id": "shadow_possession",
+  "tier": "common",
+  "weight": 25,
+  "version": "0.1",
+  "palette": {
+    "mid": "#1a1a24",
+    "light": "#4b4b63",
+    "dark": "#050508",
+    "accent": "#8a8aa8"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "shadow_bind"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "shadow_neck_bind"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "shadow_stitching"
+      ]
+    }
+  ]
+}

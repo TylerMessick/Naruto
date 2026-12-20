@@ -1,0 +1,40 @@
+{
+  "id": "primitive_world",
+  "category": "rare",
+  "rank": "kage",
+  "version": "0.6",
+  "requires": {
+    "rare": "dust_release",
+    "rare_stage": 2
+  },
+  "signs": [
+    "ox",
+    "ram",
+    "dragon",
+    "tiger"
+  ],
+  "sign_novice_t": 14,
+  "sign_master_t": 4,
+  "input": "charge",
+  "charge_t": 50,
+  "chakra": 140,
+  "cooldown_t": 1600,
+  "executor": "dust_cube",
+  "params": {
+    "half": 4.0,
+    "half_master": 5.0,
+    "damage": 50.0,
+    "damage_master": 70.0,
+    "speed": 1.0,
+    "range": 50
+  },
+  "anim": {
+    "cast": "orb_hold"
+  },
+  "vfx": "primitive_world",
+  "sounds": {
+    "cast": "minecraft:block.beacon.power_select",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:block.glass.break"
+  }
+}

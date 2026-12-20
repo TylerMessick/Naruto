@@ -1,0 +1,28 @@
+{
+  "id": "sharingan_copy",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.2",
+  "requires": {
+    "rare": "sharingan",
+    "rare_stage": 2
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 0,
+  "cooldown_t": 40,
+  "executor": "copy",
+  "params": {
+    "cost_mult": 1.25
+  },
+  "anim": {
+    "cast": "eye_focus"
+  },
+  "vfx": "sharingan_copy",
+  "sounds": {
+    "cast": "minecraft:block.amethyst_block.chime"
+  }
+}

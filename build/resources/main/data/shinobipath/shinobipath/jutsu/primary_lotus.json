@@ -1,0 +1,34 @@
+{
+  "id": "primary_lotus",
+  "category": "taijutsu",
+  "rank": "genin",
+  "version": "0.1",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 12,
+  "cooldown_t": 400,
+  "executor": "taijutsu",
+  "params": {
+    "move": "lotus",
+    "damage": 18.0,
+    "damage_master": 28.0,
+    "reach": 3.0,
+    "height": 10.0
+  },
+  "tags": [
+    "melee",
+    "strong_fist"
+  ],
+  "anim": {
+    "cast": "lotus_slam"
+  },
+  "vfx": "primary_lotus",
+  "sounds": {
+    "cast": "minecraft:entity.player.attack.strong",
+    "travel": "minecraft:entity.breeze.wind_burst",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

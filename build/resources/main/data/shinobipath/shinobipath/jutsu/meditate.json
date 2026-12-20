@@ -1,0 +1,34 @@
+{
+  "id": "meditate",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.3",
+  "signs": [
+    "ram"
+  ],
+  "sign_novice_t": 20,
+  "sign_master_t": 10,
+  "input": "instant",
+  "chakra": 0,
+  "cooldown_t": 100,
+  "executor": "meditate",
+  "tags": [
+    "bijuu_shukaku",
+    "bijuu_gyuki",
+    "bijuu_kurama",
+    "bijuu_matatabi",
+    "bijuu_isobu",
+    "bijuu_son_goku",
+    "bijuu_kokuo",
+    "bijuu_saiken",
+    "bijuu_chomei"
+  ],
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "meditate",
+  "sounds": {
+    "cast": "minecraft:block.beacon.activate",
+    "impact": "minecraft:block.portal.trigger"
+  }
+}

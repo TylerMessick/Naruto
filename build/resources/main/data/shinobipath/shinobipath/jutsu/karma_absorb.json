@@ -1,0 +1,27 @@
+{
+  "id": "karma_absorb",
+  "category": "none",
+  "rank": "jonin",
+  "version": "1.1",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "toggle",
+  "chakra": 0,
+  "chakra_per_s": 3.0,
+  "cooldown_t": 200,
+  "executor": "karma_absorb",
+  "tags": [
+    "karma"
+  ],
+  "anim": {
+    "cast": "palm_hold"
+  },
+  "vfx": "karma_absorb",
+  "sounds": {
+    "cast": "minecraft:block.beacon.activate",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:block.beacon.deactivate"
+  }
+}

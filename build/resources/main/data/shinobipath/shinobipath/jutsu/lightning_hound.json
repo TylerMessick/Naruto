@@ -1,0 +1,36 @@
+{
+  "id": "lightning_hound",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "1.1",
+  "requires": {
+    "rare": "purple_lightning",
+    "rare_stage": 2
+  },
+  "signs": [
+    "ox",
+    "hare",
+    "dog"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 45,
+  "cooldown_t": 300,
+  "executor": "lightning_hound",
+  "params": {
+    "range": 28.0,
+    "range_master": 36.0,
+    "damage": 16.0,
+    "damage_master": 22.0,
+    "stun_t": 30
+  },
+  "anim": {
+    "cast": "throw_overhand"
+  },
+  "vfx": "lightning_hound",
+  "sounds": {
+    "cast": "minecraft:entity.wolf.growl",
+    "impact": "minecraft:entity.lightning_bolt.impact"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "mitotic_regen",
+  "category": "sage",
+  "rank": "genin",
+  "version": "0.6",
+  "signs": [
+    "boar",
+    "snake"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 50,
+  "cooldown_t": 900,
+  "executor": "mitotic_regen",
+  "params": {
+    "heal": 14.0,
+    "heal_master": 20.0,
+    "radius": 8.0,
+    "regen_t": 160
+  },
+  "tags": [
+    "sage_slug"
+  ],
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "mitotic_regen",
+  "sounds": {
+    "cast": "minecraft:entity.slime.squish",
+    "impact": "minecraft:block.beacon.activate"
+  }
+}

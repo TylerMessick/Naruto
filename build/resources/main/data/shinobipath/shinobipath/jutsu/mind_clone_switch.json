@@ -1,0 +1,35 @@
+{
+  "id": "mind_clone_switch",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.1",
+  "requires": {
+    "rare": "mind_transfer",
+    "rare_stage": 3
+  },
+  "signs": [
+    "ram",
+    "horse",
+    "tiger"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 50,
+  "cooldown_t": 600,
+  "executor": "mind_clone_switch",
+  "params": {
+    "range": 18.0,
+    "targets": 3,
+    "targets_master": 6,
+    "turn_t": 200
+  },
+  "anim": {
+    "cast": "mind_frame"
+  },
+  "vfx": "mind_clone_switch",
+  "sounds": {
+    "cast": "minecraft:block.amethyst_block.chime",
+    "impact": "minecraft:entity.evoker.prepare_wololo"
+  }
+}

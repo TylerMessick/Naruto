@@ -1,0 +1,35 @@
+{
+  "id": "almighty_push",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.8",
+  "requires": {
+    "rare": "rinnegan",
+    "rare_stage": 1
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "charge",
+  "charge_t": 30,
+  "chakra": 60,
+  "cooldown_t": 500,
+  "executor": "almighty_push",
+  "params": {
+    "radius": 6.0,
+    "radius_master": 9.0,
+    "damage": 14.0,
+    "damage_master": 22.0,
+    "knock": 3.0
+  },
+  "anim": {
+    "cast": "palm_push"
+  },
+  "vfx": "almighty_push",
+  "sounds": {
+    "cast": "minecraft:entity.breeze.wind_burst",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

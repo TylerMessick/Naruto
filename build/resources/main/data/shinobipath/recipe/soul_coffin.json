@@ -1,0 +1,24 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "PBP",
+    "BIB",
+    "PBP"
+  ],
+  "key": {
+    "P": {
+      "item": "minecraft:dark_oak_planks"
+    },
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "I": {
+      "item": "shinobipath:ninja_ink"
+    }
+  },
+  "result": {
+    "id": "shinobipath:soul_coffin",
+    "count": 1
+  }
+}

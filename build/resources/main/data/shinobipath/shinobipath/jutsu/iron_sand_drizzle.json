@@ -1,0 +1,40 @@
+{
+  "id": "iron_sand_drizzle",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.3",
+  "requires": {
+    "rare": "magnet_release",
+    "rare_stage": 1
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 25,
+  "cooldown_t": 140,
+  "executor": "volley",
+  "params": {
+    "shape": "iron_sand",
+    "count": 10,
+    "count_master": 18,
+    "speed": 1.6,
+    "radius": 0.25,
+    "damage": 2.0,
+    "damage_master": 2.8,
+    "blast": 0.0,
+    "spread": 14,
+    "range": 30,
+    "interval_t": 1,
+    "poison_t": 40
+  },
+  "anim": {
+    "cast": "point_forward"
+  },
+  "vfx": "iron_sand_drizzle",
+  "sounds": {
+    "cast": "minecraft:block.chain.place",
+    "impact": "minecraft:block.chain.hit"
+  }
+}

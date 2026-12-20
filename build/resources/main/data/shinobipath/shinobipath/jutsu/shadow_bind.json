@@ -1,0 +1,39 @@
+{
+  "id": "shadow_bind",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.1",
+  "requires": {
+    "rare": "shadow_possession",
+    "rare_stage": 1
+  },
+  "signs": [
+    "rat"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "channel",
+  "chakra": 15,
+  "chakra_per_s": 6,
+  "cooldown_t": 240,
+  "executor": "shadow_bind",
+  "params": {
+    "range": 12.0,
+    "range_master": 20.0,
+    "max_t": 120,
+    "max_t_master": 240,
+    "speed": 0.6
+  },
+  "anim": {
+    "cast": "shadow_kneel",
+    "hold": "palm_hold"
+  },
+  "vfx": "shadow_bind",
+  "sounds": {
+    "cast": "minecraft:block.sculk.spread",
+    "impact": "minecraft:block.sculk_shrieker.shriek"
+  },
+  "pvp": {
+    "cc_cap_t": 40
+  }
+}

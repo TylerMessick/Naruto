@@ -1,0 +1,32 @@
+{
+  "id": "wind_chakra_blade",
+  "category": "wind",
+  "rank": "chunin",
+  "version": "0.1",
+  "signs": [
+    "tiger"
+  ],
+  "sign_novice_t": 6,
+  "sign_master_t": 2,
+  "input": "toggle",
+  "chakra": 15,
+  "chakra_per_s": 2,
+  "cooldown_t": 60,
+  "executor": "blade_aura",
+  "params": {
+    "reach": 1.5,
+    "reach_master": 2.5,
+    "bonus": 3.0,
+    "bonus_master": 6.0,
+    "hit_cost": 2.0
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "wind_chakra_blade",
+  "sounds": {
+    "cast": "minecraft:entity.breeze.shoot",
+    "travel": "minecraft:entity.breeze.wind_burst",
+    "impact": "minecraft:entity.breeze.wind_burst"
+  }
+}

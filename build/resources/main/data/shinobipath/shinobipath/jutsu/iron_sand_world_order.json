@@ -1,0 +1,36 @@
+{
+  "id": "iron_sand_world_order",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.3",
+  "requires": {
+    "rare": "magnet_release",
+    "rare_stage": 3
+  },
+  "signs": [
+    "ram",
+    "snake"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 70,
+  "cooldown_t": 700,
+  "executor": "world_order",
+  "params": {
+    "range": 30,
+    "radius": 6.0,
+    "radius_master": 8.0,
+    "damage": 26.0,
+    "damage_master": 36.0,
+    "gather_t": 30
+  },
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "iron_sand_world_order",
+  "sounds": {
+    "cast": "minecraft:block.chain.place",
+    "impact": "minecraft:block.anvil.land"
+  }
+}

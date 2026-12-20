@@ -1,0 +1,33 @@
+{
+  "id": "four_pillar_house",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.4",
+  "requires": {
+    "rare": "wood_release",
+    "rare_stage": 1
+  },
+  "signs": [
+    "tiger",
+    "snake"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 1200,
+  "executor": "pillar_house",
+  "params": {
+    "life_t": 2400,
+    "regen": 1
+  },
+  "anim": {
+    "cast": "kneel_palm"
+  },
+  "vfx": "four_pillar_house",
+  "sounds": {
+    "cast": "minecraft:block.wood.place",
+    "travel": "minecraft:block.bamboo_wood.place",
+    "impact": "minecraft:block.wood.break"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "rift_step",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "1.0",
+  "requires": {
+    "rare": "jogan",
+    "rare_stage": 2
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 160,
+  "executor": "rift_step",
+  "params": {
+    "range": 16.0,
+    "range_master": 26.0
+  },
+  "anim": {
+    "cast": "point_forward"
+  },
+  "vfx": "rift_step",
+  "sounds": {
+    "cast": "minecraft:entity.enderman.teleport"
+  }
+}

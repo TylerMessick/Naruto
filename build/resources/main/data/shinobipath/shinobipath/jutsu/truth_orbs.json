@@ -1,0 +1,33 @@
+{
+  "id": "truth_orbs",
+  "category": "sage",
+  "rank": "kage",
+  "version": "1.0",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 100,
+  "executor": "truth_orbs",
+  "params": {
+    "need_six": 1,
+    "count": 3,
+    "count_master": 5,
+    "damage": 10.0,
+    "damage_master": 14.0,
+    "range": 32,
+    "root_t": 20
+  },
+  "tags": [
+    "six_paths"
+  ],
+  "anim": {
+    "cast": "throw_overhand"
+  },
+  "vfx": "truth_orbs",
+  "sounds": {
+    "cast": "minecraft:entity.ender_eye.launch"
+  }
+}

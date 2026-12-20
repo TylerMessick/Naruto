@@ -1,0 +1,39 @@
+{
+  "id": "ice_dome",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.2",
+  "requires": {
+    "rare": "ice_release",
+    "rare_stage": 3
+  },
+  "signs": [
+    "tiger",
+    "ram",
+    "snake",
+    "bird"
+  ],
+  "sign_novice_t": 16,
+  "sign_master_t": 4,
+  "input": "instant",
+  "chakra": 80,
+  "cooldown_t": 900,
+  "executor": "ice_dome",
+  "params": {
+    "radius": 7.0,
+    "radius_master": 10.0,
+    "damage": 2.0,
+    "damage_master": 3.0,
+    "every_t": 20,
+    "life_t": 200
+  },
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "ice_dome",
+  "sounds": {
+    "cast": "minecraft:block.powder_snow.place",
+    "travel": "minecraft:weather.rain.above",
+    "impact": "minecraft:block.glass.break"
+  }
+}
