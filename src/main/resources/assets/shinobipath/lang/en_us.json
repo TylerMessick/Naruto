@@ -1068,6 +1068,7 @@
   "boss.shinobipath.intro_sub": "A deadly foe stands in your way",
   "book.shinobipath.handbook.p9": "ELEMENTS AND FOES\n\nFire beats Wind, Wind beats Lightning, Lightning beats Earth, Earth beats Water, Water beats Fire.\n\nA hit marked with an up arrow did extra damage. A down arrow did less.",
   "book.shinobipath.handbook.p10": "MORE\n\nShinobi Card (K): Village and Summons panels.\n\nBingo Book: bounties pay out.\n\n/hawk <name> <message> sends mail.\n\nSettings: Mods list, Config.\n\nGood luck, shinobi.",
+  "hawk.shinobipath.full": "%s's hawk roost is full. Wait until they read their mail.",
   "jutsu.shinobipath.clone_jutsu": "Clone Jutsu",
   "jutsu.shinobipath.clone_jutsu.desc": "Illusory copies that draw mob attention. They vanish when hit.",
   "jutsu.shinobipath.transformation": "Transformation",

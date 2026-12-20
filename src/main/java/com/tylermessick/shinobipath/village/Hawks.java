@@ -4,7 +4,6 @@ import com.mojang.authlib.GameProfile;
 import com.tylermessick.shinobipath.ShinobiPath;
 import com.tylermessick.shinobipath.core.ModAttachments;
 import com.tylermessick.shinobipath.invasion.InvasionReg;
-import com.tylermessick.shinobipath.move.Scheduler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -21,14 +20,14 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.util.Optional;
 
 /**
  * Messenger hawks (GDD: Hawks, cross-map mail): {@code /hawk <player> <message>} sends a note, and whatever is in your off
  * hand, to another shinobi anywhere on the server. It costs one Messenger Hawk, free for hawk-contract holders. The hawk
- * takes a few seconds per thousand blocks; if they are offline it waits and lands the moment they log in.
+ * takes a few seconds per thousand blocks; if they are offline it waits and lands just after they log in. Mail is saved
+ * the moment it is sent, so a server restart never loses it.
  */
 @EventBusSubscriber(modid = ShinobiPath.MOD_ID)
 public final class Hawks extends SavedData {
@@ -62,6 +61,10 @@ public final class Hawks extends SavedData {
             p.displayClientMessage(Component.translatable("hawk.shinobipath.self").withStyle(ChatFormatting.RED), false);
             return 0;
         }
+        if (get(s).box.getList(target.getId().toString(), Tag.TAG_COMPOUND).size() >= 32) {
+            p.displayClientMessage(Component.translatable("hawk.shinobipath.full", target.getName()).withStyle(ChatFormatting.RED), false);
+            return 0;
+        }
         boolean free = p.getData(ModAttachments.SHINOBI).contract.equals("hawk");
         if (!free) {
             int slot = -1;
@@ -84,22 +87,17 @@ public final class Hawks extends SavedData {
         p.level().playSound(null, p.blockPosition(), SoundEvents.PARROT_FLY, SoundSource.PLAYERS, 1f, 0.8f);
         p.displayClientMessage(Component.translatable(online != null ? "hawk.shinobipath.sent" : "hawk.shinobipath.sent_offline", target.getName())
                 .withStyle(ChatFormatting.GOLD), false);
-        if (online != null) {
-            int delay = 60 + (int) Math.min(400, (online.level() == p.level() ? online.distanceTo(p) : 4000) / 1000 * 60);
-            java.util.UUID id = online.getUUID();
-            Scheduler.schedule(delay, () -> {
-                ServerPlayer r = s.getPlayerList().getPlayer(id);
-                if (r != null) land(r, mail);
-                else stash(s, id, mail);
-            });
-        } else stash(s, target.getId(), mail);
+        // the mail is saved in the same tick the item is taken, so a server stop never loses it; it lands once its flight time is up
+        long due = online != null ? s.overworld().getGameTime() + 60 + (int) Math.min(400, (online.level() == p.level() ? online.distanceTo(p) : 4000) / 1000 * 60) : 0;
+        mail.putLong("due", due);
+        stash(s, target.getId(), mail);
         return 1;
     }
 
     static void stash(MinecraftServer s, java.util.UUID to, CompoundTag mail) {
         Hawks h = get(s);
         ListTag l = h.box.getList(to.toString(), Tag.TAG_COMPOUND);
-        if (l.size() < 32) l.add(mail);
+        l.add(mail);
         h.box.put(to.toString(), l);
         h.setDirty();
     }
@@ -119,24 +117,29 @@ public final class Hawks extends SavedData {
         }
     }
 
+    /** Once a second: lands every hawk whose flight is over for each online shinobi (and waits 3 s after a login). */
     @SubscribeEvent
-    static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
-        if (!(e.getEntity() instanceof ServerPlayer p)) return;
-        Hawks h = get(p.server);
-        String key = p.getUUID().toString();
-        if (!h.box.contains(key)) return;
-        ListTag l = h.box.getList(key, Tag.TAG_COMPOUND);
-        h.box.remove(key);
-        h.setDirty();
-        java.util.UUID id = p.getUUID();
-        MinecraftServer s = p.server;
-        for (int i = 0; i < l.size(); i++) {
-            CompoundTag m = l.getCompound(i);
-            Scheduler.schedule(60 + i * 30, () -> {
-                ServerPlayer r = s.getPlayerList().getPlayer(id);
-                if (r != null) land(r, m);
-                else stash(s, id, m);
-            });
+    static void onTick(net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) {
+        MinecraftServer s = e.getServer();
+        long now = s.overworld().getGameTime();
+        if (now % 20 != 0) return;
+        Hawks h = get(s);
+        if (h.box.isEmpty()) return;
+        for (ServerPlayer p : s.getPlayerList().getPlayers()) {
+            String key = p.getUUID().toString();
+            if (!h.box.contains(key) || p.tickCount < 60) continue;
+            ListTag l = h.box.getList(key, Tag.TAG_COMPOUND);
+            ListTag keep = new ListTag();
+            int landed = 0;
+            for (int i = 0; i < l.size(); i++) {
+                CompoundTag m = l.getCompound(i);
+                if (m.getLong("due") <= now && landed < 2) { land(p, m); landed++; }
+                else keep.add(m);
+            }
+            if (landed == 0) continue;
+            if (keep.isEmpty()) h.box.remove(key);
+            else h.box.put(key, keep);
+            h.setDirty();
         }
     }
 }

@@ -97,7 +97,7 @@ public final class SummonExec implements MoveExecutor {
         ServerLevel over = p.server.overworld();
         if (home == null) {
             p.displayClientMessage(net.minecraft.network.chat.Component.translatable("summon.shinobipath.reverse.unknown"), true);
-            return true;
+            return false;
         }
         var tag = p.getPersistentData();
         Vec3 from = p.position();

@@ -258,7 +258,7 @@ public class NinjaFoe extends Monster implements HasRole {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
-        if (role().boss() && allyOf == null && !getPersistentData().getBoolean("sp_intro") && getTarget() instanceof ServerPlayer) intro();
+        if (role().boss() && allyOf == null && !waterClone && !getPersistentData().getBoolean("sp_intro") && getTarget() instanceof ServerPlayer) intro();
         if (waterClone) { if (bar != null) { bar.removeAllPlayers(); bar = null; } }
         if (bar != null) bar.setProgress(getHealth() / getMaxHealth());
         if (role().akatsuki()) com.tylermessick.shinobipath.invasion.AkatsukiFoes.tick(this);
@@ -385,7 +385,7 @@ public class NinjaFoe extends Monster implements HasRole {
         if (role() == Role.EMPRESS && !level().isClientSide) com.tylermessick.shinobipath.invasion.Empress.defeated(this);
         if (role() == Role.HOLLOW_HEIR && !level().isClientSide && allyOf == null) com.tylermessick.shinobipath.invasion.Wanderers11.heirDown(this, src);
         if (role() == Role.DREAM_ECHO && !level().isClientSide) com.tylermessick.shinobipath.invasion.Empress.echoDown(this);
-        if (!level().isClientSide && role().boss() && src.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
+        if (!level().isClientSide && role().boss() && !waterClone && src.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
             com.tylermessick.shinobipath.core.ShinobiData kd = killer.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI);
             boolean first = !kd.echoes.contains(role().id());
             kd.echoes.add(role().id());
@@ -396,7 +396,7 @@ public class NinjaFoe extends Monster implements HasRole {
             if (role() == Role.BONE_WRAITH) spawnAtLocation(new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.BONE_BLADE.get()));
             if (role() == Role.SAND_WARDEN) spawnAtLocation(new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.SAND_GOURD.get()));
             // every boss leaves blood tags (GDD: crafting resources), more in Hard Mode
-            if (role().boss() && allyOf == null) spawnAtLocation(new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.BLOOD_TAG.get(), hard() ? 3 : 1 + random.nextInt(2)));
+            if (role().boss() && allyOf == null && !waterClone) spawnAtLocation(new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.BLOOD_TAG.get(), hard() ? 3 : 1 + random.nextInt(2)));
         }
         if (role() == Role.SPAR && !level().isClientSide) {
             Exams.opponentYields(this);
