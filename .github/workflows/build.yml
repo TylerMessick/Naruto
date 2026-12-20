@@ -24,6 +24,11 @@ jobs:
             echo "epic fight 1.21.1 neoforge (version_number id type date):"
             curl -s 'https://api.modrinth.com/v2/project/epic-fight/version?game_versions=%5B%221.21.1%22%5D&loaders=%5B%22neoforge%22%5D' \
               | python3 -c "import json,sys; [print(v['version_number'], v['id'], v['version_type'], v['date_published'][:10]) for v in json.load(sys.stdin)[:8]]"
+            for slug in sodium modernfix ferrite-core shoulder-surfing-reloaded waystones balm xaeros-minimap xaeros-world-map jei; do
+              echo "$slug 1.21.1 neoforge (version_number id type date / required deps):"
+              curl -s "https://api.modrinth.com/v2/project/$slug/version?game_versions=%5B%221.21.1%22%5D&loaders=%5B%22neoforge%22%5D" \
+                | python3 -c "import json,sys; [print(v['version_number'], v['id'], v['version_type'], v['date_published'][:10], [d.get('project_id') for d in v['dependencies'] if d['dependency_type']=='required']) for v in json.load(sys.stdin)[:3]]"
+            done
           } > ci-info.txt 2>&1
           cat ci-info.txt
       - name: Validate data
