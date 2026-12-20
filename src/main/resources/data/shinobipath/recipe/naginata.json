@@ -1,0 +1,21 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  I",
+    " W ",
+    "W  "
+  ],
+  "key": {
+    "I": {
+      "item": "shinobipath:chakra_metal_ingot"
+    },
+    "W": {
+      "item": "shinobipath:chakra_wood"
+    }
+  },
+  "result": {
+    "id": "shinobipath:naginata",
+    "count": 1
+  }
+}

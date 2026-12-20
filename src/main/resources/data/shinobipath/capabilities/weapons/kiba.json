@@ -1,8 +1,8 @@
 {
   "attributes": {
     "common": {
-      "impact": 1.2,
-      "max_strikes": 2
+      "impact": 1.0,
+      "max_strikes": 1
     }
   },
   "type": "epicfight:sword"

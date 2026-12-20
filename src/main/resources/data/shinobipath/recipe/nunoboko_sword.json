@@ -1,0 +1,27 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "FBF",
+    "BKB",
+    " S "
+  ],
+  "key": {
+    "F": {
+      "item": "shinobipath:bijuu_fragment"
+    },
+    "B": {
+      "item": "shinobipath:blood_tag"
+    },
+    "K": {
+      "item": "shinobipath:chakra_metal_block"
+    },
+    "S": {
+      "item": "shinobipath:chakra_wood"
+    }
+  },
+  "result": {
+    "id": "shinobipath:nunoboko_sword",
+    "count": 1
+  }
+}

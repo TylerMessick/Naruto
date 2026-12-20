@@ -1,9 +1,8 @@
 {
   "attributes": {
     "common": {
-      "impact": 3.0,
-      "max_strikes": 2,
-      "armor_negation": 10.0
+      "impact": 2.2,
+      "max_strikes": 2
     }
   },
   "type": "epicfight:axe"

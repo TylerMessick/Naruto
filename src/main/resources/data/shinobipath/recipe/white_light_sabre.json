@@ -1,0 +1,24 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    " I ",
+    "BIB",
+    " L "
+  ],
+  "key": {
+    "I": {
+      "item": "shinobipath:chakra_metal_ingot"
+    },
+    "B": {
+      "item": "shinobipath:blood_tag"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "shinobipath:white_light_sabre",
+    "count": 1
+  }
+}

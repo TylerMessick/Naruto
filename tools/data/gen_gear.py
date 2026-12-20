@@ -164,6 +164,10 @@ def epicfight():
 
 if __name__ == '__main__':
     models(); loot(); recipes(); worldgen(); tags(); epicfight()
+    # the arsenal's 3D models and Epic Fight types replace the flat ones above
+    import importlib.util, os as _os
+    _sp = importlib.util.spec_from_file_location('gen_arsenal', _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', 'art', 'gen_arsenal.py'))
+    _m = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_m); _m.main()
     print('gear data written')
 
 def world_content():
