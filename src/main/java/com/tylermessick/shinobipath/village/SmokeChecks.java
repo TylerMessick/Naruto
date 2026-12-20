@@ -230,6 +230,20 @@ public final class SmokeChecks {
         if (!net.neoforged.fml.ModList.get().isLoaded("sophisticatedbackpacks")) return;
         var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("sophisticatedbackpacks:backpack"));
         p.getInventory().add(new net.minecraft.world.item.ItemStack(item));
+        // a backpack gets its storage the first time it is opened; do what opening does so this one is a used backpack
+        for (var st : p.getInventory().items) if (st.is(item)) {
+            try {
+                Object w = Class.forName("net.p3pp3rf1y.sophisticatedbackpacks.backpack.wrapper.BackpackWrapper").getMethod("fromStack", net.minecraft.world.item.ItemStack.class).invoke(null, st);
+                Class<?> sw = Class.forName("net.p3pp3rf1y.sophisticatedcore.api.IStorageWrapper");
+                for (String m : List.of("getOrCreateContentsUuid", "getInventoryHandler")) {
+                    try { sw.getMethod(m).invoke(w); } catch (NoSuchMethodException ignored) {
+                        try { w.getClass().getMethod(m).invoke(w); } catch (NoSuchMethodException ignored2) {}
+                    }
+                }
+            } catch (Throwable t) {
+                com.mojang.logging.LogUtils.getLogger().info("SMOKE compat: backpack init by reflection failed: {}", t.toString());
+            }
+        }
     }
 
     public static List<String> compat(ServerPlayer p, List<String> notes) {
