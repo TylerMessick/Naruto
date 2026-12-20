@@ -1,0 +1,32 @@
+{
+  "id": "dead_bone_pulse",
+  "tier": "legendary",
+  "weight": 5,
+  "version": "0.3",
+  "palette": {
+    "mid": "#e8e4d8",
+    "light": "#ffffff",
+    "dark": "#8a8478",
+    "accent": "#6a3a8a"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "finger_bullets"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "larch_dance"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "bracken_dance"
+      ]
+    }
+  ]
+}

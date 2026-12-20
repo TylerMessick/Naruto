@@ -26,6 +26,10 @@ PAL = {
     'genjutsu': dict(dark=C('#3a0f2e'), mid=C('#b03a8a'), light=C('#f0b8e0'), hot=C('#fff0fa')),
     'ice': dict(dark=C('#1c4a66'), mid=C('#8fd8f2'), light=C('#e2f8ff'), hot=C('#ffffff')),
     'eye': dict(dark=C('#2a2a38'), mid=C('#d8d8ec'), light=C('#f4f4ff'), hot=C('#ffffff')),
+    'sand': dict(dark=C('#7a5a2a'), mid=C('#d2ae6c'), light=C('#f0dca8'), hot=C('#fff6e0')),
+    'clay': dict(dark=C('#8a7a5a'), mid=C('#e8dcc0'), light=C('#fff6e0'), hot=C('#ffd080')),
+    'iron': dict(dark=C('#101014'), mid=C('#3a3a44'), light=C('#8a8a9a'), hot=C('#c8c8d8')),
+    'bone': dict(dark=C('#8a8478'), mid=C('#e8e4d8'), light=C('#ffffff'), hot=C('#ffffff')),
     'red': dict(dark=C('#3a0508'), mid=C('#c8141e'), light=C('#ff6a5a'), hot=C('#ffd8c8')),
 }
 SKIN = C('#d8a47a'); INK = C('#14110c'); PAPER = C('#efe3c2'); RED = C('#c0303a'); STEEL = C('#b9c0cc'); WOOD = C('#7a4a22')
@@ -328,6 +332,92 @@ def ICONS():
     def _(d):
         eye(d, RD['mid'], lambda d: [disc(d, 32 + math.cos(math.radians(a)) * 8, 32 + math.sin(math.radians(a)) * 8, 2.5, INK) for a in (90, 270)])
         d.rectangle([40, 44, 60, 60], fill=PAPER); d.line([(44, 50), (56, 50)], fill=INK, width=2); d.line([(44, 55), (54, 55)], fill=INK, width=2)
+    SD, CL, IR, BN = (PAL[k] for k in ('sand', 'clay', 'iron', 'bone'))
+    @reg('summoning')
+    def _(d):
+        for i in range(8):
+            a = math.radians(i * 45); d.line([(32, 40), (32 + math.cos(a) * 26, 40 + math.sin(a) * 14)], fill=INK, width=3)
+        d.rectangle([20, 28, 44, 52], outline=INK, width=3)
+        disc(d, 32, 24, 12, C('#e8e8ec')); disc(d, 24, 18, 8, C('#d0d0d8')); disc(d, 40, 18, 8, C('#d0d0d8'))
+    @reg('multi_shadow_clone')
+    def _(d):
+        for r in range(3):
+            for k in range(4): figure(d, 10 + k * 15, 18 + r * 16, 0.6, N['mid'] if (r + k) % 2 else N['dark'])
+    @reg('curse_mark')
+    def _(d):
+        disc(d, 32, 32, 22, SKIN)
+        for (x, y) in ((22, 24), (40, 22), (30, 40), (44, 38), (20, 42)):
+            d.polygon([(x, y + 6), (x - 4, y), (x, y - 6), (x + 4, y)], fill=INK)
+    @reg('sand_coffin')
+    def _(d):
+        figure(d, 32, 30, 1.3, C('#6a6a7a'))
+        for y in range(36, 64, 6): d.rectangle([16, y, 48, y + 5], fill=SD['mid'] if (y // 6) % 2 else SD['light'])
+    @reg('sand_burial')
+    def _(d):
+        for i, (x, h) in enumerate(((12, 30), (22, 44), (32, 54), (42, 44), (52, 30))): d.rectangle([x - 5, 64 - h, x + 5, 64], fill=SD['mid'] if i % 2 else SD['light'])
+        d.rectangle([0, 58, S, S], fill=SD['dark'])
+    @reg('sand_shield')
+    def _(d):
+        for i in range(10):
+            a = math.radians(i * 36); d.rectangle([32 + math.cos(a) * 22 - 4, 32 + math.sin(a) * 22 - 4, 32 + math.cos(a) * 22 + 4, 32 + math.sin(a) * 22 + 4], fill=SD['mid'])
+        figure(d, 32, 30, 1.0, C('#7a5a3a'))
+    @reg('meditate')
+    def _(d):
+        d.rectangle([4, 10, 60, 58], fill=C('#1a1a24'))
+        for x in range(8, 60, 8): d.line([(x, 12), (x, 56)], fill=C('#6a6a74'), width=2)
+        disc(d, 24, 30, 4, C('#f0d040')); disc(d, 40, 30, 4, C('#f0d040'))
+    @reg('shukaku_cloak')
+    def _(d):
+        figure(d, 30, 32, 1.4, SD['mid'])
+        for i, (x, y) in enumerate(((44, 44), (50, 36), (54, 26), (56, 16))): d.rectangle([x - 5 + i, y - 5 + i, x + 5 - i, y + 5 - i], fill=SD['light'])
+    @reg('drilling_air_bullet')
+    def _(d):
+        orb(d, 34, 32, 22, W)
+        d.rectangle([2, 26, 14, 38], fill=SD['mid'])
+    @reg('tailed_beast')
+    def _(d):
+        d.rectangle([14, 20, 50, 62], fill=SD['mid']); d.rectangle([18, 4, 46, 26], fill=SD['mid'])
+        d.rectangle([20, 10, 26, 16], fill=C('#f0d040')); d.rectangle([38, 10, 44, 16], fill=C('#f0d040'))
+        d.rectangle([18, 4, 46, 7], fill=C('#2c3868')); d.rectangle([14, 36, 50, 39], fill=C('#2c3868'))
+    @reg('exploding_clay_birds')
+    def _(d):
+        for (x, y) in ((16, 20), (40, 14), (30, 42)):
+            d.rectangle([x - 6, y - 3, x + 6, y + 3], fill=CL['mid']); d.polygon([(x - 2, y), (x - 12, y - 8), (x + 2, y - 2)], fill=CL['dark'])
+    @reg('clay_spiders')
+    def _(d):
+        for (x, y) in ((20, 24), (44, 30), (28, 46)):
+            d.rectangle([x - 5, y - 4, x + 5, y + 4], fill=CL['mid'])
+            for k in (-1, 1):
+                for j in range(3): d.line([(x + k * 5, y - 3 + j * 3), (x + k * 11, y + j * 3)], fill=CL['dark'], width=2)
+    @reg('c3')
+    def _(d):
+        d.rectangle([20, 22, 44, 58], fill=CL['mid']); d.rectangle([24, 6, 40, 22], fill=CL['mid'])
+        d.rectangle([10, 30, 20, 46], fill=CL['dark']); d.rectangle([44, 30, 54, 46], fill=CL['dark'])
+        d.rectangle([27, 12, 30, 15], fill=INK); d.rectangle([34, 12, 37, 15], fill=INK)
+    @reg('iron_sand_drizzle')
+    def _(d):
+        for i in range(9): d.line([(8 + i * 6, 8 + (i % 3) * 6), (2 + i * 6, 34 + (i % 3) * 8)], fill=IR['mid'], width=3)
+        d.rectangle([0, 54, S, S], fill=IR['dark'])
+    @reg('iron_sand_spikes')
+    def _(d):
+        for i, h in enumerate((20, 34, 46, 34, 22)): d.polygon([(8 + i * 12 - 5, 62), (8 + i * 12, 62 - h), (8 + i * 12 + 5, 62)], fill=IR['mid'] if i % 2 else IR['dark'])
+    @reg('iron_sand_world_order')
+    def _(d):
+        disc(d, 32, 32, 14, IR['dark'])
+        for i in range(12):
+            a = math.radians(i * 30); d.line([(32 + math.cos(a) * 12, 32 + math.sin(a) * 12), (32 + math.cos(a) * 30, 32 + math.sin(a) * 30)], fill=IR['mid'], width=3)
+    @reg('finger_bullets')
+    def _(d):
+        d.polygon([(4, 36), (18, 30), (30, 32), (30, 40), (4, 44)], fill=SKIN)
+        for (x, y) in ((40, 30), (50, 34), (58, 30)): d.rectangle([x - 4, y - 2, x + 4, y + 2], fill=BN['mid'])
+    @reg('larch_dance')
+    def _(d):
+        figure(d, 32, 32, 1.2, C('#6a5a7a'))
+        for i in range(10):
+            a = math.radians(i * 36 + 10); d.line([(32 + math.cos(a) * 8, 30 + math.sin(a) * 10), (32 + math.cos(a) * 28, 30 + math.sin(a) * 26)], fill=BN['mid'], width=3)
+    @reg('bracken_dance')
+    def _(d):
+        for i, h in enumerate((24, 40, 52, 36, 48, 28)): d.rectangle([4 + i * 10, 64 - h, 10 + i * 10, 64], fill=BN['mid'] if i % 2 else BN['dark'])
     return I
 
 def finish(im):

@@ -1,0 +1,39 @@
+{
+  "id": "finger_bullets",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.3",
+  "requires": {
+    "rare": "dead_bone_pulse",
+    "rare_stage": 1
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 20,
+  "cooldown_t": 100,
+  "executor": "volley",
+  "params": {
+    "shape": "bone_bullet",
+    "count": 5,
+    "count_master": 10,
+    "speed": 2.4,
+    "radius": 0.2,
+    "damage": 4.0,
+    "damage_master": 5.5,
+    "blast": 0.0,
+    "spread": 4,
+    "range": 30,
+    "interval_t": 2
+  },
+  "anim": {
+    "cast": "point_forward"
+  },
+  "vfx": "finger_bullets",
+  "sounds": {
+    "cast": "minecraft:entity.skeleton.shoot",
+    "impact": "minecraft:entity.skeleton.hurt"
+  }
+}

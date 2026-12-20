@@ -86,6 +86,9 @@ public final class VolleyExec implements MoveExecutor {
         String burst = switch (shape) {
             case "ember", "magma_bullet" -> "ember_burst";
             case "mud_bullet" -> "mud_burst";
+            case "clay_bird", "clay_spider" -> "clay_blast";
+            case "bone_bullet" -> "bone_shatter";
+            case "iron_sand" -> "iron_sand_burst";
             case "ice_needle" -> "ice_shatter";
             default -> "air_burst";
         };

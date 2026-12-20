@@ -1,0 +1,33 @@
+{
+  "id": "sand_burial",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.3",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 240,
+  "executor": "sand_burial",
+  "params": {
+    "range": 24,
+    "radius": 3.0,
+    "radius_master": 4.5,
+    "damage": 14.0,
+    "damage_master": 22.0
+  },
+  "tags": [
+    "bijuu_shukaku"
+  ],
+  "anim": {
+    "cast": "pulse_crouch"
+  },
+  "vfx": "sand_burial",
+  "sounds": {
+    "cast": "minecraft:block.sand.break",
+    "travel": "minecraft:block.sand.step",
+    "impact": "minecraft:block.sand.fall"
+  }
+}

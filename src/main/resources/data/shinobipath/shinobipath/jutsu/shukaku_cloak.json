@@ -1,0 +1,28 @@
+{
+  "id": "shukaku_cloak",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.3",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "toggle",
+  "chakra": 0,
+  "chakra_per_s": 2,
+  "cooldown_t": 200,
+  "executor": "bijuu_cloak",
+  "tags": [
+    "bijuu_shukaku",
+    "bond_1"
+  ],
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "shukaku_cloak",
+  "sounds": {
+    "cast": "minecraft:block.sand.break",
+    "travel": "minecraft:block.sand.step",
+    "impact": "minecraft:block.sand.fall"
+  }
+}

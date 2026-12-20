@@ -34,6 +34,10 @@ import javax.annotation.Nullable;
  */
 public class NinkenEntity extends Wolf {
     private long trackReady;
+    /** A summoned hound goes back in a puff after this many ticks (0 for a kennel pup that stays). */
+    private int summonLeft;
+
+    public void summonedFor(int ticks) { summonLeft = ticks; }
 
     public NinkenEntity(EntityType<? extends Wolf> type, Level level) {
         super(type, level);
@@ -48,6 +52,13 @@ public class NinkenEntity extends Wolf {
     public void aiStep() {
         super.aiStep();
         if (!level().isClientSide && getAge() > -20000) setAge(-24000);
+        if (!level().isClientSide && summonLeft > 0 && --summonLeft == 0) {
+            com.tylermessick.shinobipath.entity.SpellFx f = com.tylermessick.shinobipath.entity.SpellFx.create((net.minecraft.server.level.ServerLevel) level(),
+                    "summon_smoke", "summoning", position().add(0, 0.4, 0));
+            f.setSize(1.2f).setLife(20);
+            level().addFreshEntity(f);
+            discard();
+        }
     }
 
     @Override
@@ -108,11 +119,13 @@ public class NinkenEntity extends Wolf {
     public void addAdditionalSaveData(CompoundTag t) {
         super.addAdditionalSaveData(t);
         t.putLong("TrackReady", trackReady);
+        t.putInt("SummonLeft", summonLeft);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag t) {
         super.readAdditionalSaveData(t);
         trackReady = t.getLong("TrackReady");
+        summonLeft = t.getInt("SummonLeft");
     }
 }

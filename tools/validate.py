@@ -11,12 +11,12 @@ lang = json.load(open(os.path.join(RES, 'assets', 'shinobipath', 'lang', 'en_us.
 clips = json.load(open(os.path.join(RES, 'assets', 'shinobipath', 'animmodels', 'clips.json')))
 signs = json.load(open(os.path.join(RES, 'assets', 'shinobipath', 'animations', 'hand_sign.animation.json')))['animations']
 java = ''.join(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(JAVA, '**', '*.java'), recursive=True))
-executors = set(re.findall(r'Executors\.register\("([a-z_]+)"', java))
+executors = set(re.findall(r'Executors\.register\("([a-z0-9_]+)"', java))
 m = re.search(r'Set<String> NAMES = Set\.of\((.*?)\);', java, re.S)
 placeholders = set(re.findall(r'"([a-z_]+)"', m.group(1))) - executors if m else set()
 executors |= placeholders
 RANKS = {'academy', 'genin', 'chunin', 'jonin', 'anbu', 'sannin', 'kage'}
-CATS = {'fire', 'wind', 'lightning', 'water', 'earth', 'none', 'rare', 'taijutsu', 'medical', 'genjutsu'}
+CATS = {'fire', 'wind', 'lightning', 'water', 'earth', 'none', 'rare', 'taijutsu', 'medical', 'genjutsu', 'bijuu'}
 INPUTS = {'instant', 'charge', 'channel', 'placed', 'toggle'}
 ids = set()
 for f in sorted(glob.glob(os.path.join(RES, 'data', 'shinobipath', 'shinobipath', 'jutsu', '*.json'))):

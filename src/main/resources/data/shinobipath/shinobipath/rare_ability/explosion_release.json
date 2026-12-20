@@ -1,0 +1,32 @@
+{
+  "id": "explosion_release",
+  "tier": "rare",
+  "weight": 12,
+  "version": "0.3",
+  "palette": {
+    "mid": "#e8dcc0",
+    "light": "#fff6e0",
+    "dark": "#8a7a5a",
+    "accent": "#ffb040"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "exploding_clay_birds"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "clay_spiders"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "c3"
+      ]
+    }
+  ]
+}

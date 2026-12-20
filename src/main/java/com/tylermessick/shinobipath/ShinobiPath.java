@@ -24,6 +24,7 @@ public final class ShinobiPath {
         com.tylermessick.shinobipath.registry.ModRegistries.ITEMS.register(modBus);
         com.tylermessick.shinobipath.gear.GearReg.init(modBus);
         com.tylermessick.shinobipath.village.VillageReg.init(modBus);
+        com.tylermessick.shinobipath.invasion.InvasionReg.init(modBus);
         com.tylermessick.shinobipath.registry.ModRegistries.TABS.register(modBus);
         com.tylermessick.shinobipath.anim.JjkAnimations.init(modBus);
         container.registerConfig(ModConfig.Type.SERVER, JjkConfig.SERVER_SPEC);

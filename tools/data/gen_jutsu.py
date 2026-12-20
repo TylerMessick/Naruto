@@ -256,6 +256,90 @@ RARE_JUTSU = [
       desc='Cast the last jutsu you copied with the Sharingan, for 25% more chakra.'),
 ]
 
+
+# ---------------------------------------------------------------- 0.3: Invasion of the Leaf and Sasuke Retrieval
+SAND = S('minecraft:block.sand.break', 'minecraft:block.sand.step', 'minecraft:block.sand.fall')
+JUTSU += [
+    J('summoning', 'Summoning Jutsu', 'none', 'chunin', 'summon', 'instant', 50, 400, ['boar', 'dog', 'bird', 'monkey', 'ram'], 'ground_slam',
+      novice=14, master=4, tags=['summoning'], sounds=PUFF, version='0.3',
+      desc='Calls your contract animal. Sneak while casting (Skilled or better) for the giant one you can ride.'),
+    J('multi_shadow_clone', 'Multi Shadow Clone', 'none', 'chunin', 'shadow_clone', 'instant', 120, 900, ['cross'], 'seal_release', novice=12, master=3,
+      requires={'mastery_tier': {'shadow_clone': 2}},
+      params={'count': 8, 'count_master': 16, 'life_t': 600, 'life_t_master': 900, 'damage': 4.0, 'damage_master': 6.0}, sounds=PUFF, version='0.3',
+      desc='A crowd of solid clones that swarm your foes.'),
+    J('curse_mark', 'Curse Mark', 'none', 'genin', 'curse_mark', 'toggle', 0, 400, [], 'power_flex', signless=0, per_s=1,
+      tags=['curse_mark'], params={'damage': 0.25, 'speed': 0.2, 'hp_per_s': 0.5}, sounds=S('minecraft:entity.wither.ambient'), version='0.3',
+      desc='Let the mark spread: more damage and speed, paid for in health. It never takes you below two hearts.'),
+    # the one-tail's jutsu, known only to its jinchuriki
+    J('sand_coffin', 'Sand Coffin', 'bijuu', 'genin', 'sand_coffin', 'instant', 30, 200, [], 'point_forward', signless=0, tags=['bijuu_shukaku'],
+      params={'range': 24, 'hold_t': 60, 'hold_t_master': 80, 'damage': 2.0, 'damage_master': 3.0}, sounds=SAND, version='0.3',
+      desc='Sand pours over the target and packs tight: held fast and slowly crushed.'),
+    J('sand_burial', 'Sand Burial', 'bijuu', 'genin', 'sand_burial', 'instant', 40, 240, [], 'pulse_crouch', signless=0, tags=['bijuu_shukaku'],
+      params={'range': 24, 'radius': 3.0, 'radius_master': 4.5, 'damage': 14.0, 'damage_master': 22.0}, sounds=SAND, version='0.3',
+      desc='The sand crushes inward. A target held in Sand Coffin takes double.'),
+    J('sand_shield', 'Sand Shield', 'bijuu', 'genin', 'sand_shield', 'toggle', 0, 60, [], 'seal_release', signless=0, per_s=0.5, tags=['bijuu_shukaku'],
+      sounds=SAND, version='0.3', desc='Sand rises on its own to meet blows: 60% of each hit is stopped, for 2 chakra a block.'),
+    J('meditate', 'Meditate', 'bijuu', 'genin', 'meditate', 'instant', 0, 100, ['ram'], 'seal_release', novice=20, master=10, tags=['bijuu_shukaku'],
+      version='0.3', desc='Enter your Mindscape, where the beast waits. Beat its will to deepen your bond. Meditate again to leave.'),
+    J('shukaku_cloak', 'One-Tail Cloak', 'bijuu', 'genin', 'bijuu_cloak', 'toggle', 0, 200, [], 'power_flex', signless=0, per_s=2, tags=['bijuu_shukaku', 'bond_1'],
+      sounds=SAND, version='0.3', desc='A coat of sand and a tail: 30% more damage, more armor and speed.'),
+    J('drilling_air_bullet', 'Drilling Air Bullet', 'bijuu', 'genin', 'projectile', 'instant', 35, 160, [], 'palm_push', signless=0, tags=['bijuu_shukaku', 'bond_1'],
+      params={'shape': 'air_bullet', 'speed': 1.8, 'radius': 1.4, 'radius_master': 1.8, 'damage': 18.0, 'damage_master': 26.0, 'blast': 3.0, 'range': 40, 'knock': 3.0},
+      sounds=S('minecraft:entity.breeze.shoot', '', 'minecraft:entity.generic.explode'), version='0.3',
+      desc='A huge ball of compressed air that bores through and bursts.'),
+    J('tailed_beast', 'Tailed Beast Transformation', 'bijuu', 'genin', 'tailed_beast', 'instant', 100, 2400, ['ram', 'tiger'], 'sky_call', novice=20, master=8,
+      tags=['bijuu_shukaku', 'bond_2'], params={'life_t': 1200, 'life_t_master': 1800}, sounds=SAND, version='0.3',
+      desc='Become Shukaku for a minute. Ride from its head; jump fires Air Bullets and it claws what is in front of it.'),
+]
+
+RARE_JUTSU += [
+    # Explosion Release
+    J('exploding_clay_birds', 'Exploding Clay: Birds', 'rare', 'genin', 'volley', 'instant', 25, 120, [], 'throw_overhand', signless=0,
+      requires={'rare': 'explosion_release', 'rare_stage': 1},
+      params={'shape': 'clay_bird', 'count': 3, 'count_master': 6, 'speed': 0.8, 'radius': 0.5, 'damage': 7.0, 'damage_master': 10.0, 'blast': 2.5,
+              'spread': 18, 'home': 0.12, 'range': 40, 'interval_t': 4}, sounds=S('minecraft:entity.parrot.fly', '', 'minecraft:entity.generic.explode'), version='0.3',
+      desc='Little clay birds that fly to your foes and burst.'),
+    J('clay_spiders', 'Exploding Clay: Spiders', 'rare', 'chunin', 'volley', 'instant', 30, 160, [], 'throw_overhand', signless=0,
+      requires={'rare': 'explosion_release', 'rare_stage': 2},
+      params={'shape': 'clay_spider', 'count': 6, 'count_master': 10, 'speed': 0.55, 'radius': 0.4, 'damage': 6.0, 'damage_master': 8.0, 'blast': 2.0,
+              'spread': 50, 'home': 0.3, 'range': 30, 'interval_t': 2}, sounds=S('minecraft:entity.spider.step', '', 'minecraft:entity.generic.explode'), version='0.3',
+      desc='A swarm of clay spiders that skitter to their targets and detonate.'),
+    J('c3', 'C3', 'rare', 'jonin', 'c3', 'instant', 70, 900, ['ram'], 'throw_overhand', novice=10, master=2,
+      requires={'rare': 'explosion_release', 'rare_stage': 3},
+      params={'range': 30, 'radius': 7.0, 'radius_master': 9.0, 'damage': 30.0, 'damage_master': 42.0, 'fuse_t': 40}, sounds=S('', '', 'minecraft:entity.generic.explode'),
+      version='0.3', desc='A giant clay figure that lands and levels everything around it. Art is an explosion.'),
+    # Magnet Release
+    J('iron_sand_drizzle', 'Iron Sand: Drizzle', 'rare', 'genin', 'volley', 'instant', 25, 140, [], 'point_forward', signless=0,
+      requires={'rare': 'magnet_release', 'rare_stage': 1},
+      params={'shape': 'iron_sand', 'count': 10, 'count_master': 18, 'speed': 1.6, 'radius': 0.25, 'damage': 2.5, 'damage_master': 3.5, 'blast': 0.0,
+              'spread': 14, 'range': 30, 'interval_t': 1}, sounds=S('minecraft:block.chain.place', '', 'minecraft:block.chain.hit'), version='0.3',
+      desc='A rain of iron sand needles.'),
+    J('iron_sand_spikes', 'Iron Sand: Spikes', 'rare', 'chunin', 'iron_spikes', 'instant', 35, 200, [], 'ground_slam', signless=0,
+      requires={'rare': 'magnet_release', 'rare_stage': 2},
+      params={'length': 12, 'length_master': 16, 'width': 2.5, 'damage': 12.0, 'damage_master': 18.0, 'root_t': 30}, sounds=S('minecraft:block.anvil.place'),
+      version='0.3', desc='Black iron spikes burst from the ground in a line, pinning what they pierce.'),
+    J('iron_sand_world_order', 'Iron Sand: World Order', 'rare', 'jonin', 'world_order', 'instant', 70, 700, ['ram', 'snake'], 'sky_call', novice=12, master=3,
+      requires={'rare': 'magnet_release', 'rare_stage': 3},
+      params={'range': 30, 'radius': 6.0, 'radius_master': 8.0, 'damage': 26.0, 'damage_master': 36.0, 'gather_t': 30},
+      sounds=S('minecraft:block.chain.place', '', 'minecraft:block.anvil.land'), version='0.3',
+      desc='A sphere of iron sand gathers over the target, then spears out in every direction.'),
+    # Dead Bone Pulse
+    J('finger_bullets', 'Finger Bone Bullets', 'rare', 'genin', 'volley', 'instant', 20, 100, [], 'point_forward', signless=0,
+      requires={'rare': 'dead_bone_pulse', 'rare_stage': 1},
+      params={'shape': 'bone_bullet', 'count': 5, 'count_master': 10, 'speed': 2.4, 'radius': 0.2, 'damage': 4.0, 'damage_master': 5.5, 'blast': 0.0,
+              'spread': 4, 'range': 30, 'interval_t': 2}, sounds=S('minecraft:entity.skeleton.shoot', '', 'minecraft:entity.skeleton.hurt'), version='0.3',
+      desc='Bones fired from your fingertips like bullets.'),
+    J('larch_dance', 'Dance of the Larch', 'rare', 'chunin', 'larch_dance', 'instant', 30, 200, [], 'spin_kick', signless=0,
+      requires={'rare': 'dead_bone_pulse', 'rare_stage': 2},
+      params={'radius': 3.5, 'radius_master': 4.5, 'damage': 12.0, 'damage_master': 18.0, 'root_t': 20}, sounds=S('minecraft:entity.skeleton.hurt'), version='0.3',
+      desc='Bone spikes burst out of your whole body and impale everything close.'),
+    J('bracken_dance', 'Dance of the Bracken', 'rare', 'jonin', 'bracken_dance', 'instant', 70, 800, ['ram'], 'ground_slam', novice=10, master=2,
+      requires={'rare': 'dead_bone_pulse', 'rare_stage': 3},
+      params={'length': 20, 'length_master': 28, 'width': 4.0, 'damage': 22.0, 'damage_master': 32.0, 'root_t': 50, 'restore_t': 400},
+      sounds=S('minecraft:block.bone_block.place', '', 'minecraft:block.bone_block.break'), version='0.3',
+      desc='A forest of great bones erupts from the ground ahead.'),
+]
+
 RARES = {
     'shadow_possession': ({'tier': 'common', 'weight': 25, 'version': '0.1', 'palette': {'mid': '#1a1a24', 'light': '#4b4b63', 'dark': '#050508', 'accent': '#8a8aa8'},
                            'stages': [{'rank': 'genin', 'jutsu': ['shadow_bind']}, {'rank': 'chunin', 'jutsu': ['shadow_neck_bind']},
@@ -271,6 +355,15 @@ RARES = {
                              {'rank': 'jonin', 'jutsu': ['rotation']}]}, 'Byakugan'),
     'sharingan': ({'tier': 'legendary', 'weight': 5, 'version': '0.2', 'palette': {'mid': '#c0141e', 'light': '#ff6a5a', 'dark': '#2a0406', 'accent': '#101010'},
                    'stages': [{'rank': 'genin', 'jutsu': ['sharingan']}, {'rank': 'chunin', 'jutsu': ['sharingan_copy']}]}, 'Sharingan'),
+    'explosion_release': ({'tier': 'rare', 'weight': 12, 'version': '0.3', 'palette': {'mid': '#e8dcc0', 'light': '#fff6e0', 'dark': '#8a7a5a', 'accent': '#ffb040'},
+                           'stages': [{'rank': 'genin', 'jutsu': ['exploding_clay_birds']}, {'rank': 'chunin', 'jutsu': ['clay_spiders']},
+                                      {'rank': 'jonin', 'jutsu': ['c3']}]}, 'Explosion Release'),
+    'magnet_release': ({'tier': 'rare', 'weight': 12, 'version': '0.3', 'palette': {'mid': '#3a3a44', 'light': '#8a8a9a', 'dark': '#101014', 'accent': '#c0a060'},
+                        'stages': [{'rank': 'genin', 'jutsu': ['iron_sand_drizzle']}, {'rank': 'chunin', 'jutsu': ['iron_sand_spikes']},
+                                   {'rank': 'jonin', 'jutsu': ['iron_sand_world_order']}]}, 'Magnet Release'),
+    'dead_bone_pulse': ({'tier': 'legendary', 'weight': 5, 'version': '0.3', 'palette': {'mid': '#e8e4d8', 'light': '#ffffff', 'dark': '#8a8478', 'accent': '#6a3a8a'},
+                         'stages': [{'rank': 'genin', 'jutsu': ['finger_bullets']}, {'rank': 'chunin', 'jutsu': ['larch_dance']},
+                                    {'rank': 'jonin', 'jutsu': ['bracken_dance']}]}, 'Dead Bone Pulse'),
 }
 
 def main():

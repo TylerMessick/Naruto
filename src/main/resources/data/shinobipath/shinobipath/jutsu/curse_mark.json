@@ -1,0 +1,30 @@
+{
+  "id": "curse_mark",
+  "category": "none",
+  "rank": "genin",
+  "version": "0.3",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "toggle",
+  "chakra": 0,
+  "chakra_per_s": 1,
+  "cooldown_t": 400,
+  "executor": "curse_mark",
+  "params": {
+    "damage": 0.25,
+    "speed": 0.2,
+    "hp_per_s": 0.5
+  },
+  "tags": [
+    "curse_mark"
+  ],
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "curse_mark",
+  "sounds": {
+    "cast": "minecraft:entity.wither.ambient"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "clay_spiders",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.3",
+  "requires": {
+    "rare": "explosion_release",
+    "rare_stage": 2
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 160,
+  "executor": "volley",
+  "params": {
+    "shape": "clay_spider",
+    "count": 6,
+    "count_master": 10,
+    "speed": 0.55,
+    "radius": 0.4,
+    "damage": 6.0,
+    "damage_master": 8.0,
+    "blast": 2.0,
+    "spread": 50,
+    "home": 0.3,
+    "range": 30,
+    "interval_t": 2
+  },
+  "anim": {
+    "cast": "throw_overhand"
+  },
+  "vfx": "clay_spiders",
+  "sounds": {
+    "cast": "minecraft:entity.spider.step",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

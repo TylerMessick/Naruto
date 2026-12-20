@@ -1,0 +1,40 @@
+{
+  "id": "exploding_clay_birds",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.3",
+  "requires": {
+    "rare": "explosion_release",
+    "rare_stage": 1
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 25,
+  "cooldown_t": 120,
+  "executor": "volley",
+  "params": {
+    "shape": "clay_bird",
+    "count": 3,
+    "count_master": 6,
+    "speed": 0.8,
+    "radius": 0.5,
+    "damage": 7.0,
+    "damage_master": 10.0,
+    "blast": 2.5,
+    "spread": 18,
+    "home": 0.12,
+    "range": 40,
+    "interval_t": 4
+  },
+  "anim": {
+    "cast": "throw_overhand"
+  },
+  "vfx": "exploding_clay_birds",
+  "sounds": {
+    "cast": "minecraft:entity.parrot.fly",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

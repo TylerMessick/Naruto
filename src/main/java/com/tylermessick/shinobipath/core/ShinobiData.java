@@ -64,6 +64,15 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public String style = "academy_basics";
     /** The jutsu a two-tomoe Sharingan last copied ("" for none). */
     public String copied = "";
+    /** Summoning contract signed (toad, snake, ninken) or "". */
+    public String contract = "";
+    /** Faction: "" (village shinobi), "anbu" or "rogue". */
+    public String faction = "";
+    /** Bijuu sealed in this shinobi ("" for none) and the bond with it (0 sealed, 1 cloak, 2 full beast). */
+    public String bijuu = "";
+    public int bijuuBond;
+    /** Curse Mark stage (0 none). */
+    public int curseMark;
     public final Set<String> styles = new LinkedHashSet<>(List.of("academy_basics"));
 
     public long ryo = 100;
@@ -182,6 +191,11 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         t.putLong("dashReady", dashReady);
         t.putString("style", style);
         t.putString("copied", copied);
+        t.putString("contract", contract);
+        t.putString("faction", faction);
+        t.putString("bijuu", bijuu);
+        t.putInt("bijuuBond", bijuuBond);
+        t.putInt("curseMark", curseMark);
         ListTag sl = new ListTag();
         for (String s : styles) sl.add(StringTag.valueOf(s));
         t.put("styles", sl);
@@ -240,6 +254,11 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         dashReady = t.getLong("dashReady");
         style = t.contains("style") ? t.getString("style") : "academy_basics";
         copied = t.getString("copied");
+        contract = t.getString("contract");
+        faction = t.getString("faction");
+        bijuu = t.getString("bijuu");
+        bijuuBond = t.getInt("bijuuBond");
+        curseMark = t.getInt("curseMark");
         styles.clear();
         for (Tag s : t.getList("styles", Tag.TAG_STRING)) styles.add(s.getAsString());
         if (styles.isEmpty()) styles.add("academy_basics");

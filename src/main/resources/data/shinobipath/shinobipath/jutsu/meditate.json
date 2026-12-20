@@ -1,0 +1,23 @@
+{
+  "id": "meditate",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.3",
+  "signs": [
+    "ram"
+  ],
+  "sign_novice_t": 20,
+  "sign_master_t": 10,
+  "input": "instant",
+  "chakra": 0,
+  "cooldown_t": 100,
+  "executor": "meditate",
+  "tags": [
+    "bijuu_shukaku"
+  ],
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "meditate",
+  "sounds": {}
+}

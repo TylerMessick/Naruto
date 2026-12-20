@@ -35,6 +35,7 @@ public final class ClientSetup {
         e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.LEECH.get(), com.tylermessick.shinobipath.client.gear.BeastRenderer::leech);
         e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.TIGER.get(), com.tylermessick.shinobipath.client.gear.BeastRenderer::tiger);
         e.registerEntityRenderer(com.tylermessick.shinobipath.village.VillageReg.NINKEN.get(), net.minecraft.client.renderer.entity.WolfRenderer::new);
+        com.tylermessick.shinobipath.client.voxel.VoxelRenderers.register(e);
         e.registerEntityRenderer(com.tylermessick.shinobipath.registry.ModRegistries.TRAINING_DUMMY.get(),
                 ctx -> new software.bernie.geckolib.renderer.GeoEntityRenderer<>(ctx,
                         new software.bernie.geckolib.model.DefaultedEntityGeoModel<>(ShinobiPath.id("training_dummy"))));
@@ -54,6 +55,8 @@ public final class ClientSetup {
             com.tylermessick.shinobipath.client.spell.kinds.EarthFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.RareFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.ChuninFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.SummonFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.RareFx03.register();
         });
     }
 

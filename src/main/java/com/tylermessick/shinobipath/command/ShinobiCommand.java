@@ -67,6 +67,21 @@ public final class ShinobiCommand {
                 .then(Commands.literal("rare").then(Commands.argument("id", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(SpRegistries.rares(c.getSource().registryAccess()).stream().map(r -> r.id()), b))
                         .executes(ShinobiCommand::rare)))
+                .then(Commands.literal("contract").then(Commands.argument("animal", StringArgumentType.word()).executes(c -> {
+                    self(c).getData(ModAttachments.SHINOBI).contract = StringArgumentType.getString(c, "animal");
+                    return 1;
+                })))
+                .then(Commands.literal("bijuu").then(Commands.argument("id", StringArgumentType.word())
+                        .then(Commands.argument("bond", IntegerArgumentType.integer(0, 2)).executes(c -> {
+                            var bd = self(c).getData(ModAttachments.SHINOBI);
+                            bd.bijuu = StringArgumentType.getString(c, "id");
+                            bd.bijuuBond = IntegerArgumentType.getInteger(c, "bond");
+                            return 1;
+                        }))))
+                .then(Commands.literal("cursemark").then(Commands.argument("stage", IntegerArgumentType.integer(0, 2)).executes(c -> {
+                    self(c).getData(ModAttachments.SHINOBI).curseMark = IntegerArgumentType.getInteger(c, "stage");
+                    return 1;
+                })))
                 .then(Commands.literal("copy").then(Commands.argument("jutsu", StringArgumentType.word()).executes(c -> {
                     self(c).getData(ModAttachments.SHINOBI).copied = StringArgumentType.getString(c, "jutsu");
                     return 1;
