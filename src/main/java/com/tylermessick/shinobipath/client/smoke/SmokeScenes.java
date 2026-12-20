@@ -75,7 +75,8 @@ final class SmokeScenes {
         j.tags().stream().filter(t -> t.startsWith("bijuu_")).findFirst()
                 .ifPresent(t -> SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi bijuu " + t.substring(6) + (j.tags().contains("bond_3") ? " 3" : " 2"))));
         String sageKind = j.tags().contains("sage_snake") ? "snake" : j.tags().contains("sage_slug") ? "slug" : "toad";
-        if (j.category().equals("sage")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi sage " + sageKind + " 100"));
+        // gathering starts from an empty bar: a full one would overflow and turn the tester to stone
+        if (j.category().equals("sage")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi sage " + sageKind + (j.id().equals("gather_nature") ? " 0" : " 100")));
         if (j.id().equals("daytime_tiger")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast gate_7"));
         if (j.id().equals("flying_thunder_god")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi ftgmark"));
         if (j.id().equals("sage_rasengan")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast sage_mode"));
