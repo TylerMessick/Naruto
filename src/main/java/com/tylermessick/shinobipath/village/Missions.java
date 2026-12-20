@@ -61,8 +61,8 @@ public final class Missions {
                 case "hunt" -> Component.translatable("mission.shinobipath.goal.hunt", need, Component.translatable("npc.shinobipath." + target));
                 case "hideout" -> Component.translatable("mission.shinobipath.goal.hideout", need, at.getX(), at.getZ());
                 case "outpost" -> Component.translatable("mission.shinobipath.goal.outpost", need, at.getX(), at.getZ());
-                case "invasion", "serpent_lab", "retrieval" -> ArcMissions.goal(this);
-                default -> Component.translatable("mission.shinobipath.goal.waves");
+                case "waves" -> Component.translatable("mission.shinobipath.goal.waves");
+                default -> ArcMissions.arc(kind) ? ArcMissions.goal(this) : Component.translatable("mission.shinobipath.goal.waves");
             };
         }
     }

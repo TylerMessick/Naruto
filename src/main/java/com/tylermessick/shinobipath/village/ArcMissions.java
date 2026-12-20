@@ -49,7 +49,7 @@ public final class ArcMissions {
             out.add(new Missions.Plan("immortals", "S", "immortals", "", 2, 7000, 8000, Missions.away(home, r, 900, 1300)));
             out.add(new Missions.Plan("crow", "S", "crow", "", 1, 8000, 9000, Missions.away(home, r, 1000, 1400)));
             out.add(new Missions.Plan("shark", "S", "shark", "", 1, 7000, 8000, Missions.away(home, r, 1000, 1400)));
-            out.add(new Missions.Plan("hideout", "S", "hideout", "", 2, 9000, 11000, Missions.away(home, r, 1100, 1500)));
+            out.add(new Missions.Plan("akatsuki_hideout", "S", "akatsuki_hideout", "", 2, 9000, 11000, Missions.away(home, r, 1100, 1500)));
             var sd = p.getData(ModAttachments.SHINOBI);
             if (sd.rare != null && sd.rare.getPath().equals("sharingan"))
                 out.add(new Missions.Plan("clan_hideout", "S", "clan_hideout", "", 1, 4000, 6000, Missions.away(home, r, 900, 1300)));
@@ -223,7 +223,7 @@ public final class ArcMissions {
                     p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
                 }
             }
-            case "hideout" -> {
+            case "akatsuki_hideout" -> {
                 if (stage == 0 && d2 < 64 * 64) {
                     t.putInt("stage", 1);
                     BlockPos hall = com.tylermessick.shinobipath.invasion.Hideouts.akatsuki(sl, at);
@@ -478,7 +478,7 @@ public final class ArcMissions {
             case "shark" -> new ItemStack(InvasionReg.SAMEHADA.get());
             case "clan_hideout" -> p.getData(ModAttachments.SHINOBI).mangekyo.isEmpty() ? new ItemStack(InvasionReg.MANGEKYO_FEATHER.get())
                     : new ItemStack(com.tylermessick.shinobipath.gear.GearReg.BLOOD_PILL.get(), 4);
-            case "hideout" -> {
+            case "akatsuki_hideout" -> {
                 ItemStack ring = com.tylermessick.shinobipath.invasion.Rings.reward(p.server);
                 yield ring.isEmpty() ? new ItemStack(com.tylermessick.shinobipath.gear.GearReg.SOLDIER_PILL.get(), 6) : ring;
             }
@@ -507,7 +507,7 @@ public final class ArcMissions {
     }
 
     static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval") || kind.equals("valley")
-            || kind.equals("clay_artist") || kind.equals("hideout") || kind.equals("clan_hideout") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails") || kind.equals("ruins") || kind.equals("final") || kind.equals("wanderers"); }
+            || kind.equals("clay_artist") || kind.equals("akatsuki_hideout") || kind.equals("clan_hideout") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails") || kind.equals("ruins") || kind.equals("final") || kind.equals("wanderers"); }
 
     static void named(NinjaFoe f, String key) {
         if (f != null) f.setCustomName(Component.translatable("npc.shinobipath." + key + ".name"));
