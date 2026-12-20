@@ -41,10 +41,12 @@ jobs:
             u=$(curl -s https://api.modrinth.com/v2/version/$v | python3 -c "import json,sys; print([f['url'] for f in json.load(sys.stdin)['files'] if f['primary']][0])")
             curl -sL -o $v.jar "$u"
           done
-          for j in *.jar; do echo "== $j"; unzip -l $j | grep -iE "api/.*\.class|Waypoint.*\.class|WaystoneBlock|IShoulderSurfing|ShoulderSurfing.*Api" | awk '{print $4}' | head -60; done
-          javap -cp EpHwPiaA.jar net.blay09.mods.waystones.api.WaystonesAPI 2>&1 | head -60 || true
-          javap -cp EpHwPiaA.jar -p net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase 2>&1 | head -80 || true
-          javap -cp EpHwPiaA.jar net.blay09.mods.waystones.block.WaystoneBlockBase 2>&1 | head -60 || true
+          J=Eynzc0hl.jar; for c in mezz.jei.api.IModPlugin mezz.jei.api.recipe.category.IRecipeCategory mezz.jei.api.gui.builder.IRecipeLayoutBuilder mezz.jei.api.gui.builder.IRecipeSlotBuilder mezz.jei.api.gui.ingredient.ICraftingGridHelper mezz.jei.api.helpers.IGuiHelper mezz.jei.api.registration.IRecipeRegistration mezz.jei.api.registration.IRecipeCatalystRegistration mezz.jei.api.registration.IRecipeCategoryRegistration mezz.jei.api.recipe.RecipeType; do javap -cp $J $c 2>&1 | cut -c1-260; done
+          S=3WHToFgZ.jar; for c in com.github.exopandora.shouldersurfing.api.client.event.ComputePlayerAimStateEvent com.github.exopandora.shouldersurfing.api.client.ShoulderSurfing com.github.exopandora.shouldersurfing.api.client.IShoulderSurfing com.github.exopandora.shouldersurfing.api.client.IShoulderSurfingCamera; do javap -cp $S $c 2>&1 | cut -c1-260; done
+          unzip -l $S | grep -iE "plugin|\.json" | head
+          X=irjR7dHk.jar; for c in xaero.hud.minimap.waypoint.WaypointSharingHandler xaero.common.minimap.waypoints.WaypointSharingHandler; do javap -p -cp $X $c 2>&1 | cut -c1-260 | head -60; done
+          unzip -p $X xaero/hud/minimap/waypoint/WaypointSharingHandler.class | strings | grep -iE "waypoint|xaero" | head -30
+          W=EpHwPiaA.jar; for c in net.blay09.mods.waystones.api.WaystoneStyles net.blay09.mods.waystones.api.MutableWaystone net.blay09.mods.waystones.api.Waystone; do javap -cp $W $c 2>&1 | cut -c1-200 | head -40; done
       - name: Validate data
         run: python3 tools/validate.py
       - name: Build and unit tests
