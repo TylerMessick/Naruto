@@ -1186,6 +1186,31 @@ ITEMS.update({
     'hawk_contract': _contract('Y', 'y', 'o'),
 })
 
+# 1.1.7: each contract scroll shows its animal on the parchment, so scrolls are told apart at a glance
+EMBLEMS = {
+    'toad_contract': [".G..G.", "GGGGGG", "GKGGKG", "GGGGGG", "G.GG.G"],
+    'snake_contract': ["..kk..", ".k..k.", "..kk..", ".k....", "..kkk."],
+    'slug_contract': ["..v.v.", "..vvv.", ".vvvv.", "vvvvvv", "......"],
+    'ninken_contract': ["n....n", "nn..nn", "nnnnnn", "nKnnKn", ".nnnn."],
+    'monkey_contract': [".oooo.", "oOooOo", "oKooKo", ".oOOo.", "..oo.."],
+    'salamander_contract': ["..ZZ..", ".ZZZZ.", "Z.ZZ.Z", "..ZZ..", ".Z..Z."],
+    'clam_contract': ["......", ".vvvv.", "vvvvvv", "vXvXvX", "vvvvvv"],
+    'hawk_contract': ["o....o", "oo..oo", "oooooo", "..oo..", "..y..."],
+}
+
+def _emblem(rows, em):
+    out = list(rows)
+    for i, line in enumerate(em):
+        r = list(out[4 + i])
+        for j, ch in enumerate(line):
+            r[5 + j] = 'p' if ch == '.' else ch
+        out[4 + i] = ''.join(r)
+    return out
+
+for _k, _em in EMBLEMS.items():
+    ITEMS[_k] = _emblem(ITEMS[_k], _em)
+
+
 ITEMS.update({
 'sand_headband': [
 "................",
