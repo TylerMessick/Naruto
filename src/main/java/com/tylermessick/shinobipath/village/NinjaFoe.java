@@ -119,6 +119,8 @@ public class NinjaFoe extends Monster implements HasRole {
             case SPORE -> { hp = 40 + tier * 6; dmg = 5; speed = 0.34; }
             case OLD_GHOST -> { hp = 2200; dmg = 18; speed = 0.42; }
             case SENTINEL -> { hp = 1600; dmg = 14; speed = 0.3; }
+            case EMPRESS -> { hp = 4000; dmg = 18; speed = 0.36; }
+            case DREAM_ECHO -> { hp = 50; dmg = 5; speed = 0.33; }
             case REANIMATED -> { hp = 90 + tier * 15; dmg = 9; speed = 0.36; }
             case RAIN_LORD -> { hp = 600; dmg = 8; speed = 0.0; }
             case RAIN_SHINOBI -> { hp = 60 + tier * 10; dmg = 6; speed = 0.33; }
@@ -203,6 +205,8 @@ public class NinjaFoe extends Monster implements HasRole {
             case SPORE -> List.of();
             case OLD_GHOST -> com.tylermessick.shinobipath.invasion.OldGhost.jutsu(this);
             case SENTINEL -> List.of();
+            case EMPRESS -> List.of();
+            case DREAM_ECHO -> List.of("great_fireball");
             case REANIMATED -> switch (skin() % 3) { case 0 -> List.of("great_fireball", "great_fire_annihilation"); case 1 -> List.of("water_dragon", "water_prison"); default -> List.of("earth_wall", "rasengan"); };
             case RAIN_LORD -> List.of("water_dragon", "lightning_hound", "vacuum_blade", "water_shark_bomb");
             case RAIN_SHINOBI -> List.of("water_shark_bomb", "vacuum_blade");
@@ -239,6 +243,7 @@ public class NinjaFoe extends Monster implements HasRole {
         if (role() == Role.MASKED_MAN) com.tylermessick.shinobipath.invasion.MaskedMan.tick(this);
         if (role() == Role.OLD_GHOST) com.tylermessick.shinobipath.invasion.OldGhost.tick(this);
         if (role() == Role.SENTINEL) com.tylermessick.shinobipath.invasion.Ruins09.tick(this);
+        if (role() == Role.EMPRESS) com.tylermessick.shinobipath.invasion.Empress.tick(this);
         LivingEntity t = getTarget();
         if (t == null || !t.isAlive()) return;
         double d = distanceTo(t);
@@ -296,6 +301,7 @@ public class NinjaFoe extends Monster implements HasRole {
             if (amount <= 0) return false;
         }
         if (!level().isClientSide && role() == Role.OLD_GHOST) amount = com.tylermessick.shinobipath.invasion.OldGhost.onHurt(this, src, amount);
+        if (!level().isClientSide && role() == Role.EMPRESS) amount = com.tylermessick.shinobipath.invasion.Empress.onHurt(this, src, amount);
         if (!level().isClientSide && role() == Role.SENTINEL) {
             amount = com.tylermessick.shinobipath.invasion.Ruins09.onHurt(this, src, amount);
             if (amount <= 0) return false;
@@ -327,6 +333,8 @@ public class NinjaFoe extends Monster implements HasRole {
     public void die(DamageSource src) {
         if (allyOf != null) { super.die(src); return; }
         if (role() == Role.DARK_SELF && level() instanceof net.minecraft.server.level.ServerLevel msl) com.tylermessick.shinobipath.invasion.Mindscape.darkBeaten(msl);
+        if (role() == Role.EMPRESS && !level().isClientSide) com.tylermessick.shinobipath.invasion.Empress.defeated(this);
+        if (role() == Role.DREAM_ECHO && !level().isClientSide) com.tylermessick.shinobipath.invasion.Empress.echoDown(this);
         if (!level().isClientSide && role().boss() && src.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
             com.tylermessick.shinobipath.core.ShinobiData kd = killer.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI);
             kd.echoes.add(role().id());

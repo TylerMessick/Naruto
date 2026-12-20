@@ -37,9 +37,13 @@ public final class Dims {
     public static final ResourceKey<Level> TSUKUYOMI = ResourceKey.create(Registries.DIMENSION, ShinobiPath.id("tsukuyomi"));
     /** 0.8: the Pure Land, where a shinobi fallen in the war meets a spirit mentor. */
     public static final ResourceKey<Level> PURE_LAND = ResourceKey.create(Registries.DIMENSION, ShinobiPath.id("pure_land"));
+    /** 1.0: the dream of the Infinite Tsukuyomi, and the Horned Empress's realm of five arenas. */
+    public static final ResourceKey<Level> DREAM = ResourceKey.create(Registries.DIMENSION, ShinobiPath.id("dream"));
+    public static final ResourceKey<Level> EMPRESS = ResourceKey.create(Registries.DIMENSION, ShinobiPath.id("empress"));
     static final String BACK = "shinobipath_pocket_return";
 
-    public static boolean inPocket(Entity e) { return e.level().dimension() == KAMUI || e.level().dimension() == TSUKUYOMI || e.level().dimension() == PURE_LAND; }
+    public static boolean inPocket(Entity e) { return e.level().dimension() == KAMUI || e.level().dimension() == TSUKUYOMI || e.level().dimension() == PURE_LAND
+            || e.level().dimension() == DREAM || e.level().dimension() == EMPRESS; }
 
     static void set(ServerLevel l, int x, int y, int z, BlockState s) { l.setBlock(new BlockPos(x, y, z), s, 2); }
 
@@ -69,6 +73,40 @@ public final class Dims {
         }
     }
 
+    static void build(ServerLevel to, ResourceKey<Level> where) {
+        if (where == KAMUI) buildKamui(to);
+        else if (where == PURE_LAND) buildPureLand(to);
+        else if (where == DREAM) buildDream(to);
+        else if (where == EMPRESS) com.tylermessick.shinobipath.invasion.Empress.buildAll(to);
+        else buildTsukuyomi(to);
+    }
+
+    /** Moves {@code e} from one pocket world to another (or within one), keeping where it will return to. */
+    public static Entity hop(Entity e, ResourceKey<Level> where, Vec3 at) {
+        if (!(e.level() instanceof ServerLevel from)) return null;
+        ServerLevel to = from.getServer().getLevel(where);
+        if (to == null) return null;
+        build(to, where);
+        return move(e, to, at);
+    }
+
+    /** The dream: a soft pastel garden under a pale sky, pink and white blossom trees and a field of flowers. */
+    static void buildDream(ServerLevel l) {
+        if (l.getBlockState(new BlockPos(0, 63, 0)).is(Blocks.MOSS_BLOCK)) return;
+        java.util.Random r = new java.util.Random(11);
+        for (int x = -30; x <= 30; x++) for (int z = -30; z <= 30; z++) {
+            set(l, x, 63, z, Blocks.MOSS_BLOCK.defaultBlockState());
+            if (r.nextInt(5) == 0) set(l, x, 64, z, (r.nextBoolean() ? Blocks.PINK_TULIP : Blocks.OXEYE_DAISY).defaultBlockState());
+        }
+        for (int k = 0; k < 9; k++) {
+            int tx = r.nextInt(50) - 25, tz = r.nextInt(50) - 25;
+            if (Math.abs(tx) < 5 && Math.abs(tz) < 5) continue;
+            for (int y = 64; y < 69; y++) set(l, tx, y, tz, Blocks.CHERRY_LOG.defaultBlockState());
+            for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) for (int y = 68; y < 71; y++)
+                if (Math.abs(x) + Math.abs(z) + (y - 68) < 5) set(l, tx + x, y, tz + z, (k % 2 == 0 ? Blocks.CHERRY_LEAVES : Blocks.WHITE_WOOL).defaultBlockState());
+        }
+    }
+
     /** A white floor of calcite and quartz, a still pool, and tall pale pillars with glowing caps reaching into white light. */
     static void buildPureLand(ServerLevel l) {
         if (l.getBlockState(new BlockPos(0, 63, 0)).is(Blocks.CALCITE)) return;
@@ -89,7 +127,7 @@ public final class Dims {
         if (!(e.level() instanceof ServerLevel from) || inPocket(e)) return false;
         ServerLevel to = from.getServer().getLevel(where);
         if (to == null) return false;
-        if (where == KAMUI) buildKamui(to); else if (where == PURE_LAND) buildPureLand(to); else buildTsukuyomi(to);
+        build(to, where);
         CompoundTag r = new CompoundTag();
         r.putString("dim", from.dimension().location().toString());
         r.putDouble("x", e.getX()); r.putDouble("y", e.getY()); r.putDouble("z", e.getZ());

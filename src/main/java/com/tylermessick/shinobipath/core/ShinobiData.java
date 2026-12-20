@@ -92,6 +92,8 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public String kage = "";
     /** 0.8: a member of the Allied Shinobi Forces (the war arc). */
     public boolean allied;
+    /** 1.0: holds Six Paths Sage Mode (one per server). */
+    public boolean sixPaths;
     /** Ranked arena rating and the season it belongs to. */
     public int arenaElo = 1000, arenaSeason, arenaWins;
     /** Bosses this player has beaten (role ids): echoes Impure World Reincarnation can raise. */
@@ -232,6 +234,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         t.putString("zone", zone);
         t.putString("kage", kage);
         t.putBoolean("allied", allied);
+        t.putBoolean("sixPaths", sixPaths);
         t.putInt("arenaElo", arenaElo);
         t.putInt("arenaSeason", arenaSeason);
         t.putInt("arenaWins", arenaWins);
@@ -312,6 +315,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         zone = t.getString("zone");
         kage = t.getString("kage");
         allied = t.getBoolean("allied");
+        sixPaths = t.getBoolean("sixPaths");
         arenaElo = t.contains("arenaElo") ? t.getInt("arenaElo") : 1000;
         arenaSeason = t.getInt("arenaSeason");
         arenaWins = t.getInt("arenaWins");
@@ -344,7 +348,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public int visibleHash(long now) {
         int h = rank.ordinal();
         h = h * 31 + Math.round(eyesight) + Math.round(nature) * 1000 + mangekyo.hashCode() + sage.hashCode() + ring.hashCode();
-        h = h * 31 + marks.hashCode() + Math.round(sealStore) + zone.hashCode() + kage.hashCode() + (allied ? 13 : 0) + arenaElo + arenaWins * 7 + echoes.hashCode();
+        h = h * 31 + marks.hashCode() + Math.round(sealStore) + zone.hashCode() + kage.hashCode() + (allied ? 13 : 0) + (sixPaths ? 17 : 0) + arenaElo + arenaWins * 7 + echoes.hashCode();
         h = h * 31 + level;
         h = h * 31 + Long.hashCode(xp);
         h = h * 31 + statPoints + stats.hashCode();

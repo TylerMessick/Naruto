@@ -55,6 +55,9 @@ public final class Unique extends SavedData {
         if (h.hasUUID("holder") && h.getUUID("holder").equals(who)) { u.held.remove(id); u.setDirty(); }
     }
 
+    /** Claims a one-holder title from outside rares (Six Paths Sage Mode). */
+    public static void claimPublic(MinecraftServer s, String id, UUID who) { claim(s, id, who); }
+
     static void claim(MinecraftServer s, String id, UUID who) {
         Unique u = get(s);
         CompoundTag h = new CompoundTag();

@@ -720,6 +720,51 @@ RARES.update({
                        'stages': [{'rank': 'genin', 'jutsu': ['steel_skin']}, {'rank': 'chunin', 'jutsu': ['steel_limbs']}, {'rank': 'jonin', 'jutsu': ['steel_spear']}]}, 'Steel Release'),
 })
 
+
+# ---------------------------------------------------------------- 1.0: the last arc
+JUTSU += [
+    J('six_paths_mode', 'Six Paths Sage Mode', 'sage', 'kage', 'six_paths_mode', 'instant', 200, 12000, ['ram', 'tiger', 'dragon'], 'sky_call', novice=12, master=4, tags=['six_paths'],
+      params={'life_t': 1200}, sounds=S('minecraft:block.beacon.activate', '', 'minecraft:block.beacon.deactivate'), version='1.0',
+      desc='The power of the first sage: for a minute you fly, shrug off blows, hit far harder and carry nine black orbs. One holder per world, earned by bringing down the Horned Empress as a jinchuriki who knows Sage Mode.'),
+    J('truth_orbs', 'Truth-Seeking Balls', 'sage', 'kage', 'truth_orbs', 'instant', 30, 100, [], 'throw_overhand', signless=0, tags=['six_paths'],
+      params={'need_six': 1, 'count': 3, 'count_master': 5, 'damage': 10.0, 'damage_master': 14.0, 'range': 32, 'root_t': 20},
+      sounds=S('minecraft:entity.ender_eye.launch', '', ''), version='1.0', desc='In Six Paths Sage Mode: fling black orbs that bend toward your target, pass through, and pin what they hit.'),
+    J('six_rasengan', 'Six Paths Rasengan', 'sage', 'kage', 'six_rasengan', 'instant', 60, 400, [], 'orb_thrust', signless=0, tags=['six_paths'],
+      params={'radius': 3.0, 'radius_master': 4.5, 'damage': 34.0, 'damage_master': 48.0, 'reach': 5},
+      sounds=S('minecraft:entity.breeze.wind_burst', '', 'minecraft:entity.generic.explode'), version='1.0', desc='In Six Paths Sage Mode: a spiralling sphere ringed with black orbs, driven into whatever is in front of you.'),
+    J('six_heal', 'Six Paths Healing', 'sage', 'kage', 'six_heal', 'instant', 40, 300, [], 'palm_hold', signless=0, tags=['six_paths'],
+      params={'heal': 20.0, 'heal_master': 30.0, 'range': 16}, sounds=S('minecraft:block.amethyst_block.chime', '', ''), version='1.0',
+      desc='In Six Paths Sage Mode: mend the player you look at (or yourself) and clear every bad effect.'),
+]
+RARE_JUTSU += [
+    J('tenseigan_orbs', 'Tenseigan: Truth-Seeking Balls', 'rare', 'chunin', 'truth_orbs', 'instant', 40, 300, [], 'throw_overhand', signless=0,
+      requires={'rare': 'tenseigan', 'rare_stage': 1}, params={'count': 2, 'count_master': 4, 'damage': 8.0, 'damage_master': 12.0, 'range': 28, 'root_t': 15},
+      sounds=S('minecraft:entity.ender_eye.launch', '', ''), version='1.0', desc='Black orbs that bend toward your target, pass through, and pin what they hit.'),
+    J('tenseigan_gravity', 'Tenseigan: Gravity Well', 'rare', 'jonin', 'tenseigan_gravity', 'instant', 70, 700, ['ram', 'dog'], 'orb_hold', novice=10, master=3,
+      requires={'rare': 'tenseigan', 'rare_stage': 2}, params={'range': 16, 'radius': 9.0, 'radius_master': 12.0, 'damage': 16.0, 'damage_master': 24.0},
+      sounds=S('minecraft:block.respawn_anchor.charge', '', 'minecraft:entity.generic.explode'), version='1.0', desc='Bend gravity at a point: foes are dragged in for a moment, then thrown out hard.'),
+    J('tenseigan_mode', 'Tenseigan Chakra Mode', 'rare', 'kage', 'tenseigan_mode', 'toggle', 0, 600, ['ram', 'tiger'], 'power_flex', novice=10, master=3, per_s=3.0,
+      requires={'rare': 'tenseigan', 'rare_stage': 3}, params={'fire_t': 40},
+      sounds=S('minecraft:block.beacon.activate', 'minecraft:block.beacon.ambient', 'minecraft:block.beacon.deactivate'), version='1.0',
+      desc='A golden cloak: you fall slowly, move faster, and an orb flies at your nearest foe every two seconds.'),
+    J('jogan_sight', 'Jogan Sight', 'rare', 'chunin', 'jogan_sight', 'toggle', 0, 100, [], 'point_forward', signless=0, per_s=1.0,
+      requires={'rare': 'jogan', 'rare_stage': 1}, params={'radius': 32.0, 'radius_master': 48.0},
+      sounds=S('minecraft:block.amethyst_block.chime', '', ''), version='1.0', desc='Your eye sees through everything: every creature around you shows through walls, and the dark is clear.'),
+    J('rift_step', 'Rift Step', 'rare', 'jonin', 'rift_step', 'instant', 40, 160, [], 'point_forward', signless=0,
+      requires={'rare': 'jogan', 'rare_stage': 2}, params={'range': 16.0, 'range_master': 26.0},
+      sounds=S('minecraft:entity.enderman.teleport', '', ''), version='1.0', desc='Open a crack in space and step through it to where you look, walls or not.'),
+    J('rift_gate', 'Rift Gate', 'rare', 'kage', 'rift_gate', 'instant', 100, 1800, ['ox', 'dragon', 'ram'], 'seal_release', novice=12, master=4,
+      requires={'rare': 'jogan', 'rare_stage': 3}, params={'range': 48.0, 'range_master': 64.0, 'life_t': 200, 'life_t_master': 300},
+      sounds=S('minecraft:block.portal.trigger', 'minecraft:block.portal.ambient', ''), version='1.0',
+      desc='Two linked rifts: one in front of you, one where you look. Anyone who walks into one steps out of the other.'),
+]
+RARES.update({
+    'tenseigan': ({'tier': 'mythic', 'weight': 1, 'version': '1.0', 'palette': {'mid': '#7ac8ff', 'light': '#e8f6ff', 'dark': '#1a3a6a', 'accent': '#f0d060'},
+                   'stages': [{'rank': 'chunin', 'jutsu': ['tenseigan_orbs']}, {'rank': 'jonin', 'jutsu': ['tenseigan_gravity']}, {'rank': 'kage', 'jutsu': ['tenseigan_mode']}]}, 'Tenseigan'),
+    'jogan': ({'tier': 'mythic', 'weight': 1, 'version': '1.0', 'palette': {'mid': '#5a9aff', 'light': '#e0ecff', 'dark': '#14204a', 'accent': '#a0f0ff'},
+               'stages': [{'rank': 'chunin', 'jutsu': ['jogan_sight']}, {'rank': 'jonin', 'jutsu': ['rift_step']}, {'rank': 'kage', 'jutsu': ['rift_gate']}]}, 'Jogan'),
+})
+
 def main():
     os.makedirs(os.path.join(DATA, 'jutsu'), exist_ok=True); os.makedirs(os.path.join(DATA, 'rare_ability'), exist_ok=True)
     for f in os.listdir(os.path.join(DATA, 'jutsu')): os.remove(os.path.join(DATA, 'jutsu', f))

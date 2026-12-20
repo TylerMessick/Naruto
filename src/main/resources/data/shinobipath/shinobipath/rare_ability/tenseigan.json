@@ -1,0 +1,32 @@
+{
+  "id": "tenseigan",
+  "tier": "mythic",
+  "weight": 1,
+  "version": "1.0",
+  "palette": {
+    "mid": "#7ac8ff",
+    "light": "#e8f6ff",
+    "dark": "#1a3a6a",
+    "accent": "#f0d060"
+  },
+  "stages": [
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "tenseigan_orbs"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "tenseigan_gravity"
+      ]
+    },
+    {
+      "rank": "kage",
+      "jutsu": [
+        "tenseigan_mode"
+      ]
+    }
+  ]
+}

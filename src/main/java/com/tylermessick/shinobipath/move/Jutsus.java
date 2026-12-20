@@ -94,6 +94,7 @@ public final class Jutsus {
             if (t.equals("curse_2") && d.curseMark < 2) return "curse_mark_2";
             if (t.startsWith("mangekyo_") && !d.hasMangekyo(t.substring(9))) return "mangekyo";
             if (t.equals("sage_any") ? d.sage.isEmpty() : t.startsWith("sage_") && !t.substring(5).equals(d.sage)) return "sage";
+            if (t.equals("six_paths") && !d.sixPaths) return "six_paths";
         }
         if (!com.tylermessick.shinobipath.core.Versions.live(j.version())) return "version";
         return null;
@@ -102,7 +103,7 @@ public final class Jutsus {
     /** True when the player knows the jutsu (rare jutsu are known through the ability's stages). */
     public static boolean knows(RegistryAccess access, ShinobiData d, JutsuDef j) {
         if (j.isRare()) return rareJutsu(access, d).contains(j.id());
-        for (String t : j.tags()) if (t.startsWith("bijuu_") || t.equals("curse_mark") || t.startsWith("mangekyo_") || t.startsWith("sage_")) return learnBlock(access, d, j) == null;
+        for (String t : j.tags()) if (t.startsWith("bijuu_") || t.equals("curse_mark") || t.startsWith("mangekyo_") || t.startsWith("sage_") || t.equals("six_paths")) return learnBlock(access, d, j) == null;
         return d.learned.contains(j.id());
     }
 

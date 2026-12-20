@@ -42,7 +42,7 @@ public final class Ruins09 {
 
     /** World flags for the last arc: the ruins were cleared and where their gateway stands. */
     public static final class State extends SavedData {
-        public boolean cleared;
+        public boolean cleared, empressDown;
         public long gate;
         private static final Factory<State> FACTORY = new Factory<>(State::new, State::load, null);
 
@@ -52,6 +52,7 @@ public final class Ruins09 {
             State s = new State();
             s.cleared = t.getBoolean("cleared");
             s.gate = t.getLong("gate");
+            s.empressDown = t.getBoolean("empressDown");
             return s;
         }
 
@@ -59,6 +60,7 @@ public final class Ruins09 {
         public CompoundTag save(CompoundTag t, HolderLookup.Provider p) {
             t.putBoolean("cleared", cleared);
             t.putLong("gate", gate);
+            t.putBoolean("empressDown", empressDown);
             return t;
         }
     }

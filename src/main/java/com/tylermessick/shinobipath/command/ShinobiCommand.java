@@ -94,6 +94,12 @@ public final class ShinobiCommand {
                     self(c).getData(ModAttachments.SHINOBI).echoes.add(StringArgumentType.getString(c, "role"));
                     return 1;
                 })))
+                .then(Commands.literal("sixpaths").executes(c -> {
+                    ServerPlayer sp = self(c);
+                    sp.getData(ModAttachments.SHINOBI).sixPaths = true;
+                    Chakra.sync(sp, true);
+                    return 1;
+                }))
                 .then(Commands.literal("warclear").executes(c -> {
                     ServerPlayer sp = self(c);
                     com.tylermessick.shinobipath.move.war.WarExecs08.clear(sp);

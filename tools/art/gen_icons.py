@@ -748,6 +748,46 @@ def ICONS():
         for i in range(6): d.rectangle([6 + i * 8, 44 - i * 6, 14 + i * 8, 50 - i * 6], fill=C('#8a96a8') if i % 2 else C('#5a6068'))
         d.polygon([(52, 6), (60, 10), (54, 18)], fill=C('#c8d0d8'))
 
+    # ---- 1.0
+    def orbs_row(d, y, n=5):
+        for i in range(n): d.rectangle([8 + i * 10, y, 14 + i * 10, y + 6], fill=C('#0a0610'))
+    @reg('six_paths_mode')
+    def _(d):
+        figure(d, 32, 38, 1.2, C('#f0d060')); orbs_row(d, 6)
+    @reg('truth_orbs')
+    def _(d):
+        for (x, y) in ((10, 40), (26, 28), (44, 16)): d.rectangle([x, y, x + 10, y + 10], fill=C('#0a0610')); d.rectangle([x + 2, y + 2, x + 4, y + 4], fill=C('#6a6a88'))
+    @reg('six_rasengan')
+    def _(d):
+        d.rectangle([18, 18, 46, 46], fill=C('#5aa8ff')); d.rectangle([24, 24, 40, 40], fill=C('#d6ecff'))
+        for (x, y) in ((8, 8), (50, 8), (8, 50), (50, 50)): d.rectangle([x, y, x + 6, y + 6], fill=C('#0a0610'))
+    @reg('six_heal')
+    def _(d):
+        d.rectangle([26, 10, 38, 54], fill=C('#3fd47a')); d.rectangle([10, 26, 54, 38], fill=C('#3fd47a')); orbs_row(d, 2, 3)
+    @reg('tenseigan_orbs')
+    def _(d):
+        d.rectangle([14, 14, 50, 50], fill=C('#7ac8ff')); d.rectangle([22, 22, 42, 42], fill=C('#e8f6ff'))
+        for (x, y) in ((28, 4), (28, 54)): d.rectangle([x, y, x + 8, y + 6], fill=C('#0a0610'))
+    @reg('tenseigan_gravity')
+    def _(d):
+        d.rectangle([26, 26, 38, 38], fill=C('#0a0610'))
+        for (x0, y0) in ((6, 6), (52, 6), (6, 52), (52, 52)): d.line([(x0 + 3, y0 + 3), (32, 32)], fill=C('#7ac8ff'), width=3)
+    @reg('tenseigan_mode')
+    def _(d):
+        figure(d, 32, 36, 1.2, C('#f0d060'))
+        for (x, y) in ((10, 20), (50, 20), (10, 44), (50, 44)): d.rectangle([x, y, x + 5, y + 5], fill=C('#7ac8ff'))
+    @reg('jogan_sight')
+    def _(d):
+        d.rectangle([8, 22, 56, 42], fill=C('#e0ecff')); d.rectangle([24, 22, 40, 42], fill=C('#5a9aff')); d.rectangle([29, 27, 35, 37], fill=C('#14204a'))
+    @reg('rift_step')
+    def _(d):
+        for i in range(6): d.rectangle([28 + (i % 2) * 4, 6 + i * 9, 34 + (i % 2) * 4, 14 + i * 9], fill=C('#5a9aff'))
+        figure(d, 14, 40, 0.7, INK)
+    @reg('rift_gate')
+    def _(d):
+        for x0 in (8, 40):
+            d.rectangle([x0, 10, x0 + 16, 54], fill=C('#14204a')); d.rectangle([x0 + 4, 14, x0 + 12, 50], fill=C('#a0f0ff'))
+
     return I
 
 def finish(im):

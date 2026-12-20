@@ -1,0 +1,33 @@
+{
+  "id": "tenseigan_mode",
+  "category": "rare",
+  "rank": "kage",
+  "version": "1.0",
+  "requires": {
+    "rare": "tenseigan",
+    "rare_stage": 3
+  },
+  "signs": [
+    "ram",
+    "tiger"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 3,
+  "input": "toggle",
+  "chakra": 0,
+  "chakra_per_s": 3.0,
+  "cooldown_t": 600,
+  "executor": "tenseigan_mode",
+  "params": {
+    "fire_t": 40
+  },
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "tenseigan_mode",
+  "sounds": {
+    "cast": "minecraft:block.beacon.activate",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:block.beacon.deactivate"
+  }
+}

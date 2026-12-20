@@ -64,6 +64,10 @@ public final class ArcMissions {
         // 0.9: the ancient ruins
         if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.9"))
             out.add(new Missions.Plan("ruins", "S", "ruins", "", 1, 12000, 14000, Missions.away(home, r, 1800, 2400)));
+        // 1.0: the last arc, once the ruins are cleared
+        var ruins = com.tylermessick.shinobipath.invasion.Ruins09.State.get(p.server);
+        if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("1.0") && ruins.cleared && ruins.gate != 0)
+            out.add(new Missions.Plan("final", "S", "final", "", 1, 25000, 30000, BlockPos.of(ruins.gate)));
     }
 
     static Component goal(Missions.Plan m) {
@@ -195,6 +199,13 @@ public final class ArcMissions {
                     named(spawn(sl, p, Role.OLD_GHOST, 0, 5, Vec3.atCenterOf(field).add(0, 0, 20)), "old_ghost");
                 }
             }
+            case "final" -> {
+                if (stage == 0 && d2 < 24 * 24) {
+                    t.putInt("stage", 1);
+                    say(p, "final.gate");
+                    com.tylermessick.shinobipath.invasion.Empress.begin(sl, Vec3.atCenterOf(at));
+                }
+            }
             case "ruins" -> {
                 if (stage == 0 && d2 < 80 * 80) {
                     t.putInt("stage", 1);
@@ -324,6 +335,15 @@ public final class ArcMissions {
     }
 
     /** The Ten-Tails fell and {@code p} fought it: a Ten-Tails mission they hold is done. */
+    /** The Empress fell and {@code p} fought her. */
+    public static void empressDown(ServerPlayer p) {
+        CompoundTag t = Missions.active(p);
+        if (t == null || !t.getString("kind").equals("final") || t.getInt("have") >= 1) return;
+        t.putInt("have", 1);
+        say(p, "final.down");
+        p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
+    }
+
     public static void tenTailsDown(ServerPlayer p) {
         CompoundTag t = Missions.active(p);
         if (t == null || !t.getString("kind").equals("ten_tails") || t.getInt("have") >= 1) return;
@@ -393,13 +413,14 @@ public final class ArcMissions {
             }
             case "ten_tails" -> new ItemStack(InvasionReg.CHAKRA_RECEIVER.get());
             case "ruins" -> new ItemStack(InvasionReg.OTSUTSUKI_TABLET.get());
+            case "final" -> new ItemStack(InvasionReg.GOD_TREE_SEED.get());
             default -> ItemStack.EMPTY;
         };
         if (!give.isEmpty() && !p.getInventory().add(give)) p.drop(give, false);
     }
 
     static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval") || kind.equals("valley")
-            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails") || kind.equals("ruins"); }
+            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails") || kind.equals("ruins") || kind.equals("final"); }
 
     static void named(NinjaFoe f, String key) {
         if (f != null) f.setCustomName(Component.translatable("npc.shinobipath." + key + ".name"));

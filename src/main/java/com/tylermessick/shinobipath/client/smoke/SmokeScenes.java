@@ -43,6 +43,7 @@ final class SmokeScenes {
             SmokeDriver.cmd("shinobi mangekyo amaterasu+tsukuyomi+susanoo+kagutsuchi+kamui+kotoamatsukami");
             SmokeDriver.cmd("shinobi echo swordsman");
             SmokeDriver.cmd("shinobi sage toad 100");
+            SmokeDriver.cmd("shinobi sixpaths");
             SmokeDriver.cmd("fill -20 -60 -20 20 -40 40 air");
             SmokeDriver.cmd("summon shinobipath:training_dummy 0 -60 9");
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
@@ -77,13 +78,20 @@ final class SmokeScenes {
         String sageKind = j.tags().contains("sage_snake") ? "snake" : j.tags().contains("sage_slug") ? "slug" : "toad";
         // gathering starts from an empty bar: a full one would overflow and turn the tester to stone
         if (j.category().equals("sage")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi sage " + sageKind + (j.id().equals("gather_nature") ? " 0" : " 100")));
-        if (j.id().equals("daytime_tiger")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast gate_7"));
+        // the gate it needs has its own mastery requirement (gates 4-6 for the seventh, the seventh for the eighth)
+        if (j.id().equals("daytime_tiger")) { SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi mastery gates_4_6 2")); SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast gate_7")); }
+        if (j.id().equals("night_guy")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi mastery gate_7 2"));
         if (j.id().equals("night_guy")) { SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi warclear")); SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast gate_8")); }
         if (j.id().equals("gate_8")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi warclear"));
         // the seal costs the caster's life: test it in creative, where the price isn't taken
         if (j.id().equals("reaper_seal")) SmokeDriver.add(2, () -> SmokeDriver.cmd("gamemode creative"));
         if (j.id().equals("flying_thunder_god")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi ftgmark"));
         if (j.id().equals("sage_rasengan")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast sage_mode"));
+        if (j.tags().contains("six_paths") && !j.id().equals("six_paths_mode")) {
+            SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi warclear"));
+            SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast six_paths_mode"));
+        }
+        if (j.id().equals("six_paths_mode")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi warclear"));
         if (j.id().equals("sharingan_copy")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi copy great_fireball"));
         SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
         // the previous jutsu may still be running: try again a little later until this one starts

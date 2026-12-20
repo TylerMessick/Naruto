@@ -1,0 +1,32 @@
+{
+  "id": "six_rasengan",
+  "category": "sage",
+  "rank": "kage",
+  "version": "1.0",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 60,
+  "cooldown_t": 400,
+  "executor": "six_rasengan",
+  "params": {
+    "radius": 3.0,
+    "radius_master": 4.5,
+    "damage": 34.0,
+    "damage_master": 48.0,
+    "reach": 5
+  },
+  "tags": [
+    "six_paths"
+  ],
+  "anim": {
+    "cast": "orb_thrust"
+  },
+  "vfx": "six_rasengan",
+  "sounds": {
+    "cast": "minecraft:entity.breeze.wind_burst",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

@@ -742,6 +742,12 @@ def faction_layers():
             return PAL['K'] if x in (3, 4) else PAL['s']
         return PAL['a'] if (x + y) % 3 else PAL['A']
     out['allied'] = mk(allied)
+    def crest(f, x, y, w, h):
+        if f == 'top': return PAL['x'] if (x in (1, 6) and y in (1, 2, 3)) else None
+        if f in ('right', 'left') and y in (0, 1) and x in (1, 2, 5, 6): return PAL['x']
+        if f == 'front' and y == 1 and x in (3, 4): return PAL['q']
+        return None
+    out['crest'] = mk(crest)
     return out
 
 def akatsuki_layer():
@@ -1079,6 +1085,26 @@ ITEMS.update({
 "..KxXxXxXxXxxK..",
 "..KxxxxxxxxxxK..",
 "...KKKKKKKKKK...",
+"................"],
+})
+
+ITEMS.update({
+'horn_crest': [
+"................",
+"..K..........K..",
+".KxK........KxK.",
+".KxK........KxK.",
+"..KxK......KxK..",
+"..KxK......KxK..",
+"...KxK....KxK...",
+"...KxxKKKKxxK...",
+"....KxxxxxxK....",
+"....KxqqqqxK....",
+".....KxqqxK.....",
+"......KxxK......",
+".......KK.......",
+"................",
+"................",
 "................"],
 })
 

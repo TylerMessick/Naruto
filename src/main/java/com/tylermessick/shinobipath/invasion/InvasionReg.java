@@ -122,6 +122,9 @@ public final class InvasionReg {
 
     public static final DeferredItem<Ruins09.Tablet> OTSUTSUKI_TABLET = item("otsutsuki_tablet", () -> new Ruins09.Tablet(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
+    public static final DeferredItem<net.minecraft.world.item.ArmorItem> HORN_CREST = item("horn_crest", () -> new net.minecraft.world.item.ArmorItem(com.tylermessick.shinobipath.gear.GearReg.CREST,
+            net.minecraft.world.item.ArmorItem.Type.HELMET, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant().durability(net.minecraft.world.item.ArmorItem.Type.HELMET.getDurability(60))));
+
     public static final DeferredItem<Item> WAR_SCROLL = ITEMS.register("war_scroll", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static List<Supplier<? extends ItemLike>> tabOrder() { return TAB; }
@@ -155,6 +158,7 @@ public final class InvasionReg {
             com.tylermessick.shinobipath.move.war.WarExecs.register();
             com.tylermessick.shinobipath.move.war.WarExecs08.register();
             com.tylermessick.shinobipath.move.war.WarExecs09.register();
+            com.tylermessick.shinobipath.move.war.WarExecs10.register();
             com.tylermessick.shinobipath.move.akatsuki.MangekyoExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.SageExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.ScorchExecs.register();

@@ -1,0 +1,32 @@
+{
+  "id": "jogan",
+  "tier": "mythic",
+  "weight": 1,
+  "version": "1.0",
+  "palette": {
+    "mid": "#5a9aff",
+    "light": "#e0ecff",
+    "dark": "#14204a",
+    "accent": "#a0f0ff"
+  },
+  "stages": [
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "jogan_sight"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "rift_step"
+      ]
+    },
+    {
+      "rank": "kage",
+      "jutsu": [
+        "rift_gate"
+      ]
+    }
+  ]
+}

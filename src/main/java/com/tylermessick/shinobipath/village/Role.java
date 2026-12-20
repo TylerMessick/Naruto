@@ -16,7 +16,8 @@ public enum Role {
     SNAKE_SAGE(false, 1), SLUG_SAGE(false, 1), ARENA_MASTER(false, 1),
     VESSEL(true, 6), RAIN_LORD(true, 1), RAIN_SHINOBI(true, 2),
     DARK_SELF(true, 1), MASKED_MAN(true, 1), SPORE(true, 2),
-    OLD_GHOST(true, 1), REANIMATED(true, 3), SENTINEL(true, 1);
+    OLD_GHOST(true, 1), REANIMATED(true, 3), SENTINEL(true, 1),
+    EMPRESS(true, 1), DREAM_ECHO(true, 3);
 
     public final boolean foe;
     public final int skins;
@@ -30,7 +31,7 @@ public enum Role {
 
     public String langKey() { return "npc.shinobipath." + id(); }
 
-    public boolean boss() { return this == SWORDSMAN || this == MIRROR || this == AMBUSHER || this == SERPENT || this == SAND_WARDEN || this == BONE_WRAITH || this == DEFECTOR || this == AWAKENED || akatsuki() || this == VESSEL || this == RAIN_LORD || this == MASKED_MAN || this == OLD_GHOST || this == SENTINEL; }
+    public boolean boss() { return this == SWORDSMAN || this == MIRROR || this == AMBUSHER || this == SERPENT || this == SAND_WARDEN || this == BONE_WRAITH || this == DEFECTOR || this == AWAKENED || akatsuki() || this == VESSEL || this == RAIN_LORD || this == MASKED_MAN || this == OLD_GHOST || this == SENTINEL || this == EMPRESS; }
 
     /** The 0.5 Akatsuki stand-ins (all original designs). */
     public boolean akatsuki() { return this == CLAY_ARTIST || this == STITCHED || this == ZEALOT || this == CROW || this == SHARK; }

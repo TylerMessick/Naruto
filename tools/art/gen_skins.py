@@ -272,6 +272,10 @@ CAST = {
     'reanimated_1': Char(skin='#b0aca6', hair='#c8c8d0', style='long', top='#2a3a5a', pants='#22283a', shoes='#181c28', extra=['paint', 'wraps'], accent='#24201c', eyes='#e8e0a0'),
     'reanimated_2': Char(skin='#bab2a6', hair='#5a3a22', style='ponytail', top='#5a3a22', vest='#8a6a3a', pants='#3a2a1e', shoes='#20160e', extra=['paint'], accent='#2a2420', eyes='#e8e0a0'),
     'sentinel_0': Char(skin='#e8e4dc', hair='#f4f0e8', style='long', top='#f4f0e8', vest='#d8d0c0', pants='#e0d8c8', shoes='#a89880', belt='#b8a0e8', extra=['kimono'], eyes='#b8a0e8', accent='#7a5ac8'),
+    'empress_0': Char(skin='#f0ebe4', hair='#f4f2ee', style='long', top='#f4f2ee', vest='#d8d0e8', pants='#ece6f0', shoes='#c8c0d8', belt='#7a5ac8', extra=['kimono', 'horn_mask'], eyes='#e8e0ff', accent='#7a5ac8'),
+    'dream_echo_0': Char(skin='#f0d8d0', hair='#f0b8c8', style='short', top='#f8e0e8', pants='#e8d0e0', shoes='#d0b8c8', extra=['paint'], eyes='#c8a0d8', accent='#e0a0c0'),
+    'dream_echo_1': Char(skin='#e8d8e0', hair='#c8b8f0', style='ponytail', top='#e8e0f8', pants='#d8d0e8', shoes='#c0b8d8', extra=['paint'], eyes='#c8a0d8', accent='#b0a0e0'),
+    'dream_echo_2': Char(skin='#f0e0d0', hair='#f0d8a0', style='spiky', top='#f8f0d8', pants='#e8e0c8', shoes='#d0c8b0', extra=['paint'], eyes='#c8a0d8', accent='#e0c890'),
 }
 
 def main():
