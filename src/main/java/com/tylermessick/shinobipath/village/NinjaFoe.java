@@ -200,6 +200,8 @@ public class NinjaFoe extends Monster implements HasRole {
         return com.tylermessick.shinobipath.core.Element.NONE;
     }
 
+    public List<String> jutsuIds() { return jutsu(); }
+
     List<String> jutsu() {
         return switch (role()) {
             case ROGUE -> skin() == 0 ? List.of("great_fireball", "phoenix_flower") : List.of("great_breakthrough", "earth_dragon_bullets");

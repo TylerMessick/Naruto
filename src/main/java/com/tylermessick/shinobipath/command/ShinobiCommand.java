@@ -74,6 +74,16 @@ public final class ShinobiCommand {
                     com.tylermessick.shinobipath.core.Chakra.sync(self(c), true);
                     return 1;
                 })))
+                .then(Commands.literal("eyes")
+                        .then(Commands.literal("clear").executes(c -> {
+                            var ed = self(c).getData(ModAttachments.SHINOBI);
+                            for (String id : ed.implants) if (!id.equals("mangekyo")) com.tylermessick.shinobipath.rare.Unique.release(self(c).server, id, self(c).getUUID());
+                            if (ed.implants.remove("mangekyo")) ed.mangekyo = "";
+                            ed.implants.clear();
+                            com.tylermessick.shinobipath.core.Chakra.sync(self(c), true);
+                            c.getSource().sendSuccess(() -> Component.translatable("eye.shinobipath.cleared"), false);
+                            return 1;
+                        })))
                 .then(Commands.literal("test")
                         .then(Commands.literal("on").executes(c -> test(c, true)))
                         .then(Commands.literal("off").executes(c -> test(c, false))))

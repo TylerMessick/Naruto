@@ -105,7 +105,7 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - name: Install software OpenGL
-        run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri mesa-utils >/dev/null
+        run: (sudo apt-get update -q || true) && sudo apt-get install -yq xvfb libgl1-mesa-dri mesa-utils >/dev/null
       - name: Client smoke scene
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
@@ -153,7 +153,7 @@ jobs:
           path: parts
       - name: Publish smoke logs and screenshots
         run: |
-          sudo apt-get update -q && sudo apt-get install -yq imagemagick >/dev/null
+          (sudo apt-get update -q || true) && sudo apt-get install -yq imagemagick >/dev/null
           mkdir -p /tmp/logs/screenshots
           for d in parts/smoke-*; do
             cp "$d"/*.log "$d"/*.txt /tmp/logs/ 2>/dev/null || true

@@ -44,6 +44,8 @@ public final class ModRegistries {
             .displayItems((params, out) -> {
                 out.accept(TRAINING_DUMMY_ITEM.get());
                 for (var it : com.tylermessick.shinobipath.gear.GearReg.tabOrder()) out.accept(it.get());
+                for (var it : com.tylermessick.shinobipath.gear.ArsenalGen.all()) out.accept(it.get());
+                for (var it : com.tylermessick.shinobipath.rare.EyeTransplant.all()) out.accept(it.get());
                 for (var it : com.tylermessick.shinobipath.invasion.InvasionReg.tabOrder()) out.accept(it.get());
                 params.holders().lookup(com.tylermessick.shinobipath.data.SpRegistries.JUTSU).ifPresent(reg -> reg.listElements().forEach(h -> {
                     if (!h.value().isRare()) out.accept(com.tylermessick.shinobipath.gear.JutsuScrollItem.of(h.value().id()));

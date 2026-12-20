@@ -240,6 +240,8 @@ public final class GearReg {
         COMPONENTS.register(bus);
         ARMOR.register(bus);
         BLOCKS.register(bus);
+        ArsenalGen.init();
+        com.tylermessick.shinobipath.rare.EyeTransplant.init();
         ITEMS.register(bus);
         ENTITIES.register(bus);
         MENUS.register(bus);

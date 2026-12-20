@@ -174,4 +174,51 @@ public final class SmokeChecks {
         d.testMode = was;
         return bad;
     }
+
+    /**
+     * Eye transplants on a real player: implant Byakugan and Sharingan, check their jutsu reach the Rare bar, that borrowed
+     * eyes cost more chakra outside test mode, that a third eye replaces the oldest, and that clearing restores the player.
+     */
+    public static List<String> eyes(ServerPlayer p) {
+        List<String> bad = new ArrayList<>();
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        boolean wasTest = d.testMode;
+        var wasRank = d.rank;
+        List<String> wasImplants = new ArrayList<>(d.implants);
+        String wasMs = d.mangekyo;
+        var access = p.registryAccess();
+        try {
+            d.implants.clear();
+            d.testMode = false;
+            d.rank = com.tylermessick.shinobipath.core.Rank.JONIN;
+            for (String id : List.of("byakugan", "sharingan", "jogan")) {
+                var st = com.tylermessick.shinobipath.rare.EyeTransplant.all().stream().filter(e -> e.get().eye.equals(id)).findFirst().orElseThrow().get().getDefaultInstance();
+                st.finishUsingItem(p.level(), p);
+            }
+            if (d.implants.size() != 2) bad.add("eyes: expected 2 implants, got " + d.implants);
+            if (d.implants.contains("byakugan")) bad.add("eyes: oldest eye was not replaced " + d.implants);
+            var bar = com.tylermessick.shinobipath.move.Jutsus.rareJutsu(access, d);
+            if (bar.isEmpty()) bad.add("eyes: rare bar empty with implants " + d.implants);
+            var sh = com.tylermessick.shinobipath.move.Jutsus.get(access, "sharingan");
+            if (sh.isEmpty()) bad.add("eyes: no sharingan jutsu");
+            else {
+                var j = sh.get();
+                if (!com.tylermessick.shinobipath.move.Jutsus.knows(access, d, j)) bad.add("eyes: implanted sharingan not known");
+                float borrowed = com.tylermessick.shinobipath.rare.EyeTransplant.costMult(d, j, false);
+                if (d.rare == null || !d.rare.getPath().equals("sharingan")) { if (borrowed < 1.9f) bad.add("eyes: borrowed sharingan cost x" + borrowed); }
+                d.testMode = true;
+                if (com.tylermessick.shinobipath.rare.EyeTransplant.costMult(d, j, true) != 1f) bad.add("eyes: test mode not free");
+            }
+        } catch (Throwable t) {
+            bad.add("eyes: " + t);
+        } finally {
+            for (String id : d.implants) if (!wasImplants.contains(id)) com.tylermessick.shinobipath.rare.Unique.release(p.server, id, p.getUUID());
+            d.implants.clear();
+            d.implants.addAll(wasImplants);
+            d.mangekyo = wasMs;
+            d.testMode = wasTest;
+            d.rank = wasRank;
+        }
+        return bad;
+    }
 }

@@ -71,6 +71,15 @@ public final class Unique extends SavedData {
     static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        // transplanted Mythic eyes: still yours if nobody else took that power while you were away
+        for (String eye : java.util.List.copyOf(d.implants)) {
+            boolean mythicEye = com.tylermessick.shinobipath.data.SpRegistries.rare(p.registryAccess(), com.tylermessick.shinobipath.ShinobiPath.id(eye)).map(r -> "mythic".equals(r.tier())).orElse(false);
+            if (!mythicEye) continue;
+            if (taken(p.server, eye, p.getUUID())) {
+                d.implants.remove(eye);
+                p.displayClientMessage(Component.translatable("eye.shinobipath.lost", Component.translatable("item.shinobipath.preserved_" + eye)), false);
+            } else claim(p.server, eye, p.getUUID());
+        }
         if (d.rare == null) return;
         String id = d.rare.getPath();
         Unique u = get(p.server);

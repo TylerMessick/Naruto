@@ -60,14 +60,33 @@ public final class Jutsus {
     public static List<String> rareUnlocked(RegistryAccess access, ShinobiData d) {
         List<String> out = new ArrayList<>();
         Optional<RareDef> rd = SpRegistries.rare(access, d.rare);
-        if (rd.isEmpty()) return out;
-        List<RareDef.Stage> st = rd.get().stages();
+        List<RareDef.Stage> st = rd.isPresent() ? rd.get().stages() : List.of();
         for (int i = 0; i < st.size() && i <= d.rareStage; i++) out.addAll(st.get(i).jutsu());
+        for (String j : com.tylermessick.shinobipath.rare.EyeTransplant.jutsu(access, d)) if (!out.contains(j)) out.add(j);
         return out;
     }
 
     /** The rare ability's jutsu unlocked so far (stage by stage), in Rare bar order. */
     public static List<String> rareJutsu(RegistryAccess access, ShinobiData d) {
+        List<String> nat = naturalRareJutsu(access, d);
+        List<String> eyes = com.tylermessick.shinobipath.rare.EyeTransplant.jutsu(access, d);
+        if (eyes.isEmpty()) return nat;
+        // transplanted eyes share the bar: your own eye first, then each transplant's opening jutsu, then the rest
+        List<String> keep = new ArrayList<>();
+        if (!nat.isEmpty()) keep.add(nat.get(0));
+        for (String id : d.implants) {
+            Optional<RareDef> r = SpRegistries.rare(access, com.tylermessick.shinobipath.ShinobiPath.id(id));
+            if (r.isPresent() && !r.get().stages().isEmpty() && !r.get().stages().get(0).jutsu().isEmpty()) {
+                String first = r.get().stages().get(0).jutsu().get(0);
+                if (!keep.contains(first) && keep.size() < 3) keep.add(first);
+            }
+        }
+        for (String j : nat) if (keep.size() < 3 && !keep.contains(j)) keep.add(j);
+        for (int i = eyes.size() - 1; i >= 0 && keep.size() < 3; i--) if (!keep.contains(eyes.get(i))) keep.add(eyes.get(i));
+        return keep;
+    }
+
+    static List<String> naturalRareJutsu(RegistryAccess access, ShinobiData d) {
         List<String> out = new ArrayList<>();
         Optional<RareDef> rd = SpRegistries.rare(access, d.rare);
         if (rd.isEmpty()) return out;
@@ -91,7 +110,9 @@ public final class Jutsus {
         for (var e : j.requires().masteryTier().entrySet()) {
             if (Mastery.tier(d, e.getKey()) < e.getValue()) return "mastery";
         }
-        if (j.isRare()) {
+        if (j.isRare() && com.tylermessick.shinobipath.rare.EyeTransplant.grants(access, d, j)) {
+            // a transplanted eye: its stage follows your rank
+        } else if (j.isRare()) {
             if (j.requires().rare().isEmpty() || d.rare == null || !d.rare.getPath().equals(j.requires().rare().get())) return "rare";
             // rare_stage in data counts stages from 1; rareStage is the 0-based index of the highest unlocked stage
             if (d.rareStage + 1 < j.requires().rareStage()) return "stage";
@@ -133,12 +154,13 @@ public final class Jutsus {
             int idx = d.elements.indexOf(j.element());
             if (idx >= 3) c *= 1.3f;
         }
+        c *= com.tylermessick.shinobipath.rare.EyeTransplant.costMult(d, j, false);
         return Math.max(0f, c);
     }
 
     /** Chakra drained per tick by a channel or toggle jutsu. */
     public static float drainPerTick(ShinobiData d, JutsuDef j) {
-        return j.cost().chakraPerS() * Mastery.costMult(tier(d, j)) / 20f;
+        return j.cost().chakraPerS() * Mastery.costMult(tier(d, j)) / 20f * com.tylermessick.shinobipath.rare.EyeTransplant.costMult(d, j, true);
     }
 
     public static int cooldown(ShinobiData d, JutsuDef j) {
