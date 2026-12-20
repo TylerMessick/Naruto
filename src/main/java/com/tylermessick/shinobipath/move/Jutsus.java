@@ -146,8 +146,20 @@ public final class Jutsus {
         float m = Mastery.power(tier(d, j));
         if (!"taijutsu".equals(j.category())) m *= 1f + 0.015f * d.eff(Stat.NINJUTSU);
         else m *= 1f + 0.015f * d.eff(Stat.TAIJUTSU);
-        if (j.element() == Element.FIRE && "hidden_leaf".equals(d.village)) m *= 1.10f;
+        if (j.elemental() && j.element() == homeElement(d.village)) m *= 1.10f;
         return m;
+    }
+
+    /** Each great village's home nature (+10% to jutsu of it for its registered shinobi). */
+    public static Element homeElement(String village) {
+        return switch (village) {
+            case "leaf" -> Element.FIRE;
+            case "sand" -> Element.WIND;
+            case "mist" -> Element.WATER;
+            case "cloud" -> Element.LIGHTNING;
+            case "stone" -> Element.EARTH;
+            default -> Element.NONE;
+        };
     }
 
     /** Range multiplier from Ninjutsu (+1.5% per point, capped at +60%). */

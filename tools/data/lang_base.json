@@ -519,5 +519,17 @@
   "shinobipath.learn.bijuu": "Needs a tailed beast sealed inside you",
   "shinobipath.learn.bond": "Needs a stronger bond with your tailed beast",
   "shinobipath.learn.contract": "Needs a signed summoning contract",
-  "shinobipath.learn.curse_mark": "Needs the Curse Mark"
+  "shinobipath.learn.curse_mark": "Needs the Curse Mark",
+  "village.shinobipath.register": "Register with the %s",
+  "village.shinobipath.register.button": "Register",
+  "village.shinobipath.registered": "You are now a shinobi of the %s.",
+  "village.shinobipath.sand": "Hidden Sand",
+  "village.shinobipath.mist": "Hidden Mist",
+  "village.shinobipath.cloud": "Hidden Cloud",
+  "village.shinobipath.stone": "Hidden Stone",
+  "village.shinobipath.register.leaf": "+10% Fire jutsu damage",
+  "village.shinobipath.register.sand": "+10% Wind jutsu damage, sandstorms don't slow you",
+  "village.shinobipath.register.mist": "+10% Water jutsu damage, harder to spot in fog",
+  "village.shinobipath.register.cloud": "+10% Lightning jutsu damage, +10% taijutsu",
+  "village.shinobipath.register.stone": "+10% Earth jutsu damage, half fall damage"
 }

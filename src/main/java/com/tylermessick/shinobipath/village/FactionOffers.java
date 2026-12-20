@@ -57,6 +57,7 @@ final class FactionOffers {
     /** The Kazekage's aide runs the Hidden Sand's stall and its mission board. */
     static List<Services.Offer> sand(ServerPlayer p, ShinobiData d) {
         List<Services.Offer> out = new ArrayList<>();
+        out.addAll(register(d, "sand", new ItemStack(net.minecraft.world.item.Items.SAND)));
         if (d.rank.tier() >= Rank.CHUNIN.tier()) out.add(Services.buy(InvasionReg.GIANT_FAN.get(), 1, 1200, d));
         out.add(Services.buy(GearReg.KUNAI.get(), 4, 40, d));
         out.add(Services.buy(GearReg.FOOD_PILL.get(), 3, 45, d));
@@ -64,6 +65,18 @@ final class FactionOffers {
         out.add(Services.buy(GearReg.SMOKE_BOMB.get(), 2, 45, d));
         out.addAll(Missions.offers(p));
         return out;
+    }
+
+    /** Move your registration to this village (free; rogues can't): its home nature gets +10% and its perks apply. */
+    static List<Services.Offer> register(ShinobiData d, String village, ItemStack icon) {
+        if (village.equals(d.village) || Factions.rogue(d)) return List.of();
+        return List.of(new Services.Offer(new Row(icon, Component.translatable("village.shinobipath.register", Component.translatable("village.shinobipath." + village)),
+                Component.translatable("village.shinobipath.register." + village), 0, Component.translatable("village.shinobipath.register.button"), true), sp -> {
+            sp.getData(ModAttachments.SHINOBI).village = village;
+            sp.displayClientMessage(Component.translatable("village.shinobipath.registered", Component.translatable("village.shinobipath." + village))
+                    .withStyle(net.minecraft.ChatFormatting.GOLD), false);
+            com.tylermessick.shinobipath.core.Chakra.sync(sp, true);
+        }));
     }
 
     /** A copy of the data that pays the plain price (the broker doesn't mark up for rogues). */
