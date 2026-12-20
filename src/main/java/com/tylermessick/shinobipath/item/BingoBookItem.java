@@ -48,6 +48,9 @@ public class BingoBookItem extends Item {
         TARGETS.put(Role.HOLLOW_HEIR, 24000);
     }
 
+    /** A target's base bounty, or null if it isn't in the book. */
+    public static Integer bounty(Role r) { return TARGETS.get(r); }
+
     /** The day's marked target: it pays double, first kill or repeat. Rotates every in-game day. */
     public static Role marked(ServerPlayer p) {
         List<Role> l = new ArrayList<>(TARGETS.keySet());

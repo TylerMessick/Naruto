@@ -23,6 +23,7 @@ public final class Banner implements LayeredDraw.Layer {
         Minecraft mc = Minecraft.getInstance();
         current = b;
         start = mc.level == null ? 0 : mc.level.getGameTime();
+        if ("boss".equals(b.kind())) return; // the boss's horn plays in the world
         var snd = "rare".equals(b.kind()) ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP;
         mc.getSoundManager().play(SimpleSoundInstance.forUI(snd, 1f, 0.7f));
     }
@@ -61,7 +62,8 @@ public final class Banner implements LayeredDraw.Layer {
             g.fill(w - 6, 0, w, h, argb(flash * 0.7f, col));
         }
         Component title = Component.translatable(current.title());
-        Component sub = Component.translatable(current.sub());
+        String[] sp = current.sub().split("\\|", 2);
+        Component sub = sp.length == 2 ? Component.translatable(sp[0], sp[1]) : Component.translatable(current.sub());
         g.pose().pushPose();
         g.pose().translate(w / 2f, cy - 12, 0);
         g.pose().scale(2f, 2f, 1f);

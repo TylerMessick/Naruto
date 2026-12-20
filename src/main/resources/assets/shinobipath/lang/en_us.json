@@ -1064,6 +1064,8 @@
   "shinobipath.configuration.pvp_max_share": "Max PvP hit (share of health)",
   "mangekyo.shinobipath.tsukuyomi_qte": "Tsukuyomi: tap sneak to break free! (%s s)",
   "mangekyo.shinobipath.tsukuyomi_broken": "You tore free of the Tsukuyomi.",
+  "boss.shinobipath.intro_bounty": "Bingo Book bounty: %s Ryo",
+  "boss.shinobipath.intro_sub": "A deadly foe stands in your way",
   "jutsu.shinobipath.clone_jutsu": "Clone Jutsu",
   "jutsu.shinobipath.clone_jutsu.desc": "Illusory copies that draw mob attention. They vanish when hit.",
   "jutsu.shinobipath.transformation": "Transformation",

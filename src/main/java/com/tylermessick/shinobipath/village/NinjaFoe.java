@@ -168,6 +168,21 @@ public class NinjaFoe extends Monster implements HasRole {
     }
 
     /** Jutsu this foe knows, by role, look and tier. */
+    /** Boss intro (GDD: bosses have a cinematic intro): the first time a boss turns on a player, everyone near gets its title card. */
+    void intro() {
+        getPersistentData().putBoolean("sp_intro", true);
+        Role r = role();
+        boolean named = r.akatsuki() || r == Role.RAIN_LORD || r == Role.MASKED_MAN || r == Role.OLD_GHOST || r == Role.SENTINEL
+                || r == Role.EMPRESS || r == Role.HOLLOW_HEIR || r == Role.HOLLOW_ELDER;
+        String title = r.langKey() + (named ? ".name" : "");
+        Integer bounty = com.tylermessick.shinobipath.item.BingoBookItem.bounty(r);
+        String sub = bounty != null ? "boss.shinobipath.intro_bounty|" + bounty : "boss.shinobipath.intro_sub";
+        var b = new com.tylermessick.shinobipath.net.S2CBanner("boss", title, sub, hard() ? 0xFFC040 : 0xE03030);
+        for (ServerPlayer p : ((ServerLevel) level()).getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(48)))
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, b);
+        level().playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.RAID_HORN.value(), net.minecraft.sounds.SoundSource.HOSTILE, 1.2f, 0.9f);
+    }
+
     /** The element of this foe's first elemental jutsu (for elemental advantage), else none. */
     public com.tylermessick.shinobipath.core.Element nature() {
         for (String id : jutsu()) {
@@ -235,6 +250,7 @@ public class NinjaFoe extends Monster implements HasRole {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (role().boss() && allyOf == null && !getPersistentData().getBoolean("sp_intro") && getTarget() instanceof ServerPlayer) intro();
         if (waterClone) { if (bar != null) { bar.removeAllPlayers(); bar = null; } }
         if (bar != null) bar.setProgress(getHealth() / getMaxHealth());
         if (role().akatsuki()) com.tylermessick.shinobipath.invasion.AkatsukiFoes.tick(this);
