@@ -1,0 +1,577 @@
+[20Dec2026 21:05:17.373] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.268, --assetIndex, 17, --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430, --width, 854, --height, 480]
+[20Dec2026 21:05:17.375] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[20Dec2026 21:05:17.376] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[20Dec2026 21:05:17.550] [main/INFO] [Sodium-GraphicsAdapterProbe/]: Searching for graphics cards...
+[20Dec2026 21:05:17.551] [main/WARN] [Sodium-GraphicsAdapterProbe/]: Could not find any graphics adapters! Probably the device is not on a bus we can probe, or there are no devices supporting 3D acceleration.
+[20Dec2026 21:05:17.553] [main/WARN] [Sodium-Workarounds/]: Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NO_ERROR_CONTEXT_UNSUPPORTED]
+[20Dec2026 21:05:17.554] [main/WARN] [Sodium-Workarounds/]: This is not necessarily an issue, but it may result in certain features or optimizations being disabled. You can sometimes fix these issues by upgrading your graphics driver.
+[20Dec2026 21:05:17.554] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[20Dec2026 21:05:17.689] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[20Dec2026 21:05:17.741] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.5
+[20Dec2026 21:05:17.830] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.5 got version 4.5
+[20Dec2026 21:05:17.880] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23126!/ Service=ModLauncher Env=CLIENT
+[20Dec2026 21:05:17.961] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: llvmpipe (LLVM 22.1.2, 256 bits) GL version 4.5 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1, Mesa
+[20Dec2026 21:05:18.162] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 5 dependencies adding them to mods collection
+[20Dec2026 21:05:18.164] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Balm 21.0.68 (balm)
+		Curios API 9.6.1+1.21.1 (curios)
+		Epic Fight 21.17.3.1 (epicfight)
+		Ferrite Core 7.0.3 (ferritecore)
+		Forgified Fabric API Base 0.4.42+d1308ded19 (fabric_api_base)
+		Forgified Fabric BlockView API (v2) 1.0.10+9afaaf8c19 (fabric_block_view_api_v2)
+		Forgified Fabric Renderer API (v1) 3.4.1+9125b6dc19 (fabric_renderer_api_v1)
+		Forgified Fabric Rendering Data Attachment (v1) 0.3.48+73761d2e19 (fabric_rendering_data_attachment_v1)
+		GeckoLib 4 4.9.6 (geckolib)
+		Just Enough Items 19.76.1.484 (jei)
+		KumaAPI 21.0.8 (kuma_api)
+		MezzConfig 0.7.6 (mezz_config)
+		Minecraft 1.21.1 (minecraft)
+		ModernFix 5.28.0+mc1.21.1 (modernfix)
+		NeoForge 21.1.268 (neoforge)
+		Shinobi Path 1.2.0 (shinobipath)
+		Shoulder Surfing Reloaded 1.21.1-5.4.0 (shouldersurfing)
+		Sodium 0.8.15+mc1.21.1 (sodium)
+		Sophisticated Backpacks 3.26.27 (sophisticatedbackpacks)
+		Sophisticated Core 1.5.52 (sophisticatedcore)
+		Waystones 21.1.48 (waystones)
+		Xaero's Minimap 26.6.0 (xaerominimap)
+		Xaero's World Map 1.47.0 (xaeroworldmap)
+		XaeroLib 1.7.3 (xaerolib)
+[20Dec2026 21:05:18.350] [main/INFO] [net.neoforged.fml.loading.FMLServiceProvider/CORE]: Loading coremod script-engine for [xaerominimap, xaeroworldmap]
+[20Dec2026 21:05:19.421] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[20Dec2026 21:05:19.423] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[20Dec2026 21:05:19.478] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.268, --gameDir, ., --assetsDir, /home/runner/.gradle/caches/neoformruntime/assets, --assetIndex, 17, --width, 854, --height, 480]
+[20Dec2026 21:05:19.496] [main/WARN] [mixin/]: Reference map 'kuma_api.refmap.json' for kuma_api.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.498] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.499] [main/WARN] [mixin/]: Reference map 'shouldersurfing.refmap.json' for shouldersurfing.api-legacy.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.499] [main/WARN] [mixin/]: Reference map 'shouldersurfing.refmap.json' for shouldersurfing.common.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.500] [main/WARN] [mixin/]: Reference map 'shouldersurfing.refmap.json' for shouldersurfing.common.compat.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.500] [main/WARN] [mixin/]: Reference map 'shouldersurfing.refmap.json' for shouldersurfing.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.504] [main/WARN] [mixin/]: Reference map 'shouldersurfing.refmap.json' for shouldersurfing.neoforge.compat.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.506] [main/WARN] [mixin/]: Reference map 'xaerolib.refmap.json' for xaerolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.507] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.neoforge.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.509] [main/WARN] [mixin/]: Reference map 'curios.refmap.json' for curios.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.509] [main/WARN] [mixin/]: Reference map 'xaerominimap.refmap.json' for xaerohud.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.510] [main/WARN] [mixin/]: Reference map 'xaerominimap.refmap.json' for xaerominimap.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.514] [main/WARN] [mixin/]: Reference map 'waystones.refmap.json' for waystones.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.514] [main/WARN] [mixin/]: Reference map 'epicfight.mixins.refmap.json' for epicfight.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.519] [main/WARN] [mixin/]: Reference map 'xaeroworldmap.refmap.json' for xaeroworldmap.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.623] [main/INFO] [ModernFix/]: Loaded configuration file for ModernFix 5.28.0+mc1.21.1: 94 options available, 0 override(s) found
+[20Dec2026 21:05:19.624] [main/INFO] [ModernFix/]: Applying Nashorn fix
+[20Dec2026 21:05:19.624] [main/INFO] [ModernFix/]: Configuring Minecraft's max.bg.threads option with 1 threads
+[20Dec2026 21:05:19.636] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.predicates.mixin.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.637] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.fastmap.mixin.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.637] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.mrl.mixin.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.638] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupmultipart.mixin.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.639] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.blockstatecache.mixin.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.639] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.dedupbakedquad.mixin.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.640] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.threaddetec.mixin.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.641] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.modelsides.mixin.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.641] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.datacomponents.mixin.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.641] [main/WARN] [mixin/]: Reference map '${refmap_target}refmap.json' for ferritecore.accessors.mixin.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.642] [main/WARN] [mixin/]: Reference map 'balm.refmap.json' for balm.mixins.json could not be read. If this is a development environment you can ignore this message
+[20Dec2026 21:05:19.648] [main/INFO] [Sodium/]: Loaded configuration file for Sodium: 45 options available, 0 override(s) found
+[20Dec2026 21:05:20.174] [main/INFO] [ShoulderSurfing/]: Epic Fight lock-on support provided by Shoulder Surfing has been disabled due to breaking changes in '21.14.0'. For more details: https://github.com/Epic-Fight/epicfight/issues/2258
+[20Dec2026 21:05:20.231] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[20Dec2026 21:05:21.462] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 229 Datafixer optimizations took 210 milliseconds
+[20Dec2026 21:05:21.759] [pool-7-thread-1/INFO] [net.minecraft.server.Bootstrap/]: ModernFix reached bootstrap stage (5.547 s after launch)
+[20Dec2026 21:05:23.741] [pool-7-thread-1/INFO] [net.minecraft.server.Bootstrap/]: Vanilla bootstrap took 1980 milliseconds
+[20Dec2026 21:05:24.431] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[20Dec2026 21:05:24.432] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[20Dec2026 21:05:24.434] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[20Dec2026 21:05:24.435] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[20Dec2026 21:05:24.436] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[20Dec2026 21:05:24.526] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Naruto/Naruto/build/moddev/artifacts/neoforge-21.1.268.jar%23191!/assets/.mcassetsroot' uses unexpected schema
+[20Dec2026 21:05:24.527] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/home/runner/work/Naruto/Naruto/build/moddev/artifacts/neoforge-21.1.268.jar%23191!/data/.mcassetsroot' uses unexpected schema
+[20Dec2026 21:05:24.541] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[20Dec2026 21:05:24.546] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[20Dec2026 21:05:24.625] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
+[20Dec2026 21:05:24.647] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Vendor: Mesa
+[20Dec2026 21:05:24.647] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Renderer: llvmpipe (LLVM 22.1.2, 256 bits)
+[20Dec2026 21:05:24.648] [Render thread/INFO] [com.mojang.blaze3d.platform.Window/]: OpenGL Version: 4.5 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+[20Dec2026 21:05:24.935] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Registering common data for channel xaerolib:main!
+[20Dec2026 21:05:24.945] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Registering client data for channel xaerolib:main!
+[20Dec2026 21:05:24.966] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Loading primary common config for channel xaerolib:main!
+[20Dec2026 21:05:24.971] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Loading server config profiles for channel xaerolib:main!
+[20Dec2026 21:05:24.972] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Loading primary client config for channel xaerolib:main!
+[20Dec2026 21:05:24.973] [modloading-worker-0/INFO] [xaero.lib.XaeroLib/]: Loading client config profiles for channel xaerolib:main!
+[20Dec2026 21:05:25.011] [modloading-worker-0/INFO] [xaero.hud.minimap.MinimapLogs/]: Xaero's Minimap: World Map found!
+[20Dec2026 21:05:25.012] [modloading-worker-0/INFO] [xaero.hud.minimap.MinimapLogs/]: No Optifine!
+[20Dec2026 21:05:25.012] [modloading-worker-0/INFO] [xaero.hud.minimap.MinimapLogs/]: Xaero's Minimap: No Vivecraft!
+[20Dec2026 21:05:25.015] [modloading-worker-0/INFO] [xaero.hud.minimap.MinimapLogs/]: Xaero's Minimap: Waystones found!
+[20Dec2026 21:05:25.027] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Registering common data for channel xaerominimap:main!
+[20Dec2026 21:05:25.063] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Registering client data for channel xaerominimap:main!
+[20Dec2026 21:05:25.082] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Loading primary common config for channel xaerominimap:main!
+[20Dec2026 21:05:25.082] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Loading server config profiles for channel xaerominimap:main!
+[20Dec2026 21:05:25.083] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Loading primary client config for channel xaerominimap:main!
+[20Dec2026 21:05:25.083] [modloading-worker-0/INFO] [xaero.common.HudMod/]: Loading client config profiles for channel xaerominimap:main!
+[20Dec2026 21:05:25.084] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Registering common data for channel xaeroworldmap:main!
+[20Dec2026 21:05:25.088] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Registering client data for channel xaeroworldmap:main!
+[20Dec2026 21:05:25.119] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Loading primary common config for channel xaeroworldmap:main!
+[20Dec2026 21:05:25.120] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Loading server config profiles for channel xaeroworldmap:main!
+[20Dec2026 21:05:25.123] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Loading primary client config for channel xaeroworldmap:main!
+[20Dec2026 21:05:25.124] [modloading-worker-0/INFO] [xaero.map.WorldMap/]: Loading client config profiles for channel xaeroworldmap:main!
+[20Dec2026 21:05:25.127] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[20Dec2026 21:05:25.156] [modloading-worker-0/INFO] [net.blay09.mods.balm.neoforge.config.NeoForgeBalmConfig/]: Registering config for waystones:common (COMMON) with 37 properties.
+[20Dec2026 21:05:25.336] [modloading-worker-0/INFO] [epicfight/]: Loaded mod compatibility module: CuriosCompat
+[20Dec2026 21:05:25.344] [modloading-worker-0/INFO] [epicfight/]: Loaded mod compatibility module: GeckolibCompat
+[20Dec2026 21:05:25.457] [modloading-worker-0/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: Shinobi Path loading
+[20Dec2026 21:05:25.571] [modloading-worker-0/INFO] [mezz.jei.library.load.PluginCaller/]: Sending ConfigManager...
+[20Dec2026 21:05:25.573] [modloading-worker-0/INFO] [mezz.jei.library.load.PluginCaller/]: Sending ConfigManager took 1.106 milliseconds
+[20Dec2026 21:05:25.850] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:combo_attacks
+[20Dec2026 21:05:25.851] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:guard
+[20Dec2026 21:05:25.851] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:impact_guard
+[20Dec2026 21:05:25.851] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter, epicfight:last_active, epicfight:parry_motion_counter] for epicfight:parrying
+[20Dec2026 21:05:25.851] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:resisting_damage_type, epicfight:tick_record, epicfight:stacks] for epicfight:adaptive_skin
+[20Dec2026 21:05:25.851] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[20Dec2026 21:05:25.851] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:entity_id, epicfight:stacks] for epicfight:bonebreaker
+[20Dec2026 21:05:25.851] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:entity_id, epicfight:tick_record] for epicfight:vengeance
+[20Dec2026 21:05:25.851] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[20Dec2026 21:05:25.851] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks] for epicfight:revelation
+[20Dec2026 21:05:25.851] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[20Dec2026 21:05:25.851] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:jump_count, epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick] for epicfight:phantom_ascent
+[20Dec2026 21:05:25.852] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[20Dec2026 21:05:25.852] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[20Dec2026 21:05:25.852] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[20Dec2026 21:05:25.852] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[20Dec2026 21:05:25.852] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[20Dec2026 21:05:25.883] [modloading-sync-worker/INFO] [ShoulderSurfing/]: Registering plugin for Shoulder Surfing Reloaded (shouldersurfing)
+[20Dec2026 21:05:25.886] [modloading-sync-worker/INFO] [ShoulderSurfing/]: Registering plugin for Epic Fight (epicfight)
+[20Dec2026 21:05:25.886] [modloading-sync-worker/WARN] [ShoulderSurfing/]: Plugin for Epic Fight (epicfight) is loaded in legacy mode!
+[20Dec2026 21:05:25.897] [modloading-sync-worker/INFO] [ShoulderSurfing/]: Registering compatibility callback for Curios
+[20Dec2026 21:05:25.899] [modloading-sync-worker/INFO] [epicfight/]: Epic Fight TPS mode has been disabled due to a mod conflict with Shoulder Surfing
+[20Dec2026 21:05:25.902] [modloading-sync-worker/WARN] [net.neoforged.neoforge.common.ModConfigSpec/CORE]: Configuration LoadedConfig[config=SynchronizedConfig{DataHolder:{access_token=, refresh_token=, provider=NULL, ingame=SynchronizedConfig{DataHolder:{show_target_indicator=true, health_bar_show_option=HURT, show_epicfight_attributes=true, target_outline_color=0.0, mine_block_guide_option=CROSSHAIR, enable_target_entity_guide=true, blood_effects=true, use_compute_shader=false, use_persistent_buffer=false, ground_slams=true, max_hit_projectiles=30, first_person_model=true, enable_player_vanilla_model=true, enable_cosmetics=true, enable_pov_action=true, long_press_count=2, camera_auto_switch=false, key_conflict_resolve_scope=INTERACTION, preference_work=ADAPTIVE, camera_perspective_toggle_mode=VANILLA, combat_preferred_items=[], mining_preferred_items=[], camera=SynchronizedConfig{DataHolder:{camera_mode=ON_AIMING, horizontal_location=-5, vertical_location=0, zoom=3, lock_on_quick_shift=true, lock_on_range=20}}, ui=SynchronizedConfig{DataHolder:{stamina_bar_x=120, stamina_bar_y=10, stamina_bar_x_base=RIGHT, stamina_bar_y_base=BOTTOM, weapon_innate_x=42, weapon_innate_y=48, weapon_innate_x_base=RIGHT, weapon_innate_y_base=BOTTOM, passives_x=70, passives_y=36, passives_x_base=RIGHT, passives_y_base=BOTTOM, passives_align_direction=HORIZONTAL, charging_bar_x=-119, charging_bar_y=60, charging_bar_x_base=CENTER, charging_bar_y_base=CENTER}}}}}}, path=/home/runner/work/Naruto/Naruto/run-smoke/config/epicfight-client.toml, modConfig=net.neoforged.fml.config.ModConfig@510138b5] is not correct. Correcting
+[20Dec2026 21:05:25.903] [modloading-sync-worker/WARN] [net.neoforged.neoforge.common.ModConfigSpec/CORE]: Incorrect key ingame.camera.zoom was corrected from 3 to its default, 6. 
+[20Dec2026 21:05:25.905] [modloading-sync-worker/INFO] [epicfight/]: Epic Fight web server connection helper: Initialize
+[20Dec2026 21:05:25.920] [modloading-sync-worker/INFO] [epicfight/]: Created temporary lib configNativeFile at: /home/runner/work/Naruto/Naruto/run-smoke/config/epicfight/native/ServerCommunicationHelper.so
+[20Dec2026 21:05:25.921] [modloading-sync-worker/INFO] [epicfight/]: Epic Fight web server connection helper: supported
+[20Dec2026 21:05:26.269] [Render thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [shinobipath]
+[20Dec2026 21:05:26.595] [Render thread/WARN] [ModernFix/]: Failed to initialize Linux Narrator. Make sure you have libflite installed!
+[20Dec2026 21:05:26.614] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources, mod/sodium, mod/kuma_api, mod/fabric_api_base, mod/fabric_renderer_api_v1, mod/geckolib, mod/shouldersurfing, mod/xaerolib, mod/sophisticatedcore, mod/curios, mod/xaerominimap, mod/waystones, mod/epicfight, mod/shinobipath, mod/xaeroworldmap, mod/neoforge, mod/modernfix, mod/fabric_block_view_api_v2, mod/sophisticatedbackpacks, mod/ferritecore, mod/balm, mod/fabric_rendering_data_attachment_v1, mod/mezz_config, mod/jei
+[20Dec2026 21:05:26.628] [Worker-ResourceReload-2/INFO] [xaero.lib.XaeroLib/]: Loading XaeroLib common 1/2!
+[20Dec2026 21:05:26.802] [Render thread/WARN] [com.tylermessick.shinobipath.ShinobiPath/]: executor 'iron_spikes' registered twice; the later registration wins
+[20Dec2026 21:05:26.835] [Worker-ResourceReload-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
+[20Dec2026 21:05:27.262] [Worker-ResourceReload-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
+[20Dec2026 21:05:27.342] [Worker-ResourceReload-0/WARN] [net.minecraft.client.renderer.texture.SpriteLoader/]: Texture epicfight:item/wooden_tachi with size 30x30 limits mip level from 4 to 1
+[20Dec2026 21:05:27.606] [Worker-ResourceReload-2/INFO] [xaero.lib.XaeroLib/]: Loading XaeroLib client 1/2!
+[20Dec2026 21:05:27.609] [Worker-ResourceReload-0/INFO] [xaero.minimap.XaeroMinimap/]: Loading Xaero's Minimap - Stage 1/2
+[20Dec2026 21:05:27.681] [Worker-ResourceReload-0/INFO] [xaero.map.WorldMap/]: Loading Xaero's World Map - Stage 1/2
+[20Dec2026 21:05:27.773] [Worker-ResourceReload-2/WARN] [xaero.lib.XaeroLib/]: io exception while checking patreon: Online mod data expired! Date: Sun Dec 20 09:35:27 UTC 2026
+[20Dec2026 21:05:27.796] [Render thread/INFO] [xaero.minimap.XaeroMinimap/]: Loading Xaero's Minimap - Stage 2/2
+[20Dec2026 21:05:27.948] [Render thread/WARN] [xaero.hud.minimap.MinimapLogs/]: io exception while checking versions: Online mod data expired! Date: Sun Dec 20 09:35:27 UTC 2026
+[20Dec2026 21:05:27.949] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Registered player tracker system: minimap_synced
+[20Dec2026 21:05:27.962] [Render thread/WARN] [epicfight/]: [Computer Shader Acceleration] OpenGL Version: 4.5 (Core Profile) Mesa 26.2.4-1ubuntu1~26.04.1
+[20Dec2026 21:05:27.962] [Render thread/WARN] [epicfight/]: [Computer Shader Acceleration] Compute Shader: Supported
+[20Dec2026 21:05:27.975] [Render thread/INFO] [com.tylermessick.shinobipath.client.compat.CuriosRender/]: Shinobi Path: Curios head renderers for 8 items
+[20Dec2026 21:05:28.003] [Render thread/INFO] [xaero.map.WorldMap/]: Loading Xaero's World Map - Stage 2/2
+[20Dec2026 21:05:28.006] [Render thread/INFO] [xaero.map.WorldMap/]: New world map region cache hash code: 2117699376
+[20Dec2026 21:05:28.100] [Render thread/ERROR] [xaero.map.WorldMap/]: io exception while checking versions: Online mod data expired! Date: Sun Dec 20 09:35:27 UTC 2026
+[20Dec2026 21:05:28.101] [Render thread/INFO] [xaero.map.WorldMap/]: Registered player tracker system: map_synced
+[20Dec2026 21:05:28.104] [Render thread/INFO] [xaero.map.WorldMap/]: Xaero's WorldMap Mod: Xaero's minimap found!
+[20Dec2026 21:05:28.107] [Render thread/INFO] [xaero.map.WorldMap/]: Registered player tracker system: minimap_synced
+[20Dec2026 21:05:28.108] [Render thread/INFO] [xaero.map.WorldMap/]: No Optifine!
+[20Dec2026 21:05:28.108] [Render thread/INFO] [xaero.map.WorldMap/]: Xaero's World Map: No Vivecraft!
+[20Dec2026 21:05:28.142] [Render thread/INFO] [xaero.lib.XaeroLib/]: Loading XaeroLib common 2/2!
+[20Dec2026 21:05:28.143] [Render thread/INFO] [xaero.lib.XaeroLib/]: Loading XaeroLib client 2/2!
+[20Dec2026 21:05:28.627] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='sfx.slam_light', args=[]} for sound event: epicfight:sfx.slam_light
+[20Dec2026 21:05:28.627] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.adrenaline', args=[]} for sound event: epicfight:skill.adrenaline
+[20Dec2026 21:05:28.627] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.endurance', args=[]} for sound event: epicfight:skill.endurance
+[20Dec2026 21:05:28.628] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.adaptive_skin_increase', args=[]} for sound event: epicfight:skill.adaptive_skin_increase
+[20Dec2026 21:05:28.628] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.stamina_pillager_death', args=[]} for sound event: epicfight:skill.stamina_pillager_death
+[20Dec2026 21:05:28.628] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='ui.hover', args=[]} for sound event: epicfight:ui.hover
+[20Dec2026 21:05:28.629] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.swordmaster', args=[]} for sound event: epicfight:skill.swordmaster
+[20Dec2026 21:05:28.629] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.vengeance', args=[]} for sound event: epicfight:skill.vengeance
+[20Dec2026 21:05:28.629] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.emergency_escape', args=[]} for sound event: epicfight:skill.emergency_escape
+[20Dec2026 21:05:28.630] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.technician', args=[]} for sound event: epicfight:skill.technician
+[20Dec2026 21:05:28.630] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.catharsis', args=[]} for sound event: epicfight:skill.catharsis
+[20Dec2026 21:05:28.630] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='entity.hit.old_fall', args=[]} for sound event: epicfight:entity.hit.old_fall
+[20Dec2026 21:05:28.630] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='sfx.slam_heavy', args=[]} for sound event: epicfight:sfx.slam_heavy
+[20Dec2026 21:05:28.630] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.adaptive_skin_decrease', args=[]} for sound event: epicfight:skill.adaptive_skin_decrease
+[20Dec2026 21:05:28.630] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='entity.wither.wither_spell_armor', args=[]} for sound event: epicfight:entity.wither.wither_spell_armor
+[20Dec2026 21:05:28.630] [Render thread/ERROR] [net.minecraft.client.sounds.SoundManager/]: Missing subtitle translation{key='skill.hypervitality', args=[]} for sound event: epicfight:skill.hypervitality
+[20Dec2026 21:05:28.631] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[20Dec2026 21:05:28.631] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[20Dec2026 21:05:28.631] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: epicfight:sfx.no_sound
+[20Dec2026 21:05:28.652] [Render thread/ERROR] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:302) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.audio.Library.init(Library.java:154) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:107) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:99) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:128) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:42) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimplePreparableReloadListener.lambda$reload$1(SimplePreparableReloadListener.java:19) ~[neoforge-21.1.268.jar%23191!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.SimpleReloadInstance.lambda$new$3(SimpleReloadInstance.java:69) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:148) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1155) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:807) ~[neoforge-21.1.268.jar%23191!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.268.jar%23191!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23134!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23114!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23114!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?]
+[20Dec2026 21:05:28.804] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[20Dec2026 21:05:28.825] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[20Dec2026 21:05:28.826] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[20Dec2026 21:05:28.827] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[20Dec2026 21:05:28.828] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[20Dec2026 21:05:28.832] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[20Dec2026 21:05:28.832] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[20Dec2026 21:05:28.832] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[20Dec2026 21:05:28.833] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[20Dec2026 21:05:28.946] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the resource is not belong to you)
+[20Dec2026 21:05:28.948] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the resource is not belong to you)
+[20Dec2026 21:05:28.953] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the resource is not belong to you)
+[20Dec2026 21:05:28.960] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x1024x0 minecraft:textures/atlas/particles.png-atlas
+[20Dec2026 21:05:28.967] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[20Dec2026 21:05:28.968] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[20Dec2026 21:05:28.968] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[20Dec2026 21:05:28.968] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[20Dec2026 21:05:29.017] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[20Dec2026 21:05:29.144] [Render thread/INFO] [xaero.lib.XaeroLib/]: Successfully reloaded the XaeroLib shaders!
+[20Dec2026 21:05:29.442] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
+[20Dec2026 21:05:31.700] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE begin
+[20Dec2026 21:05:32.285] [Worker-ResourceReload-2/ERROR] [net.minecraft.tags.TagLoader/]: Couldn't load tag curios:head as it is missing following references: 
+	shinobipath:headband (from mod/shinobipath)
+[20Dec2026 21:05:32.293] [Worker-ResourceReload-2/INFO] [epicfight/]: Generated conditional modifier: epicfight:bokken/generated/modifier/ochs
+[20Dec2026 21:05:32.294] [Worker-ResourceReload-2/INFO] [epicfight/]: Generated moveset modifier: epicfight:bokken/generated/modifier/ochs
+[20Dec2026 21:05:32.418] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1533 recipes
+[20Dec2026 21:05:32.519] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1561 advancements
+[20Dec2026 21:05:32.523] [Render thread/INFO] [Curios API/]: Loaded 10 curio slots
+[20Dec2026 21:05:32.529] [Render thread/WARN] [epicfight/]: Skill epicfight:air_slash doesn't exist in the registry.
+[20Dec2026 21:05:32.530] [Render thread/INFO] [epicfight/]: Pulling epicfight:spear from register
+[20Dec2026 21:05:32.530] [Render thread/INFO] [epicfight/]: Pulling epicfight:dagger from register
+[20Dec2026 21:05:32.530] [Render thread/INFO] [epicfight/]: Pulling epicfight:greatsword from register
+[20Dec2026 21:05:32.530] [Render thread/INFO] [epicfight/]: Pulling epicfight:armor from register
+[20Dec2026 21:05:32.530] [Render thread/INFO] [epicfight/]: Pulling epicfight:uchigatana from register
+[20Dec2026 21:05:32.530] [Render thread/INFO] [epicfight/]: Pulling epicfight:hoe from register
+[20Dec2026 21:05:32.530] [Render thread/INFO] [epicfight/]: Pulling epicfight:pickaxe from register
+[20Dec2026 21:05:32.530] [Render thread/INFO] [epicfight/]: Pulling epicfight:crossbow from register
+[20Dec2026 21:05:32.530] [Render thread/INFO] [epicfight/]: Pulling epicfight:tachi from register
+[20Dec2026 21:05:32.530] [Render thread/INFO] [epicfight/]: Pulling epicfight:longsword from register
+[20Dec2026 21:05:32.531] [Render thread/INFO] [epicfight/]: Pulling epicfight:bokken from register
+[20Dec2026 21:05:32.531] [Render thread/INFO] [epicfight/]: Pulling epicfight:map from register
+[20Dec2026 21:05:32.531] [Render thread/INFO] [epicfight/]: Pulling epicfight:fist from register
+[20Dec2026 21:05:32.531] [Render thread/INFO] [epicfight/]: Pulling epicfight:shield from register
+[20Dec2026 21:05:32.531] [Render thread/INFO] [epicfight/]: Pulling epicfight:shovel from register
+[20Dec2026 21:05:32.531] [Render thread/INFO] [epicfight/]: Pulling epicfight:axe from register
+[20Dec2026 21:05:32.531] [Render thread/INFO] [epicfight/]: Pulling epicfight:bow from register
+[20Dec2026 21:05:32.531] [Render thread/INFO] [epicfight/]: Pulling epicfight:sword from register
+[20Dec2026 21:05:32.531] [Render thread/INFO] [epicfight/]: Pulling epicfight:trident from register
+[20Dec2026 21:05:32.540] [Render thread/WARN] [epicfight/]: Error while deserializing datapack for minecraft:wooden_sword: No value present
+[20Dec2026 21:05:32.680] [Render thread/INFO] [Curios API/]: Loaded 1 curio entities
+[20Dec2026 21:05:32.680] [Render thread/WARN] [ModernFix/]: Initial datapack load took 937.5 ms
+[20Dec2026 21:05:32.937] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
+[20Dec2026 21:05:32.937] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[20Dec2026 21:05:33.513] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[20Dec2026 21:05:33.622] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[20Dec2026 21:05:33.772] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[20Dec2026 21:05:33.801] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 268 ms
+[20Dec2026 21:05:33.817] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 12, from 10
+[20Dec2026 21:05:33.817] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
+[20Dec2026 21:05:33.956] [Render thread/WARN] [ModernFix/]: Game took 17.744 seconds to start
+[20Dec2026 21:05:34.337] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:a11891da] logged in with entity id 1 at (5.5, -60.0, 7.5)
+[20Dec2026 21:05:34.381] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev joined the game
+[20Dec2026 21:05:34.447] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Minimap required item set to nothing.
+[20Dec2026 21:05:34.448] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: New Xaero hud session initialized!
+[20Dec2026 21:05:34.488] [Render thread/INFO] [xaero.map.WorldMap/]: Fullscreen map required item set to nothing.
+[20Dec2026 21:05:34.494] [Render thread/INFO] [xaero.map.WorldMap/]: New world map session initialized!
+[20Dec2026 21:05:34.653] [Render thread/INFO] [ChunkBuilder/]: Started 1 worker threads
+[20Dec2026 21:05:34.754] [Render thread/INFO] [mezz.jei.common.util.LoggedTimer/]: Starting JEI...
+[20Dec2026 21:05:34.754] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Configuring JEI...
+[20Dec2026 21:05:34.755] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Configuring JEI took 912.5 microseconds
+[20Dec2026 21:05:34.760] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering item subtypes...
+[20Dec2026 21:05:34.764] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering item subtypes took 4.048 milliseconds
+[20Dec2026 21:05:34.764] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering fluid subtypes...
+[20Dec2026 21:05:34.764] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering fluid subtypes took 142.0 microseconds
+[20Dec2026 21:05:34.765] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering ingredients...
+[20Dec2026 21:05:34.824] [Render thread/WARN] [mezz.jei.library.plugins.vanilla.ingredients.ItemStackListFactory/]: 22 duplicate items were found in 'Epic Fight Items' creative tab's: displayItems
+This may indicate that these types of item need a subtype interpreter added to JEI:
+[epicfight:skillbook]
+[20Dec2026 21:05:34.827] [Render thread/WARN] [mezz.jei.library.plugins.vanilla.ingredients.ItemStackListFactory/]: 104 duplicate items were found in 'Shinobi Path' creative tab's: displayItems
+This may indicate that these types of item need a subtype interpreter added to JEI:
+[shinobipath:jutsu_scroll]
+[20Dec2026 21:05:34.862] [Render thread/INFO] [mezz.jei.library.load.PluginCallerTimerRunnable/]: Registering ingredients: jei:minecraft took 96.61 milliseconds
+[20Dec2026 21:05:34.863] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering ingredients took 97.09 milliseconds
+[20Dec2026 21:05:34.863] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering extra ingredients...
+[20Dec2026 21:05:34.865] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering extra ingredients took 301.7 microseconds
+[20Dec2026 21:05:34.865] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering search ingredient aliases...
+[20Dec2026 21:05:34.866] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering search ingredient aliases took 545.8 microseconds
+[20Dec2026 21:05:34.886] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering Mod Info...
+[20Dec2026 21:05:34.889] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering Mod Info took 2.928 milliseconds
+[20Dec2026 21:05:34.925] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering advanced search...
+[20Dec2026 21:05:34.925] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering advanced search took 276.5 microseconds
+[20Dec2026 21:05:34.926] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering categories...
+[20Dec2026 21:05:34.949] [Render thread/INFO] [mezz.jei.library.load.PluginCallerTimerRunnable/]: Registering categories: jei:minecraft took 21.80 milliseconds
+[20Dec2026 21:05:34.952] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering categories took 25.78 milliseconds
+[20Dec2026 21:05:34.953] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering vanilla category extensions...
+[20Dec2026 21:05:34.979] [Render thread/INFO] [mezz.jei.library.load.PluginCallerTimerRunnable/]: Registering vanilla category extensions: sophisticatedbackpacks:default took 22.40 milliseconds
+[20Dec2026 21:05:34.979] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering vanilla category extensions took 26.12 milliseconds
+[20Dec2026 21:05:34.979] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipe catalysts...
+[20Dec2026 21:05:34.981] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipe catalysts took 1.317 milliseconds
+[20Dec2026 21:05:34.981] [Render thread/INFO] [mezz.jei.common.util.LoggedTimer/]: Building recipe registry...
+[20Dec2026 21:05:34.989] [Render thread/INFO] [mezz.jei.common.util.LoggedTimer/]: Building recipe registry took 7.267 milliseconds
+[20Dec2026 21:05:34.989] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering advanced plugins...
+[20Dec2026 21:05:34.997] [Render thread/INFO] [mezz.jei.library.load.registration.AdvancedRegistration/]: Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkStarRecipeManagerPlugin
+[20Dec2026 21:05:34.997] [Render thread/INFO] [mezz.jei.library.load.registration.AdvancedRegistration/]: Added typed recipe manager plugin: class mezz.jei.library.plugins.vanilla.crafting.FireworkRocketRecipeManagerPlugin
+[20Dec2026 21:05:34.998] [Render thread/INFO] [mezz.jei.library.load.registration.AdvancedRegistration/]: Added typed recipe manager plugin: class net.p3pp3rf1y.sophisticatedcore.compat.recipeviewers.jei.GroupedCraftingRecipeManagerPlugin
+[20Dec2026 21:05:34.998] [Render thread/INFO] [mezz.jei.library.load.registration.AdvancedRegistration/]: Added typed recipe manager plugin: class net.p3pp3rf1y.sophisticatedcore.compat.recipeviewers.jei.CraftingDisplayCatalogRecipeManagerPlugin
+[20Dec2026 21:05:34.999] [Render thread/INFO] [mezz.jei.library.load.registration.AdvancedRegistration/]: Added typed recipe manager plugin: class net.p3pp3rf1y.sophisticatedcore.compat.recipeviewers.jei.SmithingSpecRecipeManagerPlugin
+[20Dec2026 21:05:34.999] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering advanced plugins took 9.771 milliseconds
+[20Dec2026 21:05:34.999] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipes...
+[20Dec2026 21:05:35.266] [Render thread/INFO] [mezz.jei.library.load.PluginCallerTimerRunnable/]: Registering recipes: jei:minecraft took 266.2 milliseconds
+[20Dec2026 21:05:35.300] [Render thread/INFO] [mezz.jei.library.load.PluginCallerTimerRunnable/]: Registering recipes: jei:internal took 28.47 milliseconds
+[20Dec2026 21:05:35.301] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipes took 301.6 milliseconds
+[20Dec2026 21:05:35.312] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipes transfer handlers...
+[20Dec2026 21:05:35.316] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering recipes transfer handlers took 3.701 milliseconds
+[20Dec2026 21:05:35.317] [Render thread/INFO] [mezz.jei.common.util.LoggedTimer/]: Building runtime...
+[20Dec2026 21:05:35.318] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering gui handlers...
+[20Dec2026 21:05:35.325] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering gui handlers took 6.265 milliseconds
+[20Dec2026 21:05:35.328] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering Runtime...
+[20Dec2026 21:05:35.329] [Render thread/INFO] [mezz.jei.gui.startup.JeiGuiStarter/]: Starting JEI GUI
+[20Dec2026 21:05:35.330] [Render thread/INFO] [mezz.jei.common.util.LoggedTimer/]: Building ingredient list...
+[20Dec2026 21:05:35.351] [Render thread/INFO] [mezz.jei.common.util.LoggedTimer/]: Building ingredient list took 20.31 milliseconds
+[20Dec2026 21:05:35.351] [Render thread/INFO] [mezz.jei.common.util.LoggedTimer/]: Building ingredient filter...
+[20Dec2026 21:05:35.949] [Render thread/INFO] [mezz.jei.gui.ingredients.IngredientFilter/]: Adding 1994 ingredients
+[20Dec2026 21:05:35.957] [Render thread/INFO] [mezz.jei.gui.ingredients.IngredientFilter/]: Added 1994 ingredients
+[20Dec2026 21:05:35.958] [Render thread/INFO] [mezz.jei.common.util.LoggedTimer/]: Building ingredient filter took 607.0 milliseconds
+[20Dec2026 21:05:36.084] [Render thread/INFO] [mezz.jei.library.load.PluginCallerTimerRunnable/]: Registering Runtime: jei:neoforge_gui took 755.8 milliseconds
+[20Dec2026 21:05:36.085] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Registering Runtime took 756.6 milliseconds
+[20Dec2026 21:05:36.085] [Render thread/INFO] [mezz.jei.common.util.LoggedTimer/]: Building runtime took 768.1 milliseconds
+[20Dec2026 21:05:36.086] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Sending Runtime...
+[20Dec2026 21:05:36.086] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Sending Runtime took 659.3 microseconds
+[20Dec2026 21:05:36.086] [Render thread/INFO] [mezz.jei.common.util.LoggedTimer/]: Starting JEI took 1.332 seconds
+[20Dec2026 21:05:36.098] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Minimap updated server level id: -254854742 for world ResourceKey[minecraft:dimension / minecraft:overworld]
+[20Dec2026 21:05:36.110] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Welcome, shinobi. Find a Minecraft village: the shinobi living there will sign you up, teach you jutsu and give you missions.
+[20Dec2026 21:05:36.549] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Reloading radar icon resources...
+[20Dec2026 21:05:36.569] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Reloaded radar icon resources!
+[20Dec2026 21:05:36.733] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[20Dec2026 21:05:36.954] [Render thread/WARN] [Sodium-VertexConsumerTracker/]: Class com.mojang.blaze3d.vertex.VertexMultiConsumer$Double does not support optimized vertex writing code paths, which may cause reduced rendering performance
+[20Dec2026 21:05:37.537] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE in world
+[20Dec2026 21:05:37.553] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gamerule doDaylightCycle is now set to: false]
+[20Dec2026 21:05:37.553] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gamerule doWeatherCycle is now set to: false]
+[20Dec2026 21:05:37.553] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Gamerule doMobSpawning is now set to: false]
+[20Dec2026 21:05:37.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the time to 6000]
+[20Dec2026 21:05:37.556] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Set the weather to clear]
+[20Dec2026 21:05:37.557] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.500000, -60.000000, 0.500000]
+[20Dec2026 21:05:37.774] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gamerule doDaylightCycle is now set to: false
+[20Dec2026 21:05:37.774] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gamerule doWeatherCycle is now set to: false
+[20Dec2026 21:05:37.795] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Gamerule doMobSpawning is now set to: false
+[20Dec2026 21:05:37.795] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the time to 6000
+[20Dec2026 21:05:37.796] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Set the weather to clear
+[20Dec2026 21:05:37.796] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.500000, -60.000000, 0.500000
+[20Dec2026 21:05:38.702] [Render thread/WARN] [ModernFix/]: Time from main menu to in-game was 6.0211897 seconds
+[20Dec2026 21:05:38.702] [Render thread/WARN] [ModernFix/]: Total time to load game and open world was 23.76519 seconds
+[20Dec2026 21:05:39.349] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 00_spawn_academy
+[20Dec2026 21:05:39.979] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Server shared a waypoint called "Five_Tails" from overworld! [Add]
+[20Dec2026 21:05:40.316] [ForkJoinPool.commonPool-worker-3/ERROR] [epicfight/]: Failed at connecting Epic Fight web server: java.net.ConnectException
+[20Dec2026 21:05:40.443] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Promoted to Genin
+[20Dec2026 21:05:40.935] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 01_ninja_mode_hud_rare_roll
+[20Dec2026 21:05:43.506] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 02_shinobi_card
+[20Dec2026 21:05:44.627] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 03_jutsu_scroll
+[20Dec2026 21:05:45.740] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Summoned new Training Dummy]
+[20Dec2026 21:05:45.766] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Promoted to Kage
+[20Dec2026 21:05:45.767] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Too many blocks in the specified area (maximum 32768, specified 52521)
+[20Dec2026 21:05:45.768] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Summoned new Training Dummy
+[20Dec2026 21:05:46.013] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.500000, -60.000000, 0.500000]
+[20Dec2026 21:05:46.035] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.500000, -60.000000, 0.500000
+[20Dec2026 21:05:46.036] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[20Dec2026 21:05:46.259] [Server thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE-CAST great_breakthrough -> NONE
+[20Dec2026 21:05:46.624] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:05:46.624] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:05:48.614] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:05:48.615] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:05:50.619] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:05:50.619] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:05:52.610] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:05:52.611] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:05:54.612] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:05:54.612] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:05:56.612] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:05:56.612] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:05:58.614] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:05:58.615] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:05:59.414] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 34_great_breakthrough_master_a
+[20Dec2026 21:06:00.271] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 34_great_breakthrough_master_b
+[20Dec2026 21:06:00.612] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:00.612] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:00.912] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE perf 34_great_breakthrough_master boxes=1212 wanted=1212 avg_ms=21.7 max_ms=97.1
+[20Dec2026 21:06:02.217] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.500000, -60.000000, 0.500000]
+[20Dec2026 21:06:02.239] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.500000, -60.000000, 0.500000
+[20Dec2026 21:06:02.240] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[20Dec2026 21:06:02.456] [Server thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE-CAST rasenshuriken -> NONE
+[20Dec2026 21:06:02.628] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:02.629] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:04.614] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:04.615] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:06.609] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:06.609] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:08.603] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:08.603] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:10.614] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:10.615] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:12.617] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:12.617] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:14.607] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:14.607] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:15.638] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 35_rasenshuriken_master_a
+[20Dec2026 21:06:16.615] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:16.616] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:17.820] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 35_rasenshuriken_master_b
+[20Dec2026 21:06:18.619] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:18.619] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:18.716] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE perf 35_rasenshuriken_master boxes=354 wanted=354 avg_ms=20.2 max_ms=43.9
+[20Dec2026 21:06:20.022] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.500000, -60.000000, 0.500000]
+[20Dec2026 21:06:20.040] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.500000, -60.000000, 0.500000
+[20Dec2026 21:06:20.041] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[20Dec2026 21:06:20.264] [Server thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE-CAST vacuum_blade -> NONE
+[20Dec2026 21:06:20.609] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:20.609] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:22.604] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:22.604] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:24.611] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:24.611] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:26.618] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:26.618] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:28.620] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:28.620] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:30.611] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:30.611] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:32.615] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:32.616] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:33.421] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 36_vacuum_blade_master_a
+[20Dec2026 21:06:34.104] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 36_vacuum_blade_master_b
+[20Dec2026 21:06:34.615] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:34.616] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:34.764] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE perf 36_vacuum_blade_master boxes=145 wanted=145 avg_ms=19.5 max_ms=47.7
+[20Dec2026 21:06:36.058] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.500000, -60.000000, 0.500000]
+[20Dec2026 21:06:36.078] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.500000, -60.000000, 0.500000
+[20Dec2026 21:06:36.078] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[20Dec2026 21:06:36.308] [Server thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE-CAST vacuum_sphere_barrage -> NONE
+[20Dec2026 21:06:36.617] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:36.618] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:38.626] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:38.626] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:40.604] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:40.605] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:42.629] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:42.630] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:44.621] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:44.621] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:46.619] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:46.619] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:48.613] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:48.614] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:49.476] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 37_vacuum_sphere_barrage_master_a
+[20Dec2026 21:06:50.620] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:50.620] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:50.814] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 37_vacuum_sphere_barrage_master_b
+[20Dec2026 21:06:51.704] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE perf 37_vacuum_sphere_barrage_master boxes=149 wanted=149 avg_ms=19.8 max_ms=36.1
+[20Dec2026 21:06:52.611] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:52.611] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:53.007] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Teleported Dev to 0.500000, -60.000000, 0.500000]
+[20Dec2026 21:06:53.029] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Teleported Dev to 0.500000, -60.000000, 0.500000
+[20Dec2026 21:06:53.029] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] No entity was found
+[20Dec2026 21:06:53.261] [Server thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE-CAST wind_chakra_blade -> NONE
+[20Dec2026 21:06:54.625] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:54.626] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:56.604] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:56.604] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:06:58.618] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:06:58.619] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:07:00.614] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:07:00.615] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:07:02.606] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:07:02.606] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:07:04.619] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:07:04.620] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:07:06.415] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 38_wind_chakra_blade_master_a
+[20Dec2026 21:07:06.613] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:07:06.613] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:07:07.065] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE step 38_wind_chakra_blade_master_b
+[20Dec2026 21:07:07.706] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE perf 38_wind_chakra_blade_master boxes=6 wanted=6 avg_ms=19.2 max_ms=37.5
+[20Dec2026 21:07:08.155] [Server thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE-CAST wind_chakra_blade -> NONE
+[20Dec2026 21:07:08.609] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The ground heaves. A tailed beast rises from the sand.
+[20Dec2026 21:07:08.609] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Bijuu Hunt: the Five-Tails has risen near -70, 70. Whoever seals it wins 2500 Ryo.
+[20Dec2026 21:07:09.572] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE cast ok great_breakthrough
+[20Dec2026 21:07:09.572] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE cast ok rasenshuriken
+[20Dec2026 21:07:09.572] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE cast ok vacuum_blade
+[20Dec2026 21:07:09.572] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE cast ok vacuum_sphere_barrage
+[20Dec2026 21:07:09.572] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE cast ok wind_chakra_blade
+[20Dec2026 21:07:09.573] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE jutsu registered=172 cast=5 missing=0
+[20Dec2026 21:07:10.115] [Render thread/INFO] [com.tylermessick.shinobipath.ShinobiPath/]: SMOKE OK
+[20Dec2026 21:07:10.115] [Render thread/INFO] [mezz.jei.library.startup.JeiStarter/]: Stopping JEI
+[20Dec2026 21:07:10.116] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Sending Runtime Unavailable...
+[20Dec2026 21:07:10.116] [Render thread/INFO] [mezz.jei.neoforge.plugins.neoforge.NeoForgeGuiPlugin/]: Stopping JEI GUI
+[20Dec2026 21:07:10.119] [Render thread/INFO] [mezz.jei.library.load.PluginCaller/]: Sending Runtime Unavailable took 3.166 milliseconds
+[20Dec2026 21:07:10.149] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[20Dec2026 21:07:10.151] [Render thread/INFO] [xaero.hud.minimap.MinimapLogs/]: Xaero hud session finalized.
+[20Dec2026 21:07:10.151] [Render thread/INFO] [xaero.map.WorldMap/]: Finalizing world map session...
+[20Dec2026 21:07:10.151] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Disconnected
+[20Dec2026 21:07:10.152] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev left the game
+[20Dec2026 21:07:10.171] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
+[20Dec2026 21:07:10.192] [Thread-6/INFO] [xaero.map.WorldMap/]: World map cleaned normally!
+[20Dec2026 21:07:10.202] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[20Dec2026 21:07:10.202] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[20Dec2026 21:07:10.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[20Dec2026 21:07:10.252] [Render thread/INFO] [xaero.map.WorldMap/]: World map session finalized.
+[20Dec2026 21:07:10.259] [Render thread/ERROR] [epicfight/]: Can't load layer file minecraft:animated_layers/player/waveycapes.json for entity.minecraft.player: dev.tr7zw.waveycapes.renderlayers.CustomCapeRenderLayer (This is develop-only message and neglectable if the resource is not belong to you)
+[20Dec2026 21:07:10.325] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[shinobi_smoke]'/minecraft:overworld
+[20Dec2026 21:07:10.372] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[shinobi_smoke]'/minecraft:the_nether
+[20Dec2026 21:07:10.378] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[shinobi_smoke]'/shinobipath:tsukuyomi
+[20Dec2026 21:07:10.387] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[shinobi_smoke]'/shinobipath:pure_land
+[20Dec2026 21:07:10.391] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[shinobi_smoke]'/minecraft:the_end
+[20Dec2026 21:07:10.393] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[shinobi_smoke]'/shinobipath:empress
+[20Dec2026 21:07:10.398] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[shinobi_smoke]'/shinobipath:dream
+[20Dec2026 21:07:10.400] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[shinobi_smoke]'/shinobipath:kamui
+[20Dec2026 21:07:10.402] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[shinobi_smoke]'/shinobipath:mindscape
+[20Dec2026 21:07:10.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (shinobi_smoke): All chunks are saved
+[20Dec2026 21:07:10.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20Dec2026 21:07:10.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (tsukuyomi): All chunks are saved
+[20Dec2026 21:07:10.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (pure_land): All chunks are saved
+[20Dec2026 21:07:10.409] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20Dec2026 21:07:10.409] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (empress): All chunks are saved
+[20Dec2026 21:07:10.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (dream): All chunks are saved
+[20Dec2026 21:07:10.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (kamui): All chunks are saved
+[20Dec2026 21:07:10.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (mindscape): All chunks are saved
+[20Dec2026 21:07:10.411] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[20Dec2026 21:07:10.443] [Render thread/INFO] [ChunkBuilder/]: Stopping worker threads
+[20Dec2026 21:07:10.474] [Render thread/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:combo_attacks
+[20Dec2026 21:07:10.474] [Render thread/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:guard
+[20Dec2026 21:07:10.474] [Render thread/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter] for epicfight:impact_guard
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:penalty, epicfight:penalty_restore_counter, epicfight:last_active, epicfight:parry_motion_counter] for epicfight:parrying
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:resisting_damage_type, epicfight:tick_record, epicfight:stacks] for epicfight:adaptive_skin
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:entity_id, epicfight:stacks] for epicfight:bonebreaker
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:entity_id, epicfight:tick_record] for epicfight:vengeance
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:fall_distance] for epicfight:meteor_slam
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:stacks] for epicfight:revelation
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:jump_count, epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick] for epicfight:phantom_ascent
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[20Dec2026 21:07:10.475] [Render thread/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive

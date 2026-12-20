@@ -1,0 +1,7 @@
+part: world
+screenshots: 28
+jutsu cast: 0/0
+PROBLEMS:
+SMOKE FAIL vanilla village: backpack: refused kunai
+SMOKE FAIL vanilla village: backpack: kunai inside not counted (0)
+SMOKE FAIL vanilla village: backpack: pills inside not counted

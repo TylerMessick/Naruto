@@ -1,0 +1,280 @@
+SMOKE begin
+SMOKE in world
+SMOKE step 00_spawn_academy
+SMOKE step 01_ninja_mode_hud_rare_roll
+SMOKE step 02_shinobi_card
+SMOKE step 03_jutsu_scroll
+SMOKE step 11_barrier_formation_master_a
+SMOKE step 11_barrier_formation_master_b
+SMOKE perf 11_barrier_formation_master boxes=8 wanted=8 avg_ms=32.6 max_ms=151.5
+SMOKE step 12_body_flicker_master_a
+SMOKE step 12_body_flicker_master_b
+SMOKE perf 12_body_flicker_master boxes=21 wanted=21 avg_ms=29.3 max_ms=63.0
+SMOKE step 13_clone_jutsu_master_a
+SMOKE step 13_clone_jutsu_master_b
+SMOKE perf 13_clone_jutsu_master boxes=56 wanted=56 avg_ms=29.5 max_ms=50.6
+SMOKE step 14_curse_mark_master_a
+SMOKE step 14_curse_mark_master_b
+SMOKE perf 14_curse_mark_master boxes=70 wanted=70 avg_ms=28.7 max_ms=59.7
+SMOKE step 15_curse_mark_2_master_a
+SMOKE step 15_curse_mark_2_master_b
+SMOKE perf 15_curse_mark_2_master boxes=38 wanted=38 avg_ms=28.6 max_ms=49.0
+SMOKE step 16_explosive_tag_formation_master_a
+SMOKE step 16_explosive_tag_formation_master_b
+SMOKE perf 16_explosive_tag_formation_master boxes=536 wanted=536 avg_ms=28.5 max_ms=91.3
+SMOKE step 17_flying_thunder_god_master_a
+SMOKE step 17_flying_thunder_god_master_b
+SMOKE perf 17_flying_thunder_god_master boxes=24 wanted=24 avg_ms=26.9 max_ms=44.7
+SMOKE step 18_impure_world_master_a
+SMOKE step 18_impure_world_master_b
+SMOKE perf 18_impure_world_master boxes=40 wanted=40 avg_ms=27.3 max_ms=59.5
+SMOKE step 19_karma_absorb_master_a
+SMOKE step 19_karma_absorb_master_b
+SMOKE perf 19_karma_absorb_master boxes=2 wanted=2 avg_ms=26.8 max_ms=39.4
+SMOKE step 20_karma_mark_master_a
+SMOKE step 20_karma_mark_master_b
+SMOKE perf 20_karma_mark_master boxes=10 wanted=10 avg_ms=28.1 max_ms=57.0
+SMOKE step 21_karma_release_master_a
+SMOKE step 21_karma_release_master_b
+SMOKE perf 21_karma_release_master boxes=2 wanted=2 avg_ms=27.8 max_ms=42.5
+SMOKE step 22_multi_shadow_clone_master_a
+SMOKE step 22_multi_shadow_clone_master_b
+SMOKE perf 22_multi_shadow_clone_master boxes=224 wanted=224 avg_ms=41.8 max_ms=201.2
+SMOKE step 23_rasengan_master_a
+SMOKE step 23_rasengan_master_b
+SMOKE perf 23_rasengan_master boxes=315 wanted=315 avg_ms=36.9 max_ms=61.2
+SMOKE step 24_reaper_seal_master_a
+SMOKE step 24_reaper_seal_master_b
+SMOKE perf 24_reaper_seal_master boxes=210 wanted=210 avg_ms=36.2 max_ms=116.4
+SMOKE step 25_shadow_clone_master_a
+SMOKE step 25_shadow_clone_master_b
+SMOKE perf 25_shadow_clone_master boxes=56 wanted=56 avg_ms=28.7 max_ms=60.9
+SMOKE step 26_shadow_shuriken_master_a
+SMOKE step 26_shadow_shuriken_master_b
+SMOKE perf 26_shadow_shuriken_master boxes=10 wanted=10 avg_ms=28.5 max_ms=63.0
+SMOKE step 27_summoning_master_a
+SMOKE step 27_summoning_master_b
+SMOKE perf 27_summoning_master boxes=56 wanted=56 avg_ms=37.0 max_ms=95.7
+SMOKE step 28_transformation_master_a
+SMOKE step 28_transformation_master_b
+SMOKE perf 28_transformation_master boxes=14 wanted=14 avg_ms=26.6 max_ms=47.8
+SMOKE step 65_acid_bubbles_master_a
+SMOKE step 65_acid_bubbles_master_b
+SMOKE perf 65_acid_bubbles_master boxes=160 wanted=160 avg_ms=26.4 max_ms=38.2
+SMOKE step 68_amaterasu_master_a
+SMOKE step 68_amaterasu_master_b
+SMOKE perf 68_amaterasu_master boxes=42 wanted=42 avg_ms=26.5 max_ms=54.6
+SMOKE step 75_cat_claws_master_a
+SMOKE step 75_cat_claws_master_b
+SMOKE perf 75_cat_claws_master boxes=75 wanted=75 avg_ms=25.9 max_ms=36.5
+SMOKE step 76_chakra_scalpel_master_a
+SMOKE step 76_chakra_scalpel_master_b
+SMOKE perf 76_chakra_scalpel_master boxes=4 wanted=4 avg_ms=25.9 max_ms=41.2
+SMOKE step 78_chomei_cloak_master_a
+SMOKE step 78_chomei_cloak_master_b
+SMOKE perf 78_chomei_cloak_master boxes=56 wanted=56 avg_ms=27.0 max_ms=40.5
+SMOKE step 81_coral_spikes_master_a
+SMOKE step 81_coral_spikes_master_b
+SMOKE perf 81_coral_spikes_master boxes=14 wanted=14 avg_ms=26.7 max_ms=108.0
+SMOKE step 83_drilling_air_bullet_master_a
+SMOKE step 83_drilling_air_bullet_master_b
+SMOKE perf 83_drilling_air_bullet_master boxes=18 wanted=18 avg_ms=25.8 max_ms=36.6
+SMOKE step 88_fox_fire_master_a
+SMOKE step 88_fox_fire_master_b
+SMOKE perf 88_fox_fire_master boxes=178 wanted=178 avg_ms=26.6 max_ms=44.7
+SMOKE step 89_gather_nature_master_a
+SMOKE step 89_gather_nature_master_b
+SMOKE perf 89_gather_nature_master boxes=16 wanted=16 avg_ms=25.6 max_ms=37.2
+SMOKE step 90_gyuki_cloak_master_a
+SMOKE step 90_gyuki_cloak_master_b
+SMOKE perf 90_gyuki_cloak_master boxes=62 wanted=62 avg_ms=26.8 max_ms=42.0
+SMOKE step 92_hundred_seal_master_a
+SMOKE step 92_hundred_seal_master_b
+SMOKE perf 92_hundred_seal_master boxes=1 wanted=1 avg_ms=25.7 max_ms=41.0
+SMOKE step 102_isobu_cloak_master_a
+SMOKE step 102_isobu_cloak_master_b
+SMOKE perf 102_isobu_cloak_master boxes=52 wanted=52 avg_ms=27.0 max_ms=57.4
+SMOKE step 104_kagutsuchi_master_a
+SMOKE step 104_kagutsuchi_master_b
+SMOKE perf 104_kagutsuchi_master boxes=70 wanted=70 avg_ms=25.5 max_ms=36.6
+SMOKE step 105_kamui_master_a
+SMOKE step 105_kamui_master_b
+SMOKE perf 105_kamui_master boxes=28 wanted=28 avg_ms=26.6 max_ms=74.5
+SMOKE step 106_kokuo_cloak_master_a
+SMOKE step 106_kokuo_cloak_master_b
+SMOKE perf 106_kokuo_cloak_master boxes=71 wanted=71 avg_ms=26.7 max_ms=42.7
+SMOKE step 107_kotoamatsukami_master_a
+SMOKE step 107_kotoamatsukami_master_b
+SMOKE perf 107_kotoamatsukami_master boxes=8 wanted=8 avg_ms=25.6 max_ms=44.0
+SMOKE step 108_kurama_cloak_master_a
+SMOKE step 108_kurama_cloak_master_b
+SMOKE perf 108_kurama_cloak_master boxes=62 wanted=62 avg_ms=26.4 max_ms=36.4
+SMOKE step 110_lariat_master_a
+SMOKE step 110_lariat_master_b
+SMOKE perf 110_lariat_master boxes=11 wanted=11 avg_ms=26.2 max_ms=69.9
+SMOKE step 114_magma_fist_master_a
+SMOKE step 114_magma_fist_master_b
+SMOKE perf 114_magma_fist_master boxes=8 wanted=8 avg_ms=26.4 max_ms=55.2
+SMOKE step 115_matatabi_cloak_master_a
+SMOKE step 115_matatabi_cloak_master_b
+SMOKE perf 115_matatabi_cloak_master boxes=50 wanted=50 avg_ms=26.3 max_ms=38.4
+SMOKE step 116_meditate_master_a
+SMOKE step 116_meditate_master_b
+SMOKE perf 116_meditate_master boxes=0 wanted=0 avg_ms=24.0 max_ms=338.5
+SMOKE step 121_mist_servant_master_a
+SMOKE step 121_mist_servant_master_b
+SMOKE perf 121_mist_servant_master boxes=70 wanted=70 avg_ms=26.1 max_ms=54.0
+SMOKE step 122_mitotic_regen_master_a
+SMOKE step 122_mitotic_regen_master_b
+SMOKE perf 122_mitotic_regen_master boxes=20 wanted=20 avg_ms=25.0 max_ms=48.5
+SMOKE step 123_mystical_palm_master_a
+SMOKE step 123_mystical_palm_master_b
+SMOKE perf 123_mystical_palm_master boxes=10 wanted=10 avg_ms=25.0 max_ms=41.9
+SMOKE step 133_sage_mode_master_a
+SMOKE step 133_sage_mode_master_b
+SMOKE perf 133_sage_mode_master boxes=10 wanted=10 avg_ms=25.2 max_ms=38.0
+SMOKE step 134_sage_rasengan_master_a
+SMOKE step 134_sage_rasengan_master_b
+SMOKE perf 134_sage_rasengan_master boxes=517 wanted=517 avg_ms=25.6 max_ms=46.0
+SMOKE step 135_saiken_cloak_master_a
+SMOKE step 135_saiken_cloak_master_b
+SMOKE perf 135_saiken_cloak_master boxes=74 wanted=74 avg_ms=25.9 max_ms=41.1
+SMOKE step 136_sand_burial_master_a
+SMOKE step 136_sand_burial_master_b
+SMOKE perf 136_sand_burial_master boxes=0 wanted=0 avg_ms=25.1 max_ms=42.6
+SMOKE step 137_sand_coffin_master_a
+SMOKE step 137_sand_coffin_master_b
+SMOKE perf 137_sand_coffin_master boxes=0 wanted=0 avg_ms=25.4 max_ms=43.0
+SMOKE step 138_sand_shield_master_a
+SMOKE step 138_sand_shield_master_b
+SMOKE perf 138_sand_shield_master boxes=10 wanted=10 avg_ms=25.2 max_ms=39.7
+SMOKE step 139_scale_powder_master_a
+SMOKE step 139_scale_powder_master_b
+SMOKE perf 139_scale_powder_master boxes=72 wanted=72 avg_ms=25.5 max_ms=42.8
+SMOKE step 141_sea_of_shadows_master_a
+SMOKE step 141_sea_of_shadows_master_b
+SMOKE perf 141_sea_of_shadows_master boxes=169 wanted=169 avg_ms=25.5 max_ms=43.8
+SMOKE step 147_shell_spin_master_a
+SMOKE step 147_shell_spin_master_b
+SMOKE perf 147_shell_spin_master boxes=32 wanted=32 avg_ms=24.9 max_ms=43.6
+SMOKE step 148_shukaku_cloak_master_a
+SMOKE step 148_shukaku_cloak_master_b
+SMOKE perf 148_shukaku_cloak_master boxes=8 wanted=8 avg_ms=26.0 max_ms=38.9
+SMOKE step 149_six_heal_master_a
+SMOKE step 149_six_heal_master_b
+SMOKE perf 149_six_heal_master boxes=47 wanted=47 avg_ms=25.5 max_ms=45.6
+SMOKE step 150_six_paths_mode_master_a
+SMOKE step 150_six_paths_mode_master_b
+SMOKE perf 150_six_paths_mode_master boxes=37 wanted=37 avg_ms=25.7 max_ms=39.3
+SMOKE step 151_six_rasengan_master_a
+SMOKE step 151_six_rasengan_master_b
+SMOKE perf 151_six_rasengan_master boxes=45 wanted=45 avg_ms=25.3 max_ms=36.6
+SMOKE step 153_son_goku_cloak_master_a
+SMOKE step 153_son_goku_cloak_master_b
+SMOKE perf 153_son_goku_cloak_master boxes=62 wanted=62 avg_ms=26.1 max_ms=38.9
+SMOKE step 154_steam_ram_master_a
+SMOKE step 154_steam_ram_master_b
+SMOKE perf 154_steam_ram_master boxes=134 wanted=134 avg_ms=25.3 max_ms=45.5
+SMOKE step 160_susanoo_master_a
+SMOKE step 160_susanoo_master_b
+SMOKE perf 160_susanoo_master boxes=49 wanted=49 avg_ms=26.3 max_ms=41.9
+SMOKE step 161_tailed_beast_master_a
+SMOKE step 161_tailed_beast_master_b
+SMOKE perf 161_tailed_beast_master boxes=0 wanted=0 avg_ms=25.2 max_ms=54.9
+SMOKE step 162_tailed_beast_bomb_master_a
+SMOKE step 162_tailed_beast_bomb_master_b
+SMOKE perf 162_tailed_beast_bomb_master boxes=21 wanted=21 avg_ms=24.5 max_ms=36.1
+SMOKE step 163_tailed_beast_mode_master_a
+SMOKE step 163_tailed_beast_mode_master_b
+SMOKE perf 163_tailed_beast_mode_master boxes=0 wanted=0 avg_ms=24.7 max_ms=36.5
+SMOKE step 167_tentacle_grab_master_a
+SMOKE step 167_tentacle_grab_master_b
+SMOKE perf 167_tentacle_grab_master boxes=18 wanted=18 avg_ms=24.6 max_ms=41.4
+SMOKE step 170_tree_binding_death_master_a
+SMOKE step 170_tree_binding_death_master_b
+SMOKE perf 170_tree_binding_death_master boxes=0 wanted=0 avg_ms=24.5 max_ms=33.3
+SMOKE step 171_truth_orbs_master_a
+SMOKE step 171_truth_orbs_master_b
+SMOKE perf 171_truth_orbs_master boxes=57 wanted=57 avg_ms=25.0 max_ms=42.8
+SMOKE step 172_tsukuyomi_master_a
+SMOKE step 172_tsukuyomi_master_b
+SMOKE perf 172_tsukuyomi_master boxes=8 wanted=8 avg_ms=24.8 max_ms=39.2
+SMOKE step 177_white_snake_master_a
+SMOKE step 177_white_snake_master_b
+SMOKE perf 177_white_snake_master boxes=16 wanted=16 avg_ms=25.5 max_ms=44.7
+SMOKE step 178_will_o_wisp_master_a
+SMOKE step 178_will_o_wisp_master_b
+SMOKE perf 178_will_o_wisp_master boxes=88 wanted=132 avg_ms=24.9 max_ms=39.3
+SMOKE step 179_wing_gust_master_a
+SMOKE step 179_wing_gust_master_b
+SMOKE perf 179_wing_gust_master boxes=39 wanted=39 avg_ms=24.8 max_ms=39.3
+SMOKE cast ok acid_bubbles
+SMOKE cast ok amaterasu
+SMOKE cast ok barrier_formation
+SMOKE cast ok body_flicker
+SMOKE cast ok cat_claws
+SMOKE cast ok chakra_scalpel
+SMOKE cast ok chomei_cloak
+SMOKE cast ok clone_jutsu
+SMOKE cast ok coral_spikes
+SMOKE cast ok curse_mark
+SMOKE cast ok curse_mark_2
+SMOKE cast ok drilling_air_bullet
+SMOKE cast ok explosive_tag_formation
+SMOKE cast ok flying_thunder_god
+SMOKE cast ok fox_fire
+SMOKE cast ok gather_nature
+SMOKE cast ok gyuki_cloak
+SMOKE cast ok hundred_seal
+SMOKE cast ok impure_world
+SMOKE cast ok isobu_cloak
+SMOKE cast ok kagutsuchi
+SMOKE cast ok kamui
+SMOKE cast ok karma_absorb
+SMOKE cast ok karma_mark
+SMOKE cast ok karma_release
+SMOKE cast ok kokuo_cloak
+SMOKE cast ok kotoamatsukami
+SMOKE cast ok kurama_cloak
+SMOKE cast ok lariat
+SMOKE cast ok magma_fist
+SMOKE cast ok matatabi_cloak
+SMOKE cast ok meditate
+SMOKE cast ok mist_servant
+SMOKE cast ok mitotic_regen
+SMOKE cast ok multi_shadow_clone
+SMOKE cast ok mystical_palm
+SMOKE cast ok rasengan
+SMOKE cast ok reaper_seal
+SMOKE cast ok sage_mode
+SMOKE cast ok sage_rasengan
+SMOKE cast ok saiken_cloak
+SMOKE cast ok sand_burial
+SMOKE cast ok sand_coffin
+SMOKE cast ok sand_shield
+SMOKE cast ok scale_powder
+SMOKE cast ok sea_of_shadows
+SMOKE cast ok shadow_clone
+SMOKE cast ok shadow_shuriken
+SMOKE cast ok shell_spin
+SMOKE cast ok shukaku_cloak
+SMOKE cast ok six_heal
+SMOKE cast ok six_paths_mode
+SMOKE cast ok six_rasengan
+SMOKE cast ok son_goku_cloak
+SMOKE cast ok steam_ram
+SMOKE cast ok summoning
+SMOKE cast ok susanoo
+SMOKE cast ok tailed_beast
+SMOKE cast ok tailed_beast_bomb
+SMOKE cast ok tailed_beast_mode
+SMOKE cast ok tentacle_grab
+SMOKE cast ok transformation
+SMOKE cast ok tree_binding_death
+SMOKE cast ok truth_orbs
+SMOKE cast ok tsukuyomi
+SMOKE cast ok white_snake
+SMOKE cast ok will_o_wisp
+SMOKE cast ok wing_gust
+SMOKE jutsu registered=172 cast=68 missing=0
+SMOKE OK

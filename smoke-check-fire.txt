@@ -1,0 +1,4 @@
+part: fire
+screenshots: 0
+jutsu cast: 5/5
+smoke OK

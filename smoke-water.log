@@ -1,0 +1,28 @@
+SMOKE begin
+SMOKE in world
+SMOKE step 00_spawn_academy
+SMOKE step 01_ninja_mode_hud_rare_roll
+SMOKE step 02_shinobi_card
+SMOKE step 03_jutsu_scroll
+SMOKE step 44_exploding_water_shockwave_master_a
+SMOKE step 44_exploding_water_shockwave_master_b
+SMOKE perf 44_exploding_water_shockwave_master boxes=28 wanted=28 avg_ms=30.9 max_ms=107.6
+SMOKE step 45_water_dragon_master_a
+SMOKE step 45_water_dragon_master_b
+SMOKE perf 45_water_dragon_master boxes=180 wanted=180 avg_ms=26.8 max_ms=43.9
+SMOKE step 46_water_prison_master_a
+SMOKE step 46_water_prison_master_b
+SMOKE perf 46_water_prison_master boxes=45 wanted=45 avg_ms=29.9 max_ms=151.0
+SMOKE step 47_water_shark_bomb_master_a
+SMOKE step 47_water_shark_bomb_master_b
+SMOKE perf 47_water_shark_bomb_master boxes=45 wanted=45 avg_ms=30.9 max_ms=45.1
+SMOKE step 48_water_wall_master_a
+SMOKE step 48_water_wall_master_b
+SMOKE perf 48_water_wall_master boxes=124 wanted=124 avg_ms=33.1 max_ms=68.1
+SMOKE cast ok exploding_water_shockwave
+SMOKE cast ok water_dragon
+SMOKE cast ok water_prison
+SMOKE cast ok water_shark_bomb
+SMOKE cast ok water_wall
+SMOKE jutsu registered=172 cast=5 missing=0
+SMOKE OK

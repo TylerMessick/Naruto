@@ -1,0 +1,4 @@
+part: taijutsu
+screenshots: 0
+jutsu cast: 11/11
+smoke OK

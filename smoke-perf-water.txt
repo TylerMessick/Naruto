@@ -1,0 +1,6 @@
+effect cost (heaviest frame): name blocks_drawn blocks_wanted avg_ms max_ms
+45_water_dragon_master 180 180 26.8 43.9
+48_water_wall_master 124 124 33.1 68.1
+46_water_prison_master 45 45 29.9 151.0
+47_water_shark_bomb_master 45 45 30.9 45.1
+44_exploding_water_shockwave_master 28 28 30.9 107.6
