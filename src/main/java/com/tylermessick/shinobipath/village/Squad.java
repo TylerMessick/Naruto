@@ -30,8 +30,8 @@ public final class Squad {
         boolean others = !sl.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(48), o -> o != p && !o.isSpectator()).isEmpty();
         if (others) return;
         int tier = Math.min(5, Math.max(1, d.rank.tier() - Rank.GENIN.tier() + 1));
-        spawn(sl, p, "haru", 0, tier, p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().yRot(1.2f).scale(2)));
-        spawn(sl, p, "mika", 2, tier, p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().yRot(-1.2f).scale(2)));
+        spawn(sl, p, "haru", 3, tier, p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().yRot(1.2f).scale(2)));
+        spawn(sl, p, "mika", 4, tier, p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().yRot(-1.2f).scale(2)));
         p.displayClientMessage(Component.translatable("npc.shinobipath.squad.haru.join").withStyle(ChatFormatting.YELLOW), false);
         p.displayClientMessage(Component.translatable("npc.shinobipath.squad.mika.join").withStyle(ChatFormatting.LIGHT_PURPLE), false);
     }

@@ -8,7 +8,7 @@ import java.util.Locale;
  */
 public enum Role {
     VILLAGER(false, 3), SENSEI(false, 1), SHOP(false, 1), RAMEN(false, 1), CLERK(false, 1), PROCTOR(false, 1),
-    BANDIT(true, 2), ROGUE(true, 2), SPAR(true, 1), SWORDSMAN(true, 1), MIRROR(true, 1), EXAMINEE(true, 3), AMBUSHER(true, 1),
+    BANDIT(true, 2), ROGUE(true, 2), SPAR(true, 1), SWORDSMAN(true, 1), MIRROR(true, 1), EXAMINEE(true, 5), AMBUSHER(true, 1),
     SOUND(true, 2), PUPPETEER(true, 1), SOUND_ELITE(true, 2), SERPENT(true, 1), SAND_WARDEN(true, 1), BONE_WRAITH(true, 1), DEFECTOR(true, 1),
     SAND_SHINOBI(true, 2), BROKER(false, 1), KAZEKAGE_AIDE(false, 1),
     MIST_AIDE(false, 1), CLOUD_AIDE(false, 1), STONE_AIDE(false, 1), AWAKENED(true, 1),

@@ -180,6 +180,7 @@ public class NinjaFoe extends Monster implements HasRole {
             case SWORDSMAN -> List.of("water_dragon", "exploding_water_shockwave");
             case EXAMINEE -> switch (skin()) {
                 case 0 -> tier() >= 2 ? List.of("great_breakthrough", "earth_dragon_bullets") : List.of("great_breakthrough");
+                case 3 -> tier() >= 2 ? List.of("earth_dragon_bullets") : List.of("great_breakthrough");
                 case 1 -> tier() >= 2 ? List.of("water_shark_bomb", "ice_senbon") : List.of("water_shark_bomb");
                 default -> tier() >= 2 ? List.of("great_fireball", "phoenix_flower") : List.of("phoenix_flower");
             };

@@ -197,6 +197,11 @@ CAST = {
                        extra=['headband', 'scarf'], accent='#3a8a9a'),
     'examinee_2': Char(skin='#b8845e', hair='#1c1418', style='long', top='#6a2a3a', pants='#3a1c24', shoes='#1c1014',
                        extra=['headband', 'sash', 'wraps'], accent='#d0b090'),
+    # squad mates (1.1.6): Haru the loud earth fighter, Mika the careful fire user
+    'examinee_3': Char(skin='#d8a882', hair='#6a3a1a', style='spiky', top='#4a5a2a', vest='#3a4a22', pants='#2a3220', shoes='#1c2014',
+                       extra=['headband', 'wraps', 'leg_wraps'], accent='#e07a20', wrap='#e0d6c0', eyes='#4a2a10'),
+    'examinee_4': Char(skin='#f0d0b0', hair='#2a1a30', style='ponytail', top='#a02a2a', pants='#2a1c2a', shoes='#1a121a',
+                       extra=['headband', 'sash'], accent='#f0c040', eyes='#3a1a3a'),
     'ambusher_0': Char(skin='#c8b49a', hair='#283020', style='long', top='#3a4a30', pants='#2a3424', shoes='#181c14',
                        extra=['visor', 'coat', 'leg_wraps'], accent='#c8902a', eyes='#c8902a', wrap='#5a6a48'),
     # 0.3: Sound, Sand and the original arc bosses (all original designs)
