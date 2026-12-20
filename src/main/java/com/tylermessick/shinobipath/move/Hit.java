@@ -144,7 +144,7 @@ public final class Hit {
         float m = jutsu != null ? jutsu.pvp().damageMult() : 1f;
         ShinobiData a = ap.getData(ModAttachments.SHINOBI), t = tp.getData(ModAttachments.SHINOBI);
         if (a.rank.tier() - t.rank.tier() >= 2) m *= 0.7f;
-        return Math.min(dmg * m, tp.getMaxHealth() * PVP_MAX_FRACTION);
+        return Math.min(dmg * m, tp.getMaxHealth() * com.tylermessick.shinobipath.config.ShinobiConfig.pvpMaxShare());
     }
 
     public static boolean isPlayer(Entity e) {

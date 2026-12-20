@@ -1,6 +1,6 @@
 package com.tylermessick.shinobipath.client.fx;
 
-import com.tylermessick.shinobipath.config.JjkConfig;
+import com.tylermessick.shinobipath.config.ShinobiConfig;
 import net.minecraft.util.Mth;
 
 /** Trauma-based camera shake: offset = trauma^2 * noise, trauma decays per second. */
@@ -26,7 +26,7 @@ public final class Shake {
         float dt = Math.min(0.1f, (n - lastNanos) / 1e9f);
         lastNanos = n;
         trauma = Math.max(0f, trauma - decay * dt);
-        float scale = JjkConfig.CLIENT_SPEC.isLoaded() ? JjkConfig.SCREEN_SHAKE_SCALE.get().floatValue() : 1f;
+        float scale = ShinobiConfig.CLIENT_SPEC.isLoaded() ? ShinobiConfig.SCREEN_SHAKE_SCALE.get().floatValue() : 1f;
         float s = trauma * trauma * scale;
         if (s <= 0) return new float[]{0, 0, 0};
         return new float[]{

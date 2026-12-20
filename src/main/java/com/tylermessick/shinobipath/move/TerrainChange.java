@@ -1,7 +1,7 @@
 package com.tylermessick.shinobipath.move;
 
 import com.tylermessick.shinobipath.ShinobiPath;
-import com.tylermessick.shinobipath.config.JjkConfig;
+import com.tylermessick.shinobipath.config.ShinobiConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.server.MinecraftServer;
@@ -43,7 +43,7 @@ public final class TerrainChange {
 
         /** The server's technique_block_damage setting. */
         public static Mode config() {
-            String v = JjkConfig.SERVER_SPEC.isLoaded() ? JjkConfig.TECHNIQUE_BLOCK_DAMAGE.get() : "temporary";
+            String v = ShinobiConfig.SERVER_SPEC.isLoaded() ? ShinobiConfig.JUTSU_BLOCK_DAMAGE.get() : "temporary";
             return switch (v) {
                 case "off" -> OFF;
                 case "permanent" -> PERMANENT;

@@ -4,7 +4,7 @@ import com.google.gson.JsonObject;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.tylermessick.shinobipath.ShinobiPath;
 import com.tylermessick.shinobipath.cinematic.CinematicData;
-import com.tylermessick.shinobipath.config.JjkConfig;
+import com.tylermessick.shinobipath.config.ShinobiConfig;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -33,7 +33,7 @@ public final class CinematicOverlay implements LayeredDraw.Layer {
         if (t < t0 || t > t0 + hold) return;
         float a = Math.min(Mth.clamp((t - t0) / 0.12f, 0, 1), Mth.clamp((t0 + hold - t) / 0.18f, 0, 1));
         boolean small = title.has("size") && "small".equals(title.get("size").getAsString());
-        boolean kanji = !JjkConfig.CLIENT_SPEC.isLoaded() || JjkConfig.KANJI_TITLES.get();
+        boolean kanji = !ShinobiConfig.CLIENT_SPEC.isLoaded() || ShinobiConfig.KANJI_TITLES.get();
         int cx = w / 2, cy = small ? (int) (h * 0.72f) : h / 2;
         if (kanji) {
             ResourceLocation tex = ShinobiPath.id("textures/title/" + d.id() + ".png");

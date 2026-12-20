@@ -1,7 +1,7 @@
 package com.tylermessick.shinobipath;
 
 import com.mojang.logging.LogUtils;
-import com.tylermessick.shinobipath.config.JjkConfig;
+import com.tylermessick.shinobipath.config.ShinobiConfig;
 import com.tylermessick.shinobipath.core.ModAttachments;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
@@ -27,8 +27,8 @@ public final class ShinobiPath {
         com.tylermessick.shinobipath.invasion.InvasionReg.init(modBus);
         com.tylermessick.shinobipath.registry.ModRegistries.TABS.register(modBus);
         com.tylermessick.shinobipath.anim.JjkAnimations.init(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, JjkConfig.SERVER_SPEC);
-        container.registerConfig(ModConfig.Type.CLIENT, JjkConfig.CLIENT_SPEC);
+        container.registerConfig(ModConfig.Type.SERVER, ShinobiConfig.SERVER_SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, ShinobiConfig.CLIENT_SPEC);
         LOG.info("Shinobi Path loading");
     }
 

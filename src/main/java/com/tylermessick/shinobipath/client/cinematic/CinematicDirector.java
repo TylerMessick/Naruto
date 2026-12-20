@@ -5,7 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.tylermessick.shinobipath.cinematic.CinematicData;
 import com.tylermessick.shinobipath.client.fx.Shake;
-import com.tylermessick.shinobipath.config.JjkConfig;
+import com.tylermessick.shinobipath.config.ShinobiConfig;
 import com.tylermessick.shinobipath.net.S2CCinematicEnd;
 import com.tylermessick.shinobipath.net.S2CCinematicStart;
 import net.minecraft.client.Minecraft;
@@ -71,7 +71,7 @@ public final class CinematicDirector {
             if (e != null) participants.add(e);
         }
         shortMode = p.mode() == 1;
-        String mode = JjkConfig.CLIENT_SPEC.isLoaded() ? JjkConfig.CINEMATIC_MODE.get() : "full";
+        String mode = ShinobiConfig.CLIENT_SPEC.isLoaded() ? ShinobiConfig.CINEMATIC_MODE.get() : "full";
         if ("short".equals(mode)) shortMode = true;
         takeover = !"off".equals(mode) && participants.contains(mc.player);
         startTick = mc.level.getGameTime();

@@ -1,0 +1,49 @@
+package com.tylermessick.shinobipath.config;
+
+import net.neoforged.neoforge.common.ModConfigSpec;
+
+import java.util.Arrays;
+import java.util.List;
+
+/** Server (shinobipath-server.toml, synced) and client (shinobipath-client.toml) settings. */
+public final class ShinobiConfig {
+    private ShinobiConfig() {}
+
+    public static final ModConfigSpec SERVER_SPEC;
+    public static final ModConfigSpec CLIENT_SPEC;
+
+    // server
+    public static ModConfigSpec.ConfigValue<String> JUTSU_BLOCK_DAMAGE;
+    public static ModConfigSpec.ConfigValue<String> CINEMATIC_MAX_MODE;
+    public static ModConfigSpec.DoubleValue PVP_MAX_SHARE;
+
+    // client
+    public static ModConfigSpec.ConfigValue<String> CINEMATIC_MODE;
+    public static ModConfigSpec.BooleanValue REDUCED_FLASHING;
+    public static ModConfigSpec.BooleanValue KANJI_TITLES;
+    public static ModConfigSpec.DoubleValue SCREEN_SHAKE_SCALE;
+
+    private static final List<String> OFF_TEMP_PERM = Arrays.asList("off", "temporary", "permanent");
+    private static final List<String> CINE = Arrays.asList("full", "short", "off");
+
+    static {
+        ModConfigSpec.Builder s = new ModConfigSpec.Builder();
+        JUTSU_BLOCK_DAMAGE = s.comment("What big jutsu do to terrain: off (no blocks change), temporary (blocks grow back), permanent.")
+                .defineInList("jutsu_block_damage", "temporary", OFF_TEMP_PERM);
+        CINEMATIC_MAX_MODE = s.comment("Server cap on jutsu cinematics: full | short | off").defineInList("cinematic_max_mode", "full", CINE);
+        PVP_MAX_SHARE = s.comment("Most of a player's max health one jutsu hit can take in PvP.")
+                .defineInRange("pvp_max_share", 0.4, 0.05, 1.0);
+        SERVER_SPEC = s.build();
+
+        ModConfigSpec.Builder c = new ModConfigSpec.Builder();
+        CINEMATIC_MODE = c.comment("Jutsu cinematics on your screen: full | short | off").defineInList("cinematic_mode", "full", CINE);
+        REDUCED_FLASHING = c.comment("Removes invert and white frames, halves color split.").define("reduced_flashing", false);
+        KANJI_TITLES = c.comment("Show the kanji title card on big jutsu.").define("kanji_titles", true);
+        SCREEN_SHAKE_SCALE = c.defineInRange("screen_shake_scale", 1.0, 0.0, 1.5);
+        CLIENT_SPEC = c.build();
+    }
+
+    public static float pvpMaxShare() {
+        return SERVER_SPEC.isLoaded() ? PVP_MAX_SHARE.get().floatValue() : 0.4f;
+    }
+}

@@ -1,7 +1,7 @@
 package com.tylermessick.shinobipath.cinematic;
 
 import com.tylermessick.shinobipath.combat.Freeze;
-import com.tylermessick.shinobipath.config.JjkConfig;
+import com.tylermessick.shinobipath.config.ShinobiConfig;
 import com.tylermessick.shinobipath.net.S2CCinematicEnd;
 import com.tylermessick.shinobipath.net.S2CCinematicStart;
 import net.minecraft.server.level.ServerLevel;
@@ -79,7 +79,7 @@ public final class CinematicLock {
         List<Entity> participants = new ArrayList<>();
         participants.add(caster);
         for (Entity t : targets) if (t != caster && !participants.contains(t)) participants.add(t);
-        String cap = JjkConfig.SERVER_SPEC.isLoaded() ? JjkConfig.CINEMATIC_MAX_MODE.get() : "full";
+        String cap = ShinobiConfig.SERVER_SPEC.isLoaded() ? ShinobiConfig.CINEMATIC_MAX_MODE.get() : "full";
         Mode mode = data == null ? Mode.OFF : mode(caster, participants, now, cap);
         if (mode == Mode.OFF) {
             applyImpact(impact);

@@ -4,7 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.tylermessick.shinobipath.ShinobiPath;
 import com.tylermessick.shinobipath.cinematic.CinematicData;
-import com.tylermessick.shinobipath.config.JjkConfig;
+import com.tylermessick.shinobipath.config.ShinobiConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.PostChain;
 import net.minecraft.util.Mth;
@@ -84,7 +84,7 @@ public final class PostFx {
             radial *= 0.3f;
             letterbox = 0;
         }
-        boolean reduced = JjkConfig.CLIENT_SPEC.isLoaded() && JjkConfig.REDUCED_FLASHING.get();
+        boolean reduced = ShinobiConfig.CLIENT_SPEC.isLoaded() && ShinobiConfig.REDUCED_FLASHING.get();
         float invert = !reduced && t <= invertUntil ? 1 : 0;
         float flash = !reduced && t <= flashUntil ? 1 : 0;
         if (reduced) chromatic *= 0.5f;
