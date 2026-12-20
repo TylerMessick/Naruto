@@ -15,7 +15,22 @@ import java.util.List;
 final class SmokeScenes {
     private SmokeScenes() {}
 
+    /** CI runs the scene in parallel parts: fire, wind, lightning, water, earth, other (non-elemental), world, or all. */
+    static final String PART = System.getProperty("shinobipath.smoke.part", "all");
+
+    static boolean inPart(JutsuDef j) {
+        String c = j.category();
+        boolean elem = java.util.Set.of("fire", "wind", "lightning", "water", "earth").contains(c);
+        return switch (PART) {
+            case "all" -> true;
+            case "world" -> false;
+            case "other" -> !elem;
+            default -> PART.equals(c);
+        };
+    }
+
     static void all(Minecraft mc) {
+        if ("world".equals(PART)) return;
         SmokeDriver.add(5, () -> {
             SmokeDriver.cmd("shinobi rank kage 10");
             for (String e : new String[]{"fire", "wind", "lightning", "water", "earth"}) SmokeDriver.cmd("shinobi element " + e);
@@ -31,6 +46,7 @@ final class SmokeScenes {
         int n = 0;
         for (JutsuDef j : list) {
             n++;
+            if (!inPart(j)) continue;
             String tag = String.format("%02d_%s", 10 + n, j.id());
             if (j.isRare()) j.requires().rare().ifPresent(r -> SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi rare " + r)));
             cast(mc, j, tag + "_novice", 0);

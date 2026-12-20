@@ -24,6 +24,10 @@ def group_of(name, cats):
     for jid in sorted(cats, key=len, reverse=True):
         if rest.startswith(jid):
             return cats[jid]
+    if rest.startswith('gear_'):
+        return 'gear'
+    if rest.startswith(('leaf_', 'people', 'foes')):
+        return 'world'
     return 'hud' if rest.startswith('hud') else 'other'
 
 

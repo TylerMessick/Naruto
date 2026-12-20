@@ -160,8 +160,10 @@ public final class SmokeDriver {
         add(10, () -> shot("03_jutsu_scroll"));
         add(10, () -> mc.setScreen(null));
         SmokeScenes.all(mc);
-        GearScene.all(mc);
-        VillageScene.all(mc);
+        if (SmokeScenes.PART.equals("all") || SmokeScenes.PART.equals("world")) {
+            GearScene.all(mc);
+            VillageScene.all(mc);
+        }
         add(10, () -> verifyJutsu(mc));
         add(10, () -> {
             log("SMOKE OK");
@@ -175,6 +177,7 @@ public final class SmokeDriver {
         List<JutsuDef> all = SpRegistries.jutsu(mc.level.registryAccess());
         int missing = 0;
         for (JutsuDef j : all) {
+            if (!SmokeScenes.inPart(j)) continue;
             if (CAST.contains(j.id())) log("SMOKE cast ok " + j.id());
             if (!CAST.contains(j.id())) {
                 missing++;

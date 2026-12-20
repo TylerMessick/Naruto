@@ -86,6 +86,10 @@ jobs:
   smoke:
     needs: build
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [fire, wind, lightning, water, earth, other, world]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -94,11 +98,12 @@ jobs:
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
       - name: Install software OpenGL
-        run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri mesa-utils imagemagick >/dev/null
+        run: sudo apt-get update -q && sudo apt-get install -yq xvfb libgl1-mesa-dri mesa-utils >/dev/null
       - name: Client smoke scene
         env:
           LIBGL_ALWAYS_SOFTWARE: "1"
           MESA_GL_VERSION_OVERRIDE: "4.5"
+          SMOKE_PART: ${{ matrix.part }}
         run: |
           chmod +x gradlew
           mkdir -p run-smoke
@@ -107,35 +112,54 @@ jobs:
       - name: Check smoke results
         id: check
         continue-on-error: true
-        run: |
-          python3 tools/check_smoke.py run-smoke
-      - name: Publish smoke logs and screenshots
+        run: python3 tools/check_smoke.py run-smoke ${{ matrix.part }}
+      - name: Collect smoke output
         if: always()
         run: |
-          mkdir -p /tmp/logs
-          cp client-gradle.log /tmp/logs/ 2>/dev/null || true
-          cp run-smoke/smoke.log /tmp/logs/ 2>/dev/null || true
-          cp run-smoke/smoke-check.txt /tmp/logs/ 2>/dev/null || true
-          cp run-smoke/logs/latest.log /tmp/logs/client-latest.log 2>/dev/null || true
-          cp -r run-smoke/screenshots /tmp/logs/screenshots 2>/dev/null || true
-          cp -r run-smoke/crash-reports /tmp/logs/crash-reports 2>/dev/null || true
+          mkdir -p out
+          cp client-gradle.log out/client-gradle-${{ matrix.part }}.log 2>/dev/null || true
+          cp run-smoke/smoke.log out/smoke-${{ matrix.part }}.log 2>/dev/null || true
+          cp run-smoke/smoke-check.txt out/smoke-check-${{ matrix.part }}.txt 2>/dev/null || true
+          cp run-smoke/logs/latest.log out/client-latest-${{ matrix.part }}.log 2>/dev/null || true
+          mkdir -p out/screenshots && cp run-smoke/screenshots/*.png out/screenshots/ 2>/dev/null || true
+          [ -d run-smoke/crash-reports ] && cp -r run-smoke/crash-reports out/crash-reports-${{ matrix.part }} || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-${{ matrix.part }}
+          path: out
+          retention-days: 3
+      - name: Fail on smoke problems
+        if: steps.check.outcome == 'failure'
+        run: exit 1
+  publish-smoke:
+    needs: smoke
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: Publish smoke logs and screenshots
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq imagemagick >/dev/null
+          mkdir -p /tmp/logs/screenshots
+          for d in parts/smoke-*; do
+            cp "$d"/*.log "$d"/*.txt /tmp/logs/ 2>/dev/null || true
+            cp "$d"/screenshots/*.png /tmp/logs/screenshots/ 2>/dev/null || true
+            cp -r "$d"/crash-reports-* /tmp/logs/ 2>/dev/null || true
+          done
+          cat /tmp/logs/smoke-check-*.txt > /tmp/logs/smoke-check.txt 2>/dev/null || true
           if ls /tmp/logs/screenshots/*.png >/dev/null 2>&1; then
-            mkdir -p /tmp/logs/hud && for f in /tmp/logs/screenshots/*.png; do convert "$f" -gravity South -crop 46%x22%+12%+0 +repage -filter point -resize 300% "/tmp/logs/hud/$(basename "$f")"; done
-            montage /tmp/logs/hud/*.png -tile 3x -geometry +4+4 /tmp/logs/hud-montage.png || true
-          fi
-          if ls /tmp/logs/screenshots/*.png >/dev/null 2>&1; then
-            montage /tmp/logs/screenshots/*.png -tile 4x -geometry 480x270+2+2 -title "${GITHUB_SHA::8}" -quality 80 /tmp/logs/montage.jpg || true
-            # one labelled montage per element (shots are named <nn>_<jutsu>_<stage>.png)
             python3 tools/smoke_sections.py montage /tmp/logs/screenshots /tmp/logs "${GITHUB_SHA::8}" || true
           fi
-          # GitHub refuses files over 100 MB: re-encode any big PNG as JPEG, drop anything still too big (and say so)
           find /tmp/logs -type f -size +95M | while read -r f; do
             case "$f" in *.png) convert "$f" -quality 80 "${f%.png}.jpg" && rm -f "$f" && f="${f%.png}.jpg";; esac
             if [ -f "$f" ] && [ "$(stat -c%s "$f")" -gt 99000000 ]; then
-              echo "dropped $(basename "$f") ($(stat -c%s "$f") bytes, over GitHub's file limit)" | tee -a /tmp/logs/smoke-check.txt; rm -f "$f"
+              echo "dropped $(basename "$f")" | tee -a /tmp/logs/smoke-check.txt; rm -f "$f"
             fi
           done
-          du -sh /tmp/logs; find /tmp/logs -maxdepth 1 -type f -printf '%s %f\n' | sort -n | tail -6
           git config user.name ci && git config user.email ci@users.noreply.github.com
           SUF=""; [ "$GITHUB_REF_NAME" != "main" ] && SUF="-$GITHUB_REF_NAME"
           git checkout --orphan "smoke-log$SUF"
@@ -145,6 +169,3 @@ jobs:
           git add -f -A
           git commit -qm "smoke logs ${GITHUB_SHA}"
           git push -f origin "smoke-log$SUF"
-      - name: Fail on smoke problems
-        if: steps.check.outcome == 'failure'
-        run: exit 1

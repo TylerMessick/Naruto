@@ -31,12 +31,16 @@ if os.path.isdir(os.path.join(run, 'crash-reports')) and os.listdir(os.path.join
     problems.append('crash report written')
 shots = [f for f in os.listdir(os.path.join(run, 'screenshots'))] if os.path.isdir(os.path.join(run, 'screenshots')) else []
 data = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'data', 'shinobipath', 'shinobipath', 'jutsu')
+part = sys.argv[2] if len(sys.argv) > 2 else 'all'
+ELEM = {'fire', 'wind', 'lightning', 'water', 'earth'}
 ids = []
 for f in glob.glob(os.path.join(data, '*.json')):
-    try: ids.append(json.load(open(f))['id'])
+    try:
+        d = json.load(open(f)); c = d.get('category', 'none')
+        if part == 'all' or (part == 'other' and c not in ELEM) or part == c: ids.append(d['id'])
     except Exception: pass
 ok = set(re.findall(r'SMOKE cast ok (\S+)', text))
-report = ['screenshots: %d' % len(shots), 'jutsu cast: %d/%d' % (len(ok & set(ids)), len(ids))]
+report = ['part: ' + part, 'screenshots: %d' % len(shots), 'jutsu cast: %d/%d' % (len(ok & set(ids)), len(ids))]
 missing = sorted(set(ids) - ok)
 if missing: report.append('not cast: ' + ', '.join(missing))
 report += (['PROBLEMS:'] + problems) if problems else ['smoke OK']
