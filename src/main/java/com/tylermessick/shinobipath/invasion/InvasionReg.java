@@ -140,6 +140,7 @@ public final class InvasionReg {
     public static final DeferredItem<com.tylermessick.shinobipath.item.SandGourdItem> SAND_GOURD = item("sand_gourd", () -> new com.tylermessick.shinobipath.item.SandGourdItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<net.minecraft.world.item.SwordItem> BONE_BLADE = item("bone_blade", () -> new net.minecraft.world.item.SwordItem(com.tylermessick.shinobipath.gear.GearReg.CHAKRA_METAL,
             new Item.Properties().rarity(Rarity.RARE).attributes(net.minecraft.world.item.SwordItem.createAttributes(com.tylermessick.shinobipath.gear.GearReg.CHAKRA_METAL, 4, -2.0f))));
+    public static final DeferredItem<Item> MESSENGER_HAWK = item("messenger_hawk", () -> new Item(new Item.Properties().stacksTo(16)));
     public static final DeferredItem<com.tylermessick.shinobipath.item.BingoBookItem> BINGO_BOOK = item("bingo_book", () -> new com.tylermessick.shinobipath.item.BingoBookItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<War08.AlliedHeadband> ALLIED_HEADBAND = item("allied_headband", () -> new War08.AlliedHeadband(new Item.Properties().rarity(Rarity.UNCOMMON)));
 

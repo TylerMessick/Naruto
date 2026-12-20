@@ -21,7 +21,7 @@ HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan', 
             'hiramekarei', 'kiba', 'shibuki', 'nuibari', 'kabutowari', 'gunbai', 'bone_blade']
 FLAT += ['rinnegan_fragment', 'kage_hat', 'mangekyo_eyes', 'kamui_scroll', 'soul_coffin']
 FLAT += ['monkey_contract', 'salamander_contract', 'clam_contract', 'slug_contract', 'hawk_contract']
-FLAT += ['bingo_book', 'kage_robe', 'anbu_vest', 'sand_gourd']
+FLAT += ['bingo_book', 'kage_robe', 'anbu_vest', 'sand_gourd', 'messenger_hawk']
 FLAT += ['sand_headband', 'mist_headband', 'cloud_headband', 'stone_headband']
 FLAT += ['god_tree_seed', 'sealing_tag', 'allied_headband', 'otsutsuki_tablet', 'horn_crest', 'chakra_cartridge']
 HANDHELD += ['chakra_gauntlet']

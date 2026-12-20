@@ -80,6 +80,12 @@ public final class VillageCommand {
                     p.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI).missionsDone = IntegerArgumentType.getInteger(c, "n");
                     return 1;
                 }))));
+        d.register(Commands.literal("hawk")
+                .then(Commands.argument("player", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(c.getSource().getOnlinePlayerNames(), b))
+                        .then(Commands.argument("message", com.mojang.brigadier.arguments.StringArgumentType.greedyString()).executes(c ->
+                                Hawks.send(c.getSource().getPlayerOrException(), com.mojang.brigadier.arguments.StringArgumentType.getString(c, "player"),
+                                        com.mojang.brigadier.arguments.StringArgumentType.getString(c, "message"))))));
         d.register(Commands.literal("duel")
                 .then(Commands.literal("accept").executes(c -> Duels.accept(c.getSource().getPlayerOrException())))
                 .then(Commands.argument("player", EntityArgument.player()).executes(c ->

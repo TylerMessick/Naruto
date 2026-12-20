@@ -112,6 +112,7 @@ public final class Services {
                 if (d.rank.tier() >= Rank.GENIN.tier()) out.add(buy(GearReg.CHAKRA_BLADE.get(), 1, 480, d));
                 out.add(buy(GearReg.NINKEN_PUP.get(), 1, 400, d));
                 out.add(buy(com.tylermessick.shinobipath.invasion.InvasionReg.NINKEN_CONTRACT.get(), 1, 800, d));
+                out.add(buy(com.tylermessick.shinobipath.invasion.InvasionReg.MESSENGER_HAWK.get(), 2, 60, d));
             }
             case RAMEN -> {
                 out.add(buy(GearReg.RAMEN.get(), 1, 30, d));

@@ -28,6 +28,18 @@ public final class WarFx12 {
     }
 
     public static void register() {
+        // messenger hawk: a blocky brown bird with two flat wings that flap, rising off (or dropping onto) a shoulder
+        SpellKinds.register("hawk_wings", (fx, c) -> {
+            float p = c.life01(), a = p < 0.8f ? 1 : (1 - p) * 5, flap = (float) Math.sin(c.age * 1.2) * 0.35f;
+            Vec3 at = new Vec3(0, p * 1.2, 0);
+            int body = 0x6A3D1E, chest = 0xEFE4C4, beak = 0xE0B85A;
+            c.voxel(Layer.GLOW, at, 0.14f, 0, argb(a, body));
+            c.voxel(Layer.GLOW, at.add(0, 0.02, 0.15), 0.08f, 0, argb(a, chest));
+            c.voxel(Layer.HOT, at.add(0, 0.06, 0.24), 0.035f, 0, argb(a, beak));
+            for (int k = -1; k <= 1; k += 2)
+                for (int i = 1; i <= 3; i++)
+                    c.voxel(Layer.GLOW, at.add(k * (0.12 + i * 0.12), flap * i * 0.35, 0), 0.06f, 0, argb(a, i == 3 ? 0x4A2A14 : body));
+        });
         // dash kick-off: a square of grey-white cubes that rise and shrink
         SpellKinds.register("step_puff", (fx, c) -> {
             float p = c.life01(), a = 1 - p, s = 0.09f * (1 - p * 0.6f), off = c.size() * (0.35f + p * 0.4f);

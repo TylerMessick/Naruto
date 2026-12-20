@@ -1258,6 +1258,26 @@ ITEMS.update({
 })
 
 ITEMS.update({
+'messenger_hawk': [
+"................",
+"..........KKK...",
+".........KnNNK..",
+"........KnNeNKyK",
+"........KnNNNKy.",
+"...KK..KnnXXK...",
+"..KnnKKnnXXxK...",
+".KnNNnnnnXxxK...",
+"KnNNNNnnnXxK....",
+"KnnNNnnnnnK.....",
+".KnnnnnnnK......",
+"..KKnnnnKpPK....",
+"....KKKKKpPpK...",
+".......KyKpPK...",
+"......KyK.KK....",
+"................"],
+})
+
+ITEMS.update({
 'bingo_book': [
 "................",
 "..KKKKKKKKKKKK..",
