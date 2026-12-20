@@ -244,18 +244,28 @@ public final class ShinobiTests {
         });
     }
 
-    /** Every NPC screen encodes and decodes (a screen too big for its packet kicks the player who opens it). */
+    /** An NPC screen listing every jutsu in the game (more than the sensei ever shows) encodes and decodes: a screen too big
+     *  for its packet kicks the player who opens it. Real screens for a real player are checked in the client smoke. */
     @GameTest(template = "empty", timeoutTicks = 100, batch = "screens")
     public static void npcScreensFit(GameTestHelper h) {
-        net.minecraft.server.level.ServerPlayer p;
+        List<String> bad = new ArrayList<>();
         try {
-            p = h.makeMockServerPlayerInLevel();
+            var reg = h.getLevel().registryAccess();
+            List<com.tylermessick.shinobipath.net.S2CNpcScreen.Row> rows = new ArrayList<>();
+            for (JutsuDef j : reg.registryOrThrow(SpRegistries.JUTSU))
+                rows.add(new com.tylermessick.shinobipath.net.S2CNpcScreen.Row(com.tylermessick.shinobipath.gear.JutsuScrollItem.of(j.id()),
+                        net.minecraft.network.chat.Component.translatable(j.langKey()), net.minecraft.network.chat.Component.translatable("npc.shinobipath.jutsu_desc", "a", "b"),
+                        100, net.minecraft.network.chat.Component.translatable("npc.shinobipath.learn"), true));
+            var pkt = new com.tylermessick.shinobipath.net.S2CNpcScreen(1, "sensei", net.minecraft.network.chat.Component.literal("Sensei"), net.minecraft.network.chat.Component.empty(), rows);
+            var buf = new net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.Unpooled.buffer(), reg);
+            com.tylermessick.shinobipath.net.S2CNpcScreen.STREAM_CODEC.encode(buf, pkt);
+            int size = buf.writerIndex();
+            if (com.tylermessick.shinobipath.net.S2CNpcScreen.STREAM_CODEC.decode(buf).rows().size() != rows.size()) bad.add("rows lost");
+            if (size > 1_000_000) bad.add("packet " + size + " bytes");
+            buf.release();
         } catch (Throwable t) {
-            h.fail("no test player: " + t);
-            return;
+            bad.add(t.toString());
         }
-        List<String> bad = com.tylermessick.shinobipath.village.SmokeChecks.screens(p);
-        p.discard();
-        report(h, "NPC screens failed", bad);
+        report(h, "NPC screen packet failed", bad);
     }
 }
