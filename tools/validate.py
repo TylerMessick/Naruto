@@ -47,6 +47,11 @@ for f in glob.glob(os.path.join(RES, 'data', 'shinobipath', 'shinobipath', 'rare
 for s in signs:
     if not os.path.exists(os.path.join(RES, 'assets', 'shinobipath', 'textures', 'gui', 'sign', s[5:] + '.png')):
         problems.append(f'sign {s[5:]}: no icon textures/gui/sign/{s[5:]}.png')
+names = {}
+for jid in ids:
+    n = lang.get('jutsu.shinobipath.' + jid)
+    if n in names: problems.append(f'{jid}: same English name as {names[n]} ({n})')
+    names[n] = jid
 print(f'{len(ids)} jutsu, {len(executors)} executors ({len(placeholders)} still placeholders: {sorted(placeholders)})')
 for p in problems: print('PROBLEM', p)
 sys.exit(1 if problems else 0)
