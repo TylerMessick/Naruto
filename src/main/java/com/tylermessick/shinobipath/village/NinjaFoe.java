@@ -279,7 +279,7 @@ public class NinjaFoe extends Monster implements HasRole {
             if (want != null && getTarget() != want) setTarget(want);
             if (getTarget() == null && distanceTo(owner) > 6) getNavigation().moveTo(owner, 1.1);
         }
-        if (role().boss() && role() != Role.EMPRESS && allyOf == null && tickCount % 40 == 7) partyScale();
+        if ((role().boss() || missionFoe()) && role() != Role.EMPRESS && allyOf == null && tickCount % 40 == 7) partyScale();
         if (role() == Role.VESSEL || role() == Role.RAIN_LORD) RainVillage.tick(this);
         if (role() == Role.MASKED_MAN) com.tylermessick.shinobipath.invasion.MaskedMan.tick(this);
         if (role() == Role.OLD_GHOST) com.tylermessick.shinobipath.invasion.OldGhost.tick(this);
@@ -506,7 +506,7 @@ public class NinjaFoe extends Monster implements HasRole {
         if (hp == null) return;
         float ratio = getHealth() / getMaxHealth();
         hp.removeModifier(PARTY_HP);
-        hp.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(PARTY_HP, 0.6 * (n - 1),
+        hp.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(PARTY_HP, (role().boss() ? 0.6 : 0.35) * (n - 1),
                 net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         setHealth(getMaxHealth() * ratio);
         var dmg = getAttribute(Attributes.ATTACK_DAMAGE);
@@ -515,6 +515,26 @@ public class NinjaFoe extends Monster implements HasRole {
             dmg.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(PARTY_DMG, 0.15 * (n - 1),
                     net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         }
+    }
+
+    private static final net.minecraft.resources.ResourceLocation MISSION_HP = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("shinobipath", "mission_hp");
+    private static final net.minecraft.resources.ResourceLocation MISSION_DMG = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("shinobipath", "mission_dmg");
+
+    public boolean missionFoe() { return getPersistentData().getBoolean("sp_mission"); }
+
+    /** Mission enemies hit harder and last longer than wandering ones (+40% health, +25% damage), and grow with a squad. */
+    public NinjaFoe asMissionFoe() {
+        getPersistentData().putBoolean("sp_mission", true);
+        var hp = getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null && !hp.hasModifier(MISSION_HP)) {
+            hp.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(MISSION_HP, 0.4,
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+            setHealth(getMaxHealth());
+        }
+        var dmg = getAttribute(Attributes.ATTACK_DAMAGE);
+        if (dmg != null && !dmg.hasModifier(MISSION_DMG)) dmg.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(MISSION_DMG, 0.25,
+                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        return this;
     }
 
     private static final net.minecraft.resources.ResourceLocation PARTY_DMG = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("shinobipath", "party_dmg");

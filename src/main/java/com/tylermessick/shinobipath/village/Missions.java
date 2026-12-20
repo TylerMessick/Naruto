@@ -83,18 +83,18 @@ public final class Missions {
         RandomSource r = RandomSource.create(p.getUUID().getLeastSignificantBits() ^ (day * 0x9E3779B97F4A7C15L) ^ (d.missionsDone * 7919L));
         BlockPos home = LeafSite.get(p.server).ready() ? LeafSite.get(p.server).marker("gate") : p.blockPosition();
         List<Plan> out = new ArrayList<>();
-        String[][] gather = {{"harvest", "minecraft:wheat", "24"}, {"fence", "minecraft:oak_log", "16"}, {"fish", "minecraft:cod", "8"},
-                {"berries", "minecraft:sweet_berries", "16"}, {"herbs", "minecraft:fern", "8"}, {"stone", "minecraft:cobblestone", "48"}};
+        String[][] gather = {{"harvest", "minecraft:wheat", "36"}, {"fence", "minecraft:oak_log", "24"}, {"fish", "minecraft:cod", "12"},
+                {"berries", "minecraft:sweet_berries", "24"}, {"herbs", "minecraft:fern", "12"}, {"stone", "minecraft:cobblestone", "64"}};
         for (int i = 0; i < 2; i++) {
             String[] g = gather[r.nextInt(gather.length)];
             if (out.stream().anyMatch(o -> o.title().equals(g[0]))) continue;
             out.add(new Plan("gather", "D", g[0], g[1], Integer.parseInt(g[2]), 50 + r.nextInt(40), 90 + r.nextInt(60), BlockPos.ZERO));
         }
-        out.add(new Plan("deliver", "D", "outpost", "", 1, 70 + r.nextInt(30), 120, away(home, r, 220, 380)));
+        out.add(new Plan("deliver", "D", "outpost", "", 1, 70 + r.nextInt(30), 120, away(home, r, 280, 480)));
         if (d.rank.tier() >= Rank.GENIN.tier()) {
-            out.add(new Plan("hunt", "C", "bandits", "bandit", 4 + r.nextInt(3), 160 + r.nextInt(60), 300, BlockPos.ZERO));
-            out.add(new Plan("hunt", "C", "rogues", "rogue", 2 + r.nextInt(2), 220 + r.nextInt(80), 420, BlockPos.ZERO));
-            out.add(new Plan("deliver", "C", "border", "", 1, 180, 360, away(home, r, 500, 750)));
+            out.add(new Plan("hunt", "C", "bandits", "bandit", 6 + r.nextInt(3), 160 + r.nextInt(60), 300, BlockPos.ZERO));
+            out.add(new Plan("hunt", "C", "rogues", "rogue", 3 + r.nextInt(2), 220 + r.nextInt(80), 420, BlockPos.ZERO));
+            out.add(new Plan("deliver", "C", "border", "", 1, 180, 360, away(home, r, 620, 940)));
             out.add(new Plan("waves", "C", "waves", "", 1, 1000, 1600, BlockPos.ZERO));
         }
         if (d.rank.tier() >= Rank.CHUNIN.tier()) {
@@ -195,6 +195,9 @@ public final class Missions {
             com.tylermessick.shinobipath.core.Carried.take(p, s -> s.is(it), m.need());
         }
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        // squads: a little more pay for each squadmate close by when you turn it in
+        float bonus = com.tylermessick.shinobipath.squad.Squads.rewardMult(p);
+        m = new Plan(m.kind(), m.rank(), m.title(), m.target(), m.need(), Math.round(m.ryo() * bonus), Math.round(m.xp() * bonus), m.at());
         d.ryo += com.tylermessick.shinobipath.invasion.Factions.pay(d, m.ryo());
         d.missionsDone++;
         setActive(p, null);
@@ -218,6 +221,7 @@ public final class Missions {
             if (!p.getInventory().add(scroll)) p.drop(scroll, false);
         }
         p.displayClientMessage(Component.translatable("npc.shinobipath.paid", m.ryo(), m.xp()).withStyle(ChatFormatting.GOLD), false);
+        if (bonus > 1.001f) p.displayClientMessage(Component.translatable("squad.shinobipath.bonus", Math.round((bonus - 1f) * 100)).withStyle(ChatFormatting.YELLOW), false);
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.6f, 1.2f);
         Chakra.sync(p, true);
     }
@@ -228,7 +232,9 @@ public final class Missions {
         for (ServerPlayer p : sl.players()) {
             CompoundTag t = active(p);
             if (t == null) continue;
-            boolean mine = src.getEntity() == p || p.distanceTo(foe) < 40;
+            boolean mine = src.getEntity() == p || p.distanceTo(foe) < 40
+                    || (src.getEntity() instanceof ServerPlayer k && com.tylermessick.shinobipath.squad.Squads.together(p.server, k.getUUID(), p.getUUID())
+                        && p.level() == k.level() && p.distanceTo(foe) < com.tylermessick.shinobipath.squad.Squads.SHARE_RANGE);
             if (!mine) continue;
             String kind = t.getString("kind");
             String target = t.getString("target");

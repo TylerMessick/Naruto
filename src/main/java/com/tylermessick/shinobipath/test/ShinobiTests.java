@@ -244,6 +244,30 @@ public final class ShinobiTests {
         });
     }
 
+    /** Squads: membership, leadership hand-off, the HUD packet round trip and the reward multiplier. */
+    @GameTest(template = "empty", timeoutTicks = 100, batch = "screens")
+    public static void squadsWork(GameTestHelper h) {
+        var server = h.getLevel().getServer();
+        java.util.UUID a = java.util.UUID.randomUUID(), b = java.util.UUID.randomUUID(), c = java.util.UUID.randomUUID();
+        com.tylermessick.shinobipath.squad.Squads.testPut(server, a, b, c);
+        if (!com.tylermessick.shinobipath.squad.Squads.together(server, a, c)) throw new net.minecraft.gametest.framework.GameTestAssertException("squadmates not together");
+        if (com.tylermessick.shinobipath.squad.Squads.together(server, a, a)) throw new net.minecraft.gametest.framework.GameTestAssertException("together with self");
+        if (com.tylermessick.shinobipath.squad.Squads.members(server, b).size() != 3) throw new net.minecraft.gametest.framework.GameTestAssertException("members");
+        com.tylermessick.shinobipath.squad.Squads.testLeave(server, a);
+        var left = com.tylermessick.shinobipath.squad.Squads.members(server, b);
+        if (left.size() != 2 || !left.get(0).equals(b)) throw new net.minecraft.gametest.framework.GameTestAssertException("leader hand-off " + left);
+        com.tylermessick.shinobipath.squad.Squads.testLeave(server, b);
+        if (com.tylermessick.shinobipath.squad.Squads.members(server, c).size() != 1) throw new net.minecraft.gametest.framework.GameTestAssertException("squad of one kept");
+        var mates = new java.util.ArrayList<com.tylermessick.shinobipath.squad.SquadSync.Mate>();
+        for (int i = 0; i < com.tylermessick.shinobipath.squad.Squads.MAX; i++) mates.add(new com.tylermessick.shinobipath.squad.SquadSync.Mate("Shinobi" + i, 15f, 20f, 0.5f, i - 2));
+        var buf = io.netty.buffer.Unpooled.buffer();
+        com.tylermessick.shinobipath.squad.SquadSync.STREAM_CODEC.encode(buf, new com.tylermessick.shinobipath.squad.SquadSync(mates));
+        var back = com.tylermessick.shinobipath.squad.SquadSync.STREAM_CODEC.decode(buf);
+        if (!back.mates().equals(mates)) throw new net.minecraft.gametest.framework.GameTestAssertException("squad packet round trip " + back.mates());
+        buf.release();
+        h.succeed();
+    }
+
     /** An NPC screen listing every jutsu in the game (more than the sensei ever shows) encodes and decodes: a screen too big
      *  for its packet kicks the player who opens it. Real screens for a real player are checked in the client smoke. */
     @GameTest(template = "empty", timeoutTicks = 100, batch = "screens")

@@ -19,7 +19,10 @@ public final class Progression {
     static void onKill(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !(e.getEntity() instanceof net.minecraft.world.entity.monster.Enemy)) return;
         if (e.getEntity() instanceof com.tylermessick.shinobipath.village.NinjaFoe) return;
-        addXp(p, 2 + Math.round(Math.min(200f, e.getEntity().getMaxHealth()) / 10f));
+        long xp = 2 + Math.round(Math.min(200f, e.getEntity().getMaxHealth()) / 10f);
+        addXp(p, xp);
+        // squadmates fighting beside you get the same
+        for (ServerPlayer m : com.tylermessick.shinobipath.squad.Squads.matesNear(p, 32)) addXp(m, xp);
     }
 
     /** Adds Shinobi XP. Levels stop at 10 until the rank exam is passed; XP past that is banked. */

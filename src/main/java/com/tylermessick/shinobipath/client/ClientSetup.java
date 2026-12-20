@@ -83,6 +83,7 @@ public final class ClientSetup {
         e.registerAbove(VanillaGuiLayers.FOOD_LEVEL, ShinobiPath.id("chakra_bar"), new ChakraBar());
         e.registerAbove(VanillaGuiLayers.HOTBAR, ShinobiPath.id("jutsu_bar"), new JutsuBar());
         e.registerAbove(VanillaGuiLayers.HOTBAR, ShinobiPath.id("rank_badge"), new RankBadge());
+        e.registerAbove(VanillaGuiLayers.HOTBAR, ShinobiPath.id("squad"), new com.tylermessick.shinobipath.client.hud.SquadHud());
         e.registerAboveAll(ShinobiPath.id("banner"), new Banner());
         e.registerAbove(VanillaGuiLayers.FOOD_LEVEL, ShinobiPath.id("eyes_nature"), new com.tylermessick.shinobipath.client.hud.EyesAndNature());
         e.registerAboveAll(ShinobiPath.id("cinematic"), new com.tylermessick.shinobipath.client.cinematic.CinematicOverlay());

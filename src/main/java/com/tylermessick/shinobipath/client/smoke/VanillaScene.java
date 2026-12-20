@@ -74,6 +74,7 @@ final class VanillaScene {
             // eye transplants: bar, cost, cap
             onServer(mc, p -> FAILS.addAll(com.tylermessick.shinobipath.village.SmokeChecks.eyes(p)));
             onServer(mc, com.tylermessick.shinobipath.village.SmokeChecks::compatPrepare);
+            SmokeDriver.cmd("squad"); // the player command is registered (prints how to start a squad)
         });
         SmokeDriver.add(60, () -> {
             if (!ok[0]) return;

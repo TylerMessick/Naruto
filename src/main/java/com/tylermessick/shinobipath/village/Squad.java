@@ -28,7 +28,7 @@ public final class Squad {
         ServerLevel sl = p.serverLevel();
         dismiss(p);
         boolean others = !sl.getEntitiesOfClass(ServerPlayer.class, p.getBoundingBox().inflate(48), o -> o != p && !o.isSpectator()).isEmpty();
-        if (others) return;
+        if (others || !com.tylermessick.shinobipath.squad.Squads.matesOnline(p).isEmpty()) return; // a real squad takes their place
         int tier = Math.min(5, Math.max(1, d.rank.tier() - Rank.GENIN.tier() + 1));
         spawn(sl, p, "haru", 3, tier, p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().yRot(1.2f).scale(2)));
         spawn(sl, p, "mika", 4, tier, p.position().add(p.getLookAngle().multiply(1, 0, 1).normalize().yRot(-1.2f).scale(2)));

@@ -19,6 +19,8 @@ public final class Net {
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.ClientNet.onSync(p)));
         r.playToClient(S2CWaypoint.TYPE, S2CWaypoint.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.compat.MapMarkers.add(p)));
+        r.playToClient(com.tylermessick.shinobipath.squad.SquadSync.TYPE, com.tylermessick.shinobipath.squad.SquadSync.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.hud.SquadHud.set(p)));
         r.playToClient(S2CChakra.TYPE, S2CChakra.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.ClientNet.onChakra(p)));
         r.playToClient(S2CFxSpawn.TYPE, S2CFxSpawn.STREAM_CODEC,

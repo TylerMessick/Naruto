@@ -110,7 +110,9 @@ public final class WavesSite extends SavedData {
         b.moveTo(deck.getX() + 0.5, deck.getY(), deck.getZ() + 3.5, p.getYRot() + 180, 0);
         a.setTarget(p);
         b.setTarget(p);
+        if (a instanceof NinjaFoe mf) mf.asMissionFoe();
         sl.addFreshEntity(a);
+        if (b instanceof NinjaFoe mf) mf.asMissionFoe();
         sl.addFreshEntity(b);
         Bosses.hiddenMist(a);
         p.displayClientMessage(Component.translatable("mission.shinobipath.waves.arrive"), false);

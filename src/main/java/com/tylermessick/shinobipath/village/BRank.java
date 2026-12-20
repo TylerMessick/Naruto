@@ -80,6 +80,7 @@ final class BRank {
             if (i == 0) f.setCustomName(Component.translatable("npc.shinobipath.rogue_leader"));
             f.setPersistenceRequired();
             f.moveTo(room.getX() + 0.5 + (i % 3 - 1) * 2.5, room.getY(), room.getZ() + 0.5 + (i / 3 - 0.5) * 3, r.nextFloat() * 360, 0);
+            if (f instanceof NinjaFoe mf) mf.asMissionFoe();
             sl.addFreshEntity(f);
         }
         t.putBoolean("spawned", true);
@@ -210,6 +211,7 @@ final class BRank {
             f.getPersistentData().putString(OUTPOST_TAG, p.getUUID().toString());
             f.moveTo(x + 0.5, ground(sl, x, z), z + 0.5, 0, 0);
             f.setTarget(p);
+            if (f instanceof NinjaFoe mf) mf.asMissionFoe();
             sl.addFreshEntity(f);
         }
         t.putInt("wave", wave);

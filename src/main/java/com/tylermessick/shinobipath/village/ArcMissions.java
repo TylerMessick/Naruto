@@ -94,6 +94,7 @@ public final class ArcMissions {
         f.moveTo(at.x, y, at.z, sl.random.nextFloat() * 360, 0);
         f.setTarget(p);
         hardIfCleared(p, f);
+        if (f instanceof NinjaFoe mf) mf.asMissionFoe();
         sl.addFreshEntity(f);
         Bosses.fx(sl, "smoke_puff", f.position().add(0, 0.9, 0), 1.3f, 16, null);
         return f;
@@ -119,6 +120,7 @@ public final class ArcMissions {
         f.getPersistentData().putString(TAG, p.getUUID().toString());
         f.moveTo(at.x, at.y, at.z, sl.random.nextFloat() * 360, 0);
         f.setTarget(p);
+        if (f instanceof NinjaFoe mf) mf.asMissionFoe();
         sl.addFreshEntity(f);
         if (role.akatsuki()) named(f, role.id());
         hardIfCleared(p, f);
