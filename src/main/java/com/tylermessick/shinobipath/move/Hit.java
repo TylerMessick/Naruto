@@ -129,6 +129,12 @@ public final class Hit {
         }
         float dealt = Math.max(0f, before - (living.getHealth() + living.getAbsorptionAmount()));
         if (dealt > 0) {
+            Entity credit = owner != null ? owner : attacker;
+            if (credit instanceof net.minecraft.server.level.ServerPlayer sp) {
+                int color = jutsu == null ? 0xFFFFFF : jutsu.elemental() ? jutsu.element().mid : jutsu.isRare() ? 0xE070FF : 0xD8ECFF;
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp, new com.tylermessick.shinobipath.net.S2CDamageNumber(
+                        (float) living.getX(), (float) (living.getY() + living.getBbHeight() + 0.3), (float) living.getZ(), dealt, color));
+            }
             if (attacker instanceof Player p) Chakra.markCombat(p);
             if (living instanceof Player p) Chakra.markCombat(p);
         }

@@ -22,6 +22,7 @@ public final class ShinobiConfig {
     public static ModConfigSpec.BooleanValue REDUCED_FLASHING;
     public static ModConfigSpec.BooleanValue KANJI_TITLES;
     public static ModConfigSpec.DoubleValue SCREEN_SHAKE_SCALE;
+    public static ModConfigSpec.BooleanValue DAMAGE_NUMBERS;
 
     private static final List<String> OFF_TEMP_PERM = Arrays.asList("off", "temporary", "permanent");
     private static final List<String> CINE = Arrays.asList("full", "short", "off");
@@ -40,6 +41,7 @@ public final class ShinobiConfig {
         REDUCED_FLASHING = c.comment("Removes invert and white frames, halves color split.").define("reduced_flashing", false);
         KANJI_TITLES = c.comment("Show the kanji title card on big jutsu.").define("kanji_titles", true);
         SCREEN_SHAKE_SCALE = c.defineInRange("screen_shake_scale", 1.0, 0.0, 1.5);
+        DAMAGE_NUMBERS = c.comment("Show element-colored damage numbers on your jutsu hits.").define("damage_numbers", true);
         CLIENT_SPEC = c.build();
     }
 

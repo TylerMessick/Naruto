@@ -29,6 +29,8 @@ public final class Net {
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.cast.CastClient.onEnd(p)));
         r.playToClient(S2CCastRejected.TYPE, S2CCastRejected.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.cast.CastClient.onRejected(p)));
+        r.playToClient(S2CDamageNumber.TYPE, S2CDamageNumber.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.hud.DamageNumbers.add(p)));
         r.playToClient(S2CBanner.TYPE, S2CBanner.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.hud.Banner.show(p)));
         r.playToClient(S2CNpcScreen.TYPE, S2CNpcScreen.STREAM_CODEC,
