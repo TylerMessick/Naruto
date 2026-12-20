@@ -990,5 +990,10 @@
   "item.shinobipath.kage_robe": "Kage Robe",
   "item.shinobipath.kage_robe.desc": "The long white robe of a village leader. Only a sitting Kage can wear it.",
   "item.shinobipath.anbu_vest": "ANBU Armor",
-  "item.shinobipath.anbu_vest.desc": "Grey plates and metal arm guards, issued with the mask."
+  "item.shinobipath.anbu_vest.desc": "Grey plates and metal arm guards, issued with the mask.",
+  "item.shinobipath.bone_blade": "Bone Blade",
+  "item.shinobipath.bone_blade.desc": "A sword of hard bone, taken from the Bone Wraith.",
+  "item.shinobipath.sand_gourd": "Sand Gourd",
+  "item.shinobipath.sand_gourd.desc": "Aim at a foe and use it: the sand grabs them. Taken from the Sand Warden.",
+  "item.shinobipath.sand_gourd.aim": "Aim at a foe within 20 blocks."
 }

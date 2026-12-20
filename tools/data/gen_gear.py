@@ -18,10 +18,10 @@ FLAT = ['kunai', 'shuriken', 'explosive_tag', 'smoke_bomb', 'leaf_headband', 'ch
         'anbu_mask', 'slashed_headband', 'toad_contract', 'snake_contract', 'ninken_contract',
         'mangekyo_feather', 'akatsuki_ring', 'akatsuki_cloak', 'clay_pouch', 'war_scroll']
 HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan', 'kusanagi', 'zealot_scythe', 'samehada',
-            'hiramekarei', 'kiba', 'shibuki', 'nuibari', 'kabutowari', 'gunbai']
+            'hiramekarei', 'kiba', 'shibuki', 'nuibari', 'kabutowari', 'gunbai', 'bone_blade']
 FLAT += ['rinnegan_fragment', 'kage_hat', 'mangekyo_eyes', 'kamui_scroll', 'soul_coffin']
 FLAT += ['monkey_contract', 'salamander_contract', 'clam_contract', 'slug_contract', 'hawk_contract']
-FLAT += ['bingo_book', 'kage_robe', 'anbu_vest']
+FLAT += ['bingo_book', 'kage_robe', 'anbu_vest', 'sand_gourd']
 FLAT += ['sand_headband', 'mist_headband', 'cloud_headband', 'stone_headband']
 FLAT += ['god_tree_seed', 'sealing_tag', 'allied_headband', 'otsutsuki_tablet', 'horn_crest', 'chakra_cartridge']
 HANDHELD += ['chakra_gauntlet']
@@ -143,6 +143,7 @@ def epicfight():
     w(f'data/{NS}/capabilities/weapons/bo_staff.json', {'attributes': {'common': {'impact': 1.6, 'max_strikes': 3}}, 'type': 'epicfight:spear'})
     w(f'data/{NS}/capabilities/weapons/kubikiribocho.json', {'attributes': {'common': {'impact': 2.6, 'max_strikes': 3, 'armor_negation': 10.0}}, 'type': 'epicfight:greatsword'})
     w(f'data/{NS}/capabilities/weapons/kusanagi.json', {'attributes': {'common': {'impact': 0.9, 'max_strikes': 1, 'armor_negation': 20.0}}, 'type': 'epicfight:uchigatana'})
+    w(f'data/{NS}/capabilities/weapons/bone_blade.json', {'attributes': {'common': {'impact': 1.1, 'max_strikes': 2, 'armor_negation': 12.0}}, 'type': 'epicfight:sword'})
     w(f'data/{NS}/capabilities/weapons/zealot_scythe.json', {'attributes': {'common': {'impact': 2.2, 'max_strikes': 3}}, 'type': 'epicfight:spear'})
     w(f'data/{NS}/capabilities/weapons/hiramekarei.json', {'attributes': {'common': {'impact': 2.4, 'max_strikes': 3}}, 'type': 'epicfight:greatsword'})
     w(f'data/{NS}/capabilities/weapons/kiba.json', {'attributes': {'common': {'impact': 1.2, 'max_strikes': 2}}, 'type': 'epicfight:sword'})

@@ -1314,6 +1314,27 @@ ITEMS.update({
 "................"],
 })
 
+ITEMS.update({
+'bone_blade': ['..............xx', '.............xXx', '............xXx.', '...........xXx..', '..........xXx...', '.........xXx....', '........xXx.....', '.......xXx......', '......xXx.......', '..xx.xXx........', '..xXxXx.........', '...xXx..........', '..xXxXx.........', '.xXx.xx.........', 'xXx.............', 'xx..............'],
+'sand_gourd': [
+"................",
+"......nNNn......",
+"......nffn......",
+".....uuuuuu.....",
+"....uFffffFu....",
+"....uffttffu....",
+".....uffffu.....",
+"......uffu......",
+".....uFffFu.....",
+"...uFffffffFu...",
+"..uFfffttfffFu..",
+"..uffffttffffu..",
+"..uFffffffffFu..",
+"...uFffffffFu...",
+".....uuuuuu.....",
+"................"],
+})
+
 def kage_layer():
     # a broad white hat with a red crown and band, on the head's outer layer (our own pixel layout)
     im = Image.new('RGBA', (64, 32))
