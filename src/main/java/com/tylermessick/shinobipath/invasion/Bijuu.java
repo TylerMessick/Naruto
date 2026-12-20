@@ -118,11 +118,17 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
 
     // ------------------------------------------------------------- combat
 
+    private long suppressedUntil;
+
+    /** Wood Release holds a tailed beast: no slams or jutsu for {@code ticks}. */
+    public void suppress(int ticks) { suppressedUntil = level().getGameTime() + ticks; }
+
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (bar != null) bar.setProgress(getHealth() / getMaxHealth());
         if (mode() == Mode.FORM) { formTick(); return; }
+        if (level().getGameTime() < suppressedUntil) return;
         LivingEntity t = getTarget();
         if (t == null || !t.isAlive()) return;
         double d = distanceTo(t);

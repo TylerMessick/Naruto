@@ -30,6 +30,9 @@ PAL = {
     'clay': dict(dark=C('#8a7a5a'), mid=C('#e8dcc0'), light=C('#fff6e0'), hot=C('#ffd080')),
     'iron': dict(dark=C('#101014'), mid=C('#3a3a44'), light=C('#8a8a9a'), hot=C('#c8c8d8')),
     'bone': dict(dark=C('#8a8478'), mid=C('#e8e4d8'), light=C('#ffffff'), hot=C('#ffffff')),
+    'wood': dict(dark=C('#3e2a14'), mid=C('#8a6a3a'), light=C('#c8a066'), hot=C('#5a9a3a')),
+    'lava': dict(dark=C('#4a1a0a'), mid=C('#e0501a'), light=C('#ffb040'), hot=C('#fff0c0')),
+    'boil': dict(dark=C('#7a9a6a'), mid=C('#d8e8d0'), light=C('#ffffff'), hot=C('#c8f040')),
     'red': dict(dark=C('#3a0508'), mid=C('#c8141e'), light=C('#ff6a5a'), hot=C('#ffd8c8')),
 }
 SKIN = C('#d8a47a'); INK = C('#14110c'); PAPER = C('#efe3c2'); RED = C('#c0303a'); STEEL = C('#b9c0cc'); WOOD = C('#7a4a22')
@@ -418,6 +421,61 @@ def ICONS():
     @reg('bracken_dance')
     def _(d):
         for i, h in enumerate((24, 40, 52, 36, 48, 28)): d.rectangle([4 + i * 10, 64 - h, 10 + i * 10, 64], fill=BN['mid'] if i % 2 else BN['dark'])
+
+    WD, LV, BO = (PAL[k] for k in ('wood', 'lava', 'boil'))
+    @reg('chidori_stream')
+    def _(d):
+        figure(d, 32, 34, 1.3, C('#13205e'))
+        for i in range(10):
+            a = math.radians(i * 36); d.line([(32 + math.cos(a) * 8, 34 + math.sin(a) * 8), (32 + math.cos(a) * 30, 34 + math.sin(a) * 26)], fill=L_['light'] if i % 2 else L_['mid'], width=3)
+    @reg('gates_4_6')
+    def _(d):
+        figure(d, 32, 34, 1.5, C('#1a4a2a'))
+        for x in (10, 54):
+            for y in (14, 28, 42): d.rectangle([x - 4, y - 6, x + 4, y + 6], fill=C('#9af0b0', 230))
+    @reg('morning_peacock')
+    def _(d):
+        for i in range(7):
+            a = math.radians(-60 + i * 20); x, y = 10 + math.cos(a) * 40, 32 + math.sin(a) * 26
+            d.rectangle([x - 5, y - 5, x + 5, y + 5], fill=F['mid'] if i % 2 else F['light'])
+        d.rectangle([2, 28, 14, 36], fill=SKIN)
+    @reg('curse_mark_2')
+    def _(d):
+        d.polygon([(32, 30), (4, 8), (10, 30), (2, 44)], fill=C('#4a4450')); d.polygon([(32, 30), (60, 8), (54, 30), (62, 44)], fill=C('#4a4450'))
+        disc(d, 32, 34, 12, C('#8a8290'))
+        for (x, y) in ((28, 30), (36, 38)): d.polygon([(x, y + 4), (x - 3, y), (x, y - 4), (x + 3, y)], fill=INK)
+    @reg('four_pillar_house')
+    def _(d):
+        d.rectangle([10, 26, 54, 58], fill=WD['mid']); d.polygon([(4, 28), (32, 6), (60, 28)], fill=WD['dark'])
+        for x in (10, 50): d.rectangle([x, 26, x + 4, 58], fill=WD['light'])
+        d.rectangle([28, 40, 36, 58], fill=WD['dark'])
+    @reg('deep_forest')
+    def _(d):
+        for i, (x, h) in enumerate(((10, 30), (24, 44), (40, 38), (54, 28))):
+            d.rectangle([x - 3, 62 - h, x + 3, 62], fill=WD['mid']); d.rectangle([x - 8, 54 - h, x + 8, 64 - h], fill=WD['hot'])
+    @reg('wood_dragon')
+    def _(d):
+        pts = [(6, 56), (18, 40), (30, 46), (40, 30), (50, 20)]
+        for (x, y) in pts: d.rectangle([x - 6, y - 6, x + 6, y + 6], fill=WD['mid'])
+        d.rectangle([46, 10, 62, 24], fill=WD['light']); d.rectangle([54, 13, 57, 16], fill=C('#f0d040'))
+    @reg('quicklime')
+    def _(d):
+        for (x, y, r) in ((18, 22, 8), (40, 30, 10), (26, 46, 7)): d.rectangle([x - r, y - r, x + r, y + r], fill=C('#d8d4cc'))
+        d.rectangle([0, 56, S, S], fill=C('#8a8680'))
+    @reg('lava_spit')
+    def _(d):
+        for (x, y, r) in ((14, 40, 6), (28, 30, 8), (46, 22, 10)): d.rectangle([x - r, y - r, x + r, y + r], fill=LV['mid']); d.rectangle([x - r // 2, y - r // 2, x, y], fill=LV['light'])
+        d.rectangle([0, 56, S, S], fill=LV['dark'])
+    @reg('melting_apparition')
+    def _(d):
+        for i in range(6): d.rectangle([i * 11, 60 - (12 + i * 6), i * 11 + 10, 64], fill=LV['mid'] if i % 2 else LV['light'])
+    @reg('acid_mist')
+    def _(d):
+        for (x, y, r) in ((20, 30, 14), (40, 26, 16), (32, 42, 14)): d.rectangle([x - r, y - r * 0.7, x + r, y + r * 0.7], fill=C('#c8f040', 150))
+    @reg('unrivaled_strength')
+    def _(d):
+        d.rectangle([18, 26, 46, 50], fill=SKIN)
+        for (x, y) in ((14, 18), (32, 10), (50, 18)): d.rectangle([x - 5, y - 5, x + 5, y + 5], fill=C('#f4f8f0', 210))
     return I
 
 def finish(im):

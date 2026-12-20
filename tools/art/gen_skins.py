@@ -226,6 +226,15 @@ CAST = {
                      extra=['hood', 'mask_lower', 'wraps'], wrap='#4a4232'),
     'kazekage_aide_0': Char(skin='#d8aa84', hair='#3a2a22', style='ponytail', top='#e8e0cc', pants='#c8b898', shoes='#6a5a40',
                             extra=['headband', 'band_tan', 'kimono', 'sash'], accent='#3a6a9a'),
+    # 0.4: the other great villages' aides and the awakened defector (original designs)
+    'mist_aide_0': Char(skin='#e8c8aa', hair='#2a3a4a', style='long', top='#3a5a7a', pants='#2a3a4a', shoes='#1a2430',
+                        extra=['headband', 'kimono', 'sash'], accent='#a8d0e8'),
+    'cloud_aide_0': Char(skin='#a8744e', hair='#e8e4d8', style='short', top='#e8e8e0', vest='#c8b070', pants='#3a3a40', shoes='#24242a',
+                         extra=['headband', 'wraps'], wrap='#d8d0b8'),
+    'stone_aide_0': Char(skin='#c8946c', hair='#4a3a2a', style='bald', top='#8a4a2a', pants='#5a3a24', shoes='#2a1a10',
+                         extra=['headband', 'band_tan', 'scarf', 'leg_wraps'], wrap='#c8a070', accent='#c84a2a'),
+    'awakened_0': Char(skin='#9a929e', hair='#3a3448', style='spiky', top='#e8e2d4', pants='#2a2630', shoes='#18161a',
+                       extra=['rope', 'paint', 'wraps', 'leg_wraps'], eyes='#e8c030', accent='#7a4a9a', wrap='#3a3440'),
 }
 
 def main():

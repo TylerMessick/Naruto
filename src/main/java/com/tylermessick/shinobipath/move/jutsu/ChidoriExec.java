@@ -68,7 +68,7 @@ public final class ChidoriExec implements MoveExecutor {
             for (LivingEntity e : SpellKit.swept(ctx.level(), from.add(0, 1, 0), to.add(0, 1, 0), 1.0, c)) {
                 if (Clones.sameSide(c, e)) continue;
                 hit = true;
-                float dmg = ctx.tiered("damage") * (0.6f + 0.4f * ctx.charge());
+                float dmg = ctx.tiered("damage") * (0.6f + 0.4f * ctx.charge()) * (com.tylermessick.shinobipath.invasion.RareExecs.Curse.CM2.contains(ctx.caster().getUUID()) ? 1.5f : 1f);
                 ctx.hit(e, dmg, Hit.PIERCE);
                 e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 30, 6));
                 SpellKit.shove(e, dir.scale(0.8).add(0, 0.25, 0));

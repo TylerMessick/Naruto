@@ -160,8 +160,13 @@ public final class RareExecs {
             LivingEntity c = ctx.caster();
             SpellKit.modify(c, Attributes.ATTACK_DAMAGE, DMG, ctx.f("damage", 0.25f), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
             SpellKit.modify(c, Attributes.MOVEMENT_SPEED, SPD, ctx.f("speed", 0.2f), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-            fx = ctx.fx("curse_marks").follow(c).size(1f).life(0).spawn();
+            boolean two = ctx.i("stage", 1) >= 2;
+            fx = ctx.fx(two ? "curse_wings" : "curse_marks").follow(c).size(1f).life(0).spawn();
+            if (two) { CM2.add(c.getUUID()); ctx.fx("air_burst").at(c.position().add(0, 1, 0)).size(2f).life(14).spawn(); }
         }
+
+        /** Shinobi with Curse Mark 2 active (Chidori grows stronger). */
+        public static final java.util.Set<java.util.UUID> CM2 = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
         @Override
         public boolean tick(Ctx ctx) {
@@ -180,6 +185,17 @@ public final class RareExecs {
             SpellKit.unmodify(ctx.caster(), Attributes.ATTACK_DAMAGE, DMG);
             SpellKit.unmodify(ctx.caster(), Attributes.MOVEMENT_SPEED, SPD);
             if (fx != null) fx.discard();
+            LivingEntity c = ctx.caster();
+            if (CM2.remove(c.getUUID())) c.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, ctx.i("weak_t", 200), 1));
+            // mastering stage 1 (Expert) lets the mark go further: Curse Mark Stage 2
+            if (ctx.i("stage", 1) == 1 && ctx.tier() >= 3 && c instanceof net.minecraft.server.level.ServerPlayer sp) {
+                var d = sp.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI);
+                if (d.curseMark == 1) {
+                    d.curseMark = 2;
+                    sp.displayClientMessage(net.minecraft.network.chat.Component.translatable("arc.shinobipath.curse_mark_2").withStyle(net.minecraft.ChatFormatting.DARK_PURPLE), false);
+                    com.tylermessick.shinobipath.core.Chakra.sync(sp, true);
+                }
+            }
         }
     }
 }

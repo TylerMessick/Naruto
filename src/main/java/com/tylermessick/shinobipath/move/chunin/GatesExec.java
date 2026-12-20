@@ -24,11 +24,13 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class GatesExec implements MoveExecutor {
     static final ResourceLocation SPEED = ShinobiPath.id("gates_speed"), DAMAGE = ShinobiPath.id("gates_damage");
-    public static final Set<UUID> OPEN = ConcurrentHashMap.newKeySet();
+    public static final Set<UUID> OPEN = ConcurrentHashMap.newKeySet(), HIGH = ConcurrentHashMap.newKeySet();
     private SpellFx steam;
     private float owed;
 
     public static boolean open(LivingEntity e) { return OPEN.contains(e.getUUID()); }
+    /** Gates 4 to 6 open. */
+    public static boolean high(LivingEntity e) { return HIGH.contains(e.getUUID()); }
 
     @Override
     public CastPipeline.Reject precheck(ServerPlayer caster, JutsuDef jutsu) {
@@ -42,7 +44,9 @@ public final class GatesExec implements MoveExecutor {
         SpellKit.modify(c, Attributes.MOVEMENT_SPEED, SPEED, ctx.f("speed", 0.2f), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         SpellKit.modify(c, Attributes.ATTACK_DAMAGE, DAMAGE, ctx.f("damage", 0.2f), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
         OPEN.add(c.getUUID());
-        steam = ctx.fx("gate_steam").follow(c).size(1f).life(0).spawn();
+        boolean hi = ctx.i("high", 0) > 0;
+        if (hi) HIGH.add(c.getUUID());
+        steam = ctx.fx(hi ? "gate_steam_high" : "gate_steam").follow(c).size(1f).life(0).spawn();
         ctx.fx("air_burst").at(c.position().add(0, 1, 0)).size(1.6f).life(12).spawn();
         com.tylermessick.shinobipath.move.jutsu.Feel.shake(ctx.level(), c.position(), 0.6f, 10);
     }
@@ -65,6 +69,7 @@ public final class GatesExec implements MoveExecutor {
         SpellKit.unmodify(c, Attributes.MOVEMENT_SPEED, SPEED);
         SpellKit.unmodify(c, Attributes.ATTACK_DAMAGE, DAMAGE);
         OPEN.remove(c.getUUID());
+        HIGH.remove(c.getUUID());
         if (steam != null) steam.discard();
     }
 }

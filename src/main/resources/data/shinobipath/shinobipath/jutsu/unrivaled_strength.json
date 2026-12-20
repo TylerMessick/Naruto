@@ -1,0 +1,34 @@
+{
+  "id": "unrivaled_strength",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.4",
+  "requires": {
+    "rare": "boil_release",
+    "rare_stage": 2
+  },
+  "signs": [
+    "boar"
+  ],
+  "sign_novice_t": 6,
+  "sign_master_t": 1,
+  "input": "toggle",
+  "chakra": 20,
+  "chakra_per_s": 3,
+  "cooldown_t": 400,
+  "executor": "unrivaled",
+  "params": {
+    "damage": 0.5,
+    "knock": 1.6,
+    "armor": 6.0
+  },
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "unrivaled_strength",
+  "sounds": {
+    "cast": "minecraft:block.fire.extinguish",
+    "travel": "minecraft:block.bubble_column.whirlpool_inside",
+    "impact": "minecraft:entity.player.attack.knockback"
+  }
+}

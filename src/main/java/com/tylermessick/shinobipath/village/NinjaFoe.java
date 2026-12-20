@@ -104,6 +104,7 @@ public class NinjaFoe extends Monster implements HasRole {
             case SAND_WARDEN -> { hp = 380; dmg = 9; speed = 0.3; }
             case BONE_WRAITH -> { hp = 400; dmg = 12; speed = 0.35; }
             case DEFECTOR -> { hp = 360; dmg = 10; speed = 0.38; }
+            case AWAKENED -> { hp = 700; dmg = 14; speed = 0.42; }
             default -> { hp = 30; dmg = 4; }
         }
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
@@ -119,7 +120,7 @@ public class NinjaFoe extends Monster implements HasRole {
         };
         setItemSlot(EquipmentSlot.MAINHAND, main);
         setDropChance(EquipmentSlot.MAINHAND, r == Role.ROGUE ? 0.25f : 0f);
-        if (r == Role.ROGUE || r == Role.SPAR || r == Role.EXAMINEE || r == Role.SOUND || r == Role.SAND_SHINOBI || r == Role.SOUND_ELITE) setItemSlot(EquipmentSlot.HEAD, new ItemStack(GearReg.HEADBAND.get()));
+        if (r == Role.ROGUE || r == Role.SPAR || r == Role.EXAMINEE || r == Role.SOUND || r == Role.SAND_SHINOBI || r == Role.SOUND_ELITE || r == Role.AWAKENED) setItemSlot(EquipmentSlot.HEAD, new ItemStack(GearReg.HEADBAND.get()));
         setDropChance(EquipmentSlot.HEAD, 0f);
         setCustomName(Component.translatable(r.langKey()));
         setCustomNameVisible(r.boss() || r == Role.SPAR);
@@ -169,6 +170,7 @@ public class NinjaFoe extends Monster implements HasRole {
             case SAND_WARDEN -> List.of("sand_coffin", "sand_burial", "drilling_air_bullet");
             case BONE_WRAITH -> List.of("finger_bullets", "larch_dance");
             case DEFECTOR -> List.of("chidori", "great_fireball", "phoenix_flower");
+            case AWAKENED -> List.of("chidori", "great_fire_annihilation", "kirin", "lightning_hound", "dragon_flame");
             case MIRROR -> List.of();
             default -> List.of();
         };

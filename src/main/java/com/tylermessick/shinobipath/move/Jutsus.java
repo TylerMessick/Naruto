@@ -91,6 +91,7 @@ public final class Jutsus {
             if (t.startsWith("bond_") && d.bijuuBond < Integer.parseInt(t.substring(5))) return "bond";
             if (t.equals("summoning") && d.contract.isEmpty()) return "contract";
             if (t.equals("curse_mark") && d.curseMark < 1) return "curse_mark";
+            if (t.equals("curse_2") && d.curseMark < 2) return "curse_mark_2";
         }
         if (!com.tylermessick.shinobipath.core.Versions.live(j.version())) return "version";
         return null;
@@ -147,6 +148,7 @@ public final class Jutsus {
         if (!"taijutsu".equals(j.category())) m *= 1f + 0.015f * d.eff(Stat.NINJUTSU);
         else m *= 1f + 0.015f * d.eff(Stat.TAIJUTSU);
         if (j.elemental() && j.element() == homeElement(d.village)) m *= 1.10f;
+        if ("taijutsu".equals(j.category()) && "cloud".equals(d.village)) m *= 1.10f;
         return m;
     }
 

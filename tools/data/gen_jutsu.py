@@ -366,6 +366,82 @@ RARES = {
                                     {'rank': 'jonin', 'jutsu': ['bracken_dance']}]}, 'Dead Bone Pulse'),
 }
 
+
+# ---------------------------------------------------------------- 0.4: Time skip and Shippuden start
+JUTSU += [
+    J('gates_4_6', 'Eight Gates: Gates 4 to 6', 'taijutsu', 'jonin', 'gates', 'toggle', 0, 600, [], 'power_flex', signless=0, tags=['strong_fist'],
+      requires={'mastery_tier': {'eight_gates': 2}}, params={'speed': 0.45, 'damage': 0.6, 'hp_per_s': 1.5, 'high': 1},
+      sounds=S('minecraft:entity.warden.heartbeat', 'minecraft:block.fire.ambient', ''), version='0.4',
+      desc='Force open the fourth to sixth gates: 45% more speed, 60% more damage, green steam pouring off you, 1.5 HP a second. Unlocks Morning Peacock.'),
+    J('morning_peacock', 'Morning Peacock', 'taijutsu', 'jonin', 'peacock', 'instant', 0, 500, [], 'palm_push', signless=0, tags=['melee', 'strong_fist'],
+      params={'reach': 7.0, 'cone': 40, 'hits': 12, 'damage': 4.0, 'damage_master': 6.5, 'burn_t': 60, 'self_hp': 3.0},
+      sounds=S('minecraft:entity.player.attack.strong', 'minecraft:entity.blaze.shoot', 'minecraft:entity.generic.explode'), version='0.4',
+      desc='With the sixth gate open: punches so fast they catch fire, a fan of burning fists that hammers everything in front of you.'),
+    J('chidori_stream', 'Chidori Stream', 'lightning', 'jonin', 'chidori_stream', 'instant', 45, 260, ['ox', 'hare'], 'pulse_crouch', novice=8, master=2,
+      requires={'mastery_tier': {'chidori': 3}}, params={'radius': 4.5, 'radius_master': 6.5, 'damage': 14.0, 'damage_master': 22.0, 'stun_t': 40},
+      sounds=S('minecraft:entity.lightning_bolt.thunder', 'minecraft:block.beacon.ambient', 'minecraft:entity.lightning_bolt.impact'), version='0.4',
+      desc='Lightning pours out of your whole body: everything close is shocked and stunned. Learned from the scroll the Valley of the End leaves you.'),
+    J('curse_mark_2', 'Curse Mark: Stage 2', 'none', 'jonin', 'curse_mark', 'toggle', 0, 800, [], 'power_flex', signless=0, per_s=2,
+      tags=['curse_mark', 'curse_2'], params={'damage': 0.6, 'speed': 0.35, 'hp_per_s': 1.5, 'stage': 2, 'weak_t': 200},
+      sounds=S('minecraft:entity.wither.spawn'), version='0.4',
+      desc='The mark swallows you: grey skin, hand-shaped wings, 60% more damage and a stronger Chidori. Heavy health drain, and you are weak after.'),
+]
+
+RARE_JUTSU += [
+    # Wood Release
+    J('four_pillar_house', 'Four Pillar House', 'rare', 'genin', 'pillar_house', 'instant', 40, 1200, ['tiger', 'snake'], 'ground_slam', novice=10, master=3,
+      requires={'rare': 'wood_release', 'rare_stage': 1}, params={'life_t': 2400, 'regen': 1},
+      sounds=S('minecraft:block.wood.place', 'minecraft:block.bamboo_wood.place', 'minecraft:block.wood.break'), version='0.4',
+      desc='A wooden house grows up out of the ground around you. Allies inside heal. It sinks away after two minutes.'),
+    J('deep_forest', 'Deep Forest Emergence', 'rare', 'chunin', 'deep_forest', 'instant', 50, 400, ['snake', 'tiger'], 'ground_slam', novice=10, master=3,
+      requires={'rare': 'wood_release', 'rare_stage': 2},
+      params={'range': 24, 'radius': 7.0, 'radius_master': 10.0, 'damage': 10.0, 'damage_master': 16.0, 'root_t': 60, 'restore_t': 400},
+      sounds=S('minecraft:block.wood.place', '', 'minecraft:block.wood.break'), version='0.4',
+      desc='Trees burst out of the ground in a wide field: they spear, then bind everyone caught in their branches.'),
+    J('wood_dragon', 'Wood Dragon', 'rare', 'jonin', 'wood_dragon', 'instant', 80, 900, ['dragon', 'snake', 'tiger'], 'dragon_release', novice=14, master=4,
+      requires={'rare': 'wood_release', 'rare_stage': 3},
+      params={'range': 30, 'speed': 0.9, 'damage': 24.0, 'damage_master': 34.0, 'hold_t': 80, 'drain': 3.0, 'life_t': 120},
+      sounds=S('minecraft:block.wood.place', 'minecraft:block.bamboo_wood.step', 'minecraft:block.wood.break'), version='0.4',
+      desc='A dragon of living wood coils out and wraps the target, crushing it and drinking its chakra. It even holds a tailed beast.'),
+    # Lava Release
+    J('quicklime', 'Quicklime Congealing', 'rare', 'genin', 'volley', 'instant', 25, 140, [], 'fire_breath', signless=0,
+      requires={'rare': 'lava_release', 'rare_stage': 1},
+      params={'shape': 'quicklime', 'count': 4, 'count_master': 7, 'speed': 1.0, 'radius': 0.6, 'damage': 4.0, 'damage_master': 6.0, 'blast': 1.5,
+              'spread': 16, 'range': 24, 'interval_t': 3, 'slow_t': 60, 'slow': 3}, sounds=S('minecraft:entity.slime.squish', '', 'minecraft:block.stone.place'),
+      version='0.4', desc='Globs of quicklime that set hard as stone on whatever they hit, pinning it in place.'),
+    J('lava_spit', 'Lava Monster', 'rare', 'chunin', 'volley', 'instant', 35, 220, ['ox', 'dragon'], 'fire_breath', novice=8, master=2,
+      requires={'rare': 'lava_release', 'rare_stage': 2},
+      params={'shape': 'lava_glob', 'count': 5, 'count_master': 8, 'speed': 0.9, 'radius': 0.7, 'damage': 9.0, 'damage_master': 13.0, 'blast': 2.0,
+              'spread': 22, 'range': 28, 'interval_t': 3, 'burn_t': 100, 'magma': 1}, sounds=S('minecraft:item.bucket.empty_lava', '', 'minecraft:block.lava.extinguish'),
+      version='0.4', desc='Spew molten rock that splashes, burns and leaves pools of magma behind.'),
+    J('melting_apparition', 'Melting Apparition', 'rare', 'jonin', 'melting', 'instant', 70, 800, ['tiger', 'dragon', 'ox'], 'ground_slam', novice=12, master=3,
+      requires={'rare': 'lava_release', 'rare_stage': 3},
+      params={'length': 16, 'length_master': 22, 'width': 5.0, 'damage': 20.0, 'damage_master': 30.0, 'armor_t': 200, 'restore_t': 300},
+      sounds=S('minecraft:item.bucket.empty_lava', 'minecraft:block.lava.ambient', 'minecraft:block.lava.extinguish'), version='0.4',
+      desc='A rolling wave of corrosive lava pours forward, eating through armor and stone alike.'),
+    # Boil Release
+    J('acid_mist', 'Skilled Mist', 'rare', 'genin', 'acid_mist', 'instant', 35, 300, ['ram', 'tiger'], 'fire_breath', novice=8, master=2,
+      requires={'rare': 'boil_release', 'rare_stage': 1},
+      params={'range': 16, 'radius': 4.0, 'radius_master': 6.0, 'damage': 1.5, 'damage_master': 2.5, 'armor': 0.4, 'every_t': 10, 'life_t': 160},
+      sounds=S('minecraft:block.fire.extinguish', 'minecraft:block.bubble_column.upwards_ambient', ''), version='0.4',
+      desc='A cloud of scalding acid mist that eats armor and burns whoever breathes it.'),
+    J('unrivaled_strength', 'Unrivaled Strength', 'rare', 'chunin', 'unrivaled', 'toggle', 20, 400, ['boar'], 'power_flex', per_s=3, novice=6, master=1,
+      requires={'rare': 'boil_release', 'rare_stage': 2}, params={'damage': 0.5, 'knock': 1.6, 'armor': 6.0},
+      sounds=S('minecraft:block.fire.extinguish', 'minecraft:block.bubble_column.whirlpool_inside', 'minecraft:entity.player.attack.knockback'), version='0.4',
+      desc='Steam boils up through your body: your punches hit 50% harder and throw foes back, and the heat hardens your skin.'),
+]
+
+RARES.update({
+    'wood_release': ({'tier': 'legendary', 'weight': 4, 'version': '0.4', 'palette': {'mid': '#8a6a3a', 'light': '#c8a066', 'dark': '#3e2a14', 'accent': '#5a9a3a'},
+                      'stages': [{'rank': 'genin', 'jutsu': ['four_pillar_house']}, {'rank': 'chunin', 'jutsu': ['deep_forest']},
+                                 {'rank': 'jonin', 'jutsu': ['wood_dragon']}]}, 'Wood Release'),
+    'lava_release': ({'tier': 'uncommon', 'weight': 22, 'version': '0.4', 'palette': {'mid': '#e0501a', 'light': '#ffb040', 'dark': '#4a1a0a', 'accent': '#f0e0c0'},
+                      'stages': [{'rank': 'genin', 'jutsu': ['quicklime']}, {'rank': 'chunin', 'jutsu': ['lava_spit']},
+                                 {'rank': 'jonin', 'jutsu': ['melting_apparition']}]}, 'Lava Release'),
+    'boil_release': ({'tier': 'uncommon', 'weight': 22, 'version': '0.4', 'palette': {'mid': '#d8e8d0', 'light': '#ffffff', 'dark': '#7a9a6a', 'accent': '#c8f040'},
+                      'stages': [{'rank': 'genin', 'jutsu': ['acid_mist']}, {'rank': 'chunin', 'jutsu': ['unrivaled_strength']}]}, 'Boil Release'),
+})
+
 def main():
     os.makedirs(os.path.join(DATA, 'jutsu'), exist_ok=True); os.makedirs(os.path.join(DATA, 'rare_ability'), exist_ok=True)
     for f in os.listdir(os.path.join(DATA, 'jutsu')): os.remove(os.path.join(DATA, 'jutsu', f))

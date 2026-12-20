@@ -67,6 +67,36 @@ final class FactionOffers {
         return out;
     }
 
+    /** The Mist, Cloud and Stone aides: register, the village's own stock, and the mission board. */
+    static List<Services.Offer> village(ServerPlayer p, ShinobiData d, String id) {
+        List<Services.Offer> out = new ArrayList<>();
+        ItemStack icon = new ItemStack(switch (id) {
+            case "mist" -> net.minecraft.world.item.Items.PRISMARINE_SHARD;
+            case "cloud" -> net.minecraft.world.item.Items.LIGHTNING_ROD;
+            default -> net.minecraft.world.item.Items.TERRACOTTA;
+        });
+        out.addAll(register(d, id, icon));
+        switch (id) {
+            case "mist" -> {
+                out.add(Services.buy(GearReg.SENBON.get(), 16, 50, d));
+                out.add(Services.buy(GearReg.SMOKE_BOMB.get(), 4, 80, d));
+                if (d.rank.tier() >= Rank.JONIN.tier()) out.add(Services.buy(InvasionReg.KUBIKIRIBOCHO.get(), 1, 6000, d));
+            }
+            case "cloud" -> {
+                out.add(Services.buy(GearReg.CHAKRA_BLADE.get(), 1, 480, d));
+                out.add(Services.buy(GearReg.TRAINING_WEIGHTS.get(), 1, 200, d));
+                out.add(Services.buy(GearReg.SOLDIER_PILL.get(), 3, 120, d));
+            }
+            default -> {
+                out.add(Services.buy(GearReg.EXPLOSIVE_TAG.get(), 4, 70, d));
+                out.add(Services.buy(GearReg.CHAKRA_METAL_INGOT.get(), 2, 140, d));
+                out.add(Services.buy(GearReg.FOOD_PILL.get(), 3, 45, d));
+            }
+        }
+        out.addAll(Missions.offers(p));
+        return out;
+    }
+
     /** Move your registration to this village (free; rogues can't): its home nature gets +10% and its perks apply. */
     static List<Services.Offer> register(ShinobiData d, String village, ItemStack icon) {
         if (village.equals(d.village) || Factions.rogue(d)) return List.of();

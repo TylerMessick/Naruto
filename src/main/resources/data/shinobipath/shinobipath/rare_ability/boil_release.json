@@ -1,0 +1,26 @@
+{
+  "id": "boil_release",
+  "tier": "uncommon",
+  "weight": 22,
+  "version": "0.4",
+  "palette": {
+    "mid": "#d8e8d0",
+    "light": "#ffffff",
+    "dark": "#7a9a6a",
+    "accent": "#c8f040"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "acid_mist"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "unrivaled_strength"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "acid_mist",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.4",
+  "requires": {
+    "rare": "boil_release",
+    "rare_stage": 1
+  },
+  "signs": [
+    "ram",
+    "tiger"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 35,
+  "cooldown_t": 300,
+  "executor": "acid_mist",
+  "params": {
+    "range": 16,
+    "radius": 4.0,
+    "radius_master": 6.0,
+    "damage": 1.5,
+    "damage_master": 2.5,
+    "armor": 0.4,
+    "every_t": 10,
+    "life_t": 160
+  },
+  "anim": {
+    "cast": "fire_breath"
+  },
+  "vfx": "acid_mist",
+  "sounds": {
+    "cast": "minecraft:block.fire.extinguish",
+    "travel": "minecraft:block.bubble_column.upwards_ambient"
+  }
+}

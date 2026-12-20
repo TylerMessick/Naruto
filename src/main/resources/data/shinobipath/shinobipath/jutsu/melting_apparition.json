@@ -1,0 +1,39 @@
+{
+  "id": "melting_apparition",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.4",
+  "requires": {
+    "rare": "lava_release",
+    "rare_stage": 3
+  },
+  "signs": [
+    "tiger",
+    "dragon",
+    "ox"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 70,
+  "cooldown_t": 800,
+  "executor": "melting",
+  "params": {
+    "length": 16,
+    "length_master": 22,
+    "width": 5.0,
+    "damage": 20.0,
+    "damage_master": 30.0,
+    "armor_t": 200,
+    "restore_t": 300
+  },
+  "anim": {
+    "cast": "ground_slam"
+  },
+  "vfx": "melting_apparition",
+  "sounds": {
+    "cast": "minecraft:item.bucket.empty_lava",
+    "travel": "minecraft:block.lava.ambient",
+    "impact": "minecraft:block.lava.extinguish"
+  }
+}

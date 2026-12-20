@@ -16,7 +16,7 @@ FLAT = ['kunai', 'shuriken', 'explosive_tag', 'smoke_bomb', 'leaf_headband', 'ch
         'raw_chakra_metal', 'chakra_metal_ingot', 'chakra_metal_nugget', 'ninja_ink', 'leaf_map',
         'fuma_shuriken', 'senbon', 'flash_bomb', 'ninja_wire', 'training_weights', 'ninken_pup', 'heaven_scroll', 'earth_scroll',
         'anbu_mask', 'slashed_headband', 'toad_contract', 'snake_contract', 'ninken_contract']
-HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan']
+HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan', 'kusanagi']
 CUBES = ['chakra_metal_ore', 'deepslate_chakra_metal_ore', 'chakra_metal_block']
 
 def models():
@@ -129,6 +129,7 @@ def epicfight():
     w(f'data/{NS}/capabilities/weapons/chakra_blade.json', {'attributes': {'common': {'impact': 0.7, 'max_strikes': 1, 'armor_negation': 15.0}}, 'type': 'epicfight:dagger'})
     w(f'data/{NS}/capabilities/weapons/bo_staff.json', {'attributes': {'common': {'impact': 1.6, 'max_strikes': 3}}, 'type': 'epicfight:spear'})
     w(f'data/{NS}/capabilities/weapons/kubikiribocho.json', {'attributes': {'common': {'impact': 2.6, 'max_strikes': 3, 'armor_negation': 10.0}}, 'type': 'epicfight:greatsword'})
+    w(f'data/{NS}/capabilities/weapons/kusanagi.json', {'attributes': {'common': {'impact': 0.9, 'max_strikes': 1, 'armor_negation': 20.0}}, 'type': 'epicfight:uchigatana'})
     w(f'data/{NS}/capabilities/weapons/kunai.json', {'attributes': {'common': {'impact': 0.6, 'max_strikes': 1}}, 'type': 'epicfight:dagger'})
 
 if __name__ == '__main__':

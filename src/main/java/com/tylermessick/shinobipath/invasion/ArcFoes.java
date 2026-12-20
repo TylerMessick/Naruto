@@ -38,7 +38,7 @@ public final class ArcFoes {
     public static float yieldAt(NinjaFoe f) {
         return switch (f.role()) {
             case SAND_WARDEN -> 0.3f;
-            case DEFECTOR -> 0.12f;
+            case DEFECTOR, AWAKENED -> 0.12f;
             default -> 0f;
         };
     }
@@ -74,7 +74,49 @@ public final class ArcFoes {
                         p.displayClientMessage(Component.translatable("arc.shinobipath.defector.curse").withStyle(ChatFormatting.DARK_PURPLE), false);
                 } else NpcCast.cast(f, "chidori", t);
             }
+            case AWAKENED -> awakened(f, t);
             default -> {}
+        }
+    }
+
+    /**
+     * The Valley rematch (0.4): Kuro, grown and cold. Below half health the mark takes him to stage 2 (grey skin, hand
+     * wings, a burst of chakra that heals him once); then he alternates Chidori Stream (lightning out of his whole body),
+     * Chidori lunges and Kirin.
+     */
+    static void awakened(NinjaFoe f, LivingEntity t) {
+        ServerLevel sl = (ServerLevel) f.level();
+        var tag = f.getPersistentData();
+        if (ValleyClash.check(f)) return;
+        if (f.getHealth() < f.getMaxHealth() * 0.5f && !tag.getBoolean("stage2")) {
+            tag.putBoolean("stage2", true);
+            f.heal(f.getMaxHealth() * 0.15f);
+            f.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 120, 2));
+            f.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 120, 1));
+            SpellFx w = SpellFx.create(sl, "curse_wings", "arc", f.position());
+            w.setSize(1f).setLife(20 * 120);
+            w.setFollow(f);
+            sl.addFreshEntity(w);
+            fx(sl, "air_burst", f.position().add(0, 1, 0), 3f, 14, null);
+            sl.playSound(null, f.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1f, 0.8f);
+            for (ServerPlayer p : sl.getEntitiesOfClass(ServerPlayer.class, f.getBoundingBox().inflate(40)))
+                p.displayClientMessage(Component.translatable("arc.shinobipath.awakened.stage2").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD), false);
+            return;
+        }
+        int roll = f.getRandom().nextInt(tag.getBoolean("stage2") ? 4 : 3);
+        switch (roll) {
+            case 0 -> NpcCast.cast(f, "chidori", t);
+            case 1 -> NpcCast.cast(f, f.getRandom().nextBoolean() ? "great_fire_annihilation" : "lightning_hound", t);
+            case 2 -> {
+                // Chidori Stream: lightning pours out of the whole body
+                fx(sl, "bolt_burst", f.position().add(0, 1, 0), 5f, 16, null);
+                for (LivingEntity e : Fx.around(sl, f.position().add(0, 1, 0), 5.5, f)) {
+                    e.hurt(f.damageSources().mobAttack(f), tag.getBoolean("stage2") ? 12f : 8f);
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 3));
+                }
+                sl.playSound(null, f.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.HOSTILE, 1f, 1.4f);
+            }
+            default -> NpcCast.cast(f, "kirin", t);
         }
     }
 
@@ -172,7 +214,7 @@ public final class ArcFoes {
             }
             InvasionArc.bossDown(sl, f);
             f.discard();
-        } else if (f.role() == Role.DEFECTOR) {
+        } else if (f.role() == Role.DEFECTOR || f.role() == Role.AWAKENED) {
             fx(sl, "smoke_puff", f.position().add(0, 0.9, 0), 1.6f, 16, null);
             InvasionArc.bossDown(sl, f);
             f.discard();

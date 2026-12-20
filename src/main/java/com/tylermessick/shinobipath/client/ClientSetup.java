@@ -58,6 +58,7 @@ public final class ClientSetup {
             com.tylermessick.shinobipath.client.spell.kinds.SummonFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.RareFx03.register();
             com.tylermessick.shinobipath.client.spell.kinds.ArcFx03.register();
+            com.tylermessick.shinobipath.client.spell.kinds.ShippudenFx.register();
         });
     }
 

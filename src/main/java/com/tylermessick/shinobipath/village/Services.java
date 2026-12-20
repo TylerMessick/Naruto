@@ -153,6 +153,9 @@ public final class Services {
             }
             case BROKER -> out.addAll(FactionOffers.broker(p, d));
             case KAZEKAGE_AIDE -> out.addAll(FactionOffers.sand(p, d));
+            case MIST_AIDE -> out.addAll(FactionOffers.village(p, d, "mist"));
+            case CLOUD_AIDE -> out.addAll(FactionOffers.village(p, d, "cloud"));
+            case STONE_AIDE -> out.addAll(FactionOffers.village(p, d, "stone"));
             default -> {}
         }
         return out;

@@ -65,6 +65,9 @@ public final class InvasionReg {
     public static final DeferredItem<FactionArmorItem> SLASHED_HEADBAND = item("slashed_headband", () -> new FactionArmorItem(com.tylermessick.shinobipath.gear.GearReg.ROGUE, Factions.ROGUE,
             new Item.Properties().durability(net.minecraft.world.item.ArmorItem.Type.HELMET.getDurability(20))));
 
+    public static final DeferredItem<KusanagiItem> KUSANAGI = item("kusanagi", () -> new KusanagiItem(new Item.Properties().rarity(Rarity.EPIC)
+            .attributes(net.minecraft.world.item.SwordItem.createAttributes(com.tylermessick.shinobipath.gear.GearReg.CHAKRA_METAL, 5, -1.8f))));
+
     public static List<Supplier<? extends ItemLike>> tabOrder() { return TAB; }
 
     public static void init(IEventBus bus) {
@@ -86,6 +89,7 @@ public final class InvasionReg {
     static void setup(FMLCommonSetupEvent e) {
         e.enqueueWork(() -> {
             Executors.register("summon", SummonExec::new);
+            com.tylermessick.shinobipath.move.shippuden.ShippudenExecs.register();
             Executors.register("sand_coffin", BijuuJutsu.Coffin::new);
             Executors.register("sand_burial", BijuuJutsu.Burial::new);
             Executors.register("sand_shield", BijuuJutsu.Shield::new);

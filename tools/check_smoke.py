@@ -37,7 +37,7 @@ ids = []
 for f in glob.glob(os.path.join(data, '*.json')):
     try:
         d = json.load(open(f)); c = d.get('category', 'none')
-        if part == 'all' or (part == 'other' and c not in ELEM) or part == c: ids.append(d['id'])
+        if part == 'all' or (part == 'other' and c not in ELEM and c not in ('rare', 'taijutsu')) or part == c: ids.append(d['id'])
     except Exception: pass
 ok = set(re.findall(r'SMOKE cast ok (\S+)', text))
 report = ['part: ' + part, 'screenshots: %d' % len(shots), 'jutsu cast: %d/%d' % (len(ok & set(ids)), len(ids))]

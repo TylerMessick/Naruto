@@ -82,7 +82,9 @@ public final class VolleyExec implements MoveExecutor {
         if (p.home > 0 && !targets.isEmpty()) p.homing = targets.get(k % targets.size());
         float damage = ctx.tiered("damage"), blast = ctx.f("blast");
         int burn = ctx.i("burn_t");
-        boolean fire = ctx.i("ignite") > 0 || magma;
+        boolean fire = ctx.i("ignite") > 0 || magma || ctx.i("burn_t") > 0;
+        int slowT = ctx.i("slow_t", 0), slowAmp = ctx.i("slow", 1);
+        boolean pools = ctx.i("magma") > 0;
         String burst = switch (shape) {
             case "ember", "magma_bullet" -> "ember_burst";
             case "mud_bullet" -> "mud_burst";
@@ -90,6 +92,8 @@ public final class VolleyExec implements MoveExecutor {
             case "bone_bullet" -> "bone_shatter";
             case "iron_sand" -> "iron_sand_burst";
             case "ice_needle" -> "ice_shatter";
+            case "quicklime" -> "quicklime_set";
+            case "lava_glob" -> "lava_splash";
             default -> "air_burst";
         };
         p.onBurst = pr -> {
@@ -97,7 +101,12 @@ public final class VolleyExec implements MoveExecutor {
             for (LivingEntity e : Blast.burst(ctx, pr.pos, blast, magma ? damage * 1.3f : damage, 0.6f)) {
                 if (fire) e.igniteForTicks(burn > 0 ? burn : 60);
                 if (chill > 0) e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, chill, 1));
+                if (slowT > 0) {
+                    e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, slowT, slowAmp));
+                    e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DIG_SLOWDOWN, slowT, 1));
+                }
             }
+            if (pools) com.tylermessick.shinobipath.move.shippuden.LavaKit.pool(ctx, pr.pos, Math.max(1f, blast * 0.7f));
             if (fire && ctx.i("ignite") > 0) Blast.ignite(ctx, pr.pos, Math.max(1f, blast * 0.6f), 120);
             ctx.fx(burst).at(pr.pos).dir(pr.vel).size(Math.max(0.6f, blast)).life(16).spawn();
             ctx.sound("impact", pr.pos, 0.7f, 1.2f + (pr.fx.getId() % 5) * 0.05f);

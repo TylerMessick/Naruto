@@ -42,6 +42,8 @@ public final class ArcMissions {
         out.add(new Missions.Plan("invasion", "A", "invasion", "", 5, 1500, 2500, leaf.placed() ? leaf.marker("square") : home));
         out.add(new Missions.Plan("serpent_lab", "A", "serpent_lab", "", 1, 1800, 2800, Missions.away(home, r, 700, 1100)));
         out.add(new Missions.Plan("retrieval", "A", "retrieval", "", 4, 2200, 3400, Missions.away(home, r, 900, 1300)));
+        if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.4"))
+            out.add(new Missions.Plan("valley", "S", "valley", "", 1, 5000, 6000, Missions.away(home, r, 1000, 1400)));
     }
 
     static Component goal(Missions.Plan m) {
@@ -132,6 +134,16 @@ public final class ArcMissions {
                     p.displayClientMessage(Component.translatable("arc.shinobipath.retrieval.trail", (int) cp.x, (int) cp.z).withStyle(ChatFormatting.AQUA), false);
                 }
             }
+            case "valley" -> {
+                if (stage == 0 && d2 < 80 * 80) {
+                    t.putInt("stage", 1);
+                    BlockPos valley = Structures03.valley(sl, new BlockPos(at.getX(), sl.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()), at.getZ()));
+                    t.putLong("at", valley.asLong());
+                    say(p, "valley.start");
+                    NinjaFoe k = spawn(sl, p, Role.AWAKENED, 0, 5, Vec3.atCenterOf(valley).add(0, 0, -4));
+                    if (k != null) k.setCustomName(Component.translatable("npc.shinobipath.awakened"));
+                }
+            }
             default -> {}
         }
     }
@@ -191,6 +203,11 @@ public final class ArcMissions {
             t.putInt("have", 5);
             say(p, "invasion.won");
         }
+        if (kind.equals("valley") && f.role() == Role.AWAKENED) {
+            t.putInt("have", 1);
+            say(p, "valley.won");
+            p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
+        }
         if (kind.equals("retrieval") && f.role() == Role.DEFECTOR) {
             advance(p, t);
             say(p, "retrieval.won");
@@ -208,12 +225,17 @@ public final class ArcMissions {
     static void reward(ServerPlayer p, String kind) {
         ItemStack give = switch (kind) {
             case "invasion" -> new ItemStack(InvasionReg.TOAD_CONTRACT.get());
-            case "serpent_lab" -> new ItemStack(InvasionReg.SNAKE_CONTRACT.get());
+            case "serpent_lab" -> {
+                ItemStack blade = new ItemStack(InvasionReg.KUSANAGI.get());
+                if (!p.getInventory().add(blade)) p.drop(blade, false);
+                yield new ItemStack(InvasionReg.SNAKE_CONTRACT.get());
+            }
             case "retrieval" -> new ItemStack(InvasionReg.KUBIKIRIBOCHO.get());
+            case "valley" -> com.tylermessick.shinobipath.gear.JutsuScrollItem.of("chidori_stream");
             default -> ItemStack.EMPTY;
         };
         if (!give.isEmpty() && !p.getInventory().add(give)) p.drop(give, false);
     }
 
-    static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval"); }
+    static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval") || kind.equals("valley"); }
 }

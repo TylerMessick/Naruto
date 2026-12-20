@@ -163,7 +163,7 @@ public final class Missions {
                 case "retrieval" -> Items.COMPASS;
                 default -> Items.PRISMARINE_SHARD;
             });
-            Component name = Component.literal("[" + m.rank() + "] ").withStyle(m.rank().equals("A") ? ChatFormatting.LIGHT_PURPLE : m.rank().equals("B") ? ChatFormatting.GOLD : m.rank().equals("C") ? ChatFormatting.DARK_RED : ChatFormatting.DARK_GREEN).append(m.name());
+            Component name = Component.literal("[" + m.rank() + "] ").withStyle(m.rank().equals("S") ? ChatFormatting.RED : m.rank().equals("A") ? ChatFormatting.LIGHT_PURPLE : m.rank().equals("B") ? ChatFormatting.GOLD : m.rank().equals("C") ? ChatFormatting.DARK_RED : ChatFormatting.DARK_GREEN).append(m.name());
             out.add(new Services.Offer(new Row(icon, name, m.goal(), m.ryo(), Component.translatable("npc.shinobipath.accept"), true), sp -> accept(sp, m)));
         }
         return out;
