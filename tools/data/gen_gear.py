@@ -115,8 +115,8 @@ def recipes():
     # 1.1.7 crafting resources (GDD): chakra-infused wood, blood tags from bosses, bijuu chakra fragments
     ninja('chakra_wood', ['LNL'], {'L': tag('minecraft:logs'), 'N': N}, 'chakra_wood', 3, cat='misc')
     ninja('giant_fan_crafted', ['WWW', 'WSW', ' S '], {'W': 'chakra_wood', 'S': 'minecraft:stick'}, 'giant_fan')
-    ninja('bo_staff_chakra', ['  W', ' L ', 'W  '], {'W': 'chakra_wood', 'L': 'minecraft:leather'}, 'bo_staff', 2)
-    ninja('chakra_receiver', ['BFB', ' I ', ' I '], {'B': 'blood_tag', 'F': 'bijuu_fragment', 'I': I}, 'chakra_receiver', 6)
+    ninja('bo_staff_chakra', ['  W', ' L ', 'W  '], {'W': 'chakra_wood', 'L': 'minecraft:leather'}, 'bo_staff', 1)
+    ninja('chakra_receiver', ['BFB', ' I ', ' I '], {'B': 'blood_tag', 'F': 'bijuu_fragment', 'I': I}, 'chakra_receiver', 1)
     ninja('blood_explosive_tag', ['PBP', 'GIG'], {'P': 'minecraft:paper', 'B': 'blood_tag', 'G': 'minecraft:gunpowder', 'I': 'ninja_ink'}, 'explosive_tag', 12)
     ninja('blood_soldier_pill', ['SFS'], {'S': 'minecraft:wheat_seeds', 'F': 'bijuu_fragment'}, 'soldier_pill', 12, cat='misc')
 

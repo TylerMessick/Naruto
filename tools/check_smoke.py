@@ -19,7 +19,7 @@ for line in text.splitlines():
         problems.append(line.strip())
 lines = log.splitlines(); seen = set()
 for i, line in enumerate(lines):
-    if re.search(r'/ERROR\] \[com\.tylermessick\.shinobipath', line):
+    if re.search(r'/ERROR\] \[com\.tylermessick\.shinobipath', line) or re.search(r'/ERROR\].*(loading|load) (recipe|loot|advancement|tag)[^:]*shinobipath:', line):
         problems.append('shinobipath error: ' + line.strip()[:240])
     if line.lstrip().startswith('at com.tylermessick.shinobipath.'):
         j = i
