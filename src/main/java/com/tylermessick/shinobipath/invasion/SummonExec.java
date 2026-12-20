@@ -8,6 +8,7 @@ import com.tylermessick.shinobipath.move.Ctx;
 import com.tylermessick.shinobipath.move.MoveExecutor;
 import com.tylermessick.shinobipath.village.NinkenEntity;
 import com.tylermessick.shinobipath.village.VillageReg;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
@@ -33,6 +34,7 @@ public final class SummonExec implements MoveExecutor {
         LivingEntity c = ctx.caster();
         ServerLevel sl = ctx.level();
         String contract = c instanceof Player p ? p.getData(ModAttachments.SHINOBI).contract : "toad";
+        if (c instanceof net.minecraft.server.level.ServerPlayer sp && sp.isShiftKeyDown() && sp.getXRot() > 70 && reverse(ctx, sp, contract)) return;
         for (Summon s : sl.getEntitiesOfClass(Summon.class, c.getBoundingBox().inflate(96), s -> s.getOwner() == c)) s.poof();
         Vec3 look = c.getLookAngle().multiply(1, 0, 1).normalize();
         boolean giant = c.isShiftKeyDown() && ctx.tier() >= 2;
@@ -83,6 +85,38 @@ public final class SummonExec implements MoveExecutor {
         s.setHealth(s.getMaxHealth());
         sl.addFreshEntity(s);
         if (giant && c instanceof Player p) p.startRiding(s);
+    }
+
+    /**
+     * Reverse Summoning: sneak and look straight down while casting, at Jonin, and your contract animals pull you to their
+     * home (once it has been found). Do it again there to be sent back where you came from.
+     */
+    static boolean reverse(Ctx ctx, net.minecraft.server.level.ServerPlayer p, String contract) {
+        if (p.getData(ModAttachments.SHINOBI).rank.tier() < com.tylermessick.shinobipath.core.Rank.JONIN.tier()) return false;
+        BlockPos home = SageGrounds.home(p.server, contract);
+        ServerLevel over = p.server.overworld();
+        if (home == null) {
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable("summon.shinobipath.reverse.unknown"), true);
+            return true;
+        }
+        var tag = p.getPersistentData();
+        Vec3 from = p.position();
+        ctx.fx("summon_smoke").at(from.add(0, 1, 0)).size(2.5f).life(30).spawn();
+        if (p.level() == over && p.position().distanceTo(Vec3.atCenterOf(home)) < 64 && tag.contains("sp_reverse_back")) {
+            BlockPos back = BlockPos.of(tag.getLong("sp_reverse_back"));
+            tag.remove("sp_reverse_back");
+            p.teleportTo(over, back.getX() + 0.5, back.getY(), back.getZ() + 0.5, p.getYRot(), p.getXRot());
+        } else {
+            if (p.level() != over) return false;
+            tag.putLong("sp_reverse_back", p.blockPosition().asLong());
+            int y = over.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, home.getX(), home.getZ());
+            BlockPos land = contract.equals("snake") ? home : new BlockPos(home.getX(), y, home.getZ());
+            p.teleportTo(over, land.getX() + 0.5, land.getY(), land.getZ() + 0.5, p.getYRot(), 0);
+        }
+        p.fallDistance = 0;
+        ctx.fx("summon_smoke").at(p.position().add(0, 1, 0)).size(2.5f).life(30).spawn();
+        ctx.sound("cast", p.position(), 1.2f, 0.7f);
+        return true;
     }
 
     @Override

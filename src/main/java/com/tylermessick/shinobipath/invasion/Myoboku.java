@@ -20,6 +20,7 @@ public final class Myoboku {
     static void set(ServerLevel l, BlockPos p, BlockState s) { l.setBlock(p, s, 2); }
 
     public static BlockPos build(ServerLevel l, BlockPos c) {
+        SageGrounds.toadsAt(l.getServer(), c);
         int R = 18;
         for (int x = -R; x <= R; x++) for (int z = -R; z <= R; z++) {
             if (x * x + z * z > R * R) continue;

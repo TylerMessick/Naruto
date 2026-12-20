@@ -995,5 +995,6 @@
   "item.shinobipath.bone_blade.desc": "A sword of hard bone, taken from the Bone Wraith.",
   "item.shinobipath.sand_gourd": "Sand Gourd",
   "item.shinobipath.sand_gourd.desc": "Aim at a foe and use it: the sand grabs them. Taken from the Sand Warden.",
-  "item.shinobipath.sand_gourd.aim": "Aim at a foe within 20 blocks."
+  "item.shinobipath.sand_gourd.aim": "Aim at a foe within 20 blocks.",
+  "summon.shinobipath.reverse.unknown": "Your contract animals have not shown you their home yet."
 }

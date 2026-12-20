@@ -31,8 +31,8 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
  */
 @EventBusSubscriber(modid = ShinobiPath.MOD_ID)
 public final class SageGrounds extends SavedData {
-    private BlockPos cave = BlockPos.ZERO, forest = BlockPos.ZERO;
-    private boolean hasCave, hasForest;
+    private BlockPos cave = BlockPos.ZERO, forest = BlockPos.ZERO, toads = BlockPos.ZERO;
+    private boolean hasCave, hasForest, hasToads;
 
     private static final Factory<SageGrounds> FACTORY = new Factory<>(SageGrounds::new, SageGrounds::load, null);
 
@@ -44,6 +44,8 @@ public final class SageGrounds extends SavedData {
         g.forest = BlockPos.of(t.getLong("forest"));
         g.hasCave = t.getBoolean("hasCave");
         g.hasForest = t.getBoolean("hasForest");
+        g.toads = BlockPos.of(t.getLong("toads"));
+        g.hasToads = t.getBoolean("hasToads");
         return g;
     }
 
@@ -53,7 +55,27 @@ public final class SageGrounds extends SavedData {
         t.putLong("forest", forest.asLong());
         t.putBoolean("hasCave", hasCave);
         t.putBoolean("hasForest", hasForest);
+        t.putLong("toads", toads.asLong());
+        t.putBoolean("hasToads", hasToads);
         return t;
+    }
+
+    /** Where an animal's home stands, if it has been found: snake cave, slug forest, toad mountain. */
+    public static BlockPos home(MinecraftServer s, String contract) {
+        SageGrounds g = get(s);
+        return switch (contract) {
+            case "snake" -> g.hasCave ? g.cave : null;
+            case "slug" -> g.hasForest ? g.forest : null;
+            case "toad" -> g.hasToads ? g.toads : null;
+            default -> null;
+        };
+    }
+
+    public static void toadsAt(MinecraftServer s, BlockPos p) {
+        SageGrounds g = get(s);
+        g.toads = p;
+        g.hasToads = true;
+        g.setDirty();
     }
 
     static void set(ServerLevel l, BlockPos p, BlockState s) { l.setBlock(p, s, 2); }
