@@ -1,0 +1,36 @@
+part: earth
+screenshots: 0
+jutsu cast: 5/5
+smoke OK
+part: fire
+screenshots: 0
+jutsu cast: 5/5
+smoke OK
+part: lightning
+screenshots: 0
+jutsu cast: 5/5
+smoke OK
+part: other
+screenshots: 0
+jutsu cast: 68/68
+smoke OK
+part: rare
+screenshots: 0
+jutsu cast: 68/68
+smoke OK
+part: taijutsu
+screenshots: 0
+jutsu cast: 11/11
+smoke OK
+part: water
+screenshots: 0
+jutsu cast: 5/5
+smoke OK
+part: wind
+screenshots: 0
+jutsu cast: 5/5
+smoke OK
+part: world
+screenshots: 28
+jutsu cast: 0/0
+smoke OK

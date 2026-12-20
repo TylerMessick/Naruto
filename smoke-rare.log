@@ -1,0 +1,280 @@
+SMOKE begin
+SMOKE in world
+SMOKE step 00_spawn_academy
+SMOKE step 01_ninja_mode_hud_rare_roll
+SMOKE step 02_shinobi_card
+SMOKE step 03_jutsu_scroll
+SMOKE step 66_acid_mist_master_a
+SMOKE step 66_acid_mist_master_b
+SMOKE perf 66_acid_mist_master boxes=40 wanted=40 avg_ms=30.1 max_ms=124.3
+SMOKE step 67_almighty_push_master_a
+SMOKE step 67_almighty_push_master_b
+SMOKE perf 67_almighty_push_master boxes=36 wanted=36 avg_ms=29.7 max_ms=89.9
+SMOKE step 69_animal_path_master_a
+SMOKE step 69_animal_path_master_b
+SMOKE perf 69_animal_path_master boxes=26 wanted=26 avg_ms=37.9 max_ms=187.8
+SMOKE step 70_asura_path_master_a
+SMOKE step 70_asura_path_master_b
+SMOKE perf 70_asura_path_master boxes=110 wanted=110 avg_ms=28.0 max_ms=48.7
+SMOKE step 71_bracken_dance_master_a
+SMOKE step 71_bracken_dance_master_b
+SMOKE perf 71_bracken_dance_master boxes=0 wanted=0 avg_ms=28.4 max_ms=120.6
+SMOKE step 72_byakugan_master_a
+SMOKE step 72_byakugan_master_b
+SMOKE perf 72_byakugan_master boxes=4 wanted=4 avg_ms=35.0 max_ms=50.6
+SMOKE step 73_c2_dragon_master_a
+SMOKE step 73_c2_dragon_master_b
+SMOKE perf 73_c2_dragon_master boxes=55 wanted=55 avg_ms=27.4 max_ms=59.5
+SMOKE step 74_c3_master_a
+SMOKE step 74_c3_master_b
+SMOKE perf 74_c3_master boxes=30 wanted=30 avg_ms=27.0 max_ms=44.7
+SMOKE step 77_chibaku_tensei_master_a
+SMOKE step 77_chibaku_tensei_master_b
+SMOKE perf 77_chibaku_tensei_master boxes=12 wanted=23 avg_ms=27.4 max_ms=45.8
+SMOKE step 79_clay_spiders_master_a
+SMOKE step 79_clay_spiders_master_b
+SMOKE perf 79_clay_spiders_master boxes=202 wanted=202 avg_ms=27.1 max_ms=41.0
+SMOKE step 80_clematis_dance_master_a
+SMOKE step 80_clematis_dance_master_b
+SMOKE perf 80_clematis_dance_master boxes=13 wanted=13 avg_ms=28.8 max_ms=94.7
+SMOKE step 82_deep_forest_master_a
+SMOKE step 82_deep_forest_master_b
+SMOKE perf 82_deep_forest_master boxes=13 wanted=13 avg_ms=28.4 max_ms=72.4
+SMOKE step 84_dust_cube_master_a
+SMOKE step 84_dust_cube_master_b
+SMOKE perf 84_dust_cube_master boxes=12 wanted=12 avg_ms=27.1 max_ms=46.0
+SMOKE step 85_exploding_clay_birds_master_a
+SMOKE step 85_exploding_clay_birds_master_b
+SMOKE perf 85_exploding_clay_birds_master boxes=104 wanted=104 avg_ms=26.6 max_ms=50.5
+SMOKE step 86_finger_bullets_master_a
+SMOKE step 86_finger_bullets_master_b
+SMOKE perf 86_finger_bullets_master boxes=28 wanted=52 avg_ms=27.1 max_ms=47.3
+SMOKE step 87_four_pillar_house_master_a
+SMOKE step 87_four_pillar_house_master_b
+SMOKE perf 87_four_pillar_house_master boxes=13 wanted=13 avg_ms=31.0 max_ms=79.6
+SMOKE step 91_human_path_master_a
+SMOKE step 91_human_path_master_b
+SMOKE perf 91_human_path_master boxes=0 wanted=0 avg_ms=27.6 max_ms=44.5
+SMOKE step 93_ice_dome_master_a
+SMOKE step 93_ice_dome_master_b
+SMOKE perf 93_ice_dome_master boxes=30 wanted=30 avg_ms=30.6 max_ms=104.4
+SMOKE step 94_ice_mirrors_master_a
+SMOKE step 94_ice_mirrors_master_b
+SMOKE perf 94_ice_mirrors_master boxes=27 wanted=27 avg_ms=20.9 max_ms=86.7
+SMOKE step 95_ice_senbon_master_a
+SMOKE step 95_ice_senbon_master_b
+SMOKE perf 95_ice_senbon_master boxes=90 wanted=90 avg_ms=28.0 max_ms=59.0
+SMOKE step 96_iron_arm_master_a
+SMOKE step 96_iron_arm_master_b
+SMOKE perf 96_iron_arm_master boxes=7 wanted=7 avg_ms=27.5 max_ms=40.7
+SMOKE step 97_iron_sand_drizzle_master_a
+SMOKE step 97_iron_sand_drizzle_master_b
+SMOKE perf 97_iron_sand_drizzle_master boxes=78 wanted=126 avg_ms=27.9 max_ms=44.4
+SMOKE step 98_iron_sand_spikes_master_a
+SMOKE step 98_iron_sand_spikes_master_b
+SMOKE perf 98_iron_sand_spikes_master boxes=14 wanted=14 avg_ms=27.6 max_ms=47.3
+SMOKE step 99_iron_sand_world_order_master_a
+SMOKE step 99_iron_sand_world_order_master_b
+SMOKE perf 99_iron_sand_world_order_master boxes=20 wanted=40 avg_ms=26.7 max_ms=58.3
+SMOKE step 100_iron_spikes_master_a
+SMOKE step 100_iron_spikes_master_b
+SMOKE perf 100_iron_spikes_master boxes=0 wanted=0 avg_ms=26.5 max_ms=42.2
+SMOKE step 101_iron_wall_master_a
+SMOKE step 101_iron_wall_master_b
+SMOKE perf 101_iron_wall_master boxes=22 wanted=22 avg_ms=26.8 max_ms=44.7
+SMOKE step 103_jogan_sight_master_a
+SMOKE step 103_jogan_sight_master_b
+SMOKE perf 103_jogan_sight_master boxes=3 wanted=3 avg_ms=26.3 max_ms=40.9
+SMOKE step 109_larch_dance_master_a
+SMOKE step 109_larch_dance_master_b
+SMOKE perf 109_larch_dance_master boxes=18 wanted=18 avg_ms=25.9 max_ms=34.4
+SMOKE step 111_laser_circus_master_a
+SMOKE step 111_laser_circus_master_b
+SMOKE perf 111_laser_circus_master boxes=962 wanted=962 avg_ms=26.5 max_ms=65.1
+SMOKE step 112_lava_spit_master_a
+SMOKE step 112_lava_spit_master_b
+SMOKE perf 112_lava_spit_master boxes=65 wanted=97 avg_ms=26.2 max_ms=38.3
+SMOKE step 113_lightning_hound_master_a
+SMOKE step 113_lightning_hound_master_b
+SMOKE perf 113_lightning_hound_master boxes=12 wanted=12 avg_ms=25.8 max_ms=37.6
+SMOKE step 117_melting_apparition_master_a
+SMOKE step 117_melting_apparition_master_b
+SMOKE perf 117_melting_apparition_master boxes=7 wanted=7 avg_ms=26.0 max_ms=38.1
+SMOKE step 118_mind_clone_switch_master_a
+SMOKE step 118_mind_clone_switch_master_b
+SMOKE perf 118_mind_clone_switch_master boxes=204 wanted=204 avg_ms=25.7 max_ms=38.9
+SMOKE step 119_mind_disturbance_master_a
+SMOKE step 119_mind_disturbance_master_b
+SMOKE perf 119_mind_disturbance_master boxes=0 wanted=0 avg_ms=26.0 max_ms=41.0
+SMOKE step 120_mind_transfer_master_a
+SMOKE step 120_mind_transfer_master_b
+SMOKE perf 120_mind_transfer_master boxes=0 wanted=0 avg_ms=25.9 max_ms=44.9
+SMOKE step 124_naraka_path_master_a
+SMOKE step 124_naraka_path_master_b
+SMOKE perf 124_naraka_path_master boxes=32 wanted=32 avg_ms=26.1 max_ms=51.2
+SMOKE step 125_preta_path_master_a
+SMOKE step 125_preta_path_master_b
+SMOKE perf 125_preta_path_master boxes=9 wanted=9 avg_ms=26.7 max_ms=40.1
+SMOKE step 126_primitive_world_master_a
+SMOKE step 126_primitive_world_master_b
+SMOKE perf 126_primitive_world_master boxes=6 wanted=12 avg_ms=26.3 max_ms=39.0
+SMOKE step 127_purple_bolt_master_a
+SMOKE step 127_purple_bolt_master_b
+SMOKE perf 127_purple_bolt_master boxes=48 wanted=48 avg_ms=26.2 max_ms=41.4
+SMOKE step 128_purple_storm_master_a
+SMOKE step 128_purple_storm_master_b
+SMOKE perf 128_purple_storm_master boxes=56 wanted=72 avg_ms=26.5 max_ms=52.9
+SMOKE step 129_quicklime_master_a
+SMOKE step 129_quicklime_master_b
+SMOKE perf 129_quicklime_master boxes=0 wanted=0 avg_ms=26.4 max_ms=41.0
+SMOKE step 130_rift_gate_master_a
+SMOKE step 130_rift_gate_master_b
+SMOKE perf 130_rift_gate_master boxes=23 wanted=23 avg_ms=26.5 max_ms=39.0
+SMOKE step 131_rift_step_master_a
+SMOKE step 131_rift_step_master_b
+SMOKE perf 131_rift_step_master boxes=9 wanted=9 avg_ms=26.2 max_ms=50.3
+SMOKE step 132_rotation_master_a
+SMOKE step 132_rotation_master_b
+SMOKE perf 132_rotation_master boxes=0 wanted=0 avg_ms=26.4 max_ms=40.1
+SMOKE step 140_scorch_orbs_master_a
+SMOKE step 140_scorch_orbs_master_b
+SMOKE perf 140_scorch_orbs_master boxes=10 wanted=10 avg_ms=26.4 max_ms=43.9
+SMOKE step 142_shadow_bind_master_a
+SMOKE step 142_shadow_bind_master_b
+SMOKE perf 142_shadow_bind_master boxes=0 wanted=0 avg_ms=26.4 max_ms=42.8
+SMOKE step 143_shadow_neck_bind_master_a
+SMOKE step 143_shadow_neck_bind_master_b
+SMOKE perf 143_shadow_neck_bind_master boxes=68 wanted=68 avg_ms=26.4 max_ms=42.8
+SMOKE step 144_shadow_stitching_master_a
+SMOKE step 144_shadow_stitching_master_b
+SMOKE perf 144_shadow_stitching_master boxes=9 wanted=9 avg_ms=26.3 max_ms=42.6
+SMOKE step 145_sharingan_master_a
+SMOKE step 145_sharingan_master_b
+SMOKE perf 145_sharingan_master boxes=4 wanted=4 avg_ms=26.2 max_ms=45.1
+SMOKE step 146_sharingan_copy_master_a
+SMOKE step 146_sharingan_copy_master_b
+SMOKE perf 146_sharingan_copy_master boxes=57 wanted=62 avg_ms=26.3 max_ms=45.9
+SMOKE step 152_sixty_four_palms_master_a
+SMOKE step 152_sixty_four_palms_master_b
+SMOKE perf 152_sixty_four_palms_master boxes=0 wanted=0 avg_ms=26.4 max_ms=41.6
+SMOKE step 155_steaming_murder_master_a
+SMOKE step 155_steaming_murder_master_b
+SMOKE perf 155_steaming_murder_master boxes=0 wanted=0 avg_ms=26.4 max_ms=41.5
+SMOKE step 156_steel_limbs_master_a
+SMOKE step 156_steel_limbs_master_b
+SMOKE perf 156_steel_limbs_master boxes=12 wanted=12 avg_ms=26.4 max_ms=41.0
+SMOKE step 157_steel_skin_master_a
+SMOKE step 157_steel_skin_master_b
+SMOKE perf 157_steel_skin_master boxes=24 wanted=24 avg_ms=26.1 max_ms=37.9
+SMOKE step 158_steel_spear_master_a
+SMOKE step 158_steel_spear_master_b
+SMOKE perf 158_steel_spear_master boxes=11 wanted=11 avg_ms=26.4 max_ms=47.3
+SMOKE step 159_storm_dragon_master_a
+SMOKE step 159_storm_dragon_master_b
+SMOKE perf 159_storm_dragon_master boxes=72 wanted=143 avg_ms=26.3 max_ms=45.7
+SMOKE step 164_tenseigan_gravity_master_a
+SMOKE step 164_tenseigan_gravity_master_b
+SMOKE perf 164_tenseigan_gravity_master boxes=47 wanted=47 avg_ms=26.3 max_ms=39.0
+SMOKE step 165_tenseigan_mode_master_a
+SMOKE step 165_tenseigan_mode_master_b
+SMOKE perf 165_tenseigan_mode_master boxes=28 wanted=28 avg_ms=27.3 max_ms=36.1
+SMOKE step 166_tenseigan_orbs_master_a
+SMOKE step 166_tenseigan_orbs_master_b
+SMOKE perf 166_tenseigan_orbs_master boxes=16 wanted=16 avg_ms=26.1 max_ms=45.1
+SMOKE step 168_thousand_arms_master_a
+SMOKE step 168_thousand_arms_master_b
+SMOKE perf 168_thousand_arms_master boxes=24 wanted=24 avg_ms=26.8 max_ms=49.6
+SMOKE step 169_tomoe_genjutsu_master_a
+SMOKE step 169_tomoe_genjutsu_master_b
+SMOKE perf 169_tomoe_genjutsu_master boxes=0 wanted=0 avg_ms=26.2 max_ms=44.1
+SMOKE step 173_twin_lion_fists_master_a
+SMOKE step 173_twin_lion_fists_master_b
+SMOKE perf 173_twin_lion_fists_master boxes=6 wanted=6 avg_ms=26.2 max_ms=40.6
+SMOKE step 174_universal_pull_master_a
+SMOKE step 174_universal_pull_master_b
+SMOKE perf 174_universal_pull_master boxes=18 wanted=18 avg_ms=26.4 max_ms=44.8
+SMOKE step 175_unrivaled_strength_master_a
+SMOKE step 175_unrivaled_strength_master_b
+SMOKE perf 175_unrivaled_strength_master boxes=12 wanted=12 avg_ms=26.2 max_ms=45.2
+SMOKE step 176_vacuum_palm_master_a
+SMOKE step 176_vacuum_palm_master_b
+SMOKE perf 176_vacuum_palm_master boxes=16 wanted=16 avg_ms=26.0 max_ms=41.7
+SMOKE step 180_wood_clone_master_a
+SMOKE step 180_wood_clone_master_b
+SMOKE perf 180_wood_clone_master boxes=28 wanted=28 avg_ms=27.5 max_ms=44.0
+SMOKE step 181_wood_dragon_master_a
+SMOKE step 181_wood_dragon_master_b
+SMOKE perf 181_wood_dragon_master boxes=2 wanted=2 avg_ms=27.3 max_ms=44.4
+SMOKE step 182_wood_golem_master_a
+SMOKE step 182_wood_golem_master_b
+SMOKE perf 182_wood_golem_master boxes=15 wanted=15 avg_ms=27.2 max_ms=45.1
+SMOKE cast ok acid_mist
+SMOKE cast ok almighty_push
+SMOKE cast ok animal_path
+SMOKE cast ok asura_path
+SMOKE cast ok bracken_dance
+SMOKE cast ok byakugan
+SMOKE cast ok c2_dragon
+SMOKE cast ok c3
+SMOKE cast ok chibaku_tensei
+SMOKE cast ok clay_spiders
+SMOKE cast ok clematis_dance
+SMOKE cast ok deep_forest
+SMOKE cast ok dust_cube
+SMOKE cast ok exploding_clay_birds
+SMOKE cast ok finger_bullets
+SMOKE cast ok four_pillar_house
+SMOKE cast ok human_path
+SMOKE cast ok ice_dome
+SMOKE cast ok ice_mirrors
+SMOKE cast ok ice_senbon
+SMOKE cast ok iron_arm
+SMOKE cast ok iron_sand_drizzle
+SMOKE cast ok iron_sand_spikes
+SMOKE cast ok iron_sand_world_order
+SMOKE cast ok iron_spikes
+SMOKE cast ok iron_wall
+SMOKE cast ok jogan_sight
+SMOKE cast ok larch_dance
+SMOKE cast ok laser_circus
+SMOKE cast ok lava_spit
+SMOKE cast ok lightning_hound
+SMOKE cast ok melting_apparition
+SMOKE cast ok mind_clone_switch
+SMOKE cast ok mind_disturbance
+SMOKE cast ok mind_transfer
+SMOKE cast ok naraka_path
+SMOKE cast ok preta_path
+SMOKE cast ok primitive_world
+SMOKE cast ok purple_bolt
+SMOKE cast ok purple_storm
+SMOKE cast ok quicklime
+SMOKE cast ok rift_gate
+SMOKE cast ok rift_step
+SMOKE cast ok rotation
+SMOKE cast ok scorch_orbs
+SMOKE cast ok shadow_bind
+SMOKE cast ok shadow_neck_bind
+SMOKE cast ok shadow_stitching
+SMOKE cast ok sharingan
+SMOKE cast ok sharingan_copy
+SMOKE cast ok sixty_four_palms
+SMOKE cast ok steaming_murder
+SMOKE cast ok steel_limbs
+SMOKE cast ok steel_skin
+SMOKE cast ok steel_spear
+SMOKE cast ok storm_dragon
+SMOKE cast ok tenseigan_gravity
+SMOKE cast ok tenseigan_mode
+SMOKE cast ok tenseigan_orbs
+SMOKE cast ok thousand_arms
+SMOKE cast ok tomoe_genjutsu
+SMOKE cast ok twin_lion_fists
+SMOKE cast ok universal_pull
+SMOKE cast ok unrivaled_strength
+SMOKE cast ok vacuum_palm
+SMOKE cast ok wood_clone
+SMOKE cast ok wood_dragon
+SMOKE cast ok wood_golem
+SMOKE jutsu registered=172 cast=68 missing=0
+SMOKE OK

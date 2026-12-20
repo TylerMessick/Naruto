@@ -1,0 +1,6 @@
+effect cost (heaviest frame): name blocks_drawn blocks_wanted avg_ms max_ms
+49_earth_dragon_bullets_master 65 65 39.9 126.8
+53_mud_wall_rampart_master 23 23 34.5 100.4
+50_earth_wall_master 13 13 36.3 64.7
+51_headhunter_master 6 6 34.5 66.5
+52_light_weight_rock_master 0 0 35.2 58.6

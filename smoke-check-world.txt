@@ -1,0 +1,4 @@
+part: world
+screenshots: 28
+jutsu cast: 0/0
+smoke OK

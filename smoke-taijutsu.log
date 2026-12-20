@@ -1,0 +1,52 @@
+SMOKE begin
+SMOKE in world
+SMOKE step 00_spawn_academy
+SMOKE step 01_ninja_mode_hud_rare_roll
+SMOKE step 02_shinobi_card
+SMOKE step 03_jutsu_scroll
+SMOKE step 54_daytime_tiger_master_a
+SMOKE step 54_daytime_tiger_master_b
+SMOKE perf 54_daytime_tiger_master boxes=54 wanted=54 avg_ms=27.6 max_ms=98.0
+SMOKE step 55_eight_gates_master_a
+SMOKE step 55_eight_gates_master_b
+SMOKE perf 55_eight_gates_master boxes=30 wanted=30 avg_ms=23.6 max_ms=33.6
+SMOKE step 56_gate_7_master_a
+SMOKE step 56_gate_7_master_b
+SMOKE perf 56_gate_7_master boxes=40 wanted=40 avg_ms=24.4 max_ms=48.4
+SMOKE step 57_gate_8_master_a
+SMOKE step 57_gate_8_master_b
+SMOKE perf 57_gate_8_master boxes=48 wanted=48 avg_ms=25.8 max_ms=36.2
+SMOKE step 58_gates_4_6_master_a
+SMOKE step 58_gates_4_6_master_b
+SMOKE perf 58_gates_4_6_master boxes=36 wanted=36 avg_ms=25.0 max_ms=36.3
+SMOKE step 59_leaf_hurricane_master_a
+SMOKE step 59_leaf_hurricane_master_b
+SMOKE perf 59_leaf_hurricane_master boxes=110 wanted=110 avg_ms=23.3 max_ms=58.5
+SMOKE step 60_leaf_rising_wind_master_a
+SMOKE step 60_leaf_rising_wind_master_b
+SMOKE perf 60_leaf_rising_wind_master boxes=0 wanted=0 avg_ms=23.9 max_ms=36.8
+SMOKE step 61_morning_peacock_master_a
+SMOKE step 61_morning_peacock_master_b
+SMOKE perf 61_morning_peacock_master boxes=76 wanted=76 avg_ms=26.3 max_ms=43.7
+SMOKE step 62_night_guy_master_a
+SMOKE step 62_night_guy_master_b
+SMOKE perf 62_night_guy_master boxes=73 wanted=73 avg_ms=27.6 max_ms=92.8
+SMOKE step 63_primary_lotus_master_a
+SMOKE step 63_primary_lotus_master_b
+SMOKE perf 63_primary_lotus_master boxes=0 wanted=0 avg_ms=24.2 max_ms=52.4
+SMOKE step 64_reverse_lotus_master_a
+SMOKE step 64_reverse_lotus_master_b
+SMOKE perf 64_reverse_lotus_master boxes=30 wanted=30 avg_ms=24.8 max_ms=35.9
+SMOKE cast ok daytime_tiger
+SMOKE cast ok eight_gates
+SMOKE cast ok gate_7
+SMOKE cast ok gate_8
+SMOKE cast ok gates_4_6
+SMOKE cast ok leaf_hurricane
+SMOKE cast ok leaf_rising_wind
+SMOKE cast ok morning_peacock
+SMOKE cast ok night_guy
+SMOKE cast ok primary_lotus
+SMOKE cast ok reverse_lotus
+SMOKE jutsu registered=172 cast=11 missing=0
+SMOKE OK
