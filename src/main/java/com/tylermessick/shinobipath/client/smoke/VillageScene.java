@@ -22,6 +22,8 @@ final class VillageScene {
         // a line-up of everyone, away from the village
         SmokeDriver.add(5, () -> {
             SmokeDriver.cmd("kill @e[type=!player]");
+            // the aerial shots drop the camera from high up: creative, so the fall doesn't end the scene
+            SmokeDriver.cmd("gamemode creative");
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             SmokeDriver.cmd("tp @s 200 -60 196 0 5");
             String[][] t = {{"sensei", "0"}, {"shop", "0"}, {"ramen", "0"}, {"clerk", "0"}, {"proctor", "0"}, {"villager", "0"}, {"villager", "1"}, {"villager", "2"}};
