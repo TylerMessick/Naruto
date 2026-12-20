@@ -1,0 +1,42 @@
+{
+  "id": "tailed_beast_mode",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.7",
+  "signs": [
+    "ram",
+    "tiger",
+    "dragon"
+  ],
+  "sign_novice_t": 20,
+  "sign_master_t": 8,
+  "input": "instant",
+  "chakra": 150,
+  "cooldown_t": 4800,
+  "executor": "tailed_beast",
+  "params": {
+    "life_t": 2400,
+    "scale": 2.4
+  },
+  "tags": [
+    "bijuu_shukaku",
+    "bijuu_gyuki",
+    "bijuu_kurama",
+    "bijuu_matatabi",
+    "bijuu_isobu",
+    "bijuu_son_goku",
+    "bijuu_kokuo",
+    "bijuu_saiken",
+    "bijuu_chomei",
+    "bond_3"
+  ],
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "tailed_beast_mode",
+  "sounds": {
+    "cast": "minecraft:entity.ravager.roar",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

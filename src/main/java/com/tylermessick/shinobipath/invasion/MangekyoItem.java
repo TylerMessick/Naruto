@@ -25,7 +25,7 @@ import java.util.List;
  * the Sharingan who uses it awakens the Mangekyo: two random powers of Amaterasu, Tsukuyomi, Susanoo and Kagutsuchi.
  */
 public class MangekyoItem extends Item {
-    public static final List<String> POWERS = List.of("amaterasu", "tsukuyomi", "susanoo", "kagutsuchi");
+    public static final List<String> POWERS = List.of("amaterasu", "tsukuyomi", "susanoo", "kagutsuchi", "kamui");
 
     public MangekyoItem(Properties p) { super(p); }
 
@@ -41,6 +41,8 @@ public class MangekyoItem extends Item {
         }
         List<String> pool = new ArrayList<>(POWERS);
         String a = pool.remove(p.getRandom().nextInt(pool.size())), b = pool.remove(p.getRandom().nextInt(pool.size()));
+        // the Mythic sub-roll (GDD): one eye in twenty holds Kotoamatsukami instead
+        if (com.tylermessick.shinobipath.core.Versions.live("0.7") && p.getRandom().nextInt(20) == 0) b = "kotoamatsukami";
         d.mangekyo = a + "," + b;
         d.eyesight = 100;
         p.displayClientMessage(Component.translatable("item.shinobipath.mangekyo_feather.awaken",

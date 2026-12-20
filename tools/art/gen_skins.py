@@ -263,6 +263,10 @@ CAST = {
     'rain_lord_0': Char(skin='#e8d8d0', hair='#c03a3a', style='long', top='#16141a', pants='#3a3a3a', shoes='#18161a', extra=['coat', 'wraps'], wrap='#7a7a8a', eyes='#b8a0e8'),
     'rain_shinobi_0': Char(skin='#d9a97c', hair='#2a2a30', style='short', top='#4a4e58', pants='#3a3e48', shoes='#262a30', extra=['headband', 'mask_lower', 'wraps'], wrap='#8a8e98'),
     'rain_shinobi_1': Char(skin='#c8986c', hair='#5a5a6a', style='spiky', top='#5a5e68', pants='#3a3e48', shoes='#262a30', extra=['headband', 'visor', 'wraps'], wrap='#8a8e98'),
+    'dark_self_0': Char(skin='#4a4458', hair='#16141a', style='spiky', top='#16141a', pants='#16141a', shoes='#0a0a0e', extra=['headband', 'wraps'], wrap='#2a2830', eyes='#c0101a'),
+    'masked_man_0': Char(skin='#d8b898', hair='#16141a', style='short', top='#16141a', pants='#2a2830', shoes='#18161a', extra=['coat', 'mask_lower', 'visor'], wrap='#e07a2a', eyes='#c0101a'),
+    'spore_0': Char(skin='#e8ece4', hair='#c8f0b0', style='bald', top='#e8ece4', pants='#d0d8c8', shoes='#a8b0a0', extra=['paint'], accent='#4a8a3a', eyes='#e0e0a0'),
+    'spore_1': Char(skin='#e0e6dc', hair='#b0e090', style='short', top='#e0e6dc', pants='#c8d0c0', shoes='#a0a898', extra=['paint'], accent='#3a7a2a', eyes='#d8d890'),
 }
 
 def main():

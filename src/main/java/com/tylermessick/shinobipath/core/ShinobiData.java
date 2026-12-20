@@ -92,6 +92,11 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public String kage = "";
     /** Ranked arena rating and the season it belongs to. */
     public int arenaElo = 1000, arenaSeason, arenaWins;
+    /** Bosses this player has beaten (role ids): echoes Impure World Reincarnation can raise. */
+    public final Set<String> echoes = new LinkedHashSet<>();
+
+    /** The Eternal Mangekyo: no eyesight cost. */
+    public boolean eternal() { return hasMangekyo("eternal"); }
     public final Set<String> styles = new LinkedHashSet<>(List.of("academy_basics"));
 
     public long ryo = 100;
@@ -227,6 +232,9 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         t.putInt("arenaElo", arenaElo);
         t.putInt("arenaSeason", arenaSeason);
         t.putInt("arenaWins", arenaWins);
+        ListTag ec = new ListTag();
+        for (String s2 : echoes) ec.add(StringTag.valueOf(s2));
+        t.put("echoes", ec);
         ListTag sl = new ListTag();
         for (String s : styles) sl.add(StringTag.valueOf(s));
         t.put("styles", sl);
@@ -303,6 +311,8 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         arenaElo = t.contains("arenaElo") ? t.getInt("arenaElo") : 1000;
         arenaSeason = t.getInt("arenaSeason");
         arenaWins = t.getInt("arenaWins");
+        echoes.clear();
+        for (Tag s2 : t.getList("echoes", Tag.TAG_STRING)) echoes.add(s2.getAsString());
         styles.clear();
         for (Tag s : t.getList("styles", Tag.TAG_STRING)) styles.add(s.getAsString());
         if (styles.isEmpty()) styles.add("academy_basics");
@@ -330,7 +340,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public int visibleHash(long now) {
         int h = rank.ordinal();
         h = h * 31 + Math.round(eyesight) + Math.round(nature) * 1000 + mangekyo.hashCode() + sage.hashCode() + ring.hashCode();
-        h = h * 31 + marks.hashCode() + Math.round(sealStore) + zone.hashCode() + kage.hashCode() + arenaElo + arenaWins * 7;
+        h = h * 31 + marks.hashCode() + Math.round(sealStore) + zone.hashCode() + kage.hashCode() + arenaElo + arenaWins * 7 + echoes.hashCode();
         h = h * 31 + level;
         h = h * 31 + Long.hashCode(xp);
         h = h * 31 + statPoints + stats.hashCode();

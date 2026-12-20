@@ -615,6 +615,26 @@ RARES.update({
                       'stages': [{'rank': 'jonin', 'jutsu': ['dust_cube']}, {'rank': 'kage', 'jutsu': ['primitive_world']}]}, 'Dust Release'),
 })
 
+
+# ---------------------------------------------------------------- 0.7: Fourth Great Ninja War, part 1
+ALL_BEASTS = ['bijuu_shukaku', 'bijuu_gyuki', 'bijuu_kurama', 'bijuu_matatabi', 'bijuu_isobu', 'bijuu_son_goku', 'bijuu_kokuo', 'bijuu_saiken', 'bijuu_chomei']
+JUTSU += [
+    J('kamui', 'Kamui', 'mangekyo', 'genin', 'kamui', 'instant', 40, 300, [], 'point_forward', signless=0, tags=['mangekyo_kamui'],
+      params={'range': 24, 'hold_t': 200, 'hold_t_master': 300, 'phase_t': 60, 'phase_t_master': 90, 'damage': 18.0, 'damage_master': 28.0, 'eyesight': 5},
+      sounds=S('minecraft:entity.enderman.teleport', 'minecraft:block.portal.ambient', ''), version='0.7',
+      desc='Space twists around your eye. Look at a foe to swirl them away into the Kamui void for a while; crouch to phase out and let attacks pass through you.'),
+    J('kotoamatsukami', 'Kotoamatsukami', 'mangekyo', 'genin', 'kotoamatsukami', 'instant', 60, 1800, [], 'point_forward', signless=0, tags=['mangekyo_kotoamatsukami'],
+      params={'range': 16, 'turn_t': 1200, 'turn_t_master': 1800, 'stun_t': 60, 'stun_t_master': 100, 'eyesight': 20}, sounds=MS, version='0.7',
+      desc='The rarest genjutsu: rewrite a mind. A creature or lesser ninja fights for you for a minute; a player loses their bearings and their target.'),
+    J('impure_world', 'Impure World Reincarnation', 'none', 'jonin', 'impure_world', 'instant', 80, 2400, ['tiger', 'snake', 'dog', 'dragon'], 'seal_release', novice=20, master=6,
+      tags=['forbidden'], params={'life_t': 1200, 'life_t_master': 1800},
+      sounds=S('minecraft:block.sculk_shrieker.shriek', '', 'minecraft:block.gravel.break'), version='0.7',
+      desc='Forbidden. Burn a Soul Coffin to raise the echo of a boss you have beaten. It fights beside you for a minute, then crumbles. Not allowed in the ranked arena.'),
+    J('tailed_beast_mode', 'Full Tailed Beast Mode', 'bijuu', 'genin', 'tailed_beast', 'instant', 150, 4800, ['ram', 'tiger', 'dragon'], 'sky_call', novice=20, master=8,
+      tags=ALL_BEASTS + ['bond_3'], params={'life_t': 2400, 'scale': 2.4}, sounds=BEAST, version='0.7',
+      desc='Your beast trusts you fully: become it at its true size for two minutes, far tougher, with a full Tailed Beast Bomb. Earned by facing your dark self in the Mindscape.'),
+]
+
 def main():
     os.makedirs(os.path.join(DATA, 'jutsu'), exist_ok=True); os.makedirs(os.path.join(DATA, 'rare_ability'), exist_ok=True)
     for f in os.listdir(os.path.join(DATA, 'jutsu')): os.remove(os.path.join(DATA, 'jutsu', f))

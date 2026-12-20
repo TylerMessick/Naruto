@@ -100,6 +100,9 @@ public final class MangekyoExecs {
             // the Sharingan and Byakugan see through genjutsu: the trap breaks in a second
             if (t instanceof net.minecraft.server.level.ServerPlayer tp && com.tylermessick.shinobipath.move.chunin.Eyes.resistsGenjutsu(tp)) hold = 20;
             Fx.root(t, hold);
+            // 0.7: a player caught for real is pulled into the Tsukuyomi world for the length of the hold
+            if (hold > 20 && t instanceof net.minecraft.server.level.ServerPlayer && com.tylermessick.shinobipath.core.Versions.live("0.7"))
+                com.tylermessick.shinobipath.move.war.Dims.send(t, com.tylermessick.shinobipath.move.war.Dims.TSUKUYOMI, new Vec3(0.5, 64, -8.5), hold);
             t.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, hold, 0));
             t.addEffect(new MobEffectInstance(MobEffects.DARKNESS, hold, 0));
             t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, hold, 9));
@@ -136,8 +139,10 @@ public final class MangekyoExecs {
         @Override
         public void start(Ctx ctx) {
             stage = ctx.tier() >= Mastery.MASTER ? 3 : ctx.tier() >= 2 ? 2 : 1;
+            // Perfect Susanoo (0.7): the Eternal Mangekyo at full mastery raises the whole armored giant
+            if (stage == 3 && ctx.data() != null && ctx.data().eternal() && com.tylermessick.shinobipath.core.Versions.live("0.7")) stage = 4;
             SUSANOO.put(ctx.caster().getUUID(), stage);
-            fx = ctx.fx("susanoo").follow(ctx.caster()).size(1f).style(stage).life(0).spawn();
+            fx = ctx.fx(stage == 4 ? "perfect_susanoo" : "susanoo").follow(ctx.caster()).size(1f).style(stage).life(0).spawn();
             ctx.fx("air_burst").at(ctx.caster().position().add(0, 1, 0)).size(2.4f).life(14).spawn();
             ctx.sound("cast", ctx.caster().position(), 1f, 0.7f);
         }
@@ -148,6 +153,20 @@ public final class MangekyoExecs {
             int t = ctx.activeTicks();
             worn += ctx.f("eyesight_per_s", 0.25f) / 20f;
             if (worn >= 1f) { Eyes.wear(c, worn); worn = 0; }
+            if (stage == 4) {
+                c.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 30, 0, false, false));
+                c.addEffect(new MobEffectInstance(MobEffects.JUMP, 30, 3, false, false));
+                if (t % 20 == 0) {
+                    List<LivingEntity> near = Fx.around(ctx.level(), c.position().add(0, 2, 0), 11, c);
+                    for (LivingEntity v : near) {
+                        Hit.strike(ctx, v, 26f * ctx.power(), Hit.PIERCE);
+                        Fx.knock(v, v.position().subtract(c.position()).normalize().add(0, 0.5, 0), 2.2);
+                    }
+                    if (!near.isEmpty()) { fx.setStyle(14); ctx.sound("impact", c.position(), 1.2f, 0.5f);
+                        com.tylermessick.shinobipath.move.Scheduler.schedule(10, () -> { if (!fx.isRemoved()) fx.setStyle(4); }); }
+                }
+                return t < 1200;
+            }
             if (stage >= 2 && t % (stage == 3 ? 24 : 34) == 0) {
                 List<LivingEntity> near = Fx.around(ctx.level(), c.position().add(0, 1, 0), stage == 3 ? 6.5 : 5, c);
                 if (!near.isEmpty()) {
@@ -173,7 +192,7 @@ public final class MangekyoExecs {
     static void shield(LivingIncomingDamageEvent e) {
         int s = susanoo(e.getEntity());
         if (s == 0 || e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
-        e.setAmount(e.getAmount() * (s == 3 ? 0.3f : s == 2 ? 0.45f : 0.6f));
+        e.setAmount(e.getAmount() * (s == 4 ? 0.15f : s == 3 ? 0.3f : s == 2 ? 0.45f : 0.6f));
     }
 
     /** Blaze Release: Kagutsuchi: black flames shaped into a line of spikes that tears up the ground ahead. */

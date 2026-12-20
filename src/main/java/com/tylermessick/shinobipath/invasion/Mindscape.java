@@ -60,6 +60,18 @@ public final class Mindscape {
                 ms.addFreshEntity(will);
             }
             p.displayClientMessage(Component.translatable("bijuu.shinobipath.mind_enter").withStyle(ChatFormatting.GOLD), false);
+        } else if (d.bijuuBond == 2 && com.tylermessick.shinobipath.core.Versions.live("0.7")) {
+            // the bond quest (GDD): before the beast will lend you its full body, face your own dark self
+            for (var old : ms.getEntitiesOfClass(com.tylermessick.shinobipath.village.NinjaFoe.class, new net.minecraft.world.phys.AABB(-40, 50, -40, 40, 100, 40))) old.discard();
+            var dark = com.tylermessick.shinobipath.village.VillageReg.SHINOBI.get().create(ms);
+            if (dark != null) {
+                dark.setup(com.tylermessick.shinobipath.village.Role.DARK_SELF, 0, 5);
+                dark.moveTo(0.5, 66, -6.5, 0, 0);
+                dark.setTarget(p);
+                dark.setCustomName(Component.translatable("npc.shinobipath.dark_self.name", p.getDisplayName()));
+                ms.addFreshEntity(dark);
+            }
+            p.displayClientMessage(Component.translatable("bijuu.shinobipath.mind_dark").withStyle(ChatFormatting.DARK_PURPLE), false);
         } else {
             p.displayClientMessage(Component.translatable("bijuu.shinobipath.mind_calm").withStyle(ChatFormatting.GOLD), false);
         }
@@ -83,6 +95,19 @@ public final class Mindscape {
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 0.8f);
         Chakra.sync(p, true);
         com.tylermessick.shinobipath.move.Scheduler.schedule(60, () -> { if (inside(p)) leave(p); });
+    }
+
+    /** The dark self falls: the beast trusts you fully (bond 3), and Full Tailed Beast Mode opens. */
+    public static void darkBeaten(ServerLevel ms) {
+        for (ServerPlayer p : ms.players()) {
+            ShinobiData d = p.getData(ModAttachments.SHINOBI);
+            if (d.bijuu.isEmpty() || d.bijuuBond != 2) continue;
+            d.bijuuBond = 3;
+            p.displayClientMessage(Component.translatable("bijuu.shinobipath.bond_3").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1f, 0.6f);
+            Chakra.sync(p, true);
+            com.tylermessick.shinobipath.move.Scheduler.schedule(60, () -> { if (inside(p)) leave(p); });
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

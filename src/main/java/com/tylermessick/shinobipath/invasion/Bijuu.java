@@ -92,7 +92,7 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
         return this;
     }
 
-    public float renderScale() { return mode() == Mode.WILL ? 0.5f : 1f; }
+    public float renderScale() { return (mode() == Mode.WILL ? 0.5f : 1f) * getScale(); }
 
     @Override
     public EntityDimensions getDefaultDimensions(Pose pose) {

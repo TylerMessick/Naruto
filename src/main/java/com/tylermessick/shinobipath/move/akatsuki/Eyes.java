@@ -20,6 +20,7 @@ public final class Eyes {
     public static void wear(LivingEntity e, float amount) {
         if (!(e instanceof ServerPlayer p) || p.getAbilities().instabuild) return;
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        if (d.eternal()) return;
         d.eyesight = Math.max(0, d.eyesight - amount);
         Chakra.sync(p, true);
     }

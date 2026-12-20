@@ -33,6 +33,16 @@ public final class Bosses {
         sl.addFreshEntity(f);
     }
 
+    public static void fxAt(ServerLevel sl, String kind, Vec3 at, float size, int life) { fx(sl, kind, at, size, life, null); }
+
+    /** An effect that follows {@code e} (life 0 = until the entity is gone). */
+    public static void fxPublic(ServerLevel sl, String kind, Entity e, int life) {
+        SpellFx f = SpellFx.create(sl, kind, "boss", e.position());
+        f.setFollow(e);
+        f.setSize(1f).setLife(life);
+        sl.addFreshEntity(f);
+    }
+
     /** Swaps with a log: puff of smoke where it stood, reappears behind the attacker. */
     public static void substitute(NinjaFoe foe, Entity attacker) {
         ServerLevel sl = (ServerLevel) foe.level();

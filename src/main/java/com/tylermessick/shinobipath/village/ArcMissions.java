@@ -54,6 +54,8 @@ public final class ArcMissions {
         }
         if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.6") && leaf.placed())
             out.add(new Missions.Plan("assault", "S", "assault", "", 1, 9000, 10000, leaf.marker("square")));
+        if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.7"))
+            out.add(new Missions.Plan("war_front", "S", "war_front", "", 1, 11000, 12000, Missions.away(home, r, 1300, 1700)));
     }
 
     static Component goal(Missions.Plan m) {
@@ -160,6 +162,19 @@ public final class ArcMissions {
                     }
                 }
             }
+            case "war_front" -> {
+                if (stage == 0 && d2 < 80 * 80) {
+                    t.putInt("stage", 1);
+                    BlockPos field = com.tylermessick.shinobipath.invasion.MaskedMan.battlefield(sl, at);
+                    say(p, "war.front");
+                    for (int i = 0; i < 8; i++) {
+                        double a = Math.PI * 2 * i / 8;
+                        spawn(sl, p, Role.SPORE, i % 2, 3, Vec3.atCenterOf(field).add(Math.cos(a) * 14, 0, Math.sin(a) * 14));
+                    }
+                    NinjaFoe m = spawn(sl, p, Role.MASKED_MAN, 0, 5, Vec3.atCenterOf(field).add(0, 0, 18));
+                    if (m != null) m.setCustomName(Component.translatable("npc.shinobipath.masked_man.name"));
+                }
+            }
             case "assault" -> {
                 if (stage == 0 && d2 < 60 * 60) {
                     t.putInt("stage", 1);
@@ -241,6 +256,11 @@ public final class ArcMissions {
         }
         if (kind.equals("retrieval") && (f.role() == Role.SOUND_ELITE || f.role() == Role.BONE_WRAITH)) advance(p, t);
         if (kind.equals("assault") && f.role() == Role.VESSEL) RainVillage.down(sl, f, p, t);
+        if (kind.equals("war_front") && f.role() == Role.MASKED_MAN) {
+            t.putInt("have", 1);
+            say(p, "war.down");
+            p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
+        }
         if (kind.equals("assault") && f.role() == Role.RAIN_LORD) {
             t.putInt("have", 1);
             say(p, "assault.lord");
@@ -299,16 +319,23 @@ public final class ArcMissions {
                 if (!ring.isEmpty() && !p.getInventory().add(ring)) p.drop(ring, false);
                 yield new ItemStack(InvasionReg.ZEALOT_SCYTHE.get());
             }
-            case "crow" -> new ItemStack(InvasionReg.MANGEKYO_FEATHER.get());
+            // a Mangekyo user who beats the Crow again takes his eyes instead (0.7: the Eternal Mangekyo)
+            case "crow" -> !p.getData(ModAttachments.SHINOBI).mangekyo.isEmpty() && com.tylermessick.shinobipath.core.Versions.live("0.7")
+                    ? new ItemStack(InvasionReg.MANGEKYO_EYES.get()) : new ItemStack(InvasionReg.MANGEKYO_FEATHER.get());
             case "shark" -> new ItemStack(InvasionReg.SAMEHADA.get());
             case "assault" -> new ItemStack(InvasionReg.RINNEGAN_FRAGMENT.get());
+            case "war_front" -> {
+                ItemStack scroll = new ItemStack(InvasionReg.KAMUI_SCROLL.get());
+                if (!p.getInventory().add(scroll)) p.drop(scroll, false);
+                yield new ItemStack(InvasionReg.GUNBAI.get());
+            }
             default -> ItemStack.EMPTY;
         };
         if (!give.isEmpty() && !p.getInventory().add(give)) p.drop(give, false);
     }
 
     static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval") || kind.equals("valley")
-            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault"); }
+            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front"); }
 
     static void named(NinjaFoe f, String key) {
         if (f != null) f.setCustomName(Component.translatable("npc.shinobipath." + key + ".name"));

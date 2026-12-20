@@ -72,7 +72,7 @@ public final class ShinobiCommand {
                     return 1;
                 })))
                 .then(Commands.literal("bijuu").then(Commands.argument("id", StringArgumentType.word())
-                        .then(Commands.argument("bond", IntegerArgumentType.integer(0, 2)).executes(c -> {
+                        .then(Commands.argument("bond", IntegerArgumentType.integer(0, 3)).executes(c -> {
                             var bd = self(c).getData(ModAttachments.SHINOBI);
                             bd.bijuu = StringArgumentType.getString(c, "id");
                             bd.bijuuBond = IntegerArgumentType.getInteger(c, "bond");
@@ -90,6 +90,10 @@ public final class ShinobiCommand {
                     sd.nature = IntegerArgumentType.getInteger(c, "nature");
                     return 1;
                 }))))
+                .then(Commands.literal("echo").then(Commands.argument("role", StringArgumentType.word()).executes(c -> {
+                    self(c).getData(ModAttachments.SHINOBI).echoes.add(StringArgumentType.getString(c, "role"));
+                    return 1;
+                })))
                 .then(Commands.literal("ftgmark").executes(c -> {
                     ServerPlayer sp = self(c);
                     com.tylermessick.shinobipath.move.kage.KageExecs.Ftg.mark(sp, sp.blockPosition().relative(sp.getDirection(), 6));

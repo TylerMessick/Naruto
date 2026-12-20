@@ -171,6 +171,13 @@ public final class BijuuJutsu {
             b.moveTo(p.getX(), p.getY(), p.getZ(), p.getYRot(), 0);
             ctx.level().addFreshEntity(b);
             b.startForm(p, (int) ctx.tiered("life_t"));
+            float scale = ctx.f("scale", 1f);
+            if (scale > 1f) {
+                // Full Tailed Beast Mode (0.7): the beast at full size, much tougher
+                b.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.SCALE).setBaseValue(scale);
+                b.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(k.hp * 1.5);
+                b.setHealth(k.hp * 1.5f);
+            }
             ctx.fx(k.burstFx).at(p.position().add(0, 2, 0)).size(8f).life(30).spawn();
             com.tylermessick.shinobipath.move.jutsu.Feel.shake(ctx.level(), p.position(), 1f, 40);
         }

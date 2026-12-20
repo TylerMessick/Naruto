@@ -54,6 +54,9 @@ public class NinjaFoe extends Monster implements HasRole {
     private boolean configured;
     /** A swordsman water clone: one hit bursts it. */
     public boolean waterClone;
+    /** An echo raised by Impure World Reincarnation: the player it fights for, and when it crumbles (game time). */
+    @Nullable public UUID allyOf;
+    public long allyUntil;
     /** Forest of Death: the exam scroll this examinee carries (heaven or earth), dropped when it falls. */
     public String carries = "";
     /** Tournament entrant name, shown over its head. */
@@ -111,6 +114,9 @@ public class NinjaFoe extends Monster implements HasRole {
             case CROW -> { hp = 760; dmg = 14; speed = 0.4; }
             case SHARK -> { hp = 820; dmg = 16; speed = 0.36; }
             case VESSEL -> { hp = 380; dmg = 12; speed = 0.36; }
+            case DARK_SELF -> { hp = 300; dmg = 11; speed = 0.4; }
+            case MASKED_MAN -> { hp = 1300; dmg = 16; speed = 0.42; }
+            case SPORE -> { hp = 40 + tier * 6; dmg = 5; speed = 0.34; }
             case RAIN_LORD -> { hp = 600; dmg = 8; speed = 0.0; }
             case RAIN_SHINOBI -> { hp = 60 + tier * 10; dmg = 6; speed = 0.33; }
             default -> { hp = 30; dmg = 4; }
@@ -151,7 +157,7 @@ public class NinjaFoe extends Monster implements HasRole {
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false,
-                e -> examFor == null || examFor.equals(e.getUUID())));
+                e -> allyOf == null && (examFor == null || examFor.equals(e.getUUID()))));
     }
 
     /** Jutsu this foe knows, by role, look and tier. */
@@ -189,6 +195,9 @@ public class NinjaFoe extends Monster implements HasRole {
                 case 5 -> List.of("water_dragon");
                 default -> List.of();
             };
+            case DARK_SELF -> List.of("rasengan", "great_fireball", "chidori");
+            case MASKED_MAN -> com.tylermessick.shinobipath.invasion.MaskedMan.jutsu(this);
+            case SPORE -> List.of();
             case RAIN_LORD -> List.of("water_dragon", "lightning_hound", "vacuum_blade", "water_shark_bomb");
             case RAIN_SHINOBI -> List.of("water_shark_bomb", "vacuum_blade");
             case MIRROR -> List.of();
@@ -206,7 +215,22 @@ public class NinjaFoe extends Monster implements HasRole {
         if (waterClone) { if (bar != null) { bar.removeAllPlayers(); bar = null; } }
         if (bar != null) bar.setProgress(getHealth() / getMaxHealth());
         if (role().akatsuki()) com.tylermessick.shinobipath.invasion.AkatsukiFoes.tick(this);
+        if (allyOf != null) {
+            Player owner = level().getPlayerByUUID(allyOf);
+            if (owner == null || level().getGameTime() > allyUntil) {
+                Bosses.fx((net.minecraft.server.level.ServerLevel) level(), "impure_coffin", position().add(0, 1, 0), 1f, 30, null);
+                discard();
+                return;
+            }
+            LivingEntity want = owner.getLastHurtMob() != null && owner.getLastHurtMob().isAlive() ? owner.getLastHurtMob()
+                    : owner.getLastHurtByMob() != null && owner.getLastHurtByMob().isAlive() ? owner.getLastHurtByMob() : null;
+            if (want == this || (want instanceof NinjaFoe nf && allyOf.equals(nf.allyOf))) want = null;
+            if (getTarget() instanceof Player pl && pl.getUUID().equals(allyOf)) setTarget(null);
+            if (want != null && getTarget() != want) setTarget(want);
+            if (getTarget() == null && distanceTo(owner) > 6) getNavigation().moveTo(owner, 1.1);
+        }
         if (role() == Role.VESSEL || role() == Role.RAIN_LORD) RainVillage.tick(this);
+        if (role() == Role.MASKED_MAN) com.tylermessick.shinobipath.invasion.MaskedMan.tick(this);
         LivingEntity t = getTarget();
         if (t == null || !t.isAlive()) return;
         double d = distanceTo(t);
@@ -257,6 +281,12 @@ public class NinjaFoe extends Monster implements HasRole {
             Bosses.substitute(this, src.getEntity());
             return false;
         }
+        if (allyOf != null && src.getEntity() != null && (src.getEntity().getUUID().equals(allyOf)
+                || src.getEntity() instanceof NinjaFoe nf && allyOf.equals(nf.allyOf))) return false;
+        if (!level().isClientSide && role() == Role.MASKED_MAN) {
+            amount = com.tylermessick.shinobipath.invasion.MaskedMan.onHurt(this, src, amount);
+            if (amount <= 0) return false;
+        }
         if (!level().isClientSide && role() == Role.VESSEL) {
             amount = RainVillage.onHurt(this, src, amount);
             if (amount <= 0) return false;
@@ -281,6 +311,12 @@ public class NinjaFoe extends Monster implements HasRole {
 
     @Override
     public void die(DamageSource src) {
+        if (allyOf != null) { super.die(src); return; }
+        if (role() == Role.DARK_SELF && level() instanceof net.minecraft.server.level.ServerLevel msl) com.tylermessick.shinobipath.invasion.Mindscape.darkBeaten(msl);
+        if (!level().isClientSide && role().boss() && src.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
+            com.tylermessick.shinobipath.core.ShinobiData kd = killer.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI);
+            kd.echoes.add(role().id());
+        }
         if (role() == Role.SPAR && !level().isClientSide) {
             Exams.opponentYields(this);
             return;
@@ -332,6 +368,7 @@ public class NinjaFoe extends Monster implements HasRole {
         t.putInt("Skin", skin());
         t.putInt("Tier", tier());
         if (examFor != null) t.putUUID("ExamFor", examFor);
+        if (allyOf != null) { t.putUUID("AllyOf", allyOf); t.putLong("AllyUntil", allyUntil); }
         t.putInt("ExamRank", examRank);
         t.putString("Carries", carries);
         t.putString("Entrant", entrant);
@@ -344,6 +381,7 @@ public class NinjaFoe extends Monster implements HasRole {
         if (t.contains("Role")) setup(Role.byId(t.getString("Role")), t.getInt("Skin"), t.getInt("Tier"));
         setHealth(hp);
         if (t.hasUUID("ExamFor")) examFor = t.getUUID("ExamFor");
+        if (t.hasUUID("AllyOf")) { allyOf = t.getUUID("AllyOf"); allyUntil = t.getLong("AllyUntil"); }
         examRank = t.getInt("ExamRank");
         carries = t.getString("Carries");
         entrant = t.getString("Entrant");
@@ -354,5 +392,20 @@ public class NinjaFoe extends Monster implements HasRole {
     public void remove(RemovalReason reason) {
         super.remove(reason);
         if (bar != null) bar.removeAllPlayers();
+    }
+
+    /** Impure World Reincarnation: an echo of {@code role} rises beside {@code owner} and fights for them. */
+    public static void raiseEcho(net.minecraft.server.level.ServerLevel sl, net.minecraft.server.level.ServerPlayer owner, Role role, net.minecraft.world.phys.Vec3 at, int life) {
+        NinjaFoe f = VillageReg.SHINOBI.get().create(sl);
+        if (f == null) return;
+        f.setup(role, 0, 4);
+        f.allyOf = owner.getUUID();
+        f.allyUntil = sl.getGameTime() + life;
+        f.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).setBaseValue(f.getMaxHealth() * 0.6);
+        f.setHealth(f.getMaxHealth());
+        f.setCustomName(net.minecraft.network.chat.Component.translatable("npc.shinobipath.echo", net.minecraft.network.chat.Component.translatable(role.langKey())));
+        f.moveTo(at.x, at.y, at.z, owner.getYRot(), 0);
+        sl.addFreshEntity(f);
+        Bosses.fx(sl, "impure_coffin", at.add(0, 1, 0), 1.2f, 30, null);
     }
 }

@@ -639,6 +639,30 @@ def ICONS():
     def _(d):
         d.rectangle([6, 6, 58, 58], fill=C('#a0e0ff')); d.rectangle([12, 12, 52, 52], fill=C('#e8eef2')); d.rectangle([22, 22, 42, 42], fill=C('#ffffff'))
 
+    # ---- 0.7
+    @reg('kamui')
+    def _(d):
+        for i in range(5):
+            r = 26 - i * 5; c = C('#2a1a3a') if i % 2 == 0 else C('#8a6ab0')
+            d.rectangle([32 - r, 32 - r, 32 + r, 32 + r], outline=c, width=3)
+        d.rectangle([28, 28, 36, 36], fill=C('#0a0610'))
+    @reg('kotoamatsukami')
+    def _(d):
+        disc(d, 32, 32, 24, C('#e8e4dc')); disc(d, 32, 32, 14, C('#c0101a'))
+        for i in range(4):
+            a = math.radians(i * 90 + 45); d.line([(32, 32), (32 + math.cos(a) * 13, 32 + math.sin(a) * 13)], fill=INK, width=4)
+        disc(d, 32, 32, 4, INK)
+    @reg('impure_world')
+    def _(d):
+        d.rectangle([20, 6, 44, 58], fill=C('#4a3a2a')); d.rectangle([24, 10, 40, 54], fill=C('#2a2018'))
+        figure(d, 32, 34, 0.9, C('#c8c0b0'))
+        for (x, y) in ((12, 40), (52, 22)): d.rectangle([x - 3, y - 3, x + 3, y + 3], fill=C('#8a8478'))
+    @reg('tailed_beast_mode')
+    def _(d):
+        d.rectangle([10, 22, 54, 50], fill=C('#e0601a')); d.rectangle([16, 8, 26, 22], fill=C('#e0601a')); d.rectangle([38, 8, 48, 22], fill=C('#e0601a'))
+        for x in (20, 38): d.rectangle([x, 30, x + 6, 34], fill=C('#f8e040'))
+        figure(d, 32, 14, 0.5, INK)
+
     return I
 
 def finish(im):

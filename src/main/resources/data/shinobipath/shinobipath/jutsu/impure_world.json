@@ -1,0 +1,33 @@
+{
+  "id": "impure_world",
+  "category": "none",
+  "rank": "jonin",
+  "version": "0.7",
+  "signs": [
+    "tiger",
+    "snake",
+    "dog",
+    "dragon"
+  ],
+  "sign_novice_t": 20,
+  "sign_master_t": 6,
+  "input": "instant",
+  "chakra": 80,
+  "cooldown_t": 2400,
+  "executor": "impure_world",
+  "params": {
+    "life_t": 1200,
+    "life_t_master": 1800
+  },
+  "tags": [
+    "forbidden"
+  ],
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "impure_world",
+  "sounds": {
+    "cast": "minecraft:block.sculk_shrieker.shriek",
+    "impact": "minecraft:block.gravel.break"
+  }
+}

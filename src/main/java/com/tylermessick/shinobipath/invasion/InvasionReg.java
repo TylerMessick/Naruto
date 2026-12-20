@@ -108,6 +108,11 @@ public final class InvasionReg {
     public static final DeferredItem<com.tylermessick.shinobipath.village.KageSeats.HatItem> KAGE_HAT = item("kage_hat", () -> new com.tylermessick.shinobipath.village.KageSeats.HatItem(
             new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
+    public static final DeferredItem<WarItems.EyesItem> MANGEKYO_EYES = item("mangekyo_eyes", () -> new WarItems.EyesItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final DeferredItem<WarItems.KamuiScroll> KAMUI_SCROLL = item("kamui_scroll", () -> new WarItems.KamuiScroll(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final DeferredItem<WarItems.Gunbai> GUNBAI = item("gunbai", () -> new WarItems.Gunbai(sword(7, -2.6f)));
+    public static final DeferredItem<WarItems.Coffin> SOUL_COFFIN = item("soul_coffin", () -> new WarItems.Coffin(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
+
     public static final DeferredItem<Item> WAR_SCROLL = ITEMS.register("war_scroll", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static List<Supplier<? extends ItemLike>> tabOrder() { return TAB; }
@@ -138,6 +143,7 @@ public final class InvasionReg {
             BeastJutsu.register();
             BeastJutsu06.register();
             com.tylermessick.shinobipath.move.kage.KageExecs.register();
+            com.tylermessick.shinobipath.move.war.WarExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.MangekyoExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.SageExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.ScorchExecs.register();

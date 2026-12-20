@@ -43,6 +43,19 @@ final class FactionOffers {
     static List<Services.Offer> broker(ServerPlayer p, ShinobiData d) {
         List<Services.Offer> out = new ArrayList<>();
         out.add(Services.buy(InvasionReg.SLASHED_HEADBAND.get(), 1, 200, plain(d)));
+        if (d.rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.7")) {
+            out.add(Services.buy(InvasionReg.SOUL_COFFIN.get(), 3, 1500, plain(d)));
+            if (!d.learned.contains("impure_world")) {
+                int price = Factions.price(d, 9000);
+                ItemStack scroll = com.tylermessick.shinobipath.gear.JutsuScrollItem.of("impure_world");
+                out.add(new Services.Offer(new Row(scroll, Component.translatable("broker.shinobipath.forbidden"), Component.translatable("broker.shinobipath.forbidden.detail"),
+                        price, Component.translatable("npc.shinobipath.buy"), d.ryo >= price), sp -> {
+                    if (!Services.pay(sp, price)) return;
+                    ItemStack give = com.tylermessick.shinobipath.gear.JutsuScrollItem.of("impure_world");
+                    if (!sp.getInventory().add(give)) sp.drop(give, false);
+                }));
+            }
+        }
         if (!Factions.rogue(d)) return out;
         ShinobiData v = plain(d);
         out.add(Services.buy(GearReg.EXPLOSIVE_TAG.get(), 6, 90, v));

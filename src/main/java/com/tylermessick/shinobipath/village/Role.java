@@ -14,7 +14,8 @@ public enum Role {
     MIST_AIDE(false, 1), CLOUD_AIDE(false, 1), STONE_AIDE(false, 1), AWAKENED(true, 1),
     CLAY_ARTIST(true, 1), STITCHED(true, 1), ZEALOT(true, 1), CROW(true, 1), SHARK(true, 1), TOAD_ELDER(false, 1),
     SNAKE_SAGE(false, 1), SLUG_SAGE(false, 1), ARENA_MASTER(false, 1),
-    VESSEL(true, 6), RAIN_LORD(true, 1), RAIN_SHINOBI(true, 2);
+    VESSEL(true, 6), RAIN_LORD(true, 1), RAIN_SHINOBI(true, 2),
+    DARK_SELF(true, 1), MASKED_MAN(true, 1), SPORE(true, 2);
 
     public final boolean foe;
     public final int skins;
@@ -28,7 +29,7 @@ public enum Role {
 
     public String langKey() { return "npc.shinobipath." + id(); }
 
-    public boolean boss() { return this == SWORDSMAN || this == MIRROR || this == AMBUSHER || this == SERPENT || this == SAND_WARDEN || this == BONE_WRAITH || this == DEFECTOR || this == AWAKENED || akatsuki() || this == VESSEL || this == RAIN_LORD; }
+    public boolean boss() { return this == SWORDSMAN || this == MIRROR || this == AMBUSHER || this == SERPENT || this == SAND_WARDEN || this == BONE_WRAITH || this == DEFECTOR || this == AWAKENED || akatsuki() || this == VESSEL || this == RAIN_LORD || this == MASKED_MAN; }
 
     /** The 0.5 Akatsuki stand-ins (all original designs). */
     public boolean akatsuki() { return this == CLAY_ARTIST || this == STITCHED || this == ZEALOT || this == CROW || this == SHARK; }

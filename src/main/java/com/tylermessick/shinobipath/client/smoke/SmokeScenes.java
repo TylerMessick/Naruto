@@ -40,7 +40,8 @@ final class SmokeScenes {
             SmokeDriver.cmd("shinobi contract toad");
             SmokeDriver.cmd("shinobi bijuu shukaku 2");
             SmokeDriver.cmd("shinobi cursemark 2");
-            SmokeDriver.cmd("shinobi mangekyo amaterasu+tsukuyomi+susanoo+kagutsuchi");
+            SmokeDriver.cmd("shinobi mangekyo amaterasu+tsukuyomi+susanoo+kagutsuchi+kamui+kotoamatsukami");
+            SmokeDriver.cmd("shinobi echo swordsman");
             SmokeDriver.cmd("shinobi sage toad 100");
             SmokeDriver.cmd("fill -20 -60 -20 20 -40 40 air");
             SmokeDriver.cmd("summon shinobipath:training_dummy 0 -60 9");
@@ -72,7 +73,7 @@ final class SmokeScenes {
         if (j.id().equals("reverse_lotus")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast eight_gates"));
         if (j.id().equals("morning_peacock")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast gates_4_6"));
         j.tags().stream().filter(t -> t.startsWith("bijuu_")).findFirst()
-                .ifPresent(t -> SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi bijuu " + t.substring(6) + " 2")));
+                .ifPresent(t -> SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi bijuu " + t.substring(6) + (j.tags().contains("bond_3") ? " 3" : " 2"))));
         String sageKind = j.tags().contains("sage_snake") ? "snake" : j.tags().contains("sage_slug") ? "slug" : "toad";
         if (j.category().equals("sage")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi sage " + sageKind + " 100"));
         if (j.id().equals("daytime_tiger")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast gate_7"));
@@ -104,6 +105,8 @@ final class SmokeScenes {
         if (j.id().equals("daytime_tiger")) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast gate_7"));
         if (j.category().equals("sage") && !sageKind.equals("toad")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi sage toad 100"));
         if (j.id().equals("tailed_beast")) SmokeDriver.add(2, () -> SmokeDriver.cmd("kill @e[type=shinobipath:kurama]"));
+        if (j.id().equals("tailed_beast_mode")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=shinobipath:shukaku]"));
+        if (j.id().equals("impure_world")) SmokeDriver.add(30, () -> SmokeDriver.cmd("kill @e[type=shinobipath:shinobi]"));
         if (j.id().equals("meditate")) SmokeDriver.add(40, () -> SmokeDriver.cmd("shinobi cast meditate"));
         if (j.id().equals("tailed_beast")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=shinobipath:shukaku]"));
         if (j.id().equals("summoning")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=shinobipath:toad_summon]"));
