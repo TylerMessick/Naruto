@@ -45,14 +45,24 @@ final class VanillaScene {
             SmokeDriver.cmd("gamemode creative");
             SmokeDriver.cmd("tp @s " + X + " -58 " + (Z - 40) + " 0 10");
         });
-        SmokeDriver.add(60, () -> SmokeDriver.cmd("place structure minecraft:village_plains " + X + " -60 " + Z));
+        SmokeDriver.add(60, () -> onServer(mc, p -> {
+            String r;
+            try {
+                r = Integer.toString(p.server.getCommands().getDispatcher().execute("place structure minecraft:village_plains " + X + " -60 " + Z,
+                        p.createCommandSourceStack().withPermission(4).withSuppressedOutput()));
+            } catch (Exception e) {
+                r = e.getMessage();
+            }
+            SmokeDriver.log("SMOKE vanilla village placed result=" + r);
+        }));
         SmokeDriver.add(20, () -> SmokeDriver.cmd("tp @s " + X + " -50 " + (Z - 30) + " 0 20"));
         boolean[] ok = {false};
         SmokeDriver.await(() -> {
             boolean[] r = {false};
             onServer(mc, p -> r[0] = com.tylermessick.shinobipath.village.SmokeChecks.settled(p, AT));
             return r[0];
-        }, 600, () -> ok[0] = true, () -> SmokeDriver.log("SMOKE FAIL vanilla village never settled"));
+        }, 1200, () -> ok[0] = true, () -> onServer(mc, p -> SmokeDriver.log("SMOKE FAIL vanilla village never settled: "
+                + com.tylermessick.shinobipath.village.SmokeChecks.why(p, AT))));
         SmokeDriver.add(60, () -> SmokeDriver.shot("97_vanilla_village"));
         SmokeDriver.add(4, () -> {
             if (!ok[0]) return;

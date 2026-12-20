@@ -36,6 +36,22 @@ public final class SmokeChecks {
         return VanillaVillages.get(p.server).near(at, 96);
     }
 
+    /** Why a village near {@code at} hasn't settled: bells, workstations, beds and load state the mod sees. */
+    public static String why(ServerPlayer p, BlockPos at) {
+        ServerLevel l = p.serverLevel();
+        var poi = l.getPoiManager();
+        java.util.Optional<BlockPos> bell = poi.findClosest(h -> h.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.MEETING), at, 96,
+                net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY);
+        long jobs = poi.getCountInRange(h -> h.is(net.minecraft.tags.PoiTypeTags.ACQUIRABLE_JOB_SITE), at, 96, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY);
+        long homes = poi.getCountInRange(h -> h.is(net.minecraft.world.entity.ai.village.poi.PoiTypes.HOME), at, 96, net.minecraft.world.entity.ai.village.poi.PoiManager.Occupancy.ANY);
+        int bellBlocks = 0;
+        for (BlockPos q : BlockPos.betweenClosed(at.offset(-48, -2, -48), at.offset(48, 12, 48)))
+            if (l.isLoaded(q) && l.getBlockState(q).is(net.minecraft.world.level.block.Blocks.BELL)) bellBlocks++;
+        return "bell poi=" + bell.map(BlockPos::toShortString).orElse("none") + " bellBlocks=" + bellBlocks + " jobs=" + jobs + " homes=" + homes
+                + " ready=" + bell.map(b -> VanillaVillages.ready(l, b)).orElse(false) + " player=" + p.blockPosition().toShortString()
+                + " custom=" + com.tylermessick.shinobipath.config.ShinobiConfig.customVillages() + " known=" + VanillaVillages.get(p.server).keys().size();
+    }
+
     public static List<String> village(ServerPlayer p, BlockPos at) {
         List<String> bad = new ArrayList<>();
         ServerLevel l = p.serverLevel();
