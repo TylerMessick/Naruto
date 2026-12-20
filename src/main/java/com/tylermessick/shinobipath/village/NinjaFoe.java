@@ -242,6 +242,7 @@ public class NinjaFoe extends Monster implements HasRole {
             if (want != null && getTarget() != want) setTarget(want);
             if (getTarget() == null && distanceTo(owner) > 6) getNavigation().moveTo(owner, 1.1);
         }
+        if (role().boss() && role() != Role.EMPRESS && allyOf == null && tickCount % 40 == 7) partyScale();
         if (role() == Role.VESSEL || role() == Role.RAIN_LORD) RainVillage.tick(this);
         if (role() == Role.MASKED_MAN) com.tylermessick.shinobipath.invasion.MaskedMan.tick(this);
         if (role() == Role.OLD_GHOST) com.tylermessick.shinobipath.invasion.OldGhost.tick(this);
@@ -438,5 +439,24 @@ public class NinjaFoe extends Monster implements HasRole {
         f.moveTo(at.x, at.y, at.z, owner.getYRot(), 0);
         sl.addFreshEntity(f);
         Bosses.fx(sl, "impure_coffin", at.add(0, 1, 0), 1.2f, 30, null);
+    }
+
+    private static final net.minecraft.resources.ResourceLocation PARTY_HP = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("shinobipath", "party_hp");
+
+    /** Bosses get tougher for a party: +60% health per extra shinobi in the fight (up to six), and never shrink back mid-fight. */
+    private void partyScale() {
+        if (!(level() instanceof ServerLevel sl)) return;
+        int n = (int) sl.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(48), p -> !p.isSpectator() && p.isAlive()).size();
+        n = Math.min(n, 6);
+        int seen = getPersistentData().getInt("sp_party");
+        if (n <= seen || n <= 1) return;
+        getPersistentData().putInt("sp_party", n);
+        var hp = getAttribute(Attributes.MAX_HEALTH);
+        if (hp == null) return;
+        float ratio = getHealth() / getMaxHealth();
+        hp.removeModifier(PARTY_HP);
+        hp.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(PARTY_HP, 0.6 * (n - 1),
+                net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        setHealth(getMaxHealth() * ratio);
     }
 }
