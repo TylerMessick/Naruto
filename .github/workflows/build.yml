@@ -29,8 +29,22 @@ jobs:
               curl -s "https://api.modrinth.com/v2/project/$slug/version?game_versions=%5B%221.21.1%22%5D&loaders=%5B%22neoforge%22%5D" \
                 | python3 -c "import json,sys; [print(v['version_number'], v['id'], v['version_type'], v['date_published'][:10], [d.get('project_id') for d in v['dependencies'] if d['dependency_type']=='required']) for v in json.load(sys.stdin)[:3]]"
             done
+            echo "project 7tEfOcA7:"; curl -s https://api.modrinth.com/v2/project/7tEfOcA7 | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('slug'), d.get('title'))"
+            echo "project MBAkmtvl:"; curl -s https://api.modrinth.com/v2/project/MBAkmtvl | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('slug'), d.get('title'))"
           } > ci-info.txt 2>&1
           cat ci-info.txt
+      - name: Companion mod API survey (info only)
+        continue-on-error: true
+        run: |
+          mkdir -p /tmp/cm && cd /tmp/cm
+          for v in EpHwPiaA irjR7dHk Eynzc0hl 3WHToFgZ; do
+            u=$(curl -s https://api.modrinth.com/v2/version/$v | python3 -c "import json,sys; print([f['url'] for f in json.load(sys.stdin)['files'] if f['primary']][0])")
+            curl -sL -o $v.jar "$u"
+          done
+          for j in *.jar; do echo "== $j"; unzip -l $j | grep -iE "api/.*\.class|Waypoint.*\.class|WaystoneBlock|IShoulderSurfing|ShoulderSurfing.*Api" | awk '{print $4}' | head -60; done
+          javap -cp EpHwPiaA.jar net.blay09.mods.waystones.api.WaystonesAPI 2>&1 | head -60 || true
+          javap -cp EpHwPiaA.jar -p net.blay09.mods.waystones.block.entity.WaystoneBlockEntityBase 2>&1 | head -80 || true
+          javap -cp EpHwPiaA.jar net.blay09.mods.waystones.block.WaystoneBlockBase 2>&1 | head -60 || true
       - name: Validate data
         run: python3 tools/validate.py
       - name: Build and unit tests
