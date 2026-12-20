@@ -403,4 +403,34 @@ public final class FxCanvas {
     public float life01() {
         return fx.life() > 0 ? Math.min(1f, age / fx.life()) : 0f;
     }
+
+    /**
+     * A real block model, textured and lit like the world, centred at {@code at}, {@code size} blocks across, turned by
+     * yaw / pitch / roll in degrees (rock chunks, earth dragon heads, mud bullets).
+     */
+    public void block(net.minecraft.world.level.block.state.BlockState state, Vec3 at, float size, float yaw, float pitch, float roll) {
+        if (size <= 0.01f) return;
+        com.mojang.blaze3d.vertex.PoseStack ps = new com.mojang.blaze3d.vertex.PoseStack();
+        ps.last().pose().set(m);
+        ps.translate(at.x, at.y, at.z);
+        ps.mulPose(com.mojang.math.Axis.YP.rotationDegrees(yaw));
+        ps.mulPose(com.mojang.math.Axis.XP.rotationDegrees(pitch));
+        ps.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(roll));
+        ps.scale(size, size, size);
+        ps.translate(-0.5, -0.5, -0.5);
+        net.minecraft.client.Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, ps, buffers, light,
+                net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+    }
+
+    /** The block the ground is made of under an offset (for debris that matches the terrain). */
+    public net.minecraft.world.level.block.state.BlockState groundBlock(Vec3 off) {
+        net.minecraft.world.level.Level lvl = fx.level();
+        net.minecraft.core.BlockPos.MutableBlockPos p = net.minecraft.core.BlockPos.containing(world.add(off).add(0, 1, 0)).mutable();
+        for (int i = 0; i < 8; i++) {
+            net.minecraft.world.level.block.state.BlockState s = lvl.getBlockState(p);
+            if (!s.isAir() && s.isSolidRender(lvl, p)) return s;
+            p.move(0, -1, 0);
+        }
+        return net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState();
+    }
 }

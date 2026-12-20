@@ -19,6 +19,7 @@ public final class ShinobiPath {
     public ShinobiPath(IEventBus modBus, ModContainer container) {
         ModAttachments.TYPES.register(modBus);
         com.tylermessick.shinobipath.combat.Sounds.REG.register(modBus);
+        com.tylermessick.shinobipath.registry.SpEntities.init();
         com.tylermessick.shinobipath.registry.ModRegistries.ENTITIES.register(modBus);
         com.tylermessick.shinobipath.registry.ModRegistries.ITEMS.register(modBus);
         com.tylermessick.shinobipath.registry.ModRegistries.TABS.register(modBus);

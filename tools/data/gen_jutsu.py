@@ -63,7 +63,7 @@ JUTSU = [
     J('explosive_tag_formation', 'Explosive Tag Formation', 'none', 'genin', 'tag_formation', 'placed', 20, 200, ['ram'], 'throw_overhand',
       tags=['fuinjutsu'], params={'tags': 5, 'tags_master': 9, 'damage': 10.0, 'damage_master': 16.0, 'radius': 2.5, 'arm_t': 20},
       sounds=S('minecraft:item.book.page_turn', '', 'minecraft:entity.generic.explode'),
-      desc='Plant a ring of paper tags, then cast again to set them off.'),
+      desc='Throw a spread of paper tags that stick to the ground and blow when an enemy steps among them.'),
     # ---------------------------------------------------------------- taijutsu (Strong Fist)
     J('leaf_hurricane', 'Leaf Hurricane', 'taijutsu', 'genin', 'taijutsu', 'instant', 6, 80, [], 'spin_kick', signless=0, tags=['melee', 'strong_fist'],
       params={'move': 'hurricane', 'damage': 8.0, 'damage_master': 13.0, 'radius': 3.0, 'knock': 1.4},

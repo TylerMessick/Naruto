@@ -67,6 +67,15 @@ public final class ShinobiCommand {
                 .then(Commands.literal("rare").then(Commands.argument("id", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(SpRegistries.rares(c.getSource().registryAccess()).stream().map(r -> r.id()), b))
                         .executes(ShinobiCommand::rare)))
+                .then(Commands.literal("style").then(Commands.argument("style", StringArgumentType.word()).executes(c -> {
+                    ServerPlayer p = self(c);
+                    ShinobiData sd = p.getData(ModAttachments.SHINOBI);
+                    String st = StringArgumentType.getString(c, "style");
+                    sd.styles.add(st);
+                    sd.style = st;
+                    Chakra.sync(p, true);
+                    return 1;
+                })))
                 .then(Commands.literal("chakra").executes(c -> {
                     ServerPlayer p = self(c);
                     ShinobiData sd = p.getData(ModAttachments.SHINOBI);

@@ -17,6 +17,7 @@ public final class ClientSetup {
 
     @SubscribeEvent
     static void onRenderers(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) {
+        e.registerEntityRenderer(com.tylermessick.shinobipath.registry.SpEntities.CLONE.get(), CloneRenderer::new);
         e.registerEntityRenderer(com.tylermessick.shinobipath.registry.ModRegistries.TRAINING_DUMMY.get(),
                 ctx -> new software.bernie.geckolib.renderer.GeoEntityRenderer<>(ctx,
                         new software.bernie.geckolib.model.DefaultedEntityGeoModel<>(ShinobiPath.id("training_dummy"))));
@@ -29,6 +30,12 @@ public final class ClientSetup {
         e.enqueueWork(() -> {
             com.tylermessick.shinobipath.client.spell.kinds.CommonFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.FireFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.WindFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.ChakraFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.LightningFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.WaterFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.EarthFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.RareFx.register();
         });
     }
 

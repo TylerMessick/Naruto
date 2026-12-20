@@ -480,6 +480,14 @@ public final class CastPipeline {
         return st == null || st.cast == null ? null : st.cast.jutsu;
     }
 
+    /** Switches a running toggle off (a disguise broken by a hit, armour that ran out). */
+    public static void toggleOff(ServerPlayer p, String id) {
+        State st = STATES.get(p.getUUID());
+        if (st == null) return;
+        Cast t = st.toggles.get(id);
+        if (t != null) endToggle(p, st, t, MoveExecutor.StopReason.TOGGLED_OFF, S2CCastEnd.TOGGLED_OFF);
+    }
+
     public static boolean toggleOn(ServerPlayer p, String id) {
         State st = STATES.get(p.getUUID());
         return st != null && st.toggles.containsKey(id);

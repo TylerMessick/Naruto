@@ -41,6 +41,11 @@ public final class BreathExec implements MoveExecutor {
         float reach = Math.min(length, length * (t + 1) / 6f);
         BlockHitResult bh = SpellKit.clip(ctx.level(), from, from.add(look.scale(reach)), ctx.caster());
         if (bh != null) reach = (float) from.distanceTo(bh.getLocation());
+        Vec3 wall = WaterWallExec.blocks(ctx.caster(), from, from.add(look.scale(reach)));
+        if (wall != null) {
+            reach = (float) from.distanceTo(wall);
+            if (t % 4 == 0) ctx.fx("steam").at(wall).size(1.2f).life(20).spawn();
+        }
         if (fx == null || fx.isRemoved()) {
             fx = ctx.fx("flame_stream").follow(ctx.caster()).size(width).len(reach).life(0).spawn();
             ctx.onCleanup(fx::discard);
