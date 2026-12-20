@@ -72,6 +72,7 @@ final class FactionOffers {
         List<Services.Offer> out = new ArrayList<>();
         out.addAll(register(d, "sand", new ItemStack(net.minecraft.world.item.Items.SAND)));
         if ("sand".equals(d.village)) out.addAll(VillageWars.offers(p, d));
+        if ("sand".equals(d.village)) out.add(Services.buy(GearReg.SAND_HEADBAND.get(), 1, 80, d));
         if (d.rank.tier() >= Rank.CHUNIN.tier()) out.add(Services.buy(InvasionReg.GIANT_FAN.get(), 1, 1200, d));
         out.add(Services.buy(GearReg.KUNAI.get(), 4, 40, d));
         out.add(Services.buy(GearReg.FOOD_PILL.get(), 3, 45, d));
@@ -91,6 +92,7 @@ final class FactionOffers {
         });
         out.addAll(register(d, id, icon));
         if (id.equals(d.village)) out.addAll(VillageWars.offers(p, d));
+        if (id.equals(d.village)) out.add(Services.buy(GearReg.headband(id).get(), 1, 80, d));
         switch (id) {
             case "mist" -> {
                 out.add(Services.buy(GearReg.SENBON.get(), 16, 50, d));

@@ -89,6 +89,11 @@ public final class GearReg {
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> KAGE = armorTex("kage", 4, 2f);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ALLIED = armorTex("allied", 3, 1f);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> CREST = armorTex("crest", 4, 3f);
+    /** Village headbands for the other four villages, each with its own cloth color and mark. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> SAND_BAND = armorTex("sand_band", 2, 0.5f);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MIST_BAND = armorTex("mist_band", 2, 0.5f);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> CLOUD_BAND = armorTex("cloud_band", 2, 0.5f);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> STONE_BAND = armorTex("stone_band", 2, 0.5f);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> AKATSUKI = ARMOR.register("akatsuki", () -> new ArmorMaterial(Util.make(new EnumMap<>(ArmorItem.Type.class), m -> {
         m.put(ArmorItem.Type.HELMET, 2); m.put(ArmorItem.Type.CHESTPLATE, 7); m.put(ArmorItem.Type.LEGGINGS, 5);
         m.put(ArmorItem.Type.BOOTS, 2); m.put(ArmorItem.Type.BODY, 7);
@@ -146,6 +151,25 @@ public final class GearReg {
 
     public static final DeferredItem<ArmorItem> HEADBAND = ITEMS.register("leaf_headband", () -> new RankArmorItem(SHINOBI, ArmorItem.Type.HELMET, Rank.GENIN,
             new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(20))));
+    public static final DeferredItem<ArmorItem> SAND_HEADBAND = band("sand_headband", SAND_BAND);
+    public static final DeferredItem<ArmorItem> MIST_HEADBAND = band("mist_headband", MIST_BAND);
+    public static final DeferredItem<ArmorItem> CLOUD_HEADBAND = band("cloud_headband", CLOUD_BAND);
+    public static final DeferredItem<ArmorItem> STONE_HEADBAND = band("stone_headband", STONE_BAND);
+
+    static DeferredItem<ArmorItem> band(String id, DeferredHolder<ArmorMaterial, ArmorMaterial> mat) {
+        return ITEMS.register(id, () -> new RankArmorItem(mat, ArmorItem.Type.HELMET, Rank.GENIN, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(20))));
+    }
+
+    public static DeferredItem<ArmorItem> headband(String village) {
+        return switch (village) {
+            case "sand" -> SAND_HEADBAND;
+            case "mist" -> MIST_HEADBAND;
+            case "cloud" -> CLOUD_HEADBAND;
+            case "stone" -> STONE_HEADBAND;
+            default -> HEADBAND;
+        };
+    }
+
     public static final DeferredItem<ArmorItem> CHUNIN_VEST = ITEMS.register("chunin_vest", () -> new RankArmorItem(SHINOBI, ArmorItem.Type.CHESTPLATE, Rank.CHUNIN,
             new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(20))));
     public static final DeferredItem<ArmorItem> JONIN_VEST = ITEMS.register("jonin_vest", () -> new RankArmorItem(JONIN, ArmorItem.Type.CHESTPLATE, Rank.JONIN,
@@ -206,7 +230,7 @@ public final class GearReg {
 
     /** Every gear item, in creative-tab order. */
     public static List<Supplier<? extends ItemLike>> tabOrder() {
-        return List.of(KUNAI, SHURIKEN, EXPLOSIVE_TAG, SMOKE_BOMB, KATANA, HEADBAND, CHUNIN_VEST, JONIN_VEST, SHINOBI_PANTS, SHINOBI_SANDALS,
+        return List.of(KUNAI, SHURIKEN, EXPLOSIVE_TAG, SMOKE_BOMB, KATANA, HEADBAND, SAND_HEADBAND, MIST_HEADBAND, CLOUD_HEADBAND, STONE_HEADBAND, CHUNIN_VEST, JONIN_VEST, SHINOBI_PANTS, SHINOBI_SANDALS,
                 CHAKRA_PAPER, SOLDIER_PILL, FOOD_PILL, BLOOD_PILL, RAMEN, JUTSU_SCROLL, NINJA_WORKBENCH, CHAKRA_METAL_ORE, DEEPSLATE_CHAKRA_METAL_ORE,
                 RAW_CHAKRA_METAL, CHAKRA_METAL_INGOT, CHAKRA_METAL_NUGGET, CHAKRA_METAL_BLOCK, NINJA_INK, LEAF_MAP,
                 FUMA_SHURIKEN, SENBON, FLASH_BOMB, NINJA_WIRE, CHAKRA_BLADE, BO_STAFF, TRAINING_WEIGHTS, NINKEN_PUP);

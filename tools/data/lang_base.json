@@ -941,5 +941,13 @@
   "book.shinobipath.handbook.p6": "LEARNING JUTSU\n\nSensei Kurogane teaches jutsu for Ryo.\n\nPress J for your Jutsu Scroll. Click a jutsu, then a slot, to put it there. Right-click a slot to clear it. You get more slots as you rank up.",
   "book.shinobipath.handbook.p7": "RYO AND RANK\n\nTake missions at the Mission Desk in the round tower to earn Ryo.\n\nExam Proctor Shiden runs the exams that raise your rank. Press K for your Shinobi Card.",
   "book.shinobipath.handbook.p8": "RARE ABILITY\n\nWhen you become Genin you roll a rare ability. Its jutsu go on Z, X and C, and it grows stronger as your rank rises.\n\nGood luck, shinobi.",
-  "book.shinobipath.handbook.desc": "A free copy of the Academy's guide."
+  "book.shinobipath.handbook.desc": "A free copy of the Academy's guide.",
+  "item.shinobipath.sand_headband": "Sand Headband",
+  "item.shinobipath.sand_headband.desc": "The forehead protector of the Hidden Sand. Sold to its own shinobi.",
+  "item.shinobipath.mist_headband": "Mist Headband",
+  "item.shinobipath.mist_headband.desc": "The forehead protector of the Hidden Mist. Sold to its own shinobi.",
+  "item.shinobipath.cloud_headband": "Cloud Headband",
+  "item.shinobipath.cloud_headband.desc": "The forehead protector of the Hidden Cloud. Sold to its own shinobi.",
+  "item.shinobipath.stone_headband": "Stone Headband",
+  "item.shinobipath.stone_headband.desc": "The forehead protector of the Hidden Stone. Sold to its own shinobi."
 }

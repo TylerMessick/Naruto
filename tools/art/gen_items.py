@@ -748,6 +748,20 @@ def faction_layers():
         if f == 'front' and y == 1 and x in (3, 4): return PAL['q']
         return None
     out['crest'] = mk(crest)
+    # village headbands: dark cloth, steel plate, each village's own mark (simple pixel marks of our own)
+    MARKS = {'sand': {(2, 3), (3, 2), (4, 2), (5, 3), (3, 4), (4, 4)}, 'mist': {(2, 2), (3, 3), (4, 2), (5, 3), (2, 4), (4, 4)},
+             'cloud': {(2, 3), (3, 2), (4, 3), (5, 2), (3, 4), (5, 4)}, 'stone': {(2, 4), (3, 3), (4, 2), (5, 3), (6, 4), (4, 4)}}
+    CLOTH = {'sand': ('#7a5a32', '#9a7a4a'), 'mist': ('#2a4a5a', '#3a6a7a'), 'cloud': ('#2a2a3a', '#4a4a5a'), 'stone': ('#5a2a24', '#7a3a32')}
+    for vid, marks in MARKS.items():
+        c1, c2 = C(CLOTH[vid][0]), C(CLOTH[vid][1])
+        def vband(f, x, y, w, h, marks=marks, c1=c1, c2=c2):
+            if f == 'top' or not (2 <= y <= 4): return None
+            if f == 'front' and 1 <= x <= w - 2:
+                if (x, y + 0) in marks and y == 3: return PAL['K']
+                if y in (2, 4): return PAL['K']
+                return PAL['K'] if (x, y) in marks else PAL['s'] if x < w // 2 else PAL['S']
+            return c1 if (x + y) % 3 else c2
+        out[vid + '_band'] = mk(vband)
     return out
 
 def akatsuki_layer():
@@ -1153,6 +1167,77 @@ ITEMS.update({
     'clam_contract': _contract('C', 'c', 'v'),
     'slug_contract': _contract('B', 'b', 'C'),
     'hawk_contract': _contract('Y', 'y', 'o'),
+})
+
+ITEMS.update({
+'sand_headband': [
+"................",
+"................",
+"................",
+"................",
+"KKKKKKKKKKKKKKKK",
+"OOOKKKKKKKKKKOOO",
+"OOOKssssssssKOOO",
+"OOOKsSKSSKSsKOOO",
+"OOOKsSSKKSSsKOOO",
+"OOOKsSKSSKSsKOOO",
+"OOOKssssssssKOOO",
+"OOOKKKKKKKKKKOOO",
+"KKKKKKKKKKKKKKKK",
+"................",
+"................",
+"................"],
+'mist_headband': [
+"................",
+"................",
+"................",
+"................",
+"KKKKKKKKKKKKKKKK",
+"mmmKKKKKKKKKKmmm",
+"mmmKssssssssKmmm",
+"mmmKsKSKSKSsKmmm",
+"mmmKsSKSKSKsKmmm",
+"mmmKsKSKSKSsKmmm",
+"mmmKssssssssKmmm",
+"mmmKKKKKKKKKKmmm",
+"KKKKKKKKKKKKKKKK",
+"................",
+"................",
+"................"],
+'cloud_headband': [
+"................",
+"................",
+"................",
+"................",
+"KKKKKKKKKKKKKKKK",
+"WWWKKKKKKKKKKWWW",
+"WWWKssssssssKWWW",
+"WWWKsSKKSSSsKWWW",
+"WWWKsKKKKSSsKWWW",
+"WWWKsSSSSSSsKWWW",
+"WWWKssssssssKWWW",
+"WWWKKKKKKKKKKWWW",
+"KKKKKKKKKKKKKKKK",
+"................",
+"................",
+"................"],
+'stone_headband': [
+"................",
+"................",
+"................",
+"................",
+"KKKKKKKKKKKKKKKK",
+"QQQKKKKKKKKKKQQQ",
+"QQQKssssssssKQQQ",
+"QQQKsSSKKSSsKQQQ",
+"QQQKsSKSSKSsKQQQ",
+"QQQKsKSSSSKsKQQQ",
+"QQQKssssssssKQQQ",
+"QQQKKKKKKKKKKQQQ",
+"KKKKKKKKKKKKKKKK",
+"................",
+"................",
+"................"],
 })
 
 def kage_layer():
