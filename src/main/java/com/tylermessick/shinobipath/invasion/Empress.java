@@ -202,7 +202,10 @@ public final class Empress {
         hazards(sl, f, k, now);
         LivingEntity tg = f.getTarget();
         if (tg == null || !tg.isAlive()) return;
-        if (now % 100 == 0) for (ServerPlayer p : fighters(f, 40).subList(0, Math.min(4, fighters(f, 40).size()))) ashBones(sl, f, p);
+        if (now % 100 == 0) {
+            List<ServerPlayer> near = fighters(f, 40);
+            for (ServerPlayer p : near.subList(0, Math.min(4, near.size()))) ashBones(sl, f, p);
+        }
         if (now % 600 == 300) orb(sl, f, tg.position());
         if (now % 60 == 30 && f.distanceTo(tg) < 4.5) {
             Bosses.fxAt(sl, "empress_palm", tg.position().add(0, 1, 0), 1.6f, 12);
