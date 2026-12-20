@@ -352,7 +352,9 @@ public class NinjaFoe extends Monster implements HasRole {
         if (role() == Role.DREAM_ECHO && !level().isClientSide) com.tylermessick.shinobipath.invasion.Empress.echoDown(this);
         if (!level().isClientSide && role().boss() && src.getEntity() instanceof net.minecraft.server.level.ServerPlayer killer) {
             com.tylermessick.shinobipath.core.ShinobiData kd = killer.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI);
+            boolean first = !kd.echoes.contains(role().id());
             kd.echoes.add(role().id());
+            com.tylermessick.shinobipath.item.BingoBookItem.claim(killer, role(), first);
         }
         // boss drops (GDD): the Bone Wraith's blade and the Sand Warden's gourd, for whoever beats them
         if (!level().isClientSide && src.getEntity() instanceof net.minecraft.server.level.ServerPlayer) {

@@ -974,8 +974,8 @@
   "npc.shinobipath.squad.haru.join": "Haru: \"A mission? Finally! I'll take the front, you just keep up!\"",
   "npc.shinobipath.squad.mika.join": "Mika: \"I'll cover you from the back. Try not to run straight into a trap this time, Haru.\"",
   "item.shinobipath.bingo_book": "Bingo Book",
-  "item.shinobipath.bingo_book.desc": "The wanted list: every big target's bounty and whether you have beaten it.",
-  "book.shinobipath.bingo.cover": "BINGO BOOK\n\nWanted shinobi, their bounties, and who has brought them down.\n\nThe broker rewrites it every time you open it.",
+  "item.shinobipath.bingo_book.desc": "The wanted list: every big target's bounty, today's double-pay mark, and whether you have beaten them.",
+  "book.shinobipath.bingo.cover": "BINGO BOOK\n\nWanted shinobi and their bounties. The first takedown pays in full; later ones pay a fifth.",
   "book.shinobipath.bingo.bounty": "Bounty: %s Ryo",
   "book.shinobipath.bingo.beaten": "Beaten by you",
   "book.shinobipath.bingo.at_large": "At large",
@@ -1002,5 +1002,8 @@
   "npc.shinobipath.contract_target": "Marked Rogue",
   "arc.shinobipath.anbu.contract": "Your target is here, with two guards. Take the marked one down.",
   "arc.shinobipath.anbu.done": "The mark is down. Report back.",
-  "arc.shinobipath.anbu.root": "A masked figure with no village mark slips you a scroll: \"From the branch that does not exist.\""
+  "arc.shinobipath.anbu.root": "A masked figure with no village mark slips you a scroll: \"From the branch that does not exist.\"",
+  "book.shinobipath.bingo.mark": "Today's mark: %s\nPays double: %s Ryo",
+  "book.shinobipath.bingo.paid": "Bounty paid for %s: %s Ryo",
+  "book.shinobipath.bingo.paid_marked": "Marked bounty paid for %s: %s Ryo (double)"
 }

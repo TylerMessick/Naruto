@@ -48,6 +48,27 @@ public class BingoBookItem extends Item {
         TARGETS.put(Role.HOLLOW_HEIR, 24000);
     }
 
+    /** The day's marked target: it pays double, first kill or repeat. Rotates every in-game day. */
+    public static Role marked(ServerPlayer p) {
+        List<Role> l = new ArrayList<>(TARGETS.keySet());
+        long day = p.server.overworld().getDayTime() / 24000L;
+        return l.get((int) Math.floorMod(day * 7 + 3, (long) l.size()));
+    }
+
+    /** Pays a target's bounty to whoever beat it: the full bounty the first time, a fifth after; double if it is today's mark. */
+    public static void claim(ServerPlayer p, Role r, boolean first) {
+        Integer b = TARGETS.get(r);
+        if (b == null) return;
+        int pay = first ? b : b / 5;
+        boolean mark = marked(p) == r;
+        if (mark) pay *= 2;
+        ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        d.ryo += pay;
+        com.tylermessick.shinobipath.core.Chakra.sync(p, true);
+        p.displayClientMessage(Component.translatable(mark ? "book.shinobipath.bingo.paid_marked" : "book.shinobipath.bingo.paid",
+                Component.translatable(r.langKey()), pay).withStyle(ChatFormatting.GOLD), false);
+    }
+
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player pl, InteractionHand hand) {
         ItemStack s = pl.getItemInHand(hand);
@@ -60,14 +81,17 @@ public class BingoBookItem extends Item {
     static WrittenBookContent write(ServerPlayer p) {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         List<Filterable<Component>> pages = new ArrayList<>();
-        pages.add(Filterable.passThrough(Component.translatable("book.shinobipath.bingo.cover")));
+        pages.add(Filterable.passThrough(Component.translatable("book.shinobipath.bingo.cover")
+                .append(Component.literal("\n\n"))
+                .append(Component.translatable("book.shinobipath.bingo.mark", Component.translatable(marked(p).langKey()), TARGETS.get(marked(p)) * 2)
+                        .withStyle(ChatFormatting.DARK_RED))));
         MutableComponent page = Component.empty();
         int lines = 0;
         for (var e : TARGETS.entrySet()) {
             boolean beaten = d.echoes.contains(e.getKey().id());
             MutableComponent entry = Component.translatable(e.getKey().langKey()).withStyle(ChatFormatting.BOLD)
                     .append(Component.literal("\n"))
-                    .append(Component.translatable("book.shinobipath.bingo.bounty", e.getValue()))
+                    .append(Component.translatable("book.shinobipath.bingo.bounty", beaten ? e.getValue() / 5 : e.getValue()))
                     .append(Component.literal("\n"))
                     .append(Component.translatable(beaten ? "book.shinobipath.bingo.beaten" : "book.shinobipath.bingo.at_large")
                             .withStyle(beaten ? ChatFormatting.DARK_GREEN : ChatFormatting.DARK_RED))
