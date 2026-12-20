@@ -95,6 +95,8 @@ dependencies {
     if (project.epicfight_version) {
         implementation "maven.modrinth:epic-fight:${epicfight_version}"
     }
+    // optional companions: JEI's API for the Ninja Workbench recipe page (not bundled, not required at runtime)
+    compileOnly "maven.modrinth:jei:19.76.1.484"
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }

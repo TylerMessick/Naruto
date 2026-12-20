@@ -155,6 +155,11 @@ public final class VanillaVillages extends SavedData {
         setDirty();
         if (id.equals("leaf") && LEAF_CENTER == null) LEAF_CENTER = bell;
         restock(l, bell);
+        net.minecraft.network.chat.Component name = net.minecraft.network.chat.Component.translatable("village.shinobipath." + id);
+        BlockPos stone = com.tylermessick.shinobipath.compat.WaystonesCompat.village(l, bell, name);
+        for (ServerPlayer p : l.players())
+            if (p.blockPosition().closerThan(bell, 160)) com.tylermessick.shinobipath.net.S2CWaypoint.send(p, name, "V", stone != null ? stone : bell,
+                    com.tylermessick.shinobipath.net.S2CWaypoint.VILLAGE);
         if (by != null) by.displayClientMessage(net.minecraft.network.chat.Component.translatable("village.shinobipath.vanilla_found",
                 net.minecraft.network.chat.Component.translatable("village.shinobipath." + id)).withStyle(net.minecraft.ChatFormatting.GOLD), false);
     }

@@ -77,6 +77,13 @@ public final class SmokeChecks {
             if (!leaf.ready()) bad.add("Leaf stand-in not set");
             else if (!leaf.marker("square").closerThan(bell, 2)) bad.add("Leaf square " + leaf.marker("square") + " is not the bell " + bell);
         }
+        // Waystones loaded: the village has a waystone by its bell
+        if (com.tylermessick.shinobipath.compat.WaystonesCompat.loaded()) {
+            boolean found = false;
+            for (BlockPos q : BlockPos.betweenClosed(bell.offset(-64, -8, -64), bell.offset(64, 12, 64)))
+                if (l.isLoaded(q) && net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(l.getBlockState(q).getBlock()).getNamespace().equals("waystones")) { found = true; break; }
+            if (!found) bad.add("no waystone in the village");
+        }
         // registering at the desk
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         d.village = "";

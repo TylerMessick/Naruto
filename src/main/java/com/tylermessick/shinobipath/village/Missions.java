@@ -180,6 +180,10 @@ public final class Missions {
         }
         setActive(p, t);
         p.displayClientMessage(Component.translatable("npc.shinobipath.accepted", m.name()).withStyle(ChatFormatting.GOLD), false);
+        BlockPos target = t.contains("at") ? BlockPos.of(t.getLong("at")) : m.at();
+        if (!target.equals(BlockPos.ZERO)) com.tylermessick.shinobipath.net.S2CWaypoint.send(p, m.name(), "M",
+                new BlockPos(target.getX(), p.serverLevel().isLoaded(target) ? p.serverLevel().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, target.getX(), target.getZ()) : p.getBlockY(), target.getZ()),
+                m.rank().equals("S") || m.rank().equals("A") ? com.tylermessick.shinobipath.net.S2CWaypoint.BOSS : com.tylermessick.shinobipath.net.S2CWaypoint.MISSION);
         Squad.join(p);
         p.level().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 1f);
     }

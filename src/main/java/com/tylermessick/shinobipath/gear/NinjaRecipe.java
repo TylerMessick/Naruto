@@ -15,6 +15,10 @@ public class NinjaRecipe implements CraftingRecipe {
 
     public NinjaRecipe(ShapedRecipe inner) { this.inner = inner; }
 
+    /** Grid size, for recipe viewers. */
+    public int width() { return inner.getWidth(); }
+    public int height() { return inner.getHeight(); }
+
     @Override
     public boolean matches(CraftingInput in, Level level) { return NinjaMenu.ACTIVE.get() && inner.matches(in, level); }
 

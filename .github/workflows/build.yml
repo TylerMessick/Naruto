@@ -33,22 +33,6 @@ jobs:
             echo "project MBAkmtvl:"; curl -s https://api.modrinth.com/v2/project/MBAkmtvl | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('slug'), d.get('title'))"
           } > ci-info.txt 2>&1
           cat ci-info.txt
-      - name: Companion mod API survey (info only)
-        continue-on-error: true
-        run: |
-          mkdir -p /tmp/cm && cd /tmp/cm
-          for v in EpHwPiaA irjR7dHk Eynzc0hl 3WHToFgZ; do
-            u=$(curl -s https://api.modrinth.com/v2/version/$v | python3 -c "import json,sys; print([f['url'] for f in json.load(sys.stdin)['files'] if f['primary']][0])")
-            curl -sL -o $v.jar "$u"
-          done
-          S=3WHToFgZ.jar; for c in com.github.exopandora.shouldersurfing.api.plugin.IShoulderSurfingPlugin com.github.exopandora.shouldersurfing.api.plugin.IShoulderSurfingRegistrar com.github.exopandora.shouldersurfing.api.callback.IPlayerStateCallback 'com.github.exopandora.shouldersurfing.api.callback.IPlayerStateCallback$Result' 'com.github.exopandora.shouldersurfing.api.callback.IPlayerStateCallback$IsAttackingContext' 'com.github.exopandora.shouldersurfing.api.callback.IPlayerStateCallback$IsUsingContext'; do javap -cp $S "$c" 2>&1 | cut -c1-260; done
-          unzip -l $S | awk '{print $4}' | grep -vE "^com/|^$" | head -40
-          unzip -p $S META-INF/neoforge.mods.toml 2>/dev/null | head -40
-          unzip -l $S | grep -i "PluginLoader\|plugin" | head
-          for c in $(unzip -l $S | awk '{print $4}' | grep -i "PluginLoader.*class$" | sed 's/\.class$//;s#/#.#g'); do javap -p -cp $S $c | head -30; unzip -p $S ${c//.//}.class | strings | grep -i "json\|plugin" | head; done
-          X=irjR7dHk.jar; unzip -l $X | awk '{print $4}' | grep -iE "mixin.*(Chat|PacketListener|Gui)" | head -20
-          for c in $(unzip -l $X | awk '{print $4}' | grep -iE "mixin.*(ChatListener|ClientPacketListener|ChatComponent).*class$" | sed 's/\.class$//;s#/#.#g' | head -4); do echo "== $c"; javap -p -cp $X $c | head -30; done
-          grep -rl . /dev/null
       - name: Validate data
         run: python3 tools/validate.py
       - name: Build and unit tests
@@ -127,10 +111,12 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
           MESA_GL_VERSION_OVERRIDE: "4.5"
           SMOKE_PART: ${{ matrix.part }}
-          SMOKE_SHOTS: "false"
+          SMOKE_SHOTS: ${{ matrix.part == 'world' && 'true' || 'false' }}
         run: |
           chmod +x gradlew
           mkdir -p run-smoke
+          # Tyler's SLR companions: Sodium, ModernFix, FerriteCore, Shoulder Surfing, Waystones (+Balm), Xaero's maps, JEI (+deps)
+          python3 tools/ci/fetch_companions.py run-smoke/mods
           printf 'onboardAccessibility:false\npauseOnLostFocus:false\nnarrator:0\nsoundCategory_master:0.0\nguiScale:3\ntutorialStep:none\njoinedFirstServer:true\nskipMultiplayerWarning:true\n' > run-smoke/options.txt
           timeout 1800 xvfb-run -a -s "-screen 0 854x480x24" ./gradlew runSmokeClient --no-daemon > client-gradle.log 2>&1 || true
       - name: Check smoke results

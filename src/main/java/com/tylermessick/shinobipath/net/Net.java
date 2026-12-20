@@ -17,6 +17,8 @@ public final class Net {
         PayloadRegistrar r = e.registrar("1");
         r.playToClient(ShinobiSync.TYPE, ShinobiSync.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.ClientNet.onSync(p)));
+        r.playToClient(S2CWaypoint.TYPE, S2CWaypoint.STREAM_CODEC,
+                (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.compat.MapMarkers.add(p)));
         r.playToClient(S2CChakra.TYPE, S2CChakra.STREAM_CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> com.tylermessick.shinobipath.client.ClientNet.onChakra(p)));
         r.playToClient(S2CFxSpawn.TYPE, S2CFxSpawn.STREAM_CODEC,

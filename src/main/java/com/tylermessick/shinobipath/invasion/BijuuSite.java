@@ -65,6 +65,11 @@ public final class BijuuSite extends SavedData {
         s.beast(id).putLong("den", den.asLong());
         s.beast(id).putBoolean("hasDen", true);
         s.setDirty();
+        // map marker for anyone close enough to have found it
+        for (net.minecraft.server.level.ServerPlayer p : server.getPlayerList().getPlayers())
+            if (p.blockPosition().closerThan(den, 256))
+                com.tylermessick.shinobipath.net.S2CWaypoint.send(p, net.minecraft.network.chat.Component.translatable("entity.shinobipath." + id),
+                        "B", den, com.tylermessick.shinobipath.net.S2CWaypoint.BOSS);
     }
 
     public static boolean held(MinecraftServer server, String id) { return get(server).beast(id).hasUUID("holder"); }

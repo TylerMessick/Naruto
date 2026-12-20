@@ -87,7 +87,7 @@ public final class CastKeys {
     }
 
     public static void send(LocalPlayer pl, String slot, int phase) {
-        Vec3 look = pl.getViewVector(1f);
+        Vec3 look = com.tylermessick.shinobipath.client.compat.ShoulderAim.look(pl);
         int target = phase == C2SCastRequest.PRESS ? pickTarget(pl, look, 48) : -1;
         PacketDistributor.sendToServer(new C2SCastRequest(slot, phase, (float) look.x, (float) look.y, (float) look.z, target));
     }

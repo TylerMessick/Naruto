@@ -10,6 +10,6 @@ if [ ! -f "$CP_DIR/cp.txt" ]; then
 fi
 CP=$(sed "s#^#$CP_DIR/#" "$CP_DIR/cp.txt" | paste -sd:)
 OUT=${JC_OUT:-$(mktemp -d /tmp/jc.XXXXXX)}
-find src/main/java -name '*.java' > "$OUT/sources.txt"
+find src/main/java -name "*.java" -not -path "*/compat/jei/*" > "$OUT/sources.txt"
 javac -Xmaxerrs ${MAXERR:-300} -proc:none -nowarn -d "$OUT/classes" -cp "$CP" @"$OUT/sources.txt" 2>&1 | grep -v '^Note:' | grep -v 'JAVA_TOOL_OPTIONS' || true
 [ -z "${JC_OUT:-}" ] && rm -rf "$OUT"
