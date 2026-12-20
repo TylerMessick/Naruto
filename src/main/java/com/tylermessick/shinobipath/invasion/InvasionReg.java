@@ -133,6 +133,7 @@ public final class InvasionReg {
     public static final DeferredItem<War08.ChakraReceiver> CHAKRA_RECEIVER = item("chakra_receiver", () -> new War08.ChakraReceiver(new Item.Properties().durability(48).rarity(Rarity.RARE)));
     public static final DeferredItem<War08.SealingTag> SEALING_TAG = item("sealing_tag", () -> new War08.SealingTag(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<War08.AncientFan> ANCIENT_FAN = item("ancient_fan", () -> new War08.AncientFan(sword(9, -2.6f)));
+    public static final DeferredItem<com.tylermessick.shinobipath.item.BingoBookItem> BINGO_BOOK = item("bingo_book", () -> new com.tylermessick.shinobipath.item.BingoBookItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<War08.AlliedHeadband> ALLIED_HEADBAND = item("allied_headband", () -> new War08.AlliedHeadband(new Item.Properties().rarity(Rarity.UNCOMMON)));
 
     public static final DeferredItem<Ruins09.Tablet> OTSUTSUKI_TABLET = item("otsutsuki_tablet", () -> new Ruins09.Tablet(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));

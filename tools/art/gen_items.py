@@ -1240,6 +1240,26 @@ ITEMS.update({
 "................"],
 })
 
+ITEMS.update({
+'bingo_book': [
+"................",
+"..KKKKKKKKKKKK..",
+"..KeeeeeeeeeeK..",
+"..KeEEEEEEEEeK..",
+"..KeEZZZZZZEeK..",
+"..KeEZxxxxZEeK..",
+"..KeEZxKKxZEeK..",
+"..KeEZxxxxZEeK..",
+"..KeEZxKKxZEeK..",
+"..KeEZZZZZZEeK..",
+"..KeEEEEEEEEeK..",
+"..KeEZZEEZZEeK..",
+"..KeEEEEEEEEeK..",
+"..KeeeeeeeeeeK..",
+"..KKKKKKKKKKKK..",
+"................"],
+})
+
 def kage_layer():
     # a broad white hat with a red crown and band, on the head's outer layer (our own pixel layout)
     im = Image.new('RGBA', (64, 32))

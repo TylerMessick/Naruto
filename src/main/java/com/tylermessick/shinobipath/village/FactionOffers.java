@@ -43,6 +43,7 @@ final class FactionOffers {
     static List<Services.Offer> broker(ServerPlayer p, ShinobiData d) {
         List<Services.Offer> out = new ArrayList<>();
         out.add(Services.buy(InvasionReg.SLASHED_HEADBAND.get(), 1, 200, plain(d)));
+        out.add(Services.buy(InvasionReg.BINGO_BOOK.get(), 1, 120, plain(d)));
         if (d.rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.7")) {
             out.add(Services.buy(InvasionReg.SOUL_COFFIN.get(), 3, 1500, plain(d)));
             if (!d.learned.contains("impure_world")) {
