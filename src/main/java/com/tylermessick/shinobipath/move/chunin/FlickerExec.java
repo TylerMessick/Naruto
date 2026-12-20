@@ -21,7 +21,7 @@ public final class FlickerExec implements MoveExecutor {
         double dist = ctx.tiered("distance");
         Vec3 from = c.position().add(0, 0.6, 0);
         BlockHitResult hit = SpellKit.clip(ctx.level(), from, from.add(dir.scale(dist)), c);
-        Vec3 end = hit.getType() == HitResult.Type.MISS ? from.add(dir.scale(dist)) : hit.getLocation().subtract(dir.scale(0.7));
+        Vec3 end = hit == null || hit.getType() == HitResult.Type.MISS ? from.add(dir.scale(dist)) : hit.getLocation().subtract(dir.scale(0.7));
         Vec3 land = end.subtract(0, 0.6, 0);
         BlockPos bp = BlockPos.containing(land);
         if (!ctx.level().getBlockState(bp).getCollisionShape(ctx.level(), bp).isEmpty()) land = land.add(0, 1, 0);

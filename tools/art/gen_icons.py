@@ -314,10 +314,6 @@ def ICONS():
             a = math.radians(-60 + i * 17); x, y = 20 + math.cos(a) * 26, 32 + math.sin(a) * 26
             d.polygon([(x - 4, y - 5), (x + 5, y - 5), (x + 7, y + 4), (x - 4, y + 5)], fill=SKIN if i % 2 else C('#f0d0b0'))
         disc(d, 20, 32, 8, EY['mid'])
-    @reg('vacuum_palm')
-    def _(d):
-        d.polygon([(4, 18), (20, 14), (24, 30), (22, 46), (6, 48)], fill=SKIN)
-        for y, w in ((22, 30), (32, 38), (42, 30)): d.line([(26, y), (26 + w, y + (y - 32) * 0.4)], fill=EY['light'], width=4)
     @reg('rotation')
     def _(d):
         d.pieslice([4, 10, 60, 90], 180, 360, fill=N['mid']); d.pieslice([12, 18, 52, 82], 180, 360, fill=N['light'])

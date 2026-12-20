@@ -60,6 +60,7 @@ final class SmokeScenes {
             SmokeDriver.cmd("tp @s 0 -60 0 0 0");
             SmokeDriver.cmd("shinobi chakra");
             SmokeDriver.cmd("shinobi mastery " + j.id() + " " + tier);
+            for (var req : j.requires().masteryTier().entrySet()) SmokeDriver.cmd("shinobi mastery " + req.getKey() + " " + req.getValue());
             SmokeDriver.cmd("kill @e[type=shinobipath:spell_fx]");
         });
         if (j.params().containsKey("needs_storm")) SmokeDriver.add(2, () -> SmokeDriver.cmd("weather thunder"));
