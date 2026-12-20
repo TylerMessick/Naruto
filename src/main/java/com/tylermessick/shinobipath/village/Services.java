@@ -85,6 +85,14 @@ public final class Services {
                 out.add(buy(GearReg.FOOD_PILL.get(), 2, 35, d));
                 out.add(buy(GearReg.BLOOD_PILL.get(), 2, 70, d));
                 out.add(buy(GearReg.CHAKRA_PAPER.get(), 1, 25, d));
+                {
+                    ItemStack hb = VillageEvents.handbook();
+                    out.add(new Offer(new Row(hb, hb.getHoverName(), Component.translatable("book.shinobipath.handbook.desc"), 0,
+                            Component.translatable("npc.shinobipath.buy"), true), sp -> {
+                        ItemStack give = VillageEvents.handbook();
+                        if (!sp.getInventory().add(give)) sp.drop(give, false);
+                    }));
+                }
                 out.add(buy(GearReg.LEAF_MAP.get(), 1, 10, d));
                 out.add(buy(GearReg.KATANA.get(), 1, 320, d));
                 out.add(buy(GearReg.SHINOBI_SANDALS.get(), 1, 60, d));
