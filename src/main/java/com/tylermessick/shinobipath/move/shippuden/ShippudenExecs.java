@@ -161,12 +161,18 @@ public final class ShippudenExecs {
 
         @Override
         public boolean tick(Ctx ctx) {
-            int t = ctx.activeTicks();
-            if (t % 40 == 0 && ctx.i("regen", 1) > 0)
-                for (LivingEntity e : ctx.level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(base).inflate(3, 4, 3)
-                        .move(0, 2, 0), e -> e.isAlive() && (e == ctx.caster() || e instanceof Player || e.isAlliedTo(ctx.caster()))))
-                    e.heal(1.5f);
-            return t < Math.min(life, 1200);
+            // the house stands on its own: healing runs as a background task so the caster is free to act at once
+            if (ctx.i("regen", 1) > 0) {
+                LivingEntity c = ctx.caster();
+                net.minecraft.server.level.ServerLevel lvl = ctx.level();
+                BlockPos at = base;
+                com.tylermessick.shinobipath.move.Scheduler.repeat(40, Math.min(life, 2400) / 40, k -> {
+                    for (LivingEntity e : lvl.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(at).inflate(3, 4, 3).move(0, 2, 0),
+                            e -> e.isAlive() && (e == c || e instanceof Player || e.isAlliedTo(c))))
+                        e.heal(1.5f);
+                });
+            }
+            return false;
         }
     }
 
@@ -293,28 +299,28 @@ public final class ShippudenExecs {
 
     /** Skilled Mist: an acid cloud at the aim point that burns and strips armor from whoever stands in it. */
     public static final class AcidMist implements MoveExecutor {
-        Vec3 at;
-
         @Override
         public void start(Ctx ctx) {
-            at = SpellKit.ground(ctx.level(), Fx.lookPoint(ctx.caster(), ctx.look(), ctx.f("range", 16f)));
-            ctx.fx("acid_mist").at(at).size(ctx.tiered("radius")).life(ctx.i("life_t", 160)).spawn();
+            Vec3 at = SpellKit.ground(ctx.level(), Fx.lookPoint(ctx.caster(), ctx.look(), ctx.f("range", 16f)));
+            int life = ctx.i("life_t", 160), every = ctx.i("every_t", 10);
+            float r = ctx.tiered("radius"), dmg = ctx.tiered("damage") * ctx.power(), armor = ctx.f("armor", 0.4f);
+            ctx.fx("acid_mist").at(at).size(r).life(life).spawn();
             ctx.sound("cast", at, 1f, 0.8f);
+            LivingEntity c = ctx.caster();
+            net.minecraft.server.level.ServerLevel lvl = ctx.level();
+            // the cloud lingers on its own; the caster is free at once
+            com.tylermessick.shinobipath.move.Scheduler.repeat(every, life / every, k -> {
+                for (LivingEntity e : Fx.around(lvl, at.add(0, 1, 0), r, c)) {
+                    e.invulnerableTime = 0;
+                    e.hurt(c.damageSources().indirectMagic(c, c), dmg);
+                    SpellKit.modify(e, Attributes.ARMOR, ShinobiPath.id("acid_armor"), -armor, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+                    com.tylermessick.shinobipath.move.Scheduler.schedule(60, () -> SpellKit.unmodify(e, Attributes.ARMOR, ShinobiPath.id("acid_armor")));
+                }
+            });
         }
 
         @Override
-        public boolean tick(Ctx ctx) {
-            int t = ctx.activeTicks();
-            if (t % ctx.i("every_t", 10) == 0)
-                for (LivingEntity e : Fx.around(ctx.level(), at.add(0, 1, 0), ctx.tiered("radius"), ctx.caster())) {
-                    Hit.strike(ctx, e, ctx.tiered("damage") * ctx.power(), Hit.RAW);
-                    e.invulnerableTime = 0;
-                    SpellKit.modify(e, Attributes.ARMOR, ShinobiPath.id("acid_armor"), -ctx.f("armor", 0.4f), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-                    com.tylermessick.shinobipath.move.Scheduler.schedule(60, () -> SpellKit.unmodify(e, Attributes.ARMOR, ShinobiPath.id("acid_armor")));
-                }
-            if (t % 20 == 0) ctx.sound("travel", at, 0.5f, 1f);
-            return t < ctx.i("life_t", 160);
-        }
+        public boolean tick(Ctx ctx) { return false; }
     }
 
     /** Unrivaled Strength (toggle): steam pours off you; harder, knocking punches and armor while it boils. */

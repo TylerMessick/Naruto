@@ -29,33 +29,31 @@ public final class ScorchExecs {
 
     /** Orbs circle the caster for their life; every few ticks one sears the nearest foe in range. */
     public static final class Orbs implements MoveExecutor {
-        SpellFx fx;
-
         @Override
         public void start(Ctx ctx) {
-            fx = ctx.fx("scorch_orbs").follow(ctx.caster()).size(1f).style(Math.round(ctx.tiered("count"))).life(ctx.i("life_t", 200)).spawn();
-            ctx.sound("cast", ctx.caster().position(), 1f, 0.8f);
+            LivingEntity c = ctx.caster();
+            int life = ctx.i("life_t", 200), every = ctx.i("every_t", 15), dryT = ctx.i("dry_t", 80);
+            float r = ctx.f("radius", 6f), dmg = ctx.tiered("damage") * ctx.power();
+            ctx.fx("scorch_orbs").follow(c).size(1f).style(Math.round(ctx.tiered("count"))).life(life).spawn();
+            ctx.sound("cast", c.position(), 1f, 0.8f);
+            net.minecraft.server.level.ServerLevel lvl = ctx.level();
+            // the orbs circle on their own; the caster is free at once
+            com.tylermessick.shinobipath.move.Scheduler.repeat(every, life / every, k -> {
+                if (!c.isAlive()) return;
+                List<LivingEntity> near = Fx.around(lvl, c.position().add(0, 1, 0), r, c);
+                if (near.isEmpty()) return;
+                LivingEntity e = near.get(k % near.size());
+                e.invulnerableTime = 0;
+                e.hurt(c.damageSources().indirectMagic(c, c), dmg);
+                dry(e, dryT);
+                com.tylermessick.shinobipath.entity.SpellFx f = com.tylermessick.shinobipath.entity.SpellFx.create(lvl, "ember_burst", "scorch_release", e.position().add(0, 1, 0));
+                f.setSize(1f).setLife(10);
+                lvl.addFreshEntity(f);
+            });
         }
 
         @Override
-        public boolean tick(Ctx ctx) {
-            int t = ctx.activeTicks();
-            if (t % ctx.i("every_t", 15) == 0) {
-                List<LivingEntity> near = Fx.around(ctx.level(), ctx.caster().position().add(0, 1, 0), ctx.f("radius", 6f), ctx.caster());
-                if (!near.isEmpty()) {
-                    LivingEntity e = near.get(t / 15 % near.size());
-                    Hit.strike(ctx, e, ctx.tiered("damage") * ctx.power(), Hit.RAW);
-                    e.invulnerableTime = 0;
-                    dry(e, ctx.i("dry_t", 80));
-                    ctx.fx("ember_burst").at(e.position().add(0, 1, 0)).size(1f).life(10).spawn();
-                    ctx.sound("impact", e.position(), 0.6f, 1.3f);
-                }
-            }
-            return t < ctx.i("life_t", 200);
-        }
-
-        @Override
-        public void stop(Ctx ctx, StopReason r) { if (fx != null) fx.discard(); }
+        public boolean tick(Ctx ctx) { return false; }
     }
 
     /** Extreme Steaming Murder: orbs fly into one foe and boil it. */
