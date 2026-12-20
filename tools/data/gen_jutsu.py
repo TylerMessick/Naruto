@@ -10,8 +10,8 @@ LANG = os.path.join(ROOT, 'assets', 'shinobipath', 'lang', 'en_us.json')
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lang_base.json')
 
 def J(id, name, category, rank, executor, input, chakra, cooldown, signs, anim, hold=None, novice=None, master=None,
-      signless=9, per_s=0, charge=0, requires=None, params=None, tags=(), sounds=None, pvp=None, desc=''):
-    d = {'id': id, 'category': category, 'rank': rank, 'version': '0.1'}
+      signless=9, per_s=0, charge=0, requires=None, params=None, tags=(), sounds=None, pvp=None, desc='', version='0.1'):
+    d = {'id': id, 'category': category, 'rank': rank, 'version': version}
     if requires: d['requires'] = requires
     d['signs'] = list(signs)
     n = len(signs)
@@ -170,6 +170,26 @@ JUTSU = [
     J('light_weight_rock', 'Light Weight Rock', 'earth', 'jonin', 'light_rock', 'toggle', 20, 100, ['ram', 'dog'], 'seal_release', per_s=4, novice=8, master=2,
       params={'gravity': 0.25, 'speed': 0.25, 'heavy_damage': 4.0, 'heavy_damage_master': 8.0, 'crouch_heavy': 1}, sounds=EARTH,
       desc='Make yourself weightless to float and leap; sneak while landing a hit to make it crushing.'),
+    # ---------------------------------------------------------------- 0.2 (Chunin Exams)
+    J('body_flicker', 'Body Flicker', 'none', 'chunin', 'flicker', 'instant', 12, 50, ['tiger'], 'palm_push', novice=6, master=1, signless=3,
+      params={'distance': 8.0, 'distance_master': 12.0}, sounds=S('minecraft:entity.breeze.jump', '', 'minecraft:entity.breeze.land'),
+      version='0.2', desc='Vanish and reappear up to 12 blocks ahead in a blur.'),
+    J('mystical_palm', 'Mystical Palm', 'medical', 'genin', 'heal', 'channel', 10, 100, ['snake', 'ram'], 'palm_push', hold='palm_hold', per_s=6,
+      novice=8, master=2, requires={'control': 20},
+      params={'reach': 4.0, 'heal': 1.0, 'heal_master': 2.0, 'every_t': 10, 'max_t': 200},
+      sounds=S('minecraft:block.amethyst_block.chime', 'minecraft:block.beacon.ambient', ''), version='0.2',
+      desc='Green healing chakra from your palms mends the ally you look at, or yourself.'),
+    J('mist_servant', 'Demonic Illusion: Mist Servant', 'genjutsu', 'genin', 'mist_servant', 'instant', 25, 300, ['tiger', 'snake', 'boar'], 'seal_release',
+      novice=12, master=3, params={'range': 16.0, 'count': 3, 'count_master': 5, 'life_t': 160, 'life_t_master': 240, 'radius': 10.0, 'confuse_t': 80},
+      sounds=S('minecraft:block.amethyst_block.resonate', '', 'minecraft:entity.illusioner.mirror_move'), version='0.2',
+      desc='Phantom attackers rise around your target. Mobs chase them; players are thrown off balance.'),
+    J('eight_gates', 'Eight Gates: Gates 1 to 3', 'taijutsu', 'chunin', 'gates', 'toggle', 0, 400, [], 'power_flex', signless=0, tags=['strong_fist'],
+      params={'speed': 0.2, 'damage': 0.2, 'hp_per_s': 0.5}, sounds=S('minecraft:entity.warden.heartbeat', 'minecraft:block.fire.ambient', ''),
+      version='0.2', desc='Open the first three gates: 20% more speed and damage, at the cost of 0.5 HP a second. Unlocks Reverse Lotus.'),
+    J('reverse_lotus', 'Reverse Lotus', 'taijutsu', 'chunin', 'reverse_lotus', 'instant', 0, 600, [], 'lotus_slam', signless=0, tags=['melee', 'strong_fist'],
+      params={'damage': 26.0, 'damage_master': 40.0, 'reach': 3.0, 'height': 12.0, 'hits': 6, 'self_hp': 4.0},
+      sounds=S('minecraft:entity.player.attack.strong', 'minecraft:entity.breeze.wind_burst', 'minecraft:entity.generic.explode'), version='0.2',
+      desc='With the gates open: launch the target, strike it again and again in the air, then smash it down. Costs health.'),
 ]
 
 RARE_JUTSU = [
@@ -197,15 +217,64 @@ RARE_JUTSU = [
       novice=12, master=3, requires={'rare': 'mind_transfer', 'rare_stage': 3}, params={'range': 18.0, 'targets': 3, 'targets_master': 6, 'turn_t': 200},
       sounds=S('minecraft:block.amethyst_block.chime', '', 'minecraft:entity.evoker.prepare_wololo'),
       desc='Take several minds at once and turn them on each other.'),
+    # ---------------------------------------------------------------- 0.2 rare abilities
+    J('ice_senbon', 'Ice Senbon', 'rare', 'genin', 'volley', 'instant', 15, 80, ['ram'], 'throw_overhand', novice=6, master=1,
+      requires={'rare': 'ice_release', 'rare_stage': 1},
+      params={'shape': 'ice_needle', 'count': 6, 'count_master': 10, 'speed': 2.4, 'radius': 0.2, 'damage': 2.5, 'damage_master': 4.0, 'blast': 0.5,
+              'spread': 10, 'home': 0.05, 'range': 30, 'interval_t': 1, 'chill_t': 40},
+      sounds=S('minecraft:block.glass.place', '', 'minecraft:block.glass.break'), version='0.2', desc='A fan of ice needles that chill what they hit.'),
+    J('ice_mirrors', 'Demonic Ice Mirrors', 'rare', 'chunin', 'ice_mirrors', 'instant', 50, 500, ['ram', 'snake', 'bird'], 'seal_release', novice=12, master=3,
+      requires={'rare': 'ice_release', 'rare_stage': 2},
+      params={'range': 18.0, 'mirrors': 6, 'mirrors_master': 8, 'volleys': 8, 'volleys_master': 12, 'damage': 2.5, 'damage_master': 4.0, 'life_t': 200},
+      sounds=S('minecraft:block.glass.place', '', 'minecraft:block.glass.break'), version='0.2',
+      desc='Mirrors of ice rise around the target. You slip between them and throw needles from every side.'),
+    J('ice_dome', 'Hidden Mist Ice Dome', 'rare', 'jonin', 'ice_dome', 'instant', 80, 900, ['tiger', 'ram', 'snake', 'bird'], 'sky_call', novice=16, master=4,
+      requires={'rare': 'ice_release', 'rare_stage': 3},
+      params={'radius': 7.0, 'radius_master': 10.0, 'damage': 2.0, 'damage_master': 3.0, 'every_t': 20, 'life_t': 200},
+      sounds=S('minecraft:block.powder_snow.place', 'minecraft:weather.rain.above', 'minecraft:block.glass.break'), version='0.2',
+      desc='A freezing mist and a dome of ice close over the area. Enemies inside freeze over time.'),
+    J('byakugan', 'Byakugan', 'rare', 'genin', 'byakugan', 'toggle', 10, 100, ['ram'], 'seal_release', per_s=1.5, novice=4, master=1, signless=2,
+      requires={'rare': 'byakugan', 'rare_stage': 1}, params={'range': 48.0, 'range_master': 80.0},
+      sounds=S('minecraft:block.beacon.activate', '', ''), version='0.2',
+      desc='All-seeing eyes: every living thing within range shows through walls. Gentle Fist strikes close tenketsu.'),
+    J('sixty_four_palms', 'Eight Trigrams Sixty-Four Palms', 'rare', 'chunin', 'palms', 'instant', 40, 500, [], 'palm_push', signless=0,
+      requires={'rare': 'byakugan', 'rare_stage': 2}, tags=['melee'],
+      params={'reach': 3.5, 'damage': 1.0, 'damage_master': 1.6, 'drain': 1.5, 'seal_t': 200}, version='0.2',
+      sounds=S('minecraft:entity.player.attack.weak', '', 'minecraft:entity.player.attack.strong'),
+      desc='Sixty-four rapid palm strikes that close the target\'s chakra points: their chakra drains and they weaken.'),
+    J('vacuum_palm', 'Eight Trigrams Vacuum Palm', 'rare', 'jonin', 'projectile', 'instant', 30, 160, [], 'palm_push', signless=0,
+      requires={'rare': 'byakugan', 'rare_stage': 3},
+      params={'shape': 'air_bullet', 'speed': 2.2, 'radius': 0.9, 'radius_master': 1.4, 'damage': 10.0, 'damage_master': 16.0, 'blast': 1.6, 'range': 30, 'knock': 2.6},
+      sounds=S('minecraft:entity.breeze.shoot', '', 'minecraft:entity.breeze.wind_burst'), version='0.2', desc='A palm thrust that fires a blast of pressurised air.'),
+    J('rotation', 'Eight Trigrams Palm Rotation', 'rare', 'jonin', 'rotation', 'instant', 35, 240, [], 'spin_kick', signless=0,
+      requires={'rare': 'byakugan', 'rare_stage': 3}, params={'radius': 3.5, 'radius_master': 5.0, 'damage': 6.0, 'damage_master': 10.0, 'knock': 2.6, 'spin_t': 24},
+      sounds=S('minecraft:entity.breeze.wind_burst', 'minecraft:entity.breeze.idle_air', 'minecraft:entity.player.attack.knockback'), version='0.2',
+      desc='Spin while releasing chakra from every point: a dome that throws everything back and stops projectiles.'),
+    J('sharingan', 'Sharingan', 'rare', 'genin', 'sharingan', 'toggle', 10, 100, [], 'seal_release', per_s=2, signless=0,
+      requires={'rare': 'sharingan', 'rare_stage': 1}, params={'dodge': 0.25, 'dodge_master': 0.45, 'copy_range': 24.0},
+      sounds=S('minecraft:block.beacon.activate', '', ''), version='0.2',
+      desc='One tomoe: you read attacks and slip some of them. Resists genjutsu. Two tomoe: copy a jutsu you watch being cast.'),
+    J('sharingan_copy', 'Sharingan: Copy', 'rare', 'chunin', 'copy', 'instant', 0, 40, [], 'seal_release', signless=0,
+      requires={'rare': 'sharingan', 'rare_stage': 2}, params={'cost_mult': 1.25}, version='0.2',
+      sounds=S('minecraft:block.amethyst_block.chime', '', ''),
+      desc='Cast the last jutsu you copied with the Sharingan, for 25% more chakra.'),
 ]
 
 RARES = {
-    'shadow_possession': ({'tier': 'common', 'weight': 50, 'version': '0.1', 'palette': {'mid': '#1a1a24', 'light': '#4b4b63', 'dark': '#050508', 'accent': '#8a8aa8'},
+    'shadow_possession': ({'tier': 'common', 'weight': 25, 'version': '0.1', 'palette': {'mid': '#1a1a24', 'light': '#4b4b63', 'dark': '#050508', 'accent': '#8a8aa8'},
                            'stages': [{'rank': 'genin', 'jutsu': ['shadow_bind']}, {'rank': 'chunin', 'jutsu': ['shadow_neck_bind']},
                                       {'rank': 'jonin', 'jutsu': ['shadow_stitching']}]}, 'Shadow Possession'),
-    'mind_transfer': ({'tier': 'common', 'weight': 50, 'version': '0.1', 'palette': {'mid': '#c49af0', 'light': '#f2e2ff', 'dark': '#4b2a6e', 'accent': '#ffd6f5'},
+    'mind_transfer': ({'tier': 'common', 'weight': 25, 'version': '0.1', 'palette': {'mid': '#c49af0', 'light': '#f2e2ff', 'dark': '#4b2a6e', 'accent': '#ffd6f5'},
                        'stages': [{'rank': 'genin', 'jutsu': ['mind_disturbance']}, {'rank': 'chunin', 'jutsu': ['mind_transfer']},
                                   {'rank': 'jonin', 'jutsu': ['mind_clone_switch']}]}, 'Mind Transfer'),
+    'ice_release': ({'tier': 'uncommon', 'weight': 30, 'version': '0.2', 'palette': {'mid': '#8fd3f4', 'light': '#e8f8ff', 'dark': '#2c6a8a', 'accent': '#ffffff'},
+                     'stages': [{'rank': 'genin', 'jutsu': ['ice_senbon']}, {'rank': 'chunin', 'jutsu': ['ice_mirrors']},
+                                {'rank': 'jonin', 'jutsu': ['ice_dome']}]}, 'Ice Release'),
+    'byakugan': ({'tier': 'rare', 'weight': 15, 'version': '0.2', 'palette': {'mid': '#c9c2e8', 'light': '#f6f3ff', 'dark': '#5a4f8a', 'accent': '#a7d8ff'},
+                  'stages': [{'rank': 'genin', 'jutsu': ['byakugan']}, {'rank': 'chunin', 'jutsu': ['sixty_four_palms']},
+                             {'rank': 'jonin', 'jutsu': ['vacuum_palm', 'rotation']}]}, 'Byakugan'),
+    'sharingan': ({'tier': 'legendary', 'weight': 5, 'version': '0.2', 'palette': {'mid': '#c0141e', 'light': '#ff6a5a', 'dark': '#2a0406', 'accent': '#101010'},
+                   'stages': [{'rank': 'genin', 'jutsu': ['sharingan']}, {'rank': 'chunin', 'jutsu': ['sharingan_copy']}]}, 'Sharingan'),
 }
 
 def main():

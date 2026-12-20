@@ -114,7 +114,7 @@ public final class Services {
                     }));
                 }
                 List<JutsuDef> list = new ArrayList<>(SpRegistries.jutsu(p.registryAccess()));
-                list.removeIf(j -> j.isRare() || d.learned.contains(j.id()) || !"0.1".equals(j.version()));
+                list.removeIf(j -> j.isRare() || d.learned.contains(j.id()) || !com.tylermessick.shinobipath.core.Versions.live(j.version()));
                 list.sort(Comparator.comparingInt((JutsuDef j) -> j.rankReq().tier()).thenComparing(JutsuDef::id));
                 for (JutsuDef j : list) {
                     String block = Jutsus.learnBlock(p.registryAccess(), d, j);

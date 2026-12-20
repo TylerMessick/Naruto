@@ -99,7 +99,7 @@ public final class Params {
 
     private void warn(String key, String type) {
         if (WARNED.add(move.id() + "/" + key)) {
-            ShinobiPath.LOG.error("move {}: param '{}' missing or not a {} (check data/shinobipath/shinobipath/move/{}.json)", move.id(), key, type, move.id());
+            ShinobiPath.LOG.debug("move {}: param '{}' missing or not a {} (check data/shinobipath/shinobipath/move/{}.json)", move.id(), key, type, move.id());
         }
     }
 }

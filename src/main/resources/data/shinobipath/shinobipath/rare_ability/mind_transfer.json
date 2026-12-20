@@ -1,7 +1,7 @@
 {
   "id": "mind_transfer",
   "tier": "common",
-  "weight": 50,
+  "weight": 25,
   "version": "0.1",
   "palette": {
     "mid": "#c49af0",

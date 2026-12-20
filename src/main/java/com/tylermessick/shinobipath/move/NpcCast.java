@@ -28,6 +28,7 @@ public final class NpcCast {
         }
         Vec3 dir = target.getEyePosition().subtract(npc.getEyePosition()).normalize();
         Ctx ctx = new Ctx(npc, j, dir, target.getId(), (int) (npc.level().getGameTime() * 31 + npc.getId()));
+        com.tylermessick.shinobipath.move.chunin.Eyes.saw(npc, j);
         int signs = Math.max(4, Math.min(14, j.signs().size() * 3));
         int charge = j.isCharge() || j.isPlaced() ? Math.max(10, j.chargeT()) : 0;
         int[] t = {0};

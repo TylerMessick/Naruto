@@ -16,7 +16,7 @@ m = re.search(r'Set<String> NAMES = Set\.of\((.*?)\);', java, re.S)
 placeholders = set(re.findall(r'"([a-z_]+)"', m.group(1))) - executors if m else set()
 executors |= placeholders
 RANKS = {'academy', 'genin', 'chunin', 'jonin', 'anbu', 'sannin', 'kage'}
-CATS = {'fire', 'wind', 'lightning', 'water', 'earth', 'none', 'rare', 'taijutsu'}
+CATS = {'fire', 'wind', 'lightning', 'water', 'earth', 'none', 'rare', 'taijutsu', 'medical', 'genjutsu'}
 INPUTS = {'instant', 'charge', 'channel', 'placed', 'toggle'}
 ids = set()
 for f in sorted(glob.glob(os.path.join(RES, 'data', 'shinobipath', 'shinobipath', 'jutsu', '*.json'))):

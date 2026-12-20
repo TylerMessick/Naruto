@@ -1,0 +1,26 @@
+{
+  "id": "sharingan",
+  "tier": "legendary",
+  "weight": 5,
+  "version": "0.2",
+  "palette": {
+    "mid": "#c0141e",
+    "light": "#ff6a5a",
+    "dark": "#2a0406",
+    "accent": "#101010"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "sharingan"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "sharingan_copy"
+      ]
+    }
+  ]
+}

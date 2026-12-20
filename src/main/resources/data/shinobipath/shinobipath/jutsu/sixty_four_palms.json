@@ -1,0 +1,36 @@
+{
+  "id": "sixty_four_palms",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.2",
+  "requires": {
+    "rare": "byakugan",
+    "rare_stage": 2
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 500,
+  "executor": "palms",
+  "params": {
+    "reach": 3.5,
+    "damage": 1.0,
+    "damage_master": 1.6,
+    "drain": 1.5,
+    "seal_t": 200
+  },
+  "tags": [
+    "melee"
+  ],
+  "anim": {
+    "cast": "palm_push"
+  },
+  "vfx": "sixty_four_palms",
+  "sounds": {
+    "cast": "minecraft:entity.player.attack.weak",
+    "impact": "minecraft:entity.player.attack.strong"
+  }
+}

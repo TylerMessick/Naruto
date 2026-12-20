@@ -22,6 +22,11 @@ PAL = {
     'taijutsu': dict(dark=C('#1f3d16'), mid=C('#4caf3c'), light=C('#c8f0a0'), hot=C('#fff6d8')),
     'shadow': dict(dark=C('#050508'), mid=C('#2a2a3a'), light=C('#6c6c88'), hot=C('#b8b8d0')),
     'mind': dict(dark=C('#4b2a6e'), mid=C('#c49af0'), light=C('#f2e2ff'), hot=C('#ffffff')),
+    'medical': dict(dark=C('#0f4a2a'), mid=C('#3fd47a'), light=C('#bff7d2'), hot=C('#f2fff6')),
+    'genjutsu': dict(dark=C('#3a0f2e'), mid=C('#b03a8a'), light=C('#f0b8e0'), hot=C('#fff0fa')),
+    'ice': dict(dark=C('#1c4a66'), mid=C('#8fd8f2'), light=C('#e2f8ff'), hot=C('#ffffff')),
+    'eye': dict(dark=C('#2a2a38'), mid=C('#d8d8ec'), light=C('#f4f4ff'), hot=C('#ffffff')),
+    'red': dict(dark=C('#3a0508'), mid=C('#c8141e'), light=C('#ff6a5a'), hot=C('#ffd8c8')),
 }
 SKIN = C('#d8a47a'); INK = C('#14110c'); PAPER = C('#efe3c2'); RED = C('#c0303a'); STEEL = C('#b9c0cc'); WOOD = C('#7a4a22')
 
@@ -251,6 +256,82 @@ def ICONS():
     def _(d):
         for x, y in ((16, 20), (48, 20), (32, 46)): disc(d, x, y, 10, M['dark']); disc(d, x, y, 4, M['light'])
         d.line([(16, 20), (48, 20), (32, 46), (16, 20)], fill=M['mid'], width=2)
+    MD, GJ, IC, EY, RD = (PAL[k] for k in ('medical', 'genjutsu', 'ice', 'eye', 'red'))
+    def shard(d, x, y, ang, L, w, p):
+        c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+        pts = [(x + c * L, y + s_ * L), (x - s_ * w, y + c * w), (x - c * L * 0.4, y - s_ * L * 0.4), (x + s_ * w, y - c * w)]
+        d.polygon(pts, fill=p['dark']); d.line([pts[2], pts[0]], fill=p['light'], width=2)
+    def eye(d, iris, pupil_mark=None):
+        d.polygon([(4, 32), (18, 18), (32, 14), (46, 18), (60, 32), (46, 46), (32, 50), (18, 46)], fill=C('#f4f1ea'))
+        disc(d, 32, 32, 13, iris); disc(d, 32, 32, 5, INK)
+        if pupil_mark: pupil_mark(d)
+        d.line([(4, 32), (18, 18), (32, 14), (46, 18), (60, 32)], fill=INK, width=3)
+
+    @reg('body_flicker')
+    def _(d):
+        for i, a in enumerate((70, 120, 255)): figure(d, 14 + i * 16, 32, 1.05, C('#4f8cff', a))
+        for y in (24, 34, 44): d.line([(2, y), (20, y)], fill=N['light'], width=2)
+    @reg('mystical_palm')
+    def _(d):
+        d.polygon([(18, 58), (16, 30), (22, 14), (28, 12), (30, 28), (34, 10), (40, 12), (40, 30), (46, 18), (50, 22), (44, 48), (36, 58)], fill=SKIN)
+        for (x, y, r) in ((30, 34, 18), (30, 34, 12)): disc(d, x, y, r, MD['mid'] if r > 12 else MD['light'])
+        d.rectangle([27, 26, 33, 42], fill=MD['hot']); d.rectangle([22, 31, 38, 37], fill=MD['hot'])
+    @reg('mist_servant')
+    def _(d):
+        for (x, y, r) in ((14, 50, 14), (32, 54, 16), (50, 50, 14)): disc(d, x, y, r, C('#c8c0d8', 200))
+        for i, x in enumerate((18, 32, 46)): figure(d, x, 28, 1.1, GJ['mid'] if i == 1 else GJ['dark'])
+    @reg('eight_gates')
+    def _(d):
+        figure(d, 32, 34, 1.5, T['dark'])
+        for x in (12, 52):
+            for y in (18, 30, 42): d.polygon([(x - 3, y + 6), (x, y - 6), (x + 3, y + 6)], fill=C('#f0f4f0', 220))
+        d.rectangle([24, 22, 40, 26], fill=RD['mid'])
+    @reg('reverse_lotus')
+    def _(d):
+        d.polygon([(30, 4), (34, 4), (36, 30), (28, 30)], fill=T['mid'])
+        for i in range(4): d.polygon([(32, 30 + i * 6), (14 + i * 3, 42 + i * 4), (32, 36 + i * 6), (50 - i * 3, 42 + i * 4)], fill=PAPER if i % 2 else RD['mid'])
+        disc(d, 32, 58, 5, E['mid'])
+    @reg('ice_senbon')
+    def _(d):
+        for i, (x, y) in enumerate(((10, 14), (16, 30), (8, 44), (22, 52), (26, 20))): shard(d, x, y, 18 + i * 4, 34, 3, IC)
+    @reg('ice_mirrors')
+    def _(d):
+        for (x, y) in ((6, 10), (38, 10), (6, 38), (38, 38)):
+            d.rectangle([x, y, x + 20, y + 16], fill=IC['mid']); d.rectangle([x + 2, y + 2, x + 18, y + 14], fill=IC['light'])
+            d.line([(x + 4, y + 12), (x + 14, y + 4)], fill=IC['hot'], width=2)
+    @reg('ice_dome')
+    def _(d):
+        d.pieslice([6, 14, 58, 82], 180, 360, fill=IC['mid']); d.pieslice([14, 22, 50, 74], 180, 360, fill=IC['light'])
+        for x in (18, 32, 46): d.line([(x, 48), (32 + (x - 32) * 0.3, 18)], fill=IC['dark'], width=2)
+        d.rectangle([0, 48, S, S], fill=IC['dark'])
+    @reg('byakugan')
+    def _(d):
+        eye(d, C('#e8e8f6'))
+        for (x0, y0, x1, y1) in ((18, 16, 10, 6), (46, 16, 54, 6), (20, 48, 12, 58), (44, 48, 52, 58)): d.line([(x0, y0), (x1, y1)], fill=EY['dark'], width=2)
+    @reg('sixty_four_palms')
+    def _(d):
+        for i in range(8):
+            a = math.radians(-60 + i * 17); x, y = 20 + math.cos(a) * 26, 32 + math.sin(a) * 26
+            d.polygon([(x - 4, y - 5), (x + 5, y - 5), (x + 7, y + 4), (x - 4, y + 5)], fill=SKIN if i % 2 else C('#f0d0b0'))
+        disc(d, 20, 32, 8, EY['mid'])
+    @reg('vacuum_palm')
+    def _(d):
+        d.polygon([(4, 18), (20, 14), (24, 30), (22, 46), (6, 48)], fill=SKIN)
+        for y, w in ((22, 30), (32, 38), (42, 30)): d.line([(26, y), (26 + w, y + (y - 32) * 0.4)], fill=EY['light'], width=4)
+    @reg('rotation')
+    def _(d):
+        d.pieslice([4, 10, 60, 90], 180, 360, fill=N['mid']); d.pieslice([12, 18, 52, 82], 180, 360, fill=N['light'])
+        figure(d, 32, 36, 0.9, N['dark']); d.rectangle([0, 50, S, S], fill=E['dark'])
+    @reg('sharingan')
+    def _(d):
+        def tomoe(d):
+            for a in (90, 210, 330):
+                r = math.radians(a); disc(d, 32 + math.cos(r) * 8, 32 + math.sin(r) * 8, 2.5, INK)
+        eye(d, RD['mid'], tomoe)
+    @reg('sharingan_copy')
+    def _(d):
+        eye(d, RD['mid'], lambda d: [disc(d, 32 + math.cos(math.radians(a)) * 8, 32 + math.sin(math.radians(a)) * 8, 2.5, INK) for a in (90, 270)])
+        d.rectangle([40, 44, 60, 60], fill=PAPER); d.line([(44, 50), (56, 50)], fill=INK, width=2); d.line([(44, 55), (54, 55)], fill=INK, width=2)
     return I
 
 def finish(im):

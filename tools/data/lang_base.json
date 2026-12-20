@@ -264,5 +264,10 @@
   "shinobipath.dir.west": "west",
   "shinobipath.dir.north_west": "north-west",
   "item.shinobipath.leaf_map.desc": "Use: the way home and to your mission. Sneak-use: a new compass home",
-  "village.shinobipath.leaf": "Hidden Leaf"
+  "village.shinobipath.leaf": "Hidden Leaf",
+  "style.shinobipath.gentle_fist": "Gentle Fist",
+  "category.shinobipath.medical": "Medical",
+  "category.shinobipath.genjutsu": "Genjutsu",
+  "shinobipath.learn.style": "Needs the Strong Fist style",
+  "shinobipath.sharingan.copied": "Copied: %s"
 }

@@ -148,6 +148,7 @@ public final class CastPipeline {
         Entity tgt = targetId >= 0 ? p.level().getEntity(targetId) : null;
         int tid = tgt != null && tgt != p && tgt.distanceToSqr(p) < 96 * 96 ? targetId : -1;
         Ctx ctx = new Ctx(p, j, dir, tid, seed);
+        com.tylermessick.shinobipath.move.chunin.Eyes.saw(p, j);
 
         float cost = j.isToggle() ? 0f : Jutsus.cost(d, j);
         Chakra.spend(p, d, cost);

@@ -62,6 +62,8 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public long dashReady;
     /** Taijutsu style id ("academy_basics", "strong_fist"). */
     public String style = "academy_basics";
+    /** The jutsu a two-tomoe Sharingan last copied ("" for none). */
+    public String copied = "";
     public final Set<String> styles = new LinkedHashSet<>(List.of("academy_basics"));
 
     public long ryo = 100;
@@ -179,6 +181,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         t.putLong("substitutionReady", substitutionReady);
         t.putLong("dashReady", dashReady);
         t.putString("style", style);
+        t.putString("copied", copied);
         ListTag sl = new ListTag();
         for (String s : styles) sl.add(StringTag.valueOf(s));
         t.put("styles", sl);
@@ -236,6 +239,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         substitutionReady = t.getLong("substitutionReady");
         dashReady = t.getLong("dashReady");
         style = t.contains("style") ? t.getString("style") : "academy_basics";
+        copied = t.getString("copied");
         styles.clear();
         for (Tag s : t.getList("styles", Tag.TAG_STRING)) styles.add(s.getAsString());
         if (styles.isEmpty()) styles.add("academy_basics");

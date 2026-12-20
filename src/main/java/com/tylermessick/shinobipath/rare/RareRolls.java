@@ -28,7 +28,7 @@ public final class RareRolls {
 
     /** Rolls a rare ability and shows the banner. Returns the id, or null when none can be rolled. */
     public static ResourceLocation roll(ServerPlayer p, ShinobiData d, RandomSource rnd) {
-        List<RareDef> pool = SpRegistries.rares(p.registryAccess()).stream().filter(r -> "0.1".equals(r.version()) && r.weight() > 0).toList();
+        List<RareDef> pool = SpRegistries.rares(p.registryAccess()).stream().filter(r -> com.tylermessick.shinobipath.core.Versions.live(r.version()) && r.weight() > 0).toList();
         if (pool.isEmpty()) return null;
         int total = pool.stream().mapToInt(RareDef::weight).sum();
         int pick = rnd.nextInt(total);
@@ -62,6 +62,7 @@ public final class RareRolls {
                 if (d.rank.tier() >= Rank.byName(r.stages().get(i).rank()).tier()) s = i;
             }
             d.rareStage = Math.max(d.rareStage, s);
+            if ("byakugan".equals(r.id())) d.styles.add("gentle_fist");
         });
     }
 }

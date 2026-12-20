@@ -1,0 +1,28 @@
+{
+  "id": "body_flicker",
+  "category": "none",
+  "rank": "chunin",
+  "version": "0.2",
+  "signs": [
+    "tiger"
+  ],
+  "sign_novice_t": 6,
+  "sign_master_t": 1,
+  "signless_tier": 3,
+  "input": "instant",
+  "chakra": 12,
+  "cooldown_t": 50,
+  "executor": "flicker",
+  "params": {
+    "distance": 8.0,
+    "distance_master": 12.0
+  },
+  "anim": {
+    "cast": "palm_push"
+  },
+  "vfx": "body_flicker",
+  "sounds": {
+    "cast": "minecraft:entity.breeze.jump",
+    "impact": "minecraft:entity.breeze.land"
+  }
+}

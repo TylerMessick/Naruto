@@ -44,6 +44,7 @@ public final class ClientSetup {
             com.tylermessick.shinobipath.client.spell.kinds.WaterFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.EarthFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.RareFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.ChuninFx.register();
         });
     }
 

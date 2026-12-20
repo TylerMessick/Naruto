@@ -1,0 +1,32 @@
+{
+  "id": "ice_release",
+  "tier": "uncommon",
+  "weight": 30,
+  "version": "0.2",
+  "palette": {
+    "mid": "#8fd3f4",
+    "light": "#e8f8ff",
+    "dark": "#2c6a8a",
+    "accent": "#ffffff"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "ice_senbon"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "ice_mirrors"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "ice_dome"
+      ]
+    }
+  ]
+}

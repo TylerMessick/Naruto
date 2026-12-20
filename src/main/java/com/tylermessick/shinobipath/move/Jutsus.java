@@ -63,7 +63,11 @@ public final class Jutsus {
         if (rd.isEmpty()) return out;
         List<RareDef.Stage> st = rd.get().stages();
         for (int i = 0; i < st.size() && i <= d.rareStage; i++) out.addAll(st.get(i).jutsu());
-        return out.size() > 3 ? out.subList(out.size() - 3, out.size()) : out;
+        if (out.size() <= 3) return out;
+        // more than three: keep the first stage's jutsu (the eyes stay on the bar), then the newest
+        List<String> keep = new ArrayList<>(st.get(0).jutsu());
+        for (int i = out.size() - 1; i >= 0 && keep.size() < 3; i--) if (!keep.contains(out.get(i))) keep.add(keep.size() > 0 ? 1 : 0, out.get(i));
+        return keep.subList(0, Math.min(3, keep.size()));
     }
 
     /** Why a jutsu cannot be learned yet, or null when it can. Lang keys: shinobipath.learn.&lt;reason&gt;. */
@@ -80,7 +84,8 @@ public final class Jutsus {
             if (j.requires().rare().isEmpty() || d.rare == null || !d.rare.getPath().equals(j.requires().rare().get())) return "rare";
             if (d.rareStage < j.requires().rareStage()) return "stage";
         }
-        if (!"0.1".equals(j.version())) return "version";
+        if (j.tags().contains("strong_fist") && !d.styles.contains("strong_fist")) return "style";
+        if (!com.tylermessick.shinobipath.core.Versions.live(j.version())) return "version";
         return null;
     }
 

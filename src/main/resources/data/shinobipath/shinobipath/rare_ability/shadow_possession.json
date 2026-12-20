@@ -1,7 +1,7 @@
 {
   "id": "shadow_possession",
   "tier": "common",
-  "weight": 50,
+  "weight": 25,
   "version": "0.1",
   "palette": {
     "mid": "#1a1a24",
