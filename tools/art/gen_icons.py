@@ -663,6 +663,73 @@ def ICONS():
         for x in (20, 38): d.rectangle([x, 30, x + 6, 34], fill=C('#f8e040'))
         figure(d, 32, 14, 0.5, INK)
 
+    # ---- 0.8
+    def ringeye(d, cx, cy, r):
+        d.rectangle([cx - r, cy - r, cx + r, cy + r], fill=C('#b8a0e8'))
+        for k in range(1, 4):
+            q = r - k * (r // 4)
+            d.rectangle([cx - q, cy - q, cx + q, cy + q], outline=C('#3a2a5a'), width=2)
+        d.rectangle([cx - 2, cy - 2, cx + 2, cy + 2], fill=C('#1a0e2a'))
+    @reg('almighty_push')
+    def _(d):
+        ringeye(d, 32, 32, 12)
+        for (x, y) in ((4, 30), (56, 30), (30, 4), (30, 56)): d.rectangle([x, y, x + 4, y + 4], fill=C('#e8e0ff'))
+        for (x0, y0, x1, y1) in ((10, 32, 18, 32), (46, 32, 54, 32), (32, 10, 32, 18), (32, 46, 32, 54)): d.line([(x0, y0), (x1, y1)], fill=C('#e8e0ff'), width=3)
+    @reg('universal_pull')
+    def _(d):
+        ringeye(d, 44, 32, 10)
+        figure(d, 14, 34, 0.7, INK)
+        for x in (22, 28): d.line([(x, 26), (x + 6, 32), (x, 38)], fill=C('#7a5ac8'), width=3)
+    @reg('asura_path')
+    def _(d):
+        d.rectangle([8, 36, 30, 46], fill=C('#8a8a9a'))
+        for i, (x, y) in enumerate(((36, 20), (46, 30), (40, 42), (52, 14))):
+            d.rectangle([x, y, x + 8, y + 5], fill=C('#c8c8d8')); d.rectangle([x - 4, y + 1, x, y + 4], fill=C('#ffb040'))
+    @reg('human_path')
+    def _(d):
+        figure(d, 24, 36, 1.0, INK)
+        d.rectangle([34, 22, 46, 34], fill=C('#d8d8ec')); d.rectangle([46, 26, 56, 30], fill=C('#b8a0e8'))
+    @reg('animal_path')
+    def _(d):
+        d.rectangle([10, 26, 44, 46], fill=C('#5a4a3a')); d.rectangle([40, 18, 54, 32], fill=C('#5a4a3a'))
+        d.rectangle([44, 22, 50, 28], fill=C('#b8a0e8')); d.rectangle([14, 46, 20, 54], fill=C('#5a4a3a')); d.rectangle([34, 46, 40, 54], fill=C('#5a4a3a'))
+    @reg('preta_path')
+    def _(d):
+        figure(d, 32, 38, 1.0, INK)
+        d.rectangle([12, 14, 52, 18], fill=C('#b8a0e8')); d.rectangle([12, 14, 16, 50], fill=C('#b8a0e8')); d.rectangle([48, 14, 52, 50], fill=C('#b8a0e8'))
+        for (x, y) in ((6, 6), (54, 6)): d.rectangle([x, y, x + 5, y + 5], fill=C('#5aa8ff'))
+    @reg('naraka_path')
+    def _(d):
+        d.rectangle([14, 20, 50, 54], fill=C('#2a1a3a')); d.rectangle([20, 26, 44, 40], fill=C('#4a3a5a'))
+        for x in (16, 26, 36, 46): d.rectangle([x, 10, x + 4, 20], fill=C('#e0c040'))
+        d.rectangle([24, 30, 28, 34], fill=C('#c8141e')); d.rectangle([36, 30, 40, 34], fill=C('#c8141e'))
+    @reg('wood_golem')
+    def _(d):
+        d.rectangle([20, 18, 44, 44], fill=C('#8a6a3a')); d.rectangle([24, 6, 40, 18], fill=C('#8a6a3a'))
+        d.rectangle([8, 20, 18, 40], fill=C('#6a4a2a')); d.rectangle([46, 20, 56, 40], fill=C('#6a4a2a'))
+        d.rectangle([22, 44, 30, 58], fill=C('#6a4a2a')); d.rectangle([34, 44, 42, 58], fill=C('#6a4a2a'))
+        d.rectangle([28, 10, 31, 13], fill=C('#5a9a3a')); d.rectangle([33, 10, 36, 13], fill=C('#5a9a3a'))
+    @reg('thousand_arms')
+    def _(d):
+        d.rectangle([26, 10, 38, 56], fill=C('#8a6a3a'))
+        for i in range(6):
+            y = 12 + i * 7
+            d.rectangle([8 + i % 2 * 3, y, 26, y + 4], fill=C('#c8a066')); d.rectangle([38, y, 56 - i % 2 * 3, y + 4], fill=C('#c8a066'))
+    @reg('gate_8')
+    def _(d):
+        figure(d, 32, 36, 1.2, C('#4a0a0a'))
+        for i in range(8): d.rectangle([2 + i * 8, 4, 6 + i * 8, 10], fill=C('#ff3a2a') if i == 7 else C('#4caf3c'))
+        for (x, y) in ((14, 20), (48, 22), (20, 50), (44, 48)): d.rectangle([x, y, x + 4, y + 4], fill=C('#ff6a5a'))
+    @reg('night_guy')
+    def _(d):
+        for i in range(8): d.rectangle([4 + i * 6, 52 - i * 6, 14 + i * 6, 58 - i * 6], fill=C('#c8141e') if i % 2 == 0 else C('#ff6a5a'))
+        figure(d, 14, 40, 0.8, INK)
+    @reg('reaper_seal')
+    def _(d):
+        d.rectangle([14, 6, 50, 50], fill=C('#d8d8ec')); d.rectangle([20, 12, 44, 30], fill=C('#ffffff'))
+        d.rectangle([24, 18, 28, 22], fill=C('#c8141e')); d.rectangle([36, 18, 40, 22], fill=C('#c8141e'))
+        d.rectangle([28, 34, 36, 58], fill=C('#5a3a8a')); d.rectangle([10, 40, 54, 44], fill=INK)
+
     return I
 
 def finish(im):

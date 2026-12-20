@@ -28,6 +28,7 @@ public final class VoxelRenderers {
         beast(e, InvasionReg.KOKUO.get(), Models06::kokuo, Models06.kokuoAnim());
         beast(e, InvasionReg.SAIKEN.get(), Models06::saiken, Models06.saikenAnim());
         beast(e, InvasionReg.CHOMEI.get(), Models06::chomei, Models06.chomeiAnim());
+        beast(e, InvasionReg.TEN_TAILS.get(), Models06::tenTails, Models06.tenTailsAnim());
         e.registerEntityRenderer(InvasionReg.SHUKAKU.get(), c -> new VoxelRenderer<Bijuu>(c, Models::shukaku, Models.shukakuAnim(), 8f, 4f) {
             @Override
             protected float scaleFor(Bijuu b) { return 8f * b.renderScale(); }

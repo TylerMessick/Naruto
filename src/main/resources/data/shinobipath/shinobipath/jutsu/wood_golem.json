@@ -1,0 +1,36 @@
+{
+  "id": "wood_golem",
+  "category": "rare",
+  "rank": "kage",
+  "version": "0.8",
+  "requires": {
+    "rare": "wood_release",
+    "rare_stage": 4
+  },
+  "signs": [
+    "ox",
+    "snake",
+    "tiger",
+    "dragon"
+  ],
+  "sign_novice_t": 16,
+  "sign_master_t": 5,
+  "input": "instant",
+  "chakra": 120,
+  "cooldown_t": 1800,
+  "executor": "wood_golem",
+  "params": {
+    "radius": 4.0,
+    "radius_master": 5.5,
+    "damage": 26.0,
+    "damage_master": 36.0
+  },
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "wood_golem",
+  "sounds": {
+    "cast": "minecraft:block.wood.place",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

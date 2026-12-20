@@ -1,0 +1,36 @@
+{
+  "id": "rinnegan",
+  "tier": "mythic",
+  "weight": 1,
+  "version": "0.8",
+  "palette": {
+    "mid": "#b8a0e8",
+    "light": "#e8e0ff",
+    "dark": "#3a2a5a",
+    "accent": "#7a5ac8"
+  },
+  "stages": [
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "almighty_push",
+        "universal_pull"
+      ]
+    },
+    {
+      "rank": "jonin",
+      "jutsu": [
+        "asura_path",
+        "human_path",
+        "animal_path"
+      ]
+    },
+    {
+      "rank": "kage",
+      "jutsu": [
+        "preta_path",
+        "naraka_path"
+      ]
+    }
+  ]
+}

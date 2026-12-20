@@ -32,5 +32,6 @@ public final class PocketSkies {
     static void register(RegisterDimensionSpecialEffectsEvent e) {
         e.register(ShinobiPath.id("kamui"), new Flat(new Vec3(0.78, 0.78, 0.8)));
         e.register(ShinobiPath.id("tsukuyomi"), new Flat(new Vec3(0.55, 0.04, 0.05)));
+        e.register(ShinobiPath.id("pure_land"), new Flat(new Vec3(0.96, 0.96, 0.92)));
     }
 }

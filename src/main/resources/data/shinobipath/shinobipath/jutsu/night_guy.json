@@ -1,0 +1,36 @@
+{
+  "id": "night_guy",
+  "category": "taijutsu",
+  "rank": "kage",
+  "version": "0.8",
+  "requires": {
+    "mastery_tier": {
+      "gate_8": 1
+    }
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 0,
+  "cooldown_t": 72000,
+  "executor": "night_guy",
+  "params": {
+    "damage": 60.0,
+    "damage_master": 90.0,
+    "length": 24.0
+  },
+  "tags": [
+    "strong_fist"
+  ],
+  "anim": {
+    "cast": "rising_kick"
+  },
+  "vfx": "night_guy",
+  "sounds": {
+    "cast": "minecraft:entity.player.attack.strong",
+    "travel": "minecraft:entity.breeze.wind_burst",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

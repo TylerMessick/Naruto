@@ -267,6 +267,10 @@ CAST = {
     'masked_man_0': Char(skin='#d8b898', hair='#16141a', style='short', top='#16141a', pants='#2a2830', shoes='#18161a', extra=['coat', 'mask_lower', 'visor'], wrap='#e07a2a', eyes='#c0101a'),
     'spore_0': Char(skin='#e8ece4', hair='#c8f0b0', style='bald', top='#e8ece4', pants='#d0d8c8', shoes='#a8b0a0', extra=['paint'], accent='#4a8a3a', eyes='#e0e0a0'),
     'spore_1': Char(skin='#e0e6dc', hair='#b0e090', style='short', top='#e0e6dc', pants='#c8d0c0', shoes='#a0a898', extra=['paint'], accent='#3a7a2a', eyes='#d8d890'),
+    'old_ghost_0': Char(skin='#d8b898', hair='#121016', style='long', top='#7a1e1a', vest='#a8342a', pants='#2a2028', shoes='#18141a', belt='#3a2a20', extra=['wraps'], wrap='#5a1a16', eyes='#c0101a', accent='#d8c060'),
+    'reanimated_0': Char(skin='#b8b0a4', hair='#3a2a22', style='spiky', top='#3a2a22', vest='#5a6a3a', pants='#2a2a30', shoes='#1a1a20', extra=['paint', 'headband'], accent='#2a2420', eyes='#e8e0a0'),
+    'reanimated_1': Char(skin='#b0aca6', hair='#c8c8d0', style='long', top='#2a3a5a', pants='#22283a', shoes='#181c28', extra=['paint', 'wraps'], accent='#24201c', eyes='#e8e0a0'),
+    'reanimated_2': Char(skin='#bab2a6', hair='#5a3a22', style='ponytail', top='#5a3a22', vest='#8a6a3a', pants='#3a2a1e', shoes='#20160e', extra=['paint'], accent='#2a2420', eyes='#e8e0a0'),
 }
 
 def main():

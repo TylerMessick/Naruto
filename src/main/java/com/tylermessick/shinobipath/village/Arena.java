@@ -113,7 +113,8 @@ public final class Arena {
         if (live != null) { tickMatch(s); return; }
         if (s.getTickCount() % 100 != 50) return;
         for (int n = 1; n <= 3; n++) {
-            Set<UUID> q = QUEUES.getOrDefault(n, Set.of());
+            Set<UUID> q = QUEUES.get(n);
+            if (q == null) continue;
             q.removeIf(u -> s.getPlayerList().getPlayer(u) == null || Duels.ACTIVE.containsKey(u));
             if (q.size() < n * 2) continue;
             List<ServerPlayer> ps = new ArrayList<>();

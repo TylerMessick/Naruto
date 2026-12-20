@@ -94,6 +94,15 @@ public final class ShinobiCommand {
                     self(c).getData(ModAttachments.SHINOBI).echoes.add(StringArgumentType.getString(c, "role"));
                     return 1;
                 })))
+                .then(Commands.literal("warclear").executes(c -> {
+                    ServerPlayer sp = self(c);
+                    com.tylermessick.shinobipath.move.war.WarExecs08.clear(sp);
+                    sp.getData(ModAttachments.SHINOBI).cooldowns.clear();
+                    sp.setHealth(sp.getMaxHealth());
+                    sp.removeAllEffects();
+                    Chakra.sync(sp, true);
+                    return 1;
+                }))
                 .then(Commands.literal("ftgmark").executes(c -> {
                     ServerPlayer sp = self(c);
                     com.tylermessick.shinobipath.move.kage.KageExecs.Ftg.mark(sp, sp.blockPosition().relative(sp.getDirection(), 6));

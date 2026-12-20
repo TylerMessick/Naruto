@@ -146,6 +146,7 @@ public final class Services {
                 out.addAll(FactionOffers.clerk(p, d));
                 if ("leaf".equals(d.village)) out.addAll(VillageWars.offers(p, d));
                 out.addAll(KageSeats.offers(p, d, "leaf"));
+                out.addAll(FactionOffers.allied(p, d));
                 out.addAll(Missions.offers(p));
             }
             case PROCTOR -> {
@@ -154,10 +155,10 @@ public final class Services {
                 out.addAll(Exams.offers(p));
             }
             case BROKER -> out.addAll(FactionOffers.broker(p, d));
-            case KAZEKAGE_AIDE -> { out.addAll(KageSeats.offers(p, d, "sand")); out.addAll(FactionOffers.sand(p, d)); }
-            case MIST_AIDE -> { out.addAll(KageSeats.offers(p, d, "mist")); out.addAll(FactionOffers.village(p, d, "mist")); out.addAll(FactionOffers.mistSwords(p, d)); }
-            case CLOUD_AIDE -> { out.addAll(KageSeats.offers(p, d, "cloud")); out.addAll(FactionOffers.village(p, d, "cloud")); }
-            case STONE_AIDE -> { out.addAll(KageSeats.offers(p, d, "stone")); out.addAll(FactionOffers.village(p, d, "stone")); }
+            case KAZEKAGE_AIDE -> { out.addAll(KageSeats.offers(p, d, "sand")); out.addAll(FactionOffers.allied(p, d)); out.addAll(FactionOffers.sand(p, d)); }
+            case MIST_AIDE -> { out.addAll(KageSeats.offers(p, d, "mist")); out.addAll(FactionOffers.allied(p, d)); out.addAll(FactionOffers.village(p, d, "mist")); out.addAll(FactionOffers.mistSwords(p, d)); }
+            case CLOUD_AIDE -> { out.addAll(KageSeats.offers(p, d, "cloud")); out.addAll(FactionOffers.allied(p, d)); out.addAll(FactionOffers.village(p, d, "cloud")); }
+            case STONE_AIDE -> { out.addAll(KageSeats.offers(p, d, "stone")); out.addAll(FactionOffers.allied(p, d)); out.addAll(FactionOffers.village(p, d, "stone")); }
             case TOAD_ELDER -> out.addAll(FactionOffers.toadElder(p, d));
             case SNAKE_SAGE -> out.addAll(FactionOffers.sageElder(p, d, "snake"));
             case SLUG_SAGE -> out.addAll(FactionOffers.sageElder(p, d, "slug"));

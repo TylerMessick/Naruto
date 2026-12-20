@@ -135,6 +135,7 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
         if (kind() == BeastKind.KURAMA && tickCount % 20 == 0 && getHealth() > 1f) heal(mode() == Mode.FORM ? 2f : 4f);
         if (mode() == Mode.FORM) { formTick(); return; }
         if (kind() == BeastKind.CHOMEI) hover();
+        if (kind() == BeastKind.TEN_TAILS && mode() != Mode.FORM) TenTails.tick(this);
         if (level().getGameTime() < suppressedUntil) return;
         LivingEntity t = getTarget();
         if (t == null || !t.isAlive()) return;
@@ -212,6 +213,7 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
             discard();
             return;
         }
+        if (kind() == BeastKind.TEN_TAILS) { TenTails.defeated(sl, this, damageBy); discard(); return; }
         if (best != null) BijuuSite.seal(best, this);
         else BijuuSite.release(sl, kind().id);
         discard();

@@ -25,7 +25,9 @@ public enum BeastKind {
     SAIKEN("saiken", 6, BossEvent.BossBarColor.GREEN, List.of("acid_bubbles", "tailed_beast_bomb"), "acid_bubbles",
             "slime_slam", "slime_collapse", "slime_burst", () -> InvasionReg.SAIKEN.get(), 1400),
     CHOMEI("chomei", 7, BossEvent.BossBarColor.GREEN, List.of("scale_powder", "wing_gust", "tailed_beast_bomb"), "wing_gust",
-            "scale_slam", "scale_collapse", "scale_burst", () -> InvasionReg.CHOMEI.get(), 1450);
+            "scale_slam", "scale_collapse", "scale_burst", () -> InvasionReg.CHOMEI.get(), 1450),
+    TEN_TAILS("ten_tails", 10, BossEvent.BossBarColor.PURPLE, List.of("tailed_beast_bomb", "wood_dragon", "tailed_beast_bomb"), "tailed_beast_bomb",
+            "ten_slam", "ten_collapse", "ten_burst", () -> InvasionReg.TEN_TAILS.get(), 6000);
 
     public final String id;
     public final int tails;

@@ -735,6 +735,13 @@ def faction_layers():
             return PAL['K'] if x in (3, 4) else PAL['s'] if x < w // 2 else PAL['S']
         return PAL['b'] if (x + y) % 3 else PAL['B']
     out['rogue'] = mk(band)
+    def allied(f, x, y, w, h):
+        if f == 'top' or not (2 <= y <= 4): return None
+        if f == 'front' and 1 <= x <= w - 2:
+            if y in (2, 4): return PAL['K']
+            return PAL['K'] if x in (3, 4) else PAL['s']
+        return PAL['a'] if (x + y) % 3 else PAL['A']
+    out['allied'] = mk(allied)
     return out
 
 def akatsuki_layer():
@@ -962,6 +969,95 @@ ITEMS.update({
 "....KnNNNNnK....",
 ".....KnNNnK.....",
 "......KKKK......",
+"................",
+"................"],
+})
+
+ITEMS.update({
+'god_tree_seed': [
+"................",
+"......KKKK......",
+".....KGLLGK.....",
+"......KGGK......",
+".....KKqqKK.....",
+"....KqqiiqqK....",
+"...KqqijjiqqK...",
+"...KqijjjjiqK...",
+"...KqijjjjiqK...",
+"...KqqijjiqqK...",
+"....KqqiiqqK....",
+".....KKqqKK.....",
+"......KKKK......",
+"................",
+"................",
+"................"],
+'chakra_receiver': [
+"..............Ka",
+".............KAK",
+"............KaK.",
+"...........KaK..",
+"..........KaK...",
+".........KaK....",
+"........KwK.....",
+".......KwK......",
+"......KaK.......",
+".....KaK........",
+"....KaK.........",
+"...KwK..........",
+"..KaK...........",
+".KaK............",
+"KAK.............",
+"KK..............",
+],
+'sealing_tag': [
+"................",
+"....KKKKKKKK....",
+"....KppppppK....",
+"....KpRRRRpK....",
+"....KppppppK....",
+"....KpKKKKpK....",
+"....KpKppKpK....",
+"....KpKKKKpK....",
+"....KppKKppK....",
+"....KppKKppK....",
+"....KpKKKKpK....",
+"....KppppppK....",
+"....KpRRRRpK....",
+"....KppppppK....",
+"....KKKKKKKK....",
+"................"],
+'ancient_fan': [
+"...KKKKKKKKK....",
+"..KQQQQQQQQQK...",
+".KQQZZZZZZZQQK..",
+".KQZZxxxxxZZQK..",
+".KQZxxQQQxxZQK..",
+".KQZxQQxQQxZQK..",
+".KQZxxQQQxxZQK..",
+".KQZZxxxxxZZQK..",
+"..KQQZZZZZQQK...",
+"...KKKKoKKKK....",
+"......KoK.......",
+"......KoK.......",
+"......KoK.......",
+"......KyK.......",
+"......KoK.......",
+"......KKK......."],
+'allied_headband': [
+"................",
+"................",
+"................",
+"................",
+"KKKKKKKKKKKKKKKK",
+"aaaKKKKKKKKKKaaa",
+"aaaKssssssssKaaa",
+"aaaKsSKSSKSsKaaa",
+"aaaKsSKKKKSsKaaa",
+"aaaKsSKSSKSsKaaa",
+"aaaKssssssssKaaa",
+"aaaKKKKKKKKKKaaa",
+"KKKKKKKKKKKKKKKK",
+"................",
 "................",
 "................"],
 })

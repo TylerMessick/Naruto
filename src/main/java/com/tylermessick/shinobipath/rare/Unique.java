@@ -45,6 +45,16 @@ public final class Unique extends SavedData {
         return h.hasUUID("holder") && !h.getUUID("holder").equals(asker);
     }
 
+    /** True when someone other than {@code asker} holds this Mythic. */
+    public static boolean held(MinecraftServer s, String id, UUID asker) { return taken(s, id, asker); }
+
+    /** Frees a Mythic its holder is giving up (a reroll). */
+    public static void release(MinecraftServer s, String id, UUID who) {
+        Unique u = get(s);
+        CompoundTag h = u.held.getCompound(id);
+        if (h.hasUUID("holder") && h.getUUID("holder").equals(who)) { u.held.remove(id); u.setDirty(); }
+    }
+
     static void claim(MinecraftServer s, String id, UUID who) {
         Unique u = get(s);
         CompoundTag h = new CompoundTag();

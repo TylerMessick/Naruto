@@ -434,7 +434,7 @@ RARE_JUTSU += [
 RARES.update({
     'wood_release': ({'tier': 'legendary', 'weight': 4, 'version': '0.4', 'palette': {'mid': '#8a6a3a', 'light': '#c8a066', 'dark': '#3e2a14', 'accent': '#5a9a3a'},
                       'stages': [{'rank': 'genin', 'jutsu': ['four_pillar_house']}, {'rank': 'chunin', 'jutsu': ['deep_forest']},
-                                 {'rank': 'jonin', 'jutsu': ['wood_dragon']}]}, 'Wood Release'),
+                                 {'rank': 'jonin', 'jutsu': ['wood_dragon']}, {'rank': 'kage', 'jutsu': ['wood_golem', 'thousand_arms']}]}, 'Wood Release'),
     'lava_release': ({'tier': 'uncommon', 'weight': 22, 'version': '0.4', 'palette': {'mid': '#e0501a', 'light': '#ffb040', 'dark': '#4a1a0a', 'accent': '#f0e0c0'},
                       'stages': [{'rank': 'genin', 'jutsu': ['quicklime']}, {'rank': 'chunin', 'jutsu': ['lava_spit']},
                                  {'rank': 'jonin', 'jutsu': ['melting_apparition']}]}, 'Lava Release'),
@@ -600,12 +600,12 @@ JUTSU += [
 ]
 RARE_JUTSU += [
     J('dust_cube', 'Detachment of the Primitive World', 'rare', 'jonin', 'dust_cube', 'charge', 80, 800, ['ox', 'ram', 'dragon'], 'orb_hold', novice=12, master=3, charge=30,
-      requires={'rare': 'dust_release', 'rare_stage': 0},
+      requires={'rare': 'dust_release', 'rare_stage': 1},
       params={'half': 2.0, 'half_master': 3.0, 'damage': 30.0, 'damage_master': 44.0, 'speed': 1.2, 'range': 40},
       sounds=S('minecraft:block.beacon.power_select', 'minecraft:block.beacon.ambient', 'minecraft:block.glass.break'), version='0.6',
       desc='A tiny glowing cube forms between your hands, flies out and swells. Everything inside it, earth and enemy, is torn apart. The ground knits back later.'),
     J('primitive_world', 'Detachment of the Primitive World: Full Cube', 'rare', 'kage', 'dust_cube', 'charge', 140, 1600, ['ox', 'ram', 'dragon', 'tiger'], 'orb_hold', novice=14, master=4, charge=50,
-      requires={'rare': 'dust_release', 'rare_stage': 1},
+      requires={'rare': 'dust_release', 'rare_stage': 2},
       params={'half': 4.0, 'half_master': 5.0, 'damage': 50.0, 'damage_master': 70.0, 'speed': 1.0, 'range': 50},
       sounds=S('minecraft:block.beacon.power_select', 'minecraft:block.beacon.ambient', 'minecraft:block.glass.break'), version='0.6',
       desc='The full cube: a much larger field of erasure. Capped by the server\'s terrain setting.'),
@@ -634,6 +634,65 @@ JUTSU += [
       tags=ALL_BEASTS + ['bond_3'], params={'life_t': 2400, 'scale': 2.4}, sounds=BEAST, version='0.7',
       desc='Your beast trusts you fully: become it at its true size for two minutes, far tougher, with a full Tailed Beast Bomb. Earned by facing your dark self in the Mindscape.'),
 ]
+
+
+# ---------------------------------------------------------------- 0.8: Fourth Great Ninja War, part 2
+RARE_JUTSU += [
+    J('almighty_push', 'Almighty Push', 'rare', 'chunin', 'almighty_push', 'charge', 60, 500, [], 'palm_push', signless=0, charge=30,
+      requires={'rare': 'rinnegan', 'rare_stage': 1}, params={'radius': 6.0, 'radius_master': 9.0, 'damage': 14.0, 'damage_master': 22.0, 'knock': 3.0},
+      sounds=S('minecraft:entity.breeze.wind_burst', 'minecraft:block.beacon.ambient', 'minecraft:entity.generic.explode'), version='0.8',
+      desc='Deva Path. Hold to gather, release to throw away everything around you. A full charge at high mastery tears a crater that fills back in later.'),
+    J('universal_pull', 'Universal Pull', 'rare', 'chunin', 'universal_pull', 'instant', 40, 300, [], 'point_forward', signless=0,
+      requires={'rare': 'rinnegan', 'rare_stage': 1}, params={'range': 18.0, 'range_master': 26.0, 'cone': 25.0},
+      sounds=S('minecraft:entity.enderman.teleport', '', ''), version='0.8',
+      desc='Deva Path. Reach out and drag whatever you look at straight to you. Giants only budge.'),
+    J('asura_path', 'Asura Path', 'rare', 'jonin', 'asura_path', 'instant', 60, 600, [], 'throw_overhand', signless=0,
+      requires={'rare': 'rinnegan', 'rare_stage': 2}, params={'count': 5, 'count_master': 8, 'damage': 9.0, 'damage_master': 13.0, 'range': 36.0, 'blast': 2.2},
+      sounds=S('minecraft:entity.firework_rocket.launch', '', 'minecraft:entity.generic.explode'), version='0.8',
+      desc='Asura Path. Your arm opens into a launcher: a spread of blocky missiles that bend toward your target.'),
+    J('human_path', 'Human Path', 'rare', 'jonin', 'human_path', 'instant', 50, 700, [], 'palm_hold', signless=0,
+      requires={'rare': 'rinnegan', 'rare_stage': 2}, params={'reach': 4.0, 'damage': 16.0, 'damage_master': 24.0, 'drain': 40.0},
+      sounds=S('minecraft:block.sculk_shrieker.shriek', '', ''), version='0.8',
+      desc='Human Path. Lay a hand on a foe and pull at their soul: heavy damage and a big drain of their chakra.'),
+    J('animal_path', 'Animal Path', 'rare', 'jonin', 'animal_path', 'instant', 60, 1200, ['boar', 'dog', 'bird', 'monkey', 'ram'], 'seal_release', novice=10, master=3,
+      requires={'rare': 'rinnegan', 'rare_stage': 2}, params={'life_t': 600, 'life_t_master': 900},
+      sounds=S('minecraft:entity.evoker.prepare_summon', '', ''), version='0.8',
+      desc='Animal Path. Summon ringed-eye beasts to fight at your side for a while.'),
+    J('preta_path', 'Preta Path', 'rare', 'kage', 'preta_path', 'toggle', 0, 200, [], 'palm_hold', signless=0, per_s=4.0,
+      requires={'rare': 'rinnegan', 'rare_stage': 3}, sounds=S('minecraft:block.beacon.activate', 'minecraft:block.beacon.ambient', 'minecraft:block.beacon.deactivate'), version='0.8',
+      desc='Preta Path. While it\'s up, jutsu that hit you are drunk in: no damage, chakra back instead.'),
+    J('naraka_path', 'Naraka Path', 'rare', 'kage', 'naraka_path', 'instant', 70, 1800, ['ox', 'snake'], 'sky_call', novice=10, master=3,
+      requires={'rare': 'rinnegan', 'rare_stage': 3}, params={'heal': 30.0, 'heal_master': 44.0},
+      sounds=S('minecraft:block.respawn_anchor.charge', '', ''), version='0.8',
+      desc='Naraka Path. A crowned king rises from the ground behind you and mends you and the allies around you.'),
+    J('wood_golem', 'Wood Golem', 'rare', 'kage', 'wood_golem', 'instant', 120, 1800, ['ox', 'snake', 'tiger', 'dragon'], 'sky_call', novice=16, master=5,
+      requires={'rare': 'wood_release', 'rare_stage': 4}, params={'radius': 4.0, 'radius_master': 5.5, 'damage': 26.0, 'damage_master': 36.0},
+      sounds=S('minecraft:block.wood.place', '', 'minecraft:entity.generic.explode'), version='0.8',
+      desc='A giant of logs rises behind you and brings its fist down where you look.'),
+    J('thousand_arms', 'Thousand-Armed Kannon', 'rare', 'kage', 'thousand_arms', 'instant', 200, 3600, ['ox', 'snake', 'tiger', 'dragon', 'ram'], 'sky_call', novice=20, master=6,
+      requires={'rare': 'wood_release', 'rare_stage': 4}, params={'area': 10.0, 'hits': 14, 'hits_master': 22, 'damage': 10.0, 'damage_master': 14.0},
+      sounds=S('minecraft:block.wood.place', 'minecraft:block.bamboo_wood.step', 'minecraft:entity.generic.explode'), version='0.8',
+      desc='A towering wooden statue with countless hands: a rain of palms hammers the field ahead.'),
+]
+JUTSU += [
+    J('gate_8', 'Eight Gates: Gate of Death', 'taijutsu', 'kage', 'gate_8', 'instant', 0, 72000, [], 'power_flex', signless=0, tags=['strong_fist'],
+      requires={'mastery_tier': {'gate_7': 2}}, params={'speed': 0.8, 'damage': 1.5, 'life_t': 300},
+      sounds=S('minecraft:entity.warden.heartbeat', 'minecraft:block.fire.ambient', 'minecraft:entity.wither.spawn'), version='0.8',
+      desc='The last gate. Red steam, huge speed and strength for 15 seconds. When it closes you drop to 1 HP and can\'t use taijutsu for 10 minutes. Unlocks Night Guy.'),
+    J('night_guy', 'Night Guy', 'taijutsu', 'kage', 'night_guy', 'instant', 0, 72000, [], 'rising_kick', signless=0, tags=['strong_fist'],
+      requires={'mastery_tier': {'gate_8': 1}}, params={'damage': 60.0, 'damage_master': 90.0, 'length': 24.0},
+      sounds=S('minecraft:entity.player.attack.strong', 'minecraft:entity.breeze.wind_burst', 'minecraft:entity.generic.explode'), version='0.8',
+      desc='Only with the eighth gate open. One kick that bends space down a straight line. A player hit is left at 1 HP, never killed.'),
+    J('reaper_seal', 'Reaper Death Seal', 'none', 'kage', 'reaper_seal', 'instant', 100, 36000, ['snake', 'boar', 'ram', 'hare', 'dog', 'rat', 'bird', 'horse', 'snake'], 'seal_release',
+      novice=30, master=10, tags=['fuinjutsu', 'forbidden'], params={'range': 8.0, 'boss_cut': 0.4},
+      sounds=S('minecraft:block.sculk_shrieker.shriek', 'minecraft:ambient.soul_sand_valley.mood', 'minecraft:entity.wither.death'), version='0.8',
+      desc='Forbidden. A death god looms behind you and tears out part of a foe\'s soul. A boss loses 40% of its health; a player is left at 1 HP with chakra sealed. It costs your life. Not allowed in the ranked arena.'),
+]
+RARES.update({
+    'rinnegan': ({'tier': 'mythic', 'weight': 1, 'version': '0.8', 'palette': {'mid': '#b8a0e8', 'light': '#e8e0ff', 'dark': '#3a2a5a', 'accent': '#7a5ac8'},
+                  'stages': [{'rank': 'chunin', 'jutsu': ['almighty_push', 'universal_pull']}, {'rank': 'jonin', 'jutsu': ['asura_path', 'human_path', 'animal_path']},
+                             {'rank': 'kage', 'jutsu': ['preta_path', 'naraka_path']}]}, 'Rinnegan'),
+})
 
 def main():
     os.makedirs(os.path.join(DATA, 'jutsu'), exist_ok=True); os.makedirs(os.path.join(DATA, 'rare_ability'), exist_ok=True)

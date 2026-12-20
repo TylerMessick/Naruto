@@ -177,4 +177,33 @@ final class FactionOffers {
         c.ryo = d.ryo;
         return c;
     }
+
+    /** 0.8: join the Allied Shinobi Forces at any village desk (Chunin and up, not a rogue). Members take the war missions. */
+    static List<Services.Offer> allied(ServerPlayer p, ShinobiData d) {
+        List<Services.Offer> out = new java.util.ArrayList<>();
+        if (!com.tylermessick.shinobipath.core.Versions.live("0.8") || com.tylermessick.shinobipath.invasion.Factions.rogue(d)) return out;
+        ItemStack icon = new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.ALLIED_HEADBAND.get());
+        if (d.allied) {
+            out.add(new Services.Offer(new com.tylermessick.shinobipath.net.S2CNpcScreen.Row(icon, Component.translatable("allied.shinobipath.headband"),
+                    Component.translatable("allied.shinobipath.headband.desc"), 100, Component.translatable("npc.shinobipath.buy"), d.ryo >= 100), sp -> {
+                if (!Services.pay(sp, 100)) return;
+                ItemStack h = new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.ALLIED_HEADBAND.get());
+                if (!sp.getInventory().add(h)) sp.drop(h, false);
+            }));
+            return out;
+        }
+        boolean ok = d.rank.tier() >= com.tylermessick.shinobipath.core.Rank.CHUNIN.tier();
+        out.add(new Services.Offer(new com.tylermessick.shinobipath.net.S2CNpcScreen.Row(icon, Component.translatable("allied.shinobipath.join"),
+                Component.translatable(ok ? "allied.shinobipath.join.desc" : "allied.shinobipath.join.rank"), 0, Component.translatable("allied.shinobipath.join.button"), ok), sp -> {
+            ShinobiData sd = sp.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI);
+            if (sd.allied || sd.rank.tier() < com.tylermessick.shinobipath.core.Rank.CHUNIN.tier()) return;
+            sd.allied = true;
+            ItemStack h = new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.ALLIED_HEADBAND.get());
+            if (!sp.getInventory().add(h)) sp.drop(h, false);
+            sp.displayClientMessage(Component.translatable("allied.shinobipath.joined").withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD), false);
+            sp.level().playSound(null, sp.blockPosition(), net.minecraft.sounds.SoundEvents.PLAYER_LEVELUP, net.minecraft.sounds.SoundSource.PLAYERS, 0.6f, 0.9f);
+            com.tylermessick.shinobipath.core.Chakra.sync(sp, true);
+        }));
+        return out;
+    }
 }

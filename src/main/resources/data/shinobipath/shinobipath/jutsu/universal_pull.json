@@ -1,0 +1,30 @@
+{
+  "id": "universal_pull",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.8",
+  "requires": {
+    "rare": "rinnegan",
+    "rare_stage": 1
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 300,
+  "executor": "universal_pull",
+  "params": {
+    "range": 18.0,
+    "range_master": 26.0,
+    "cone": 25.0
+  },
+  "anim": {
+    "cast": "point_forward"
+  },
+  "vfx": "universal_pull",
+  "sounds": {
+    "cast": "minecraft:entity.enderman.teleport"
+  }
+}

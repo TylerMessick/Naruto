@@ -78,6 +78,10 @@ final class SmokeScenes {
         // gathering starts from an empty bar: a full one would overflow and turn the tester to stone
         if (j.category().equals("sage")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi sage " + sageKind + (j.id().equals("gather_nature") ? " 0" : " 100")));
         if (j.id().equals("daytime_tiger")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast gate_7"));
+        if (j.id().equals("night_guy")) { SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi warclear")); SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast gate_8")); }
+        if (j.id().equals("gate_8")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi warclear"));
+        // the seal costs the caster's life: test it in creative, where the price isn't taken
+        if (j.id().equals("reaper_seal")) SmokeDriver.add(2, () -> SmokeDriver.cmd("gamemode creative"));
         if (j.id().equals("flying_thunder_god")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi ftgmark"));
         if (j.id().equals("sage_rasengan")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast sage_mode"));
         if (j.id().equals("sharingan_copy")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi copy great_fireball"));
@@ -109,6 +113,13 @@ final class SmokeScenes {
         if (j.id().equals("tailed_beast_mode")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=shinobipath:shukaku]"));
         if (j.id().equals("impure_world")) SmokeDriver.add(30, () -> SmokeDriver.cmd("kill @e[type=shinobipath:shinobi]"));
         if (j.id().equals("meditate")) SmokeDriver.add(40, () -> SmokeDriver.cmd("shinobi cast meditate"));
+        if (j.id().equals("gate_8") || j.id().equals("night_guy")) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi warclear"));
+        if (j.id().equals("reaper_seal")) {
+            SmokeDriver.add(36, () -> SmokeDriver.cmd("gamemode survival"));
+            SmokeDriver.add(2, () -> SmokeDriver.cmd("kill @e[type=shinobipath:training_dummy]"));
+            SmokeDriver.add(2, () -> SmokeDriver.cmd("summon shinobipath:training_dummy 0 -60 9"));
+        }
+        if (j.id().equals("animal_path")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=!player,type=!shinobipath:training_dummy,distance=..30]"));
         if (j.id().equals("tailed_beast")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=shinobipath:shukaku]"));
         if (j.id().equals("summoning")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=shinobipath:toad_summon]"));
         if (j.params().containsKey("needs_storm")) SmokeDriver.add(2, () -> SmokeDriver.cmd("weather clear"));

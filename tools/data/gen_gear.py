@@ -20,6 +20,8 @@ FLAT = ['kunai', 'shuriken', 'explosive_tag', 'smoke_bomb', 'leaf_headband', 'ch
 HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan', 'kusanagi', 'zealot_scythe', 'samehada',
             'hiramekarei', 'kiba', 'shibuki', 'nuibari', 'kabutowari', 'gunbai']
 FLAT += ['rinnegan_fragment', 'kage_hat', 'mangekyo_eyes', 'kamui_scroll', 'soul_coffin']
+FLAT += ['god_tree_seed', 'sealing_tag', 'allied_headband']
+HANDHELD += ['chakra_receiver', 'ancient_fan']
 CUBES = ['chakra_metal_ore', 'deepslate_chakra_metal_ore', 'chakra_metal_block']
 
 def models():
@@ -81,6 +83,7 @@ def recipes():
     # Ninja Workbench only
     ninja('slashed_headband', ['F', 'H'], {'F': 'minecraft:flint', 'H': 'leaf_headband'}, 'slashed_headband')
     ninja('ninken_contract', ['B', 'P', 'I'], {'B': 'minecraft:bone', 'P': 'minecraft:paper', 'I': 'ninja_ink'}, 'ninken_contract')
+    ninja('sealing_tag', [' P ', 'PIP', ' P '], {'P': 'minecraft:paper', 'I': 'ninja_ink'}, 'sealing_tag', 4)
     ninja('soul_coffin', ['PBP', 'BIB', 'PBP'], {'P': 'minecraft:dark_oak_planks', 'B': 'minecraft:bone', 'I': 'ninja_ink'}, 'soul_coffin')
     ninja('kunai', ['I', 'L'], {'I': I, 'L': 'minecraft:leather'}, 'kunai', 4)
     ninja('shuriken', [' N ', 'NIN', ' N '], {'N': 'minecraft:iron_nugget', 'I': I}, 'shuriken', 8)
@@ -140,6 +143,7 @@ def epicfight():
     w(f'data/{NS}/capabilities/weapons/shibuki.json', {'attributes': {'common': {'impact': 2.6, 'max_strikes': 3}}, 'type': 'epicfight:greatsword'})
     w(f'data/{NS}/capabilities/weapons/nuibari.json', {'attributes': {'common': {'impact': 0.8, 'max_strikes': 2, 'armor_negation': 15.0}}, 'type': 'epicfight:longsword'})
     w(f'data/{NS}/capabilities/weapons/kabutowari.json', {'attributes': {'common': {'impact': 3.0, 'max_strikes': 2, 'armor_negation': 10.0}}, 'type': 'epicfight:axe'})
+    w(f'data/{NS}/capabilities/weapons/ancient_fan.json', {'attributes': {'common': {'impact': 2.4, 'max_strikes': 3}}, 'type': 'epicfight:spear'})
     w(f'data/{NS}/capabilities/weapons/gunbai.json', {'attributes': {'common': {'impact': 2.0, 'max_strikes': 3}}, 'type': 'epicfight:spear'})
     w(f'data/{NS}/capabilities/weapons/samehada.json', {'attributes': {'common': {'impact': 2.8, 'max_strikes': 3, 'armor_negation': 5.0}}, 'type': 'epicfight:greatsword'})
     w(f'data/{NS}/capabilities/weapons/kunai.json', {'attributes': {'common': {'impact': 0.6, 'max_strikes': 1}}, 'type': 'epicfight:dagger'})

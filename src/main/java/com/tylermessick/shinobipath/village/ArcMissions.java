@@ -56,6 +56,11 @@ public final class ArcMissions {
             out.add(new Missions.Plan("assault", "S", "assault", "", 1, 9000, 10000, leaf.marker("square")));
         if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.7"))
             out.add(new Missions.Plan("war_front", "S", "war_front", "", 1, 11000, 12000, Missions.away(home, r, 1300, 1700)));
+        // 0.8: the war's last battles, for members of the Allied Shinobi Forces
+        if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.8") && p.getData(ModAttachments.SHINOBI).allied) {
+            out.add(new Missions.Plan("old_ghost", "S", "old_ghost", "", 1, 14000, 15000, Missions.away(home, r, 1400, 1800)));
+            out.add(new Missions.Plan("ten_tails", "S", "ten_tails", "", 1, 16000, 18000, Missions.away(home, r, 1500, 1900)));
+        }
     }
 
     static Component goal(Missions.Plan m) {
@@ -175,6 +180,27 @@ public final class ArcMissions {
                     if (m != null) m.setCustomName(Component.translatable("npc.shinobipath.masked_man.name"));
                 }
             }
+            case "old_ghost" -> {
+                if (stage == 0 && d2 < 80 * 80) {
+                    t.putInt("stage", 1);
+                    BlockPos field = com.tylermessick.shinobipath.invasion.MaskedMan.battlefield(sl, at);
+                    say(p, "war.ghost");
+                    for (int i = 0; i < 4; i++) {
+                        double a = Math.PI * 2 * i / 4 + 0.4;
+                        named(spawn(sl, p, Role.REANIMATED, i % 3, 4, Vec3.atCenterOf(field).add(Math.cos(a) * 10, 0, Math.sin(a) * 10)), "reanimated");
+                    }
+                    named(spawn(sl, p, Role.OLD_GHOST, 0, 5, Vec3.atCenterOf(field).add(0, 0, 20)), "old_ghost");
+                }
+            }
+            case "ten_tails" -> {
+                if (stage == 0 && d2 < 96 * 96) {
+                    t.putInt("stage", 1);
+                    BlockPos field = com.tylermessick.shinobipath.invasion.MaskedMan.battlefield(sl, at);
+                    say(p, "war.ten");
+                    if (!com.tylermessick.shinobipath.invasion.TenTails.aliveNear(sl, Vec3.atCenterOf(field), 160))
+                        com.tylermessick.shinobipath.invasion.TenTails.spawn(sl, field.offset(0, 0, 24));
+                }
+            }
             case "assault" -> {
                 if (stage == 0 && d2 < 60 * 60) {
                     t.putInt("stage", 1);
@@ -261,6 +287,11 @@ public final class ArcMissions {
             say(p, "war.down");
             p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
         }
+        if (kind.equals("old_ghost") && f.role() == Role.OLD_GHOST) {
+            t.putInt("have", 1);
+            say(p, "war.ghost.down");
+            p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
+        }
         if (kind.equals("assault") && f.role() == Role.RAIN_LORD) {
             t.putInt("have", 1);
             say(p, "assault.lord");
@@ -273,6 +304,15 @@ public final class ArcMissions {
                 p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
             }
         }
+    }
+
+    /** The Ten-Tails fell and {@code p} fought it: a Ten-Tails mission they hold is done. */
+    public static void tenTailsDown(ServerPlayer p) {
+        CompoundTag t = Missions.active(p);
+        if (t == null || !t.getString("kind").equals("ten_tails") || t.getInt("have") >= 1) return;
+        t.putInt("have", 1);
+        say(p, "war.ten.down");
+        p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
     }
 
     public static void bossDown(ServerLevel sl, NinjaFoe f) {
@@ -329,13 +369,19 @@ public final class ArcMissions {
                 if (!p.getInventory().add(scroll)) p.drop(scroll, false);
                 yield new ItemStack(InvasionReg.GUNBAI.get());
             }
+            case "old_ghost" -> {
+                ItemStack boost = com.tylermessick.shinobipath.invasion.War08.rinneganBoost(p);
+                if (!boost.isEmpty() && !p.getInventory().add(boost)) p.drop(boost, false);
+                yield new ItemStack(InvasionReg.ANCIENT_FAN.get());
+            }
+            case "ten_tails" -> new ItemStack(InvasionReg.CHAKRA_RECEIVER.get());
             default -> ItemStack.EMPTY;
         };
         if (!give.isEmpty() && !p.getInventory().add(give)) p.drop(give, false);
     }
 
     static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval") || kind.equals("valley")
-            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front"); }
+            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails"); }
 
     static void named(NinjaFoe f, String key) {
         if (f != null) f.setCustomName(Component.translatable("npc.shinobipath." + key + ".name"));

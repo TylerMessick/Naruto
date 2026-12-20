@@ -339,5 +339,14 @@ public final class RainVillage extends SavedData {
 
         @Override
         public boolean isFoil(ItemStack s) { return true; }
+
+        /** 0.8: sneak-use to try to wake the Rinnegan (one chance in three; the shard is spent either way). */
+        @Override
+        public net.minecraft.world.InteractionResultHolder<ItemStack> use(net.minecraft.world.level.Level level, net.minecraft.world.entity.player.Player p, net.minecraft.world.InteractionHand hand) {
+            ItemStack s = p.getItemInHand(hand);
+            if (!p.isShiftKeyDown() || !com.tylermessick.shinobipath.core.Versions.live("0.8")) return net.minecraft.world.InteractionResultHolder.pass(s);
+            if (p instanceof ServerPlayer sp) com.tylermessick.shinobipath.invasion.War08.awaken(sp, s);
+            return net.minecraft.world.InteractionResultHolder.sidedSuccess(s, level.isClientSide);
+        }
     }
 }

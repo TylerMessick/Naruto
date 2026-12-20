@@ -117,6 +117,8 @@ public class NinjaFoe extends Monster implements HasRole {
             case DARK_SELF -> { hp = 300; dmg = 11; speed = 0.4; }
             case MASKED_MAN -> { hp = 1300; dmg = 16; speed = 0.42; }
             case SPORE -> { hp = 40 + tier * 6; dmg = 5; speed = 0.34; }
+            case OLD_GHOST -> { hp = 2200; dmg = 18; speed = 0.42; }
+            case REANIMATED -> { hp = 90 + tier * 15; dmg = 9; speed = 0.36; }
             case RAIN_LORD -> { hp = 600; dmg = 8; speed = 0.0; }
             case RAIN_SHINOBI -> { hp = 60 + tier * 10; dmg = 6; speed = 0.33; }
             default -> { hp = 30; dmg = 4; }
@@ -198,6 +200,8 @@ public class NinjaFoe extends Monster implements HasRole {
             case DARK_SELF -> List.of("rasengan", "great_fireball", "chidori");
             case MASKED_MAN -> com.tylermessick.shinobipath.invasion.MaskedMan.jutsu(this);
             case SPORE -> List.of();
+            case OLD_GHOST -> com.tylermessick.shinobipath.invasion.OldGhost.jutsu(this);
+            case REANIMATED -> switch (skin() % 3) { case 0 -> List.of("great_fireball", "great_fire_annihilation"); case 1 -> List.of("water_dragon", "water_prison"); default -> List.of("earth_wall", "rasengan"); };
             case RAIN_LORD -> List.of("water_dragon", "lightning_hound", "vacuum_blade", "water_shark_bomb");
             case RAIN_SHINOBI -> List.of("water_shark_bomb", "vacuum_blade");
             case MIRROR -> List.of();
@@ -231,6 +235,7 @@ public class NinjaFoe extends Monster implements HasRole {
         }
         if (role() == Role.VESSEL || role() == Role.RAIN_LORD) RainVillage.tick(this);
         if (role() == Role.MASKED_MAN) com.tylermessick.shinobipath.invasion.MaskedMan.tick(this);
+        if (role() == Role.OLD_GHOST) com.tylermessick.shinobipath.invasion.OldGhost.tick(this);
         LivingEntity t = getTarget();
         if (t == null || !t.isAlive()) return;
         double d = distanceTo(t);
@@ -287,6 +292,8 @@ public class NinjaFoe extends Monster implements HasRole {
             amount = com.tylermessick.shinobipath.invasion.MaskedMan.onHurt(this, src, amount);
             if (amount <= 0) return false;
         }
+        if (!level().isClientSide && role() == Role.OLD_GHOST) amount = com.tylermessick.shinobipath.invasion.OldGhost.onHurt(this, src, amount);
+        if (!level().isClientSide && role() == Role.REANIMATED && amount >= getHealth() && com.tylermessick.shinobipath.invasion.War08.reform(this)) return false;
         if (!level().isClientSide && role() == Role.VESSEL) {
             amount = RainVillage.onHurt(this, src, amount);
             if (amount <= 0) return false;

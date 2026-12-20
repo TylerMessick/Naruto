@@ -5,7 +5,7 @@
   "version": "0.6",
   "requires": {
     "rare": "dust_release",
-    "rare_stage": 0
+    "rare_stage": 1
   },
   "signs": [
     "ox",

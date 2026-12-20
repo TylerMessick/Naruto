@@ -107,7 +107,7 @@ public final class WarItems {
     static final Map<UUID, Long> RAISED = new ConcurrentHashMap<>();
 
     /** The Gunbai: a war fan. Use to raise it for a moment: jutsu and blows that land are thrown back at whoever sent them. */
-    public static final class Gunbai extends SwordItem {
+    public static class Gunbai extends SwordItem {
         public Gunbai(Properties p) { super(GearReg.CHAKRA_METAL, p); }
 
         @Override

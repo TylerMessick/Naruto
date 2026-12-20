@@ -26,7 +26,7 @@ import java.util.Map;
 public final class Bosses {
     private Bosses() {}
 
-    static void fx(ServerLevel sl, String kind, Vec3 at, float size, int life, Vec3 dir) {
+    public static void fx(ServerLevel sl, String kind, Vec3 at, float size, int life, Vec3 dir) {
         SpellFx f = SpellFx.create(sl, kind, "boss", at);
         f.setSize(size).setLife(life);
         if (dir != null) f.setDir(dir);

@@ -1,0 +1,39 @@
+{
+  "id": "thousand_arms",
+  "category": "rare",
+  "rank": "kage",
+  "version": "0.8",
+  "requires": {
+    "rare": "wood_release",
+    "rare_stage": 4
+  },
+  "signs": [
+    "ox",
+    "snake",
+    "tiger",
+    "dragon",
+    "ram"
+  ],
+  "sign_novice_t": 20,
+  "sign_master_t": 6,
+  "input": "instant",
+  "chakra": 200,
+  "cooldown_t": 3600,
+  "executor": "thousand_arms",
+  "params": {
+    "area": 10.0,
+    "hits": 14,
+    "hits_master": 22,
+    "damage": 10.0,
+    "damage_master": 14.0
+  },
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "thousand_arms",
+  "sounds": {
+    "cast": "minecraft:block.wood.place",
+    "travel": "minecraft:block.bamboo_wood.step",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

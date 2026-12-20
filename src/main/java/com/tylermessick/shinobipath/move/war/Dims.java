@@ -35,9 +35,11 @@ public final class Dims {
 
     public static final ResourceKey<Level> KAMUI = ResourceKey.create(Registries.DIMENSION, ShinobiPath.id("kamui"));
     public static final ResourceKey<Level> TSUKUYOMI = ResourceKey.create(Registries.DIMENSION, ShinobiPath.id("tsukuyomi"));
+    /** 0.8: the Pure Land, where a shinobi fallen in the war meets a spirit mentor. */
+    public static final ResourceKey<Level> PURE_LAND = ResourceKey.create(Registries.DIMENSION, ShinobiPath.id("pure_land"));
     static final String BACK = "shinobipath_pocket_return";
 
-    public static boolean inPocket(Entity e) { return e.level().dimension() == KAMUI || e.level().dimension() == TSUKUYOMI; }
+    public static boolean inPocket(Entity e) { return e.level().dimension() == KAMUI || e.level().dimension() == TSUKUYOMI || e.level().dimension() == PURE_LAND; }
 
     static void set(ServerLevel l, int x, int y, int z, BlockState s) { l.setBlock(new BlockPos(x, y, z), s, 2); }
 
@@ -67,12 +69,27 @@ public final class Dims {
         }
     }
 
+    /** A white floor of calcite and quartz, a still pool, and tall pale pillars with glowing caps reaching into white light. */
+    static void buildPureLand(ServerLevel l) {
+        if (l.getBlockState(new BlockPos(0, 63, 0)).is(Blocks.CALCITE)) return;
+        for (int x = -20; x <= 20; x++) for (int z = -20; z <= 20; z++)
+            set(l, x, 63, z, Math.abs(x) + Math.abs(z) < 3 ? Blocks.CALCITE.defaultBlockState()
+                    : (x + z) % 4 == 0 ? Blocks.QUARTZ_BLOCK.defaultBlockState() : Blocks.CALCITE.defaultBlockState());
+        for (int x = -3; x <= 3; x++) for (int z = -10; z <= -6; z++) set(l, x, 63, z, Blocks.WATER.defaultBlockState());
+        int[][] pillars = {{-12, -12}, {12, -12}, {-12, 12}, {12, 12}, {0, -16}, {-16, 0}, {16, 0}};
+        for (int[] pc : pillars) {
+            for (int y = 64; y < 78; y++) set(l, pc[0], y, pc[1], Blocks.QUARTZ_PILLAR.defaultBlockState());
+            set(l, pc[0], 78, pc[1], Blocks.SEA_LANTERN.defaultBlockState());
+        }
+        set(l, 0, 64, -2, Blocks.SEA_LANTERN.defaultBlockState());
+    }
+
     /** Sends {@code e} into a pocket world at {@code at} (local to its origin), back where it was after {@code ticks}. */
     public static boolean send(Entity e, ResourceKey<Level> where, Vec3 at, int ticks) {
         if (!(e.level() instanceof ServerLevel from) || inPocket(e)) return false;
         ServerLevel to = from.getServer().getLevel(where);
         if (to == null) return false;
-        if (where == KAMUI) buildKamui(to); else buildTsukuyomi(to);
+        if (where == KAMUI) buildKamui(to); else if (where == PURE_LAND) buildPureLand(to); else buildTsukuyomi(to);
         CompoundTag r = new CompoundTag();
         r.putString("dim", from.dimension().location().toString());
         r.putDouble("x", e.getX()); r.putDouble("y", e.getY()); r.putDouble("z", e.getZ());

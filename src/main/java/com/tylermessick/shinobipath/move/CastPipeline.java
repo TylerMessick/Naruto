@@ -154,6 +154,7 @@ public final class CastPipeline {
         float cost = j.isToggle() ? 0f : Jutsus.cost(d, j);
         Chakra.spend(p, d, cost);
         ctx.spent = cost;
+        if (j.tags().contains("fuinjutsu")) com.tylermessick.shinobipath.invasion.War08.sealWindow(p);
         int cd = Jutsus.cooldown(d, j);
         if (cd > 0 && !j.isToggle()) d.cooldowns.put(j.id(), now + cd);
         Mastery.add(d, j.id(), com.tylermessick.shinobipath.gear.TrainingWeightsItem.mastery(p, j, Mastery.CAST_XP));
@@ -198,6 +199,8 @@ public final class CastPipeline {
     public static Reject validate(ServerPlayer p, ShinobiData d, JutsuDef j) {
         long now = p.level().getGameTime();
         if (!p.isAlive() || p.isSpectator()) return Reject.STATE;
+        if (com.tylermessick.shinobipath.move.war.WarExecs08.sealed(p)) return Reject.STATE;
+        if ("taijutsu".equals(j.category()) && com.tylermessick.shinobipath.move.war.WarExecs08.taiLocked(p)) return Reject.STATE;
         if (!Jutsus.knows(p.registryAccess(), d, j)) return Reject.NOT_KNOWN;
         if (Jutsus.learnBlock(p.registryAccess(), d, j) != null) return Reject.LOCKED;
         if (d.exhausted(now)) return Reject.EXHAUSTED;

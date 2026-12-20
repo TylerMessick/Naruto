@@ -1,0 +1,31 @@
+{
+  "id": "naraka_path",
+  "category": "rare",
+  "rank": "kage",
+  "version": "0.8",
+  "requires": {
+    "rare": "rinnegan",
+    "rare_stage": 3
+  },
+  "signs": [
+    "ox",
+    "snake"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 70,
+  "cooldown_t": 1800,
+  "executor": "naraka_path",
+  "params": {
+    "heal": 30.0,
+    "heal_master": 44.0
+  },
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "naraka_path",
+  "sounds": {
+    "cast": "minecraft:block.respawn_anchor.charge"
+  }
+}

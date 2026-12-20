@@ -27,6 +27,13 @@
       "jutsu": [
         "wood_dragon"
       ]
+    },
+    {
+      "rank": "kage",
+      "jutsu": [
+        "wood_golem",
+        "thousand_arms"
+      ]
     }
   ]
 }

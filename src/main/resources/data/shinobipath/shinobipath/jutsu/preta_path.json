@@ -1,0 +1,28 @@
+{
+  "id": "preta_path",
+  "category": "rare",
+  "rank": "kage",
+  "version": "0.8",
+  "requires": {
+    "rare": "rinnegan",
+    "rare_stage": 3
+  },
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "toggle",
+  "chakra": 0,
+  "chakra_per_s": 4.0,
+  "cooldown_t": 200,
+  "executor": "preta_path",
+  "anim": {
+    "cast": "palm_hold"
+  },
+  "vfx": "preta_path",
+  "sounds": {
+    "cast": "minecraft:block.beacon.activate",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:block.beacon.deactivate"
+  }
+}

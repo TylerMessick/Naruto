@@ -59,6 +59,7 @@ public final class InvasionReg {
     public static final DeferredHolder<EntityType<?>, EntityType<Bijuu>> KOKUO = beast("kokuo", 5.5f, 12.0f);
     public static final DeferredHolder<EntityType<?>, EntityType<Bijuu>> SAIKEN = beast("saiken", 6.5f, 7.0f);
     public static final DeferredHolder<EntityType<?>, EntityType<Bijuu>> CHOMEI = beast("chomei", 7.0f, 7.0f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Bijuu>> TEN_TAILS = beast("ten_tails", 12.0f, 20.0f);
 
     public static final DeferredHolder<EntityType<?>, EntityType<Puppet>> PUPPET = ENTITIES.register("battle_puppet",
             () -> EntityType.Builder.<Puppet>of(Puppet::new, MobCategory.MONSTER).sized(0.7f, 1.9f).clientTrackingRange(10)
@@ -113,6 +114,12 @@ public final class InvasionReg {
     public static final DeferredItem<WarItems.Gunbai> GUNBAI = item("gunbai", () -> new WarItems.Gunbai(sword(7, -2.6f)));
     public static final DeferredItem<WarItems.Coffin> SOUL_COFFIN = item("soul_coffin", () -> new WarItems.Coffin(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
 
+    public static final DeferredItem<War08.GodTreeSeed> GOD_TREE_SEED = item("god_tree_seed", () -> new War08.GodTreeSeed(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+    public static final DeferredItem<War08.ChakraReceiver> CHAKRA_RECEIVER = item("chakra_receiver", () -> new War08.ChakraReceiver(new Item.Properties().durability(48).rarity(Rarity.RARE)));
+    public static final DeferredItem<War08.SealingTag> SEALING_TAG = item("sealing_tag", () -> new War08.SealingTag(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<War08.AncientFan> ANCIENT_FAN = item("ancient_fan", () -> new War08.AncientFan(sword(9, -2.6f)));
+    public static final DeferredItem<War08.AlliedHeadband> ALLIED_HEADBAND = item("allied_headband", () -> new War08.AlliedHeadband(new Item.Properties().rarity(Rarity.UNCOMMON)));
+
     public static final DeferredItem<Item> WAR_SCROLL = ITEMS.register("war_scroll", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static List<Supplier<? extends ItemLike>> tabOrder() { return TAB; }
@@ -131,7 +138,7 @@ public final class InvasionReg {
         e.put(SHUKAKU.get(), Bijuu.attributes().build());
         e.put(GYUKI.get(), Bijuu.attributes().build());
         e.put(KURAMA.get(), Bijuu.attributes().build());
-        for (var h : java.util.List.of(MATATABI, ISOBU, SON_GOKU, KOKUO, SAIKEN, CHOMEI)) e.put(h.get(), Bijuu.attributes().build());
+        for (var h : java.util.List.of(MATATABI, ISOBU, SON_GOKU, KOKUO, SAIKEN, CHOMEI, TEN_TAILS)) e.put(h.get(), Bijuu.attributes().build());
         e.put(PUPPET.get(), Puppet.attributes().build());
     }
 
@@ -144,6 +151,7 @@ public final class InvasionReg {
             BeastJutsu06.register();
             com.tylermessick.shinobipath.move.kage.KageExecs.register();
             com.tylermessick.shinobipath.move.war.WarExecs.register();
+            com.tylermessick.shinobipath.move.war.WarExecs08.register();
             com.tylermessick.shinobipath.move.akatsuki.MangekyoExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.SageExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.ScorchExecs.register();

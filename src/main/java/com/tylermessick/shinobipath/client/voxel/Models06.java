@@ -245,4 +245,42 @@ public final class Models06 {
             sway(m, "t", 1, 5, s.age(), 8);
         };
     }
+
+    // ------------------------------------------------------------- Ten-Tails: a hulking grey-violet titan with one ringed eye
+
+    public static VoxelModel tenTails() {
+        VoxelModel m = new VoxelModel();
+        int hide = 0x5A4A6A, dark = 0x3A2E48, light = 0x8A7AA0, eye = 0xC02A2A, ring = 0x200808, horn = 0x9A8AB0;
+        Part hips = m.root.child("hips", 0, 12, 0);
+        hips.box(-9, 0, -7, 18, 9, 14, hide);
+        Part chest = hips.child("chest", 0, 9, 0);
+        chest.rest(18, 0, 0).box(-12, 0, -8, 24, 14, 16, hide).box(-10, 2, 7.6f, 20, 10, 1, dark);
+        for (int i = 0; i < 4; i++) chest.box(-11 + i * 6, 13, -6, 4, 3 + i % 2, 4, light);
+        Part head = chest.child("head", 0, 14, 4);
+        head.box(-6, 0, -4, 12, 10, 10, hide).box(-3, 3, 5.6f, 6, 5, 0.8f, eye).box(-1.5f, 4.5f, 6.2f, 3, 2, 0.3f, ring);
+        head.box(-3.3f, 2.7f, 6.1f, 6.6f, 0.4f, 0.2f, ring).box(-3.3f, 7.9f, 6.1f, 6.6f, 0.4f, 0.2f, ring);
+        head.box(-4, -2, 4, 8, 3, 3, dark);
+        for (int k = 0; k < 5; k++) head.box(-6 + k * 3, 10, -2 + (k % 2), 2, 4 + (k % 3) * 2, 2, horn);
+        for (int sx = -1; sx <= 1; sx += 2) {
+            Part arm = chest.child(sx < 0 ? "arm_l" : "arm_r", sx * 14, 11, 0);
+            arm.box(-4, -20, -4, 8, 20, 8, hide).box(-4.5f, -24, -3, 9, 5, 8, dark);
+            hips.child(sx < 0 ? "leg_l" : "leg_r", sx * 5, 1, 0).box(-3.5f, -13, -3.5f, 7, 13, 7, hide).box(-4, -13, -2, 8, 2, 7, dark);
+        }
+        for (int t = 0; t < 10; t++) tail(hips, "t" + t, (t - 4.5f) * 1.6f, 4, -7, -25, (t - 4.5f) * 11, 5, 3.6f, 6, t % 2 == 0 ? hide : dark, light);
+        return m;
+    }
+
+    public static VoxelModel.Anim<VoxelRenderer.State> tenTailsAnim() {
+        return (m, s) -> {
+            float sw = Mth.sin(s.walk() * 0.35f) * s.walkSpeed(), atk = attack(s);
+            m.get("leg_l").rx = sw * 25; m.get("leg_r").rx = -sw * 25;
+            m.get("arm_l").rx = -sw * 20 - atk * 100;
+            m.get("arm_r").rx = sw * 20 - atk * 60;
+            Part head = m.get("head");
+            head.ry = Mth.clamp(s.yawHead(), -35, 35);
+            head.rx = -18 + Mth.sin(s.age() * 0.04f) * 3;
+            m.get("hips").oy = Math.abs(sw) * 1.5f;
+            sway(m, "t", 10, 5, s.age(), 12);
+        };
+    }
 }
