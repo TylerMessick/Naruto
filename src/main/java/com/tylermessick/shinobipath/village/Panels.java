@@ -98,7 +98,7 @@ public final class Panels {
         List<Row> rows = new ArrayList<>();
         for (String a : ANIMALS) {
             boolean mine = a.equals(d.contract);
-            Component name = Component.translatable("contract.shinobipath." + a).copy()
+            Component name = Component.translatable("contract_title.shinobipath." + a).copy()
                     .append(mine ? Component.translatable("panel.shinobipath.signed") : Component.empty());
             Component detail;
             if (!mine) detail = Component.translatable("panel.shinobipath.where." + a);

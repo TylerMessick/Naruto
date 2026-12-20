@@ -31,7 +31,7 @@ public final class ShinobiCardScreen extends PanelScreen {
     private static boolean modelFailed;
 
     public ShinobiCardScreen() {
-        super(Component.translatable("screen.shinobipath.card"), 404, 250);
+        super(Component.translatable("screen.shinobipath.card"), 404, 262);
     }
 
     ShinobiData data() {
@@ -49,6 +49,7 @@ public final class ShinobiCardScreen extends PanelScreen {
         int lx = 10, lw = 110;
         Ui.well(g, lx, 24, lw, 112);
         model(g, lx + lw / 2, 130, mx, my);
+        g.pose().translate(0, 6, 0);
         Ui.fit(g, font, Component.translatable("screen.shinobipath.rank_line", Component.translatable(d.rank.langKey()), d.level), lx, 140, lw, Parchment.INK);
         long need = d.rank.xpToNext(Math.min(d.level, Rank.MAX_LEVEL - 1));
         boolean capped = d.level >= Rank.MAX_LEVEL;
@@ -56,9 +57,11 @@ public final class ShinobiCardScreen extends PanelScreen {
         Ui.fit(g, font, capped ? Component.translatable("screen.shinobipath.xp_ready", d.xp) : Component.translatable("screen.shinobipath.xp_line", d.xp, need), lx, 160, lw, Parchment.INK_SOFT);
         Ui.bar(g, lx, 171, lw, 7, ClientNet.maxChakra <= 0 ? 0f : d.chakra / ClientNet.maxChakra, 0x3A8AE8);
         Ui.fit(g, font, Component.translatable("screen.shinobipath.chakra_line", Math.round(d.chakra), Math.round(ClientNet.maxChakra)), lx, 180, lw, Parchment.INK_SOFT);
-        Ui.fit(g, font, Component.translatable("screen.shinobipath.ryo", d.ryo), lx, 192, lw, Parchment.GOLD);
+        Ui.fit(g, font, Component.translatable("screen.shinobipath.ryo", d.ryo), lx, 192, lw, 0xFF8A5A10);
         Component village = d.village.isEmpty() ? Component.translatable("screen.shinobipath.no_village") : Component.translatable("village.shinobipath." + d.village);
         Ui.fit(g, font, village, lx, 202, lw, Parchment.INK_SOFT);
+
+        g.pose().translate(0, -6, 0);
 
         // ---- middle: stats and style
         int sx = 130, sw = 132;
@@ -132,7 +135,7 @@ public final class ShinobiCardScreen extends PanelScreen {
         int rareFrom = eq.size();
         for (String id : Jutsus.rareJutsu(access, d)) SpRegistries.jutsu(access, id).ifPresent(eq::add);
         JutsuDef hover = null;
-        int ex = 10, ey = 216;
+        int ex = 10, ey = 222;
         for (int i = 0; i < eq.size() && i < 13; i++) {
             JutsuDef j = eq.get(i);
             if (i == rareFrom && i > 0) ex += 4;
@@ -141,17 +144,17 @@ public final class ShinobiCardScreen extends PanelScreen {
             Ui.art(g, j.id(), ex, ey, 20, Ui.tint(j), hv, time + i * 5);
             ex += 22;
         }
-        if (eq.isEmpty()) Ui.fit(g, font, Component.translatable("screen.shinobipath.none_equipped"), 10, 222, 280, Parchment.INK_SOFT);
+        if (eq.isEmpty()) Ui.fit(g, font, Component.translatable("screen.shinobipath.none_equipped"), 10, 228, 280, Parchment.INK_SOFT);
         // panels the card opens (GDD: Village Panel, Summon Contract)
         int tx = pw - 10;
         for (String tab : new String[]{"village", "summons"}) {
             tx -= 46;
-            Ui.button(g, font, Component.translatable("screen.shinobipath.tab_" + tab), tx, 219, 44, 14, mx, my, true, false);
-            click(tx, 219, 44, 14, () -> { Keys.send(C2SAction.of("panel", tab, 0)); clickSound(); });
+            Ui.button(g, font, Component.translatable("screen.shinobipath.tab_" + tab), tx, 225, 44, 14, mx, my, true, false);
+            click(tx, 225, 44, 14, () -> { Keys.send(C2SAction.of("panel", tab, 0)); clickSound(); });
             tx -= 3;
         }
         Component foot = hover != null ? Component.translatable(hover.langKey()) : Component.translatable("screen.shinobipath.card_hint");
-        Ui.fit(g, font, foot, 10, 239, pw - 20, hover != null ? Parchment.INK : Parchment.INK_SOFT);
+        Ui.fit(g, font, foot, 10, 247, pw - 20, hover != null ? Parchment.INK : Parchment.INK_SOFT);
     }
 
     /** Your own character, turning to look at the mouse (drawn the way the inventory draws it). */
