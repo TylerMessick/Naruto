@@ -41,12 +41,14 @@ jobs:
             u=$(curl -s https://api.modrinth.com/v2/version/$v | python3 -c "import json,sys; print([f['url'] for f in json.load(sys.stdin)['files'] if f['primary']][0])")
             curl -sL -o $v.jar "$u"
           done
-          J=Eynzc0hl.jar; for c in mezz.jei.api.IModPlugin mezz.jei.api.recipe.category.IRecipeCategory mezz.jei.api.gui.builder.IRecipeLayoutBuilder mezz.jei.api.gui.builder.IRecipeSlotBuilder mezz.jei.api.gui.ingredient.ICraftingGridHelper mezz.jei.api.helpers.IGuiHelper mezz.jei.api.registration.IRecipeRegistration mezz.jei.api.registration.IRecipeCatalystRegistration mezz.jei.api.registration.IRecipeCategoryRegistration mezz.jei.api.recipe.RecipeType; do javap -cp $J $c 2>&1 | cut -c1-260; done
-          S=3WHToFgZ.jar; for c in com.github.exopandora.shouldersurfing.api.client.event.ComputePlayerAimStateEvent com.github.exopandora.shouldersurfing.api.client.ShoulderSurfing com.github.exopandora.shouldersurfing.api.client.IShoulderSurfing com.github.exopandora.shouldersurfing.api.client.IShoulderSurfingCamera; do javap -cp $S $c 2>&1 | cut -c1-260; done
-          unzip -l $S | grep -iE "plugin|\.json" | head
-          X=irjR7dHk.jar; for c in xaero.hud.minimap.waypoint.WaypointSharingHandler xaero.common.minimap.waypoints.WaypointSharingHandler; do javap -p -cp $X $c 2>&1 | cut -c1-260 | head -60; done
-          unzip -p $X xaero/hud/minimap/waypoint/WaypointSharingHandler.class | strings | grep -iE "waypoint|xaero" | head -30
-          W=EpHwPiaA.jar; for c in net.blay09.mods.waystones.api.WaystoneStyles net.blay09.mods.waystones.api.MutableWaystone net.blay09.mods.waystones.api.Waystone; do javap -cp $W $c 2>&1 | cut -c1-200 | head -40; done
+          S=3WHToFgZ.jar; for c in com.github.exopandora.shouldersurfing.api.plugin.IShoulderSurfingPlugin com.github.exopandora.shouldersurfing.api.plugin.IShoulderSurfingRegistrar com.github.exopandora.shouldersurfing.api.callback.IPlayerStateCallback 'com.github.exopandora.shouldersurfing.api.callback.IPlayerStateCallback$Result' 'com.github.exopandora.shouldersurfing.api.callback.IPlayerStateCallback$IsAttackingContext' 'com.github.exopandora.shouldersurfing.api.callback.IPlayerStateCallback$IsUsingContext'; do javap -cp $S "$c" 2>&1 | cut -c1-260; done
+          unzip -l $S | awk '{print $4}' | grep -vE "^com/|^$" | head -40
+          unzip -p $S META-INF/neoforge.mods.toml 2>/dev/null | head -40
+          unzip -l $S | grep -i "PluginLoader\|plugin" | head
+          for c in $(unzip -l $S | awk '{print $4}' | grep -i "PluginLoader.*class$" | sed 's/\.class$//;s#/#.#g'); do javap -p -cp $S $c | head -30; unzip -p $S ${c//.//}.class | strings | grep -i "json\|plugin" | head; done
+          X=irjR7dHk.jar; unzip -l $X | awk '{print $4}' | grep -iE "mixin.*(Chat|PacketListener|Gui)" | head -20
+          for c in $(unzip -l $X | awk '{print $4}' | grep -iE "mixin.*(ChatListener|ClientPacketListener|ChatComponent).*class$" | sed 's/\.class$//;s#/#.#g' | head -4); do echo "== $c"; javap -p -cp $X $c | head -30; done
+          grep -rl . /dev/null
       - name: Validate data
         run: python3 tools/validate.py
       - name: Build and unit tests
