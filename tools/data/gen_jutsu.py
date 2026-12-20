@@ -21,6 +21,7 @@ ANIM_OVERRIDE = {
     **{j: 'gentle_strike' for j in ['sixty_four_palms', 'twin_lion_fists', 'vacuum_palm']},
     **{j: 'clay_toss' for j in ['clay_spiders', 'exploding_clay_birds', 'c3']},
     **{j: 'gust_sweep' for j in ['great_breakthrough', 'wing_gust', 'scale_powder']},
+    'morning_peacock': 'peacock_flurry', 'daytime_tiger': 'tiger_fist', 'chakra_scalpel': 'slash_wide',
 }
 
 

@@ -146,6 +146,13 @@
     "lock": 10,
     "transition": 0.08
   },
+  "peacock_flurry": {
+    "contact": 8,
+    "kind": "FULL",
+    "length": 24,
+    "lock": 18,
+    "transition": 0.08
+  },
   "point_forward": {
     "contact": 4,
     "kind": "UPPER",
@@ -214,6 +221,13 @@
     "kind": "FULL",
     "length": 16,
     "lock": 10,
+    "transition": 0.08
+  },
+  "tiger_fist": {
+    "contact": 11,
+    "kind": "FULL",
+    "length": 22,
+    "lock": 16,
     "transition": 0.08
   }
 }

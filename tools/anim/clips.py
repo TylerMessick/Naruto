@@ -303,4 +303,28 @@ CLIPS = {
         K(9, 'back', chest=S(yaw=26)),
         K(16, 'inout', **REST_FULL),
     ]),
+    # ------------------------------------------------------------------ 1.1.7 Strong Fist finishers
+    'peacock_flurry': dict(layer='full', length=24, lock=18, phases={'antic': 4, 'contact': 8, 'recovery_end': 24}, keys=[
+        K(0),
+        K(4, 'out', root=R(off=(0, 0, -0.16)), chest=S(yaw=-10, lean=8), leg_r=L((0.20, -0.22, 0)), leg_l=L((-0.20, 0.24, 0)),
+          arm_r=A((0.22, 0.05, -0.12), pole=POLE_R, roll=-30), arm_l=A((-0.22, 0.05, -0.12), pole=POLE_L, roll=30)),
+        K(6, 'snap', arm_r=A((0.08, 0.56, 0.06), pole=(0.8, -0.2, -1.0), roll=-80, frame='reach'), arm_l=A((-0.20, 0.10, -0.10), pole=POLE_L, roll=30), chest=S(yaw=12, lean=8)),
+        K(8, 'snap', arm_l=A((-0.08, 0.56, 0.10), pole=(-0.8, -0.2, -1.0), roll=80, frame='reach'), arm_r=A((0.20, 0.10, -0.10), pole=POLE_R, roll=-30), chest=S(yaw=-12, lean=8)),
+        K(10, 'snap', arm_r=A((0.06, 0.56, 0.14), pole=(0.8, -0.2, -1.0), roll=-80, frame='reach'), arm_l=A((-0.20, 0.10, -0.10), pole=POLE_L, roll=30), chest=S(yaw=12, lean=8)),
+        K(12, 'snap', arm_l=A((-0.06, 0.56, 0.02), pole=(-0.8, -0.2, -1.0), roll=80, frame='reach'), arm_r=A((0.20, 0.10, -0.10), pole=POLE_R, roll=-30), chest=S(yaw=-12, lean=8)),
+        K(14, 'snap', arm_r=A((0.08, 0.56, 0.08), pole=(0.8, -0.2, -1.0), roll=-80, frame='reach'), arm_l=A((-0.08, 0.56, 0.08), pole=(-0.8, -0.2, -1.0), roll=80, frame='reach'),
+          chest=S(yaw=0, lean=12), shake={'amp': 0.8}),
+        K(18, 'inout', chest=S(lean=8), shake={'amp': 0.0}),
+        K(24, 'inout', **REST_FULL),
+    ]),
+    'tiger_fist': dict(layer='full', length=22, lock=16, phases={'antic': 8, 'contact': 11, 'recovery_end': 22}, keys=[
+        K(0),
+        K(8, 'out', root=R(off=(0, 0, -0.22)), chest=S(yaw=-30, lean=14), head=S(lean=-6), leg_r=L((0.22, -0.30, 0)), leg_l=L((-0.22, 0.28, 0)),
+          arm_r=A((0.30, -0.10, -0.05), pole=POLE_R, roll=-40), arm_l=A((0.10, -0.05, -0.05), pole=(-0.8, -0.5, -1.0), roll=40)),
+        K(11, 'snap', root=R(off=(0, 0, -0.14)), chest=S(yaw=4, lean=10), head=S(lean=-4),
+          arm_r=A((0.04, 0.60, 0.04), pole=(0.8, -0.2, -1.0), roll=-85, stretch=1.08, frame='reach'),
+          arm_l=A((-0.04, 0.58, 0.04), pole=(-0.8, -0.2, -1.0), roll=85, stretch=1.08, frame='reach'), shake={'amp': 1.0}),
+        K(15, 'back', arm_r=A((0.04, 0.58, 0.04), stretch=1.0, frame='reach'), arm_l=A((-0.04, 0.56, 0.04), stretch=1.0, frame='reach'), shake={'amp': 0.0}),
+        K(22, 'inout', **REST_FULL),
+    ]),
 }

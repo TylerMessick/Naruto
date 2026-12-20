@@ -298,5 +298,25 @@
       "recovery_end": 16
     },
     "loop": false
+  },
+  "peacock_flurry": {
+    "length_ticks": 24,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 8,
+      "recovery_end": 24
+    },
+    "loop": false
+  },
+  "tiger_fist": {
+    "length_ticks": 22,
+    "layer": "full",
+    "phases": {
+      "antic": 8,
+      "contact": 11,
+      "recovery_end": 22
+    },
+    "loop": false
   }
 }

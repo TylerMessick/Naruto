@@ -75,6 +75,8 @@ public final class JjkAnimations {
         add(new Clip("gentle_strike", Kind.FULL, 16, 7, 0.08F, 10));
         add(new Clip("clay_toss", Kind.FULL, 16, 7, 0.08F, 8));
         add(new Clip("gust_sweep", Kind.FULL, 16, 6, 0.08F, 10));
+        add(new Clip("peacock_flurry", Kind.FULL, 24, 8, 0.08F, 18));
+        add(new Clip("tiger_fist", Kind.FULL, 22, 11, 0.08F, 16));
     }
 
     private static void add(Clip c) {

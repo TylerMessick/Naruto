@@ -24,7 +24,7 @@
     "melee"
   ],
   "anim": {
-    "cast": "palm_push"
+    "cast": "slash_wide"
   },
   "vfx": "chakra_scalpel",
   "sounds": {
