@@ -147,6 +147,33 @@ public final class ShinobiTests {
         fight(h, foes, p, 200, "foes failed");
     }
 
+    /** Every boss role starts at low health, so its late phases (sheds, summons, stage changes) all fire at once. */
+    @GameTest(template = "empty", timeoutTicks = 400, batch = "late_phases")
+    public static void bossLatePhases(GameTestHelper h) {
+        Mob p = target(h);
+        List<Mob> foes = new ArrayList<>();
+        int k = 0;
+        for (Role r : Role.values()) {
+            if (!r.foe || !r.boss()) continue;
+            NinjaFoe f = (r == Role.SOUND || r == Role.PUPPETEER || r == Role.SAND_SHINOBI ? VillageReg.ROGUE_NINJA : VillageReg.SHINOBI).get().create(h.getLevel());
+            if (f == null) continue;
+            f.setup(r, 0, 5);
+            BlockPos abs = h.absolutePos(new BlockPos(k % 3, 2, (k / 3) % 3));
+            f.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, 0, 0);
+            f.setTarget(p);
+            h.getLevel().addFreshEntity(f);
+            f.setHealth(f.getMaxHealth() * 0.15f);
+            foes.add(f);
+            k++;
+        }
+        h.runAfterDelay(200, () -> {
+            for (Entity e : h.getLevel().getEntitiesOfClass(Entity.class, p.getBoundingBox().inflate(48), e -> e instanceof Mob && e != p)) e.discard();
+            for (Mob m : foes) m.discard();
+            p.discard();
+            report(h, "late phases failed", foes.isEmpty() ? List.of("no bosses") : List.of());
+        });
+    }
+
     /** Every tailed beast and the Ten-Tails fight for ten seconds. */
     @GameTest(template = "empty", timeoutTicks = 400, batch = "beasts")
     public static void beastsFight(GameTestHelper h) {
