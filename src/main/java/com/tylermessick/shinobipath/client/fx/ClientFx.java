@@ -381,6 +381,11 @@ public final class ClientFx {
     /** A camera-facing strip from a to b. */
     /** A small square of four cubes at a spot that rises and shrinks: the blocky stand-in for footstep puffs, sparks and splashes. */
     public static void cubes(double x, double y, double z, int rgb, float size) {
+        Minecraft mc = Minecraft.getInstance();
+        if (ACTIVE.size() > 600 || mc.gameRenderer == null) return;
+        int q = com.tylermessick.shinobipath.config.ShinobiConfig.fxQuality();
+        double far = q == 0 ? 24 : q == 2 ? 96 : 48;
+        if (mc.gameRenderer.getMainCamera().getPosition().distanceToSqr(x, y, z) > far * far) return;
         ACTIVE.add(new Fx(new S2CFxSpawn("cubes", -1, rgb, x, y, z, size, 0, 0), now(), 10));
     }
 
