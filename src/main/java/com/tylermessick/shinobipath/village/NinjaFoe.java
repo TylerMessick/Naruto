@@ -45,6 +45,8 @@ public class NinjaFoe extends Monster implements HasRole {
     private static final EntityDataAccessor<String> ROLE = SynchedEntityData.defineId(NinjaFoe.class, EntityDataSerializers.STRING);
     private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(NinjaFoe.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TIER = SynchedEntityData.defineId(NinjaFoe.class, EntityDataSerializers.INT);
+    /** Game time until which this foe is forming hand signs (drives the signing pose on clients). */
+    private static final EntityDataAccessor<Long> SIGN_UNTIL = SynchedEntityData.defineId(NinjaFoe.class, EntityDataSerializers.LONG);
 
     /** Exam opponents fight only this player and yield instead of dying. */
     @Nullable public UUID examFor;
@@ -75,6 +77,7 @@ public class NinjaFoe extends Monster implements HasRole {
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder b) {
         super.defineSynchedData(b);
+        b.define(SIGN_UNTIL, 0L);
         b.define(ROLE, Role.BANDIT.id());
         b.define(SKIN, 0);
         b.define(TIER, 0);
@@ -168,6 +171,11 @@ public class NinjaFoe extends Monster implements HasRole {
     }
 
     /** Jutsu this foe knows, by role, look and tier. */
+    public void signFor(int ticks) { entityData.set(SIGN_UNTIL, level().getGameTime() + ticks); }
+
+    /** True while forming hand signs (client pose). */
+    public boolean signing() { return entityData.get(SIGN_UNTIL) > level().getGameTime(); }
+
     /** Boss intro (GDD: bosses have a cinematic intro): the first time a boss turns on a player, everyone near gets its title card. */
     void intro() {
         getPersistentData().putBoolean("sp_intro", true);

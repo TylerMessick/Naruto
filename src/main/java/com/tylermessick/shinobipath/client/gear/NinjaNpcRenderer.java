@@ -19,7 +19,7 @@ public class NinjaNpcRenderer<T extends Mob & HasRole> extends HumanoidMobRender
     private static final Map<String, ResourceLocation> TEX = new HashMap<>();
 
     public NinjaNpcRenderer(EntityRendererProvider.Context c) {
-        super(c, new PlayerModel<>(c.bakeLayer(ModelLayers.PLAYER), false), 0.5f);
+        super(c, new NinjaNpcModel<>(c.bakeLayer(ModelLayers.PLAYER)), 0.5f);
         addLayer(new HumanoidArmorLayer<>(this, new HumanoidArmorModel<>(c.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
                 new HumanoidArmorModel<>(c.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)), c.getModelManager()));
     }
