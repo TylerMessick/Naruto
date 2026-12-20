@@ -78,20 +78,21 @@ public final class ChuninFx {
         SpellKinds.register("rotation_dome", (fx, c) -> {
             float r = c.size(), p = c.life01();
             float a = p < 0.15f ? ease(p / 0.15f) : 1 - smooth((p - 0.8f) / 0.2f);
-            int lat = 6, lon = 16;
-            float spin = c.age * 0.45f;
-            for (int i = 0; i < lat; i++) {
-                double e0 = Math.PI / 2 * i / lat, e1 = Math.PI / 2 * (i + 1) / lat;
-                for (int k = 0; k < lon; k++) {
-                    double t0 = Math.PI * 2 * k / lon + spin * (1 - i * 0.08), t1 = t0 + Math.PI * 2 / lon;
-                    Vec3 a0 = new Vec3(Math.cos(t0) * Math.cos(e0) * r, Math.sin(e0) * r, Math.sin(t0) * Math.cos(e0) * r);
-                    Vec3 a1 = new Vec3(Math.cos(t1) * Math.cos(e0) * r, Math.sin(e0) * r, Math.sin(t1) * Math.cos(e0) * r);
-                    Vec3 b1 = new Vec3(Math.cos(t1) * Math.cos(e1) * r, Math.sin(e1) * r, Math.sin(t1) * Math.cos(e1) * r);
-                    Vec3 b0 = new Vec3(Math.cos(t0) * Math.cos(e1) * r, Math.sin(e1) * r, Math.sin(t0) * Math.cos(e1) * r);
-                    float shade = 0.35f + 0.25f * (float) Math.sin(k * 1.7 + i * 0.9 + c.age * 0.3);
-                    c.texQuad(FxTex.FLOW, 0, true, a0, a1, b1, b0, argb(shade * a, CHAKRA));
+            // a stepped dome of chakra blocks: square layers shrinking toward the top, shimmering as it spins
+            int layers = 6;
+            for (int i = 0; i < layers; i++) {
+                float y = r * i / layers, half = r * (float) Math.cos(Math.PI / 2 * i / layers);
+                int per = Math.max(2, (int) (half * 2 / 0.45f));
+                double step = half * 2 / per;
+                for (int side = 0; side < 4; side++) for (int k = 0; k < per; k++) {
+                    double s0 = -half + (k + 0.5) * step;
+                    Vec3 at = switch (side) { case 0 -> new Vec3(s0, y, -half); case 1 -> new Vec3(half, y, s0); case 2 -> new Vec3(-s0, y, half); default -> new Vec3(-half, y, -s0); };
+                    float shade = 0.35f + 0.25f * (float) Math.sin(k * 1.7 + i * 0.9 + side * 2 + c.age * 0.45);
+                    double hh = Math.min(step, r / layers) * 0.5;
+                    c.cube(FxCanvas.Layer.HOT, at.subtract(hh, 0, hh), at.add(hh, hh * 2, hh), argb(shade * a, CHAKRA));
                 }
             }
+            c.cube(FxCanvas.Layer.HOT, new Vec3(-r * 0.2, r, -r * 0.2), new Vec3(r * 0.2, r * 1.1, r * 0.2), argb(0.5f * a, CHAKRA));
             c.sprite(FxTex.SOFT, 0, true, new Vec3(0, r * 0.35, 0), r * 2.2f, 0, argb(0.22f * a, 0xFFFFFF));
         });
         // an ice needle in flight: a thin pale shard with a short frost trail

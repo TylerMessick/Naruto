@@ -43,7 +43,7 @@ public class BoStaffItem extends SwordItem {
                 e.hurt(sl.damageSources().playerAttack(p), 4f);
                 e.knockback(0.6, -to.x, -to.z);
             }
-            sl.sendParticles(ParticleTypes.SWEEP_ATTACK, p.getX() + look.x * 2, p.getY(0.6), p.getZ() + look.z * 2, 1, 0, 0, 0, 0);
+            com.tylermessick.shinobipath.village.Bosses.fx(sl, "block_sweep", new net.minecraft.world.phys.Vec3(p.getX() + look.x * 2, p.getY(0.6), p.getZ() + look.z * 2), 1.2f, 6, look);
         }
         return r;
     }

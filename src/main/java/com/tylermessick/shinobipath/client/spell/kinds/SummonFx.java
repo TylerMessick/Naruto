@@ -62,7 +62,7 @@ public final class SummonFx {
                 double ang = Math.PI * 2 * i / 8 + k * 0.2;
                 float dist = r * k / 3f * Math.min(1f, p * 2.5f);
                 float lift = (float) Math.sin(Math.PI * Math.min(1, p * 1.6f)) * (1.2f - k * 0.25f);
-                Vec3 at = c.onGround(new Vec3(Math.cos(ang) * dist, 0, Math.sin(ang) * dist), 0.2f).add(0, lift, 0);
+                Vec3 at = c.onGround(sq(ang).scale(dist), 0.2f).add(0, lift, 0);
                 c.block(g, at, 0.6f * (1 - p * 0.6f), i * 40f, k * 20f, 0);
             }
         });
@@ -108,7 +108,7 @@ public final class SummonFx {
                 if (y > rise * r * 2.2f) continue;
                 for (int i = 0; i < per; i++) {
                     double ang = Math.PI * 2 * i / per + k * 0.3;
-                    Vec3 at = new Vec3(Math.cos(ang) * r * 0.55, y, Math.sin(ang) * r * 0.55);
+                    Vec3 at = sq(ang).scale(r * 0.55).add(0, y, 0);
                     c.block(SAND_B, at, r * 0.42f, (float) Math.toDegrees(ang), 0, 0);
                 }
             }
@@ -122,7 +122,7 @@ public final class SummonFx {
                 double ang = Math.PI * 2 * i / 14;
                 float lvl = (i / 14) * 0.5f;
                 float in = 1 - ease(Math.min(1f, p * 2.2f)) * 0.7f;
-                Vec3 at = new Vec3(Math.cos(ang) * r * in, h * (0.3f + lvl + c.h(i) * 0.4f), Math.sin(ang) * r * in);
+                Vec3 at = sq(ang).scale(r * in).add(0, h * (0.3f + lvl + c.h(i) * 0.4f), 0);
                 c.block(i % 3 == 0 ? SANDSTONE : SAND_B, at, 0.9f, (float) Math.toDegrees(ang), 0, c.h(i + 3) * 30);
             }
         });
@@ -132,7 +132,7 @@ public final class SummonFx {
             float h = f != null ? f.getBbHeight() : 1.8f;
             for (int i = 0; i < 10; i++) {
                 double ang = c.age * 0.04 + Math.PI * 2 * i / 10;
-                Vec3 at = new Vec3(Math.cos(ang) * 1.1, h * (0.2 + 0.6 * ((i * 7) % 10) / 10.0) + Math.sin(c.age * 0.05 + i) * 0.1, Math.sin(ang) * 1.1);
+                Vec3 at = sq(ang).scale(1.1).add(0, h * (0.2 + 0.6 * ((i * 7) % 10) / 10.0) + Math.sin(c.age * 0.05 + i) * 0.1, 0);
                 c.voxel(Layer.GLOW, at, 0.09f, c.age * 3 + i * 40, argb(0.9f, i % 2 == 0 ? SAND : SAND_D));
             }
         });
@@ -158,7 +158,7 @@ public final class SummonFx {
             }
             for (int i = 0; i < 8; i++) {
                 double ang = Math.PI * 2 * i / 8;
-                Vec3 at = new Vec3(Math.cos(ang) * 0.36, 0.3 + (i % 4) * 0.4, Math.sin(ang) * 0.36);
+                Vec3 at = sq(ang).scale(0.36).add(0, 0.3 + (i % 4) * 0.4, 0);
                 c.voxel(Layer.GLOW, at, 0.12f, c.age * 2 + i * 45, argb(0.55f, SAND_D));
             }
         });

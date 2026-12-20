@@ -211,9 +211,19 @@ public final class FxCanvas {
         voxel(add ? Layer.HOT : Layer.GLOW, at, half * k, rollDeg + cell * 37f, argb);
     }
 
-    /** Voxel style: a flat panel in one plain colour (textures are not used). */
+    /** Voxel style: what used to be a flat panel is filled with a grid of square blocks across its area. */
     public void texQuad(FxTex t, int cell, boolean add, Vec3 a, Vec3 b, Vec3 c, Vec3 d, int argb) {
-        quad(add ? Layer.HOT : Layer.GLOW, a, b, c, d, argb);
+        double edge = Math.max(Math.max(a.distanceTo(b), b.distanceTo(c)), Math.max(c.distanceTo(d), d.distanceTo(a)));
+        if (edge < 1e-4) return;
+        int n = Math.max(1, Math.min(6, (int) Math.ceil(edge / 0.4)));
+        double half = edge / n * 0.42;
+        Layer l = add ? Layer.HOT : Layer.GLOW;
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) {
+            double u = (i + 0.5) / n, v = (j + 0.5) / n;
+            Vec3 ab = a.add(b.subtract(a).scale(u)), dc = d.add(c.subtract(d).scale(u));
+            Vec3 at = ab.add(dc.subtract(ab).scale(v));
+            cube(l, at.subtract(half, half, half), at.add(half, half, half), argb);
+        }
     }
 
     /** Voxel style: a ground mark made of square tiles, thinning out toward its edge. */

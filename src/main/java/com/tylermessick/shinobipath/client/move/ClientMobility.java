@@ -46,7 +46,7 @@ public final class ClientMobility {
             pl.setDeltaMovement(v.x, Math.max(v.y, climb), v.z);
             pl.fallDistance = 0;
             if (pl.tickCount % 3 == 0) {
-                pl.level().addParticle(ParticleTypes.ELECTRIC_SPARK, pl.getX(), pl.getY() + 0.1, pl.getZ(), 0, 0.02, 0);
+                com.tylermessick.shinobipath.client.fx.ClientFx.cubes(pl.getX(), pl.getY() + 0.1, pl.getZ(), 0x8ADFFF, 0.05f);
             }
         }
         if (wantWall != wall) {
@@ -71,7 +71,7 @@ public final class ClientMobility {
                     pl.fallDistance = 0;
                     if (mc.options.keyJump.isDown()) pl.setDeltaMovement(pl.getDeltaMovement().x, 0.42, pl.getDeltaMovement().z);
                     if (pl.tickCount % 4 == 0 && pl.getDeltaMovement().horizontalDistanceSqr() > 0.002) {
-                        pl.level().addParticle(ParticleTypes.SPLASH, pl.getX(), surface + 0.02, pl.getZ(), 0, 0, 0);
+                        com.tylermessick.shinobipath.client.fx.ClientFx.cubes(pl.getX(), surface + 0.02, pl.getZ(), 0x6AB8FF, 0.06f);
                     }
                     break;
                 }

@@ -102,7 +102,7 @@ public class FumaEntity extends Projectile implements ItemSupplier {
             hitAt.put(e.getId(), tickCount);
             e.hurt(damageSources().thrown(this, owner), 7f);
             e.knockback(0.35, -getDeltaMovement().x, -getDeltaMovement().z);
-            ((ServerLevel) level()).sendParticles(ParticleTypes.SWEEP_ATTACK, e.getX(), e.getY(0.6), e.getZ(), 1, 0, 0, 0, 0);
+            com.tylermessick.shinobipath.village.Bosses.fx((ServerLevel) level(), "block_sweep", new net.minecraft.world.phys.Vec3(e.getX(), e.getY(0.6), e.getZ()), 1.2f, 6, getDeltaMovement());
         }
     }
 

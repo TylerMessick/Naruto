@@ -97,7 +97,7 @@ public class ExplosiveTagEntity extends Entity {
         }
         int f = fuse();
         if (level().isClientSide) {
-            if (f > 0 && f % 2 == 0) level().addParticle(ParticleTypes.SMALL_FLAME, getX(), getY() + 0.15, getZ(), 0, 0.02, 0);
+            if (f > 0 && f % 2 == 0) com.tylermessick.shinobipath.client.fx.ClientFx.cubes(getX(), getY() + 0.15, getZ(), 0xFFA030, 0.035f);
             return;
         }
         if (f > 0) {

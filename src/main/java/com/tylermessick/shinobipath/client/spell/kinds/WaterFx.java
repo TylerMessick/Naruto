@@ -159,14 +159,18 @@ public final class WaterFx {
         float rise = ease(c.age / 10f), fall = 1 - smooth((c.age - (life - 12)) / 12f);
         float h = H * rise * fall;
         if (h < 0.1f) return;
-        int K = 28;
-        for (int k = 0; k < K; k++) {
-            double a0 = k * Math.PI * 2 / K + c.age * 0.12, a1 = (k + 1) * Math.PI * 2 / K + c.age * 0.12;
-            Vec3 b0 = new Vec3(Math.cos(a0) * R, 0, Math.sin(a0) * R), b1 = new Vec3(Math.cos(a1) * R, 0, Math.sin(a1) * R);
-            float hk0 = h * (0.85f + 0.15f * (float) Math.sin(a0 * 3 + c.age * 0.3)), hk1 = h * (0.85f + 0.15f * (float) Math.sin(a1 * 3 + c.age * 0.3));
-            c.texQuad(FxTex.FLOW, 0, false, b0, b1, b1.add(0, hk1, 0), b0.add(0, hk0, 0), argb(0.5f, MID));
-            c.texQuad(FxTex.FLOW, 0, true, b0.scale(0.97), b1.scale(0.97), b1.scale(0.97).add(0, hk1, 0), b0.scale(0.97).add(0, hk0, 0), argb(0.18f, LIGHT));
-            if (k % 2 == 0) c.sprite(FxTex.FOAM, k, false, b0.add(0, hk0, 0), 0.6f, c.age * 5 + k * 30, argb(0.7f, FOAMC));
+        // a square wall of water blocks around the caster, its top edge bobbing
+        int per = Math.max(3, (int) (R * 2 / 0.6f));
+        for (int side = 0; side < 4; side++) for (int k = 0; k < per; k++) {
+            double s0 = -R + (k + 0.5) * (R * 2 / per);
+            Vec3 b = switch (side) { case 0 -> new Vec3(s0, 0, -R); case 1 -> new Vec3(R, 0, s0); case 2 -> new Vec3(-s0, 0, R); default -> new Vec3(-R, 0, -s0); };
+            float hk = h * (0.85f + 0.15f * (float) Math.sin(k * 0.9 + side + c.age * 0.3));
+            int rows = Math.max(1, (int) (hk / 0.6f));
+            for (int y = 0; y < rows; y++) {
+                Vec3 at = b.add(0, 0.3 + y * 0.6, 0);
+                c.cube(FxCanvas.Layer.GLOW, at.subtract(0.27, 0.27, 0.27), at.add(0.27, 0.27, 0.27), argb(0.5f, (k + y) % 2 == 0 ? MID : LIGHT));
+            }
+            if (k % 2 == 0) c.sprite(FxTex.FOAM, k, false, b.add(0, hk + 0.2, 0), 0.6f, 0, argb(0.7f, FOAMC));
         }
         List<Vec3> helix = new ArrayList<>();
         int seg = 48;
@@ -186,15 +190,15 @@ public final class WaterFx {
         Entity e = fx.follow();
         Vec3 ctr = new Vec3(0, e == null ? 1 : e.getBbHeight() * 0.5, 0);
         float R = c.size() * ease(c.age / 6f);
-        int lat = 9, lon = 14;
-        for (int i = 0; i < lat; i++) {
-            double t0 = Math.PI * i / lat, t1 = Math.PI * (i + 1) / lat;
-            for (int j = 0; j < lon; j++) {
-                double p0 = Math.PI * 2 * j / lon + c.age * 0.05, p1 = Math.PI * 2 * (j + 1) / lon + c.age * 0.05;
-                float wob = 1 + 0.04f * (float) Math.sin(c.age * 0.3 + i + j);
-                Vec3 a = sph(t0, p0, R * wob), b = sph(t0, p1, R * wob), cc = sph(t1, p1, R * wob), d = sph(t1, p0, R * wob);
-                c.texQuad(FxTex.FLOW, 0, false, ctr.add(a), ctr.add(b), ctr.add(cc), ctr.add(d), argb(0.42f, MID));
-            }
+        // a cube of water around the target: a shell of translucent blocks, wobbling a little
+        int n = Math.max(3, (int) (R * 2 / 0.5f));
+        double cell = R * 2 / n;
+        for (int x = 0; x < n; x++) for (int y = 0; y < n; y++) for (int z = 0; z < n; z++) {
+            if (x != 0 && y != 0 && z != 0 && x != n - 1 && y != n - 1 && z != n - 1) continue;
+            float wob = 0.03f * (float) Math.sin(c.age * 0.3 + x + y * 2 + z);
+            Vec3 at = ctr.add(-R + (x + 0.5) * cell, -R + (y + 0.5) * cell + wob, -R + (z + 0.5) * cell);
+            double hh = cell * 0.48;
+            c.cube(FxCanvas.Layer.GLOW, at.subtract(hh, hh, hh), at.add(hh, hh, hh), argb(0.38f, (x + y + z) % 3 == 0 ? LIGHT : MID));
         }
         c.sprite(FxTex.SOFT, 0, true, ctr.add(-R * 0.35, R * 0.4, 0), R * 0.4f, 0, argb(0.6f, 0xFFFFFF));
         c.sprite(FxTex.SOFT, 0, true, ctr, R * 1.6f, 0, argb(0.15f, LIGHT));

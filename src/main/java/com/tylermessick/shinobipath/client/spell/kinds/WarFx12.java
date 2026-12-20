@@ -28,6 +28,20 @@ public final class WarFx12 {
     }
 
     public static void register() {
+        // dash kick-off: a square of grey-white cubes that rise and shrink
+        SpellKinds.register("step_puff", (fx, c) -> {
+            float p = c.life01(), a = 1 - p, s = 0.09f * (1 - p * 0.6f), off = c.size() * (0.35f + p * 0.4f);
+            for (int i = -1; i <= 1; i++)
+                for (int j = -1; j <= 1; j++)
+                    if (i != 0 || j != 0) c.voxel(Layer.GLOW, new Vec3(i * off, s + p * 0.3, j * off), s, 0, argb(0.8f * a, AIR));
+        });
+        // weapon sweep: a straight stepped bar of cubes across the swing, no arc
+        SpellKinds.register("block_sweep", (fx, c) -> {
+            Vec3 side = perp(fx.aimDir());
+            float p = c.life01(), a = 1 - p;
+            for (int k = -3; k <= 3; k++)
+                c.voxel(Layer.HOT, side.scale(k * 0.22 * c.size()).add(0, Math.abs(k) * -0.06, 0), 0.07f * (1 - p * 0.5f), 0, argb(0.9f * a, k == 0 ? AIR_L : STEEL_L));
+        });
         SpellKinds.register("scalpel_hands", (fx, c) -> {
             Entity e = fx.follow();
             if (e != null) hands(c, e, 0.09f, TEAL, TEAL_L);

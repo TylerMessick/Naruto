@@ -22,6 +22,12 @@ final class FxUtil {
         return v.scale(c).add(k.cross(v).scale(s)).add(k.scale(k.dot(v) * (1 - c)));
     }
 
+    /** A point on the unit square's edge for angle {@code a}: the square version of (cos a, 0, sin a), so layouts read as blocks, not rings. */
+    static Vec3 sq(double a) {
+        double x = Math.cos(a), z = Math.sin(a), m = Math.max(Math.abs(x), Math.abs(z));
+        return new Vec3(x / m, 0, z / m);
+    }
+
     static Vec3 perp(Vec3 d) {
         Vec3 p = d.cross(new Vec3(0, 1, 0));
         if (p.lengthSqr() < 1e-6) p = d.cross(new Vec3(1, 0, 0));

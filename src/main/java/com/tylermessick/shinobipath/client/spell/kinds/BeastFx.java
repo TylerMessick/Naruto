@@ -22,7 +22,7 @@ public final class BeastFx {
         Vec3 back = new Vec3(Math.sin(yaw), 0, -Math.cos(yaw)), side = new Vec3(Math.cos(yaw), 0, Math.sin(yaw));
         for (int i = 0; i < 14; i++) {
             double ang = Math.PI * 2 * i / 14 + c.age * 0.03;
-            Vec3 at = new Vec3(Math.cos(ang) * 0.42, 0.25 + (i % 5) * 0.36, Math.sin(ang) * 0.42);
+            Vec3 at = sq(ang).scale(0.42).add(0, 0.25 + (i % 5) * 0.36, 0);
             c.voxel(Layer.GLOW, at, 0.11f + 0.03f * (float) Math.sin(c.age * 0.4 + i), c.age * 3 + i * 40, argb(0.6f, i % 3 == 0 ? light : col));
         }
         for (int k = -1; k <= 1; k += 2) {

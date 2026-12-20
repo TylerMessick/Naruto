@@ -78,7 +78,7 @@ public final class Mobility {
         p.setDeltaMovement(v);
         p.hurtMarked = true;
         p.fallDistance = 0;
-        ((ServerLevel) p.level()).sendParticles(ParticleTypes.CLOUD, p.getX(), p.getY() + 0.1, p.getZ(), 6, 0.3, 0.05, 0.3, 0.02);
+        com.tylermessick.shinobipath.village.Bosses.fxAt((ServerLevel) p.level(), "step_puff", p.position().add(0, 0.1, 0), 0.5f, 10);
         p.level().playSound(null, p.blockPosition(), SoundEvents.GOAT_LONG_JUMP, SoundSource.PLAYERS, 0.6f, 1.4f);
     }
 

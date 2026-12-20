@@ -61,6 +61,7 @@ public final class ClientFx {
             case "black_flash" -> 18;
             case "dummy_dmg", "dummy_late" -> 30;
             case "dummy_bf" -> 50;
+            case "cubes" -> 10;
             default -> 20;
         };
         ACTIVE.add(new Fx(p, now(), life));
@@ -105,6 +106,7 @@ public final class ClientFx {
             }
             switch (fx.p().kind()) {
                 case "black_flash" -> blackFlash(buf, m, camPos, fx, age);
+                case "cubes" -> cubes(buf, m, camPos, fx, age);
                 case "dummy_dmg", "dummy_bf", "dummy_late" -> { if (!com.tylermessick.shinobipath.client.cinematic.CinematicDirector.active()) readout(buf, pose, cam, fx, age); }
                 default -> {}
             }
@@ -377,6 +379,34 @@ public final class ClientFx {
     }
 
     /** A camera-facing strip from a to b. */
+    /** A small square of four cubes at a spot that rises and shrinks: the blocky stand-in for footstep puffs, sparks and splashes. */
+    public static void cubes(double x, double y, double z, int rgb, float size) {
+        ACTIVE.add(new Fx(new S2CFxSpawn("cubes", -1, rgb, x, y, z, size, 0, 0), now(), 10));
+    }
+
+    private static void cubes(MultiBufferSource buf, Matrix4f m, Vec3 cam, Fx fx, float age) {
+        S2CFxSpawn p = fx.p();
+        int rgb = p.other();
+        float r = ((rgb >> 16) & 255) / 255f, g = ((rgb >> 8) & 255) / 255f, b = (rgb & 255) / 255f;
+        float k = age / fx.life(), s = p.a() * (1 - k * 0.7f), off = p.a() * (0.9f + k);
+        VertexConsumer vc = buf.getBuffer(FxRenderTypes.GLOW);
+        for (int i = 0; i < 4; i++) {
+            double dx = (i & 1) == 0 ? -off : off, dz = (i & 2) == 0 ? -off : off;
+            Vec3 c = new Vec3(p.x() + dx, p.y() + s + k * 0.35, p.z() + dz);
+            cube(vc, m, cam, c, s, r, g, b, 0.85f * (1 - k));
+        }
+    }
+
+    static void cube(VertexConsumer vc, Matrix4f m, Vec3 cam, Vec3 c, float h, float r, float g, float b, float a) {
+        double x0 = c.x - h, x1 = c.x + h, y0 = c.y - h, y1 = c.y + h, z0 = c.z - h, z1 = c.z + h;
+        quad(vc, m, cam, new Vec3(x0, y1, z0), new Vec3(x0, y1, z1), new Vec3(x1, y1, z1), new Vec3(x1, y1, z0), r, g, b, a);
+        quad(vc, m, cam, new Vec3(x0, y0, z0), new Vec3(x1, y0, z0), new Vec3(x1, y0, z1), new Vec3(x0, y0, z1), r, g, b, a);
+        quad(vc, m, cam, new Vec3(x0, y0, z0), new Vec3(x0, y1, z0), new Vec3(x1, y1, z0), new Vec3(x1, y0, z0), r, g, b, a);
+        quad(vc, m, cam, new Vec3(x0, y0, z1), new Vec3(x1, y0, z1), new Vec3(x1, y1, z1), new Vec3(x0, y1, z1), r, g, b, a);
+        quad(vc, m, cam, new Vec3(x0, y0, z0), new Vec3(x0, y0, z1), new Vec3(x0, y1, z1), new Vec3(x0, y1, z0), r, g, b, a);
+        quad(vc, m, cam, new Vec3(x1, y0, z0), new Vec3(x1, y1, z0), new Vec3(x1, y1, z1), new Vec3(x1, y0, z1), r, g, b, a);
+    }
+
     static void ribbon(VertexConsumer vc, Matrix4f m, Vec3 cam, Vec3 a, Vec3 b, float width, float r, float g, float bl, float al) {
         Vec3 dir = b.subtract(a);
         Vec3 view = a.add(b).scale(0.5).subtract(cam);
