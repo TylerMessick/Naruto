@@ -982,6 +982,8 @@
   "book.shinobipath.bingo.players": "ROGUE PLAYERS",
   "book.shinobipath.bingo.rating": " (rating %s)",
   "book.shinobipath.bingo.none": "No players on this server have gone rogue.",
+  "npc.shinobipath.hard": "%s (Hard)",
+  "arc.shinobipath.hard": "Hard Mode: you have beaten this foe before. It is stronger now, and the reward is doubled.",
   "jutsu.shinobipath.clone_jutsu": "Clone Jutsu",
   "jutsu.shinobipath.clone_jutsu.desc": "Illusory copies that draw mob attention. They vanish when hit.",
   "jutsu.shinobipath.transformation": "Transformation",

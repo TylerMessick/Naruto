@@ -90,9 +90,21 @@ public final class ArcMissions {
         int y = sl.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) at.x, (int) at.z);
         f.moveTo(at.x, y, at.z, sl.random.nextFloat() * 360, 0);
         f.setTarget(p);
+        hardIfCleared(p, f);
         sl.addFreshEntity(f);
         Bosses.fx(sl, "smoke_puff", f.position().add(0, 0.9, 0), 1.3f, 16, null);
         return f;
+    }
+
+    /** A boss this player has already beaten comes back in Hard Mode, and the mission pays a second reward. */
+    static void hardIfCleared(ServerPlayer p, NinjaFoe f) {
+        if (!f.role().boss() || !p.getData(ModAttachments.SHINOBI).echoes.contains(f.role().id())) return;
+        f.makeHard();
+        CompoundTag t = Missions.active(p);
+        if (t != null && !t.getBoolean("hard")) {
+            t.putBoolean("hard", true);
+            p.displayClientMessage(Component.translatable("arc.shinobipath.hard").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+        }
     }
 
     /** Spawns a foe on the hall floor itself, not on the surface above it. */
@@ -106,6 +118,7 @@ public final class ArcMissions {
         f.setTarget(p);
         sl.addFreshEntity(f);
         if (role.akatsuki()) named(f, role.id());
+        hardIfCleared(p, f);
     }
 
     static void say(ServerPlayer p, String key, Object... args) {
@@ -510,6 +523,8 @@ public final class ArcMissions {
             || kind.equals("clay_artist") || kind.equals("akatsuki_hideout") || kind.equals("clan_hideout") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails") || kind.equals("ruins") || kind.equals("final") || kind.equals("wanderers"); }
 
     static void named(NinjaFoe f, String key) {
-        if (f != null) f.setCustomName(Component.translatable("npc.shinobipath." + key + ".name"));
+        if (f == null) return;
+        Component n = Component.translatable("npc.shinobipath." + key + ".name");
+        f.setCustomName(f.hard() ? Component.translatable("npc.shinobipath.hard", n).withStyle(ChatFormatting.GOLD) : n);
     }
 }

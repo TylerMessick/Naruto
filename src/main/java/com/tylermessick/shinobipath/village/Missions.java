@@ -202,7 +202,14 @@ public final class Missions {
         setActive(p, null);
         Squad.dismiss(p);
         Progression.addXp(p, m.xp());
-        if (ArcMissions.arc(m.kind())) ArcMissions.reward(p, m.kind());
+        if (ArcMissions.arc(m.kind())) {
+            ArcMissions.reward(p, m.kind());
+            // Hard Mode: a second roll of the reward and half again the Ryo
+            if (t.getBoolean("hard")) {
+                ArcMissions.reward(p, m.kind());
+                d.ryo += m.ryo() / 2;
+            }
+        }
         if (m.kind().equals("hideout")) {
             ItemStack scroll = BRank.scrollFor(p);
             if (!p.getInventory().add(scroll)) p.drop(scroll, false);

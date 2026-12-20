@@ -260,6 +260,10 @@ public class NinjaFoe extends Monster implements HasRole {
             throwCd = role() == Role.MIRROR ? 22 : role() == Role.BANDIT ? 50 : 34;
         }
         List<String> js = jutsu();
+        if (hard() && !js.isEmpty()) {
+            js = new java.util.ArrayList<>(js);
+            js.addAll(List.of("great_fire_annihilation", "lightning_hound", "water_shark_bomb"));
+        }
         if (!js.isEmpty() && --jutsuCd <= 0 && d > 4 && d < 22 && hasLineOfSight(t)) {
             NpcCast.cast(this, js.get(random.nextInt(js.size())), t);
             jutsuCd = role().boss() ? 90 : role() == Role.SPAR ? 110 - Math.min(60, examRank * 12) : 160;
@@ -444,11 +448,11 @@ public class NinjaFoe extends Monster implements HasRole {
 
     private static final net.minecraft.resources.ResourceLocation PARTY_HP = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("shinobipath", "party_hp");
 
-    /** Bosses get tougher for a party: +60% health per extra shinobi in the fight (up to six), and never shrink back mid-fight. */
+    /** Bosses get tougher for a party (GDD: 1 to 8 players): +60% health and +15% damage per extra shinobi, never shrinking back mid-fight. */
     private void partyScale() {
         if (!(level() instanceof ServerLevel sl)) return;
         int n = (int) sl.getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(48), p -> !p.isSpectator() && p.isAlive()).size();
-        n = Math.min(n, 6);
+        n = Math.min(n, 8);
         int seen = getPersistentData().getInt("sp_party");
         if (n <= seen || n <= 1) return;
         getPersistentData().putInt("sp_party", n);
@@ -459,5 +463,35 @@ public class NinjaFoe extends Monster implements HasRole {
         hp.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(PARTY_HP, 0.6 * (n - 1),
                 net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         setHealth(getMaxHealth() * ratio);
+        var dmg = getAttribute(Attributes.ATTACK_DAMAGE);
+        if (dmg != null) {
+            dmg.removeModifier(PARTY_DMG);
+            dmg.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(PARTY_DMG, 0.15 * (n - 1),
+                    net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        }
     }
+
+    private static final net.minecraft.resources.ResourceLocation PARTY_DMG = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("shinobipath", "party_dmg");
+    private static final net.minecraft.resources.ResourceLocation HARD_HP = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("shinobipath", "hard_hp");
+    private static final net.minecraft.resources.ResourceLocation HARD_DMG = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("shinobipath", "hard_dmg");
+
+    /** Hard Mode (GDD: unlocked after a first clear): more health and damage, extra jutsu, and a gold name. */
+    public void makeHard() {
+        getPersistentData().putBoolean("sp_hard", true);
+        var hp = getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null) {
+            hp.removeModifier(HARD_HP);
+            hp.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(HARD_HP, 0.5, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+            setHealth(getMaxHealth());
+        }
+        var dmg = getAttribute(Attributes.ATTACK_DAMAGE);
+        if (dmg != null) {
+            dmg.removeModifier(HARD_DMG);
+            dmg.addPermanentModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(HARD_DMG, 0.4, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+        }
+        setCustomName(Component.translatable("npc.shinobipath.hard", getDisplayName()).withStyle(net.minecraft.ChatFormatting.GOLD));
+        if (bar != null) bar.setName(getDisplayName());
+    }
+
+    public boolean hard() { return getPersistentData().getBoolean("sp_hard"); }
 }
