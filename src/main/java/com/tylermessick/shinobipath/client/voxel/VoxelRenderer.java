@@ -56,7 +56,7 @@ public class VoxelRenderer<T extends Entity> extends EntityRenderer<T> {
             float f = Math.min(1f, (le.deathTime + pt - 1) / 20f * 1.6f);
             ps.mulPose(Axis.ZP.rotationDegrees(Mth.sqrt(f) * 90f));
         }
-        float s = scaleFor(e);
+        float s = scaleFor(e) * (e instanceof LivingEntity le ? le.getScale() : 1f);
         ps.scale(-s, s, s);
         ps.mulPose(Axis.YP.rotationDegrees(180f));
         model.reset();
