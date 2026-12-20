@@ -38,6 +38,8 @@ public final class VillageReg {
 
     public static void init(IEventBus bus) {
         ENTITIES.register(bus);
+        var prev = com.tylermessick.shinobipath.move.Clones.NPC_TIER;
+        com.tylermessick.shinobipath.move.Clones.NPC_TIER = e -> e instanceof NinjaFoe f ? f.tier() : prev.applyAsInt(e);
     }
 
     @SubscribeEvent

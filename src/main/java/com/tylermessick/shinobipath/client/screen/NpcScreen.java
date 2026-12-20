@@ -22,6 +22,10 @@ public final class NpcScreen extends Screen {
 
     public static void open(S2CNpcScreen d) {
         Minecraft mc = Minecraft.getInstance();
+        if (d.npc() < 0) {
+            if (mc.screen instanceof NpcScreen) mc.setScreen(null);
+            return;
+        }
         int keep = mc.screen instanceof NpcScreen s && s.data.npc() == d.npc() ? s.scroll : 0;
         NpcScreen s = new NpcScreen(d);
         s.scroll = keep;

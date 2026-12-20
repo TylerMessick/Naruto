@@ -167,6 +167,10 @@ public final class Services {
         List<Offer> list = offers(p, npc, npc.role());
         if (index < 0 || index >= list.size() || !list.get(index).row().enabled()) return;
         list.get(index).act().accept(p);
-        if (p.containerMenu == p.inventoryMenu) send(p, npc, npc.role());
+        if (Exams.RUNNING.containsKey(p.getUUID())) {
+            PacketDistributor.sendToPlayer(p, new S2CNpcScreen(-1, "", Component.empty(), Component.empty(), List.of()));
+            return;
+        }
+        send(p, npc, npc.role());
     }
 }
