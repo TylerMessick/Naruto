@@ -879,16 +879,16 @@ def ICONS():
 
     return I
 
-def finish(im):
-    small = im.resize((16, 16), Image.LANCZOS)
+def finish(im, n=16):
+    small = im.resize((n, n), Image.LANCZOS)
     a = np.array(small).astype(np.int32)
     alpha = a[..., 3]; solid = alpha > 90
     a[..., 3] = np.where(solid, 255, 0)
     out = a.copy()
-    for y in range(16):
-        for x in range(16):
+    for y in range(n):
+        for x in range(n):
             if solid[y, x]: continue
-            if any(0 <= y + dy < 16 and 0 <= x + dx < 16 and solid[y + dy, x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            if any(0 <= y + dy < n and 0 <= x + dx < n and solid[y + dy, x + dx] for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                 out[y, x] = (8, 9, 12, 255)
     return Image.fromarray(out.clip(0, 255).astype(np.uint8), 'RGBA')
 
@@ -910,7 +910,23 @@ def sign_icons():
         sq.save(os.path.join(OUT, 'sign', name + '.png')); out.append(sq)
     return out
 
+def art():
+    """Menu art (1.2.0): the same painting as each icon kept at 32x32, shown large on the loadout cards and the detail
+    panel of the Jutsu Scroll. Writes only textures/gui/jutsu_art, so the 16x16 icons stay byte-for-byte as they were."""
+    os.makedirs(os.path.join(OUT, 'jutsu_art'), exist_ok=True)
+    done = []
+    for name, f in ICONS().items():
+        im, d = new(); f(d); ic = finish(im, 32); ic.save(os.path.join(OUT, 'jutsu_art', name + '.png')); done.append((name, ic))
+    if '--preview' in sys.argv:
+        p = sys.argv[sys.argv.index('--preview') + 1]
+        cols = 16; rows = (len(done) + cols - 1) // cols
+        sheet = Image.new('RGBA', (cols * 70, rows * 70), (40, 34, 26, 255))
+        for i, (n, ic) in enumerate(done): sheet.paste(ic.resize((64, 64), Image.NEAREST), ((i % cols) * 70 + 3, (i // cols) * 70 + 3), ic.resize((64, 64), Image.NEAREST))
+        sheet.save(p)
+    print('menu art: %d jutsu' % len(done))
+
 def main():
+    if '--art' in sys.argv: return art()
     os.makedirs(os.path.join(OUT, 'jutsu'), exist_ok=True)
     I = ICONS(); done = []
     for name, f in I.items():

@@ -13,7 +13,7 @@
   "signless_tier": 0,
   "input": "instant",
   "chakra": 30,
-  "cooldown_t": 160,
+  "cooldown_t": 220,
   "executor": "volley",
   "params": {
     "shape": "clay_spider",

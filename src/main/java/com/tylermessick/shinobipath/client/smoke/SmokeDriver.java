@@ -179,6 +179,42 @@ public final class SmokeDriver {
         add(10, () -> mc.setScreen(new com.tylermessick.shinobipath.client.screen.JutsuScrollScreen()));
         add(10, () -> shot("03_jutsu_scroll"));
         add(10, () -> mc.setScreen(null));
+        if (SHOTS) {
+            // 1.2.0 menus: every panel at its full design size (GUI scale 1) with a filled loadout, then squeezed into a
+            // window smaller than the panel (GUI scale 3 here) to show nothing is cut off
+            add(10, () -> cmd("gamemode creative"));
+            add(10, () -> {
+                List<JutsuDef> l = SpRegistries.jutsu(mc.level.registryAccess());
+                for (int i = 0; i < 10 && i * 17 < l.size(); i++)
+                    com.tylermessick.shinobipath.client.input.Keys.send(com.tylermessick.shinobipath.net.C2SAction.of("set_slot", l.get(i * 17).id(), i));
+            });
+            add(10, () -> {
+                guiScale(mc, 1);
+                List<JutsuDef> l = SpRegistries.jutsu(mc.level.registryAccess());
+                String longest = l.stream().max(java.util.Comparator.comparingInt(j -> net.minecraft.network.chat.Component.translatable(j.langKey()).getString().length())).map(JutsuDef::id).orElse("");
+                mc.setScreen(new com.tylermessick.shinobipath.client.screen.JutsuScrollScreen().preview(longest));
+            });
+            add(10, () -> shot("03b_jutsu_scroll_full"));
+            add(4, () -> mc.setScreen(new com.tylermessick.shinobipath.client.screen.ShinobiCardScreen()));
+            add(10, () -> shot("03c_shinobi_card_full"));
+            add(4, () -> {
+                mc.setScreen(null);
+                com.tylermessick.shinobipath.client.input.Keys.send(com.tylermessick.shinobipath.net.C2SAction.of("panel", "summons", 0));
+            });
+            add(20, () -> shot("03d_summons_panel_full"));
+            add(4, () -> {
+                guiScale(mc, 3);
+                mc.setScreen(new com.tylermessick.shinobipath.client.screen.JutsuScrollScreen().preview("great_fireball"));
+            });
+            add(10, () -> shot("03e_jutsu_scroll_small_window"));
+            add(4, () -> mc.setScreen(new com.tylermessick.shinobipath.client.screen.ShinobiCardScreen()));
+            add(10, () -> shot("03f_shinobi_card_small_window"));
+            add(4, () -> {
+                mc.setScreen(null);
+                cmd("gamemode survival");
+            });
+            add(10, () -> {});
+        }
         SmokeScenes.all(mc);
         if (SmokeScenes.PART.equals("all") || SmokeScenes.PART.equals("world")) {
             GearScene.all(mc);
@@ -206,6 +242,11 @@ public final class SmokeDriver {
             }
         }
         log("SMOKE jutsu registered=" + all.size() + " cast=" + CAST.size() + " missing=" + missing);
+    }
+
+    static void guiScale(Minecraft mc, int scale) {
+        mc.options.guiScale().set(scale);
+        mc.resizeDisplay();
     }
 
     static void log(String s) {

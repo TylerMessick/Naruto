@@ -12,7 +12,7 @@
   "sign_master_t": 2,
   "signless_tier": 0,
   "input": "instant",
-  "chakra": 60,
+  "chakra": 80,
   "cooldown_t": 600,
   "executor": "asura_path",
   "params": {

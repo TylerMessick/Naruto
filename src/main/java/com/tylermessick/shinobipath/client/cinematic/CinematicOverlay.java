@@ -48,6 +48,13 @@ public final class CinematicOverlay implements LayeredDraw.Layer {
         }
         String en = title.get("en").getAsString();
         int alpha = Mth.clamp((int) (a * 255), 4, 255);
-        g.drawCenteredString(Minecraft.getInstance().font, en, cx, cy, (alpha << 24) | 0xF2F2F2);
+        // the title card's line never runs past the screen edge
+        var font = Minecraft.getInstance().font;
+        float fs = Math.min(1f, (g.guiWidth() - 16f) / Math.max(1, font.width(en)));
+        g.pose().pushPose();
+        g.pose().translate(cx, cy, 0);
+        g.pose().scale(fs, fs, 1f);
+        g.drawCenteredString(font, en, 0, 0, (alpha << 24) | 0xF2F2F2);
+        g.pose().popPose();
     }
 }

@@ -89,7 +89,7 @@
   "screen.shinobipath.rare_stage": "%s, stage %s",
   "screen.shinobipath.style": "Taijutsu style",
   "screen.shinobipath.scroll": "Jutsu Scroll",
-  "screen.shinobipath.scroll_hint": "Click a jutsu, then a slot. Right-click a slot to clear it.",
+  "screen.shinobipath.scroll_hint": "Hover a jutsu or a card to see what it does. Click a jutsu, then a card, to equip it.",
   "screen.shinobipath.loadout": "Loadout %s",
   "screen.shinobipath.jutsu_line": "%s, %s",
   "screen.shinobipath.cost_line": "Chakra %s, cooldown %ss",
@@ -1077,5 +1077,12 @@
   "shinobipath.welcome_vanilla": "Welcome, shinobi. Find a Minecraft village: the shinobi living there will sign you up, teach you jutsu and give you missions.",
   "village.shinobipath.vanilla_found": "Shinobi live in this village. It counts as a %s village: look for the Mission Desk or the Kage's aide by the bell.",
   "shinobipath.configuration.effects_quality": "Jutsu effects quality",
-  "shinobipath.configuration.custom_villages": "Build custom villages"
+  "shinobipath.configuration.custom_villages": "Build custom villages",
+  "screen.shinobipath.all": "All jutsu",
+  "screen.shinobipath.none_learned": "You haven't learned a jutsu yet. A sensei in any village teaches them.",
+  "screen.shinobipath.none_match": "No jutsu match.",
+  "screen.shinobipath.scroll_keys": "Click a jutsu, then a card to equip it. Right-click a card to clear it. Scroll to see more.",
+  "screen.shinobipath.xp_line": "XP %s / %s",
+  "screen.shinobipath.xp_ready": "XP %s (exam ready)",
+  "screen.shinobipath.none_equipped": "Nothing equipped yet. Open the Jutsu Scroll to fill your loadout."
 }

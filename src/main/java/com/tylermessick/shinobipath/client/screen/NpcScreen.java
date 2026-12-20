@@ -6,17 +6,19 @@ import com.tylermessick.shinobipath.net.C2SAction;
 import com.tylermessick.shinobipath.net.S2CNpcScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** A villager's panel on parchment: a header line, then one row per offer with its icon, price and button. Scrolls. */
-public final class NpcScreen extends Screen {
-    private static final int W = 300, H = 220, ROW = 26;
+/**
+ * A villager's panel on parchment: a header line, then one row per offer with its icon, name, detail, price and
+ * button. Scrolls. Names and details wrap and shrink inside their row, so nothing is cut off.
+ */
+public final class NpcScreen extends PanelScreen {
+    private static final int ROW = 30, TOP = 50;
     private final S2CNpcScreen data;
     private int scroll;
 
     private NpcScreen(S2CNpcScreen d) {
-        super(d.title());
+        super(d.title(), 340, 250);
         this.data = d;
     }
 
@@ -32,69 +34,55 @@ public final class NpcScreen extends Screen {
         mc.setScreen(s);
     }
 
-    private int visible() { return (H - 52) / ROW; }
+    private int visible() { return (ph - TOP - 18) / ROW; }
 
     @Override
-    public void render(GuiGraphics g, int mx, int my, float pt) {
-        super.render(g, mx, my, pt);
-        int x0 = (width - W) / 2, y0 = (height - H) / 2;
-        Parchment.panel(g, x0, y0, x0 + W, y0 + H);
-        Parchment.header(g, font, data.title(), x0 + 8, y0 + 6);
-        String ryo = "Ryo " + minecraft.player.getData(ModAttachments.SHINOBI).ryo;
-        Parchment.text(g, font, Component.literal(ryo), x0 + W - 10 - font.width(ryo), y0 + 7);
-        int hy = y0 + 22;
-        for (var line : font.split(data.header(), W - 20)) {
-            g.drawString(font, line, x0 + 10, hy, Parchment.INK_SOFT, false);
-            hy += 10;
-            if (hy > y0 + 42) break;
-        }
-        int ry = y0 + 46;
+    protected void draw(GuiGraphics g, int mx, int my, float pt) {
+        Component ryo = Component.translatable("screen.shinobipath.ryo", minecraft.player.getData(ModAttachments.SHINOBI).ryo);
+        int rw = Math.min(90, font.width(ryo));
+        Ui.fitRight(g, font, ryo, pw - 10, 9, 90, Parchment.GOLD);
+        Parchment.header(g, font, data.title(), 8, 8, pw - 30 - rw);
+        Ui.fitBox(g, font, data.header(), 10, 24, pw - 20, 21, Parchment.INK_SOFT);
+        scroll = Math.max(0, Math.min(scroll, Math.max(0, data.rows().size() - visible())));
+        int ry = TOP;
         int n = Math.min(data.rows().size(), scroll + visible());
         for (int i = scroll; i < n; i++) {
             S2CNpcScreen.Row r = data.rows().get(i);
-            g.fill(x0 + 8, ry - 2, x0 + W - 8, ry + ROW - 4, (i % 2 == 0) ? 0x22A07A40 : 0x11A07A40);
-            if (!r.icon().isEmpty()) g.renderItem(r.icon(), x0 + 12, ry + 1);
-            g.drawString(font, r.name(), x0 + 32, ry, r.enabled() ? Parchment.INK : Parchment.INK_SOFT, false);
-            g.drawString(font, font.substrByWidth(r.detail(), r.button().getString().isEmpty() ? W - 44 : W - 120).getString(), x0 + 32, ry + 11, Parchment.INK_SOFT, false);
-            int bw = Math.max(44, font.width(r.button()) + 10), bx = x0 + W - 12 - bw;
+            g.fill(8, ry - 1, pw - 8, ry + ROW - 3, (i % 2 == 0) ? 0x22A07A40 : 0x11A07A40);
+            if (!r.icon().isEmpty()) g.renderItem(r.icon(), 12, ry + 5);
+            boolean hasButton = !r.button().getString().isEmpty();
+            int bw = hasButton ? Math.max(44, Math.min(80, font.width(r.button()) + 10)) : 0;
+            int bx = pw - 12 - bw;
+            int right = hasButton ? bx - 6 : pw - 12;
             if (r.price() > 0) {
-                String p = r.price() + " Ryo";
-                g.drawString(font, p, bx - 6 - font.width(p), ry + 4, Parchment.GOLD, false);
+                Component p = Component.translatable("screen.shinobipath.ryo", r.price());
+                int w = Math.min(60, font.width(p));
+                Ui.fitRight(g, font, p, right, ry + 9, 60, Parchment.GOLD);
+                right -= w + 6;
             }
-            if (!r.button().getString().isEmpty()) Parchment.button(g, font, r.button(), bx, ry + 2, bw, mx, my, r.enabled());
+            int tw = right - 34;
+            Ui.fit(g, font, r.name(), 34, ry, tw, r.enabled() ? Parchment.INK : Parchment.INK_SOFT);
+            Ui.fitBox(g, font, r.detail(), 34, ry + 10, tw, ROW - 14, Parchment.INK_SOFT);
+            if (hasButton) {
+                Ui.button(g, font, r.button(), bx, ry + 6, bw, 14, mx, my, r.enabled(), false);
+                int row = i;
+                if (r.enabled()) click(bx, ry + 6, bw, 14, () -> { Keys.send(new C2SAction("npc", "", data.npc(), row, 0, 0)); clickSound(); });
+            }
             ry += ROW;
         }
         if (data.rows().size() > visible()) {
-            String s = (scroll + 1) + "-" + n + " / " + data.rows().size();
-            Parchment.soft(g, font, Component.literal(s), x0 + W / 2 - font.width(s) / 2, y0 + H - 14);
+            int th = visible() * ROW - 4, max = data.rows().size() - visible();
+            int bh = Math.max(10, th * visible() / data.rows().size());
+            g.fill(pw - 7, TOP - 1, pw - 5, TOP - 1 + th, 0x40000000);
+            g.fill(pw - 7, TOP - 1 + (th - bh) * scroll / max, pw - 5, TOP - 1 + (th - bh) * scroll / max + bh, 0xFF6A4A2A);
+            Ui.fitCentered(g, font, Component.literal((scroll + 1) + "-" + n + " / " + data.rows().size()), pw / 2, ph - 15, pw - 20, Parchment.INK_SOFT);
         }
-    }
-
-    @Override
-    public boolean mouseClicked(double mx, double my, int button) {
-        int x0 = (width - W) / 2, y0 = (height - H) / 2;
-        int ry = y0 + 46;
-        int n = Math.min(data.rows().size(), scroll + visible());
-        for (int i = scroll; i < n; i++) {
-            S2CNpcScreen.Row r = data.rows().get(i);
-            int bw = Math.max(44, font.width(r.button()) + 10), bx = x0 + W - 12 - bw;
-            if (r.enabled() && Parchment.in(mx, my, bx, ry + 2, bw, 12)) {
-                Keys.send(new C2SAction("npc", "", data.npc(), i, 0, 0));
-                minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1f));
-                return true;
-            }
-            ry += ROW;
-        }
-        return super.mouseClicked(mx, my, button);
     }
 
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
         int max = Math.max(0, data.rows().size() - visible());
-        scroll = Math.max(0, Math.min(max, scroll - 3 * (int) Math.signum(dy)));
+        scroll = Math.max(0, Math.min(max, scroll - 2 * (int) Math.signum(dy)));
         return true;
     }
-
-    @Override
-    public boolean isPauseScreen() { return false; }
 }

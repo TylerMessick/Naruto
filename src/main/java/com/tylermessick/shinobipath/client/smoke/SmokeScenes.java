@@ -95,7 +95,10 @@ final class SmokeScenes {
         if (j.id().equals("six_paths_mode")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi warclear"));
         if (j.id().equals("impure_world")) SmokeDriver.add(2, () -> SmokeDriver.cmd("give @s shinobipath:soul_coffin 2"));
         if (j.id().equals("sharingan_copy")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi copy great_fireball"));
-        SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
+        SmokeDriver.add(2, () -> {
+            com.tylermessick.shinobipath.client.spell.FxCanvas.perfReset();
+            SmokeDriver.cmd("shinobi cast " + j.id());
+        });
         // the previous jutsu may still be running: try again a little later until this one starts
         for (int k = 0; k < 10; k++) SmokeDriver.add(25, () -> {
             if (!com.tylermessick.shinobipath.client.cast.CastClient.STARTED.contains(j.id())) SmokeDriver.cmd("shinobi cast " + j.id());
@@ -113,6 +116,8 @@ final class SmokeScenes {
             SmokeDriver.add(signs + contact + 6, () -> SmokeDriver.shot(name + "_a"));
             SmokeDriver.add(12, () -> SmokeDriver.shot(name + "_b"));
         }
+        // the effect's cost, measured over the cast: blocks drawn in its heaviest frame and frame times
+        SmokeDriver.add(8, () -> SmokeDriver.log("SMOKE perf " + name + " " + com.tylermessick.shinobipath.client.spell.FxCanvas.perfLine()));
         if (j.isToggle()) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
         if (j.id().equals("reverse_lotus")) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast eight_gates"));
         if (j.id().equals("morning_peacock")) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast gates_4_6"));

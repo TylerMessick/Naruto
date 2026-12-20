@@ -130,6 +130,7 @@ jobs:
           cp client-gradle.log out/client-gradle-${{ matrix.part }}.log 2>/dev/null || true
           cp run-smoke/smoke.log out/smoke-${{ matrix.part }}.log 2>/dev/null || true
           cp run-smoke/smoke-check.txt out/smoke-check-${{ matrix.part }}.txt 2>/dev/null || true
+          cp run-smoke/smoke-perf.txt out/smoke-perf-${{ matrix.part }}.txt 2>/dev/null || true
           cp run-smoke/logs/latest.log out/client-latest-${{ matrix.part }}.log 2>/dev/null || true
           mkdir -p out/screenshots && cp run-smoke/screenshots/*.png out/screenshots/ 2>/dev/null || true
           [ -d run-smoke/crash-reports ] && cp -r run-smoke/crash-reports out/crash-reports-${{ matrix.part }} || true

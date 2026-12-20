@@ -64,12 +64,20 @@ public final class Banner implements LayeredDraw.Layer {
         Component title = Component.translatable(current.title());
         String[] sp = current.sub().split("\\|", 2);
         Component sub = sp.length == 2 ? Component.translatable(sp[0], sp[1]) : Component.translatable(current.sub());
+        // both lines always fit inside the band: a long title is drawn smaller instead of running off the screen
+        float room = w * 0.8f - 16;
+        float ts = Math.min(2f, room / Math.max(1, mc.font.width(title)));
         g.pose().pushPose();
-        g.pose().translate(w / 2f, cy - 12, 0);
-        g.pose().scale(2f, 2f, 1f);
+        g.pose().translate(w / 2f, cy - 12 + (2f - ts) * 4f, 0);
+        g.pose().scale(ts, ts, 1f);
         g.drawCenteredString(mc.font, title, 0, 0, argb(a, 0xFFF4E2));
         g.pose().popPose();
-        g.drawCenteredString(mc.font, sub, w / 2, cy + 10, argb(a, col));
+        float ss = Math.min(1f, room / Math.max(1, mc.font.width(sub)));
+        g.pose().pushPose();
+        g.pose().translate(w / 2f, cy + 10, 0);
+        g.pose().scale(ss, ss, 1f);
+        g.drawCenteredString(mc.font, sub, 0, 0, argb(a, col));
+        g.pose().popPose();
     }
 
     static float easeOut(float t) {
