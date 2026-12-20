@@ -67,11 +67,25 @@ public final class ShinobiCommand {
                 .then(Commands.literal("rare").then(Commands.argument("id", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(SpRegistries.rares(c.getSource().registryAccess()).stream().map(r -> r.id()), b))
                         .executes(ShinobiCommand::rare)))
-                .then(Commands.literal("contract").then(Commands.argument("animal", StringArgumentType.word()).executes(c -> {
+                .then(Commands.literal("contract").then(Commands.argument("animal", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(java.util.List.of("toad", "snake", "slug", "ninken", "monkey", "salamander", "clam", "hawk"), b))
+                        .executes(c -> {
                     self(c).getData(ModAttachments.SHINOBI).contract = StringArgumentType.getString(c, "animal");
+                    com.tylermessick.shinobipath.core.Chakra.sync(self(c), true);
                     return 1;
                 })))
+                .then(Commands.literal("test")
+                        .then(Commands.literal("on").executes(c -> test(c, true)))
+                        .then(Commands.literal("off").executes(c -> test(c, false))))
                 .then(Commands.literal("bijuu").then(Commands.argument("id", StringArgumentType.word())
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(com.tylermessick.shinobipath.invasion.BeastKind.values()).map(k -> k.id), b))
+                        .executes(c -> {
+                            var bd = self(c).getData(ModAttachments.SHINOBI);
+                            bd.bijuu = StringArgumentType.getString(c, "id");
+                            bd.bijuuBond = 3;
+                            com.tylermessick.shinobipath.core.Chakra.sync(self(c), true);
+                            return 1;
+                        })
                         .then(Commands.argument("bond", IntegerArgumentType.integer(0, 3)).executes(c -> {
                             var bd = self(c).getData(ModAttachments.SHINOBI);
                             bd.bijuu = StringArgumentType.getString(c, "id");
@@ -246,6 +260,14 @@ public final class ShinobiCommand {
         if (r != CastPipeline.Reject.NONE) c.getSource().sendFailure(Component.literal("cast refused: " + r));
         ShinobiPath.LOG.info("SMOKE-CAST {} -> {}", id, r);
         return r == CastPipeline.Reject.NONE ? 1 : 0;
+    }
+
+    /** Test mode pinned on or off: on keeps it in survival too; off leaves it to creative. */
+    static int test(com.mojang.brigadier.context.CommandContext<net.minecraft.commands.CommandSourceStack> c, boolean on) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ShinobiData d = self(c).getData(ModAttachments.SHINOBI);
+        d.testPinned = on;
+        c.getSource().sendSuccess(() -> Component.translatable(on ? "shinobipath.test.pinned" : "shinobipath.test.unpinned"), false);
+        return 1;
     }
 
     static int info(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {

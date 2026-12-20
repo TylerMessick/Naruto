@@ -31,8 +31,22 @@ public final class JutsuScrollScreen extends Screen {
 
     private final List<Region> regions = new ArrayList<>();
 
+    private net.minecraft.client.gui.components.EditBox search;
+
     public JutsuScrollScreen() {
         super(Component.translatable("screen.shinobipath.scroll"));
+    }
+
+    @Override
+    protected void init() {
+        // test mode lists every jutsu in the game, so it gets a search box
+        if (minecraft.player.getData(ModAttachments.SHINOBI).testMode) {
+            int x0 = (width - W) / 2, y0 = (height - H) / 2;
+            search = new net.minecraft.client.gui.components.EditBox(font, x0 + 92, y0 + 4, 70, 12, Component.translatable("screen.shinobipath.search"));
+            search.setHint(Component.translatable("screen.shinobipath.search"));
+            search.setResponder(t -> scroll = 0);
+            addRenderableWidget(search);
+        } else search = null;
     }
 
     @Override
@@ -47,11 +61,18 @@ public final class JutsuScrollScreen extends Screen {
 
         // learned list, grouped by category
         List<JutsuDef> known = new ArrayList<>();
-        for (String id : d.learned) SpRegistries.jutsu(access, id).ifPresent(known::add);
-        // rare jutsu past the three on the Rare bar can be put in loadout slots too
-        List<String> bar = com.tylermessick.shinobipath.move.Jutsus.rareJutsu(access, d);
-        for (String id : com.tylermessick.shinobipath.move.Jutsus.rareUnlocked(access, d))
-            if (!bar.contains(id)) SpRegistries.jutsu(access, id).ifPresent(known::add);
+        if (d.testMode) {
+            // test mode: every jutsu in the game, filtered by the search box
+            String q = search == null ? "" : search.getValue().trim().toLowerCase(java.util.Locale.ROOT);
+            for (JutsuDef j : access.registryOrThrow(SpRegistries.JUTSU))
+                if (q.isEmpty() || Component.translatable(j.langKey()).getString().toLowerCase(java.util.Locale.ROOT).contains(q) || j.category().contains(q)) known.add(j);
+        } else {
+            for (String id : d.learned) SpRegistries.jutsu(access, id).ifPresent(known::add);
+            // rare jutsu past the three on the Rare bar can be put in loadout slots too
+            List<String> bar = com.tylermessick.shinobipath.move.Jutsus.rareJutsu(access, d);
+            for (String id : com.tylermessick.shinobipath.move.Jutsus.rareUnlocked(access, d))
+                if (!bar.contains(id)) SpRegistries.jutsu(access, id).ifPresent(known::add);
+        }
         known.sort(Comparator.comparing((JutsuDef j) -> order(j.category())).thenComparing(j -> j.rankReq().tier()).thenComparing(JutsuDef::id));
         int lx = x0 + 10, ly = y0 + 24, rows = 12;
         JutsuDef hover = null;
@@ -143,6 +164,8 @@ public final class JutsuScrollScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (search != null && search.mouseClicked(mx, my, button)) { setFocused(search); return true; }
+        if (search != null) search.setFocused(false);
         for (Region r : regions) {
             if (Parchment.in(mx, my, r.x(), r.y(), r.w(), r.h())) {
                 (button == 1 ? r.right() : r.left()).run();
@@ -154,12 +177,13 @@ public final class JutsuScrollScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double dx, double dy) {
-        scroll = Math.max(0, scroll - (int) Math.signum(dy));
+        scroll = Math.max(0, scroll - (int) Math.signum(dy) * (minecraft.player.getData(ModAttachments.SHINOBI).testMode ? 3 : 1));
         return true;
     }
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (search != null && search.isFocused() && key != 256) return search.keyPressed(key, scan, mods) || true;
         if (Keys.JUTSU_SCROLL.matches(key, scan)) {
             onClose();
             return true;

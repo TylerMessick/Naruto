@@ -55,14 +55,17 @@ public final class Eyes {
 
         @Override
         public boolean tick(Ctx ctx) {
-            if (ctx.activeTicks() % 40 == 0) ctx.caster().addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, false, false, false));
+            // the Byakugan sees through walls: everything alive nearby gets an outline; the view itself stays clean
+            if (ctx.activeTicks() % 20 == 0)
+                for (net.minecraft.world.entity.LivingEntity e : ctx.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                        ctx.caster().getBoundingBox().inflate(24), e -> e != ctx.caster()))
+                    e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 30, 0, false, false));
             return true;
         }
 
         @Override
         public void stop(Ctx ctx, StopReason reason) {
             BYAKUGAN.remove(ctx.caster().getUUID());
-            ctx.caster().removeEffect(MobEffects.NIGHT_VISION);
             if (veins != null) veins.discard();
         }
     }

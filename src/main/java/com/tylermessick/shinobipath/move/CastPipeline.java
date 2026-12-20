@@ -141,6 +141,9 @@ public final class CastPipeline {
             need = Reject.UNKNOWN;
         }
         if (need == Reject.NONE && j.tags().contains("in_sage_mode") && !com.tylermessick.shinobipath.move.akatsuki.SageExecs.active(p)) need = Reject.NEEDS;
+        // test mode skips setup a jutsu needs (rain, an open gate, a fighting style, Six Paths), except where there is
+        // nothing to act on yet: a copied jutsu, a fallen foe to reanimate, a Flying Thunder God mark
+        if (need == Reject.NEEDS && d.testMode && !j.executor().equals("copy") && !j.executor().equals("impure_world") && !j.executor().equals("flying_thunder_god")) need = Reject.NONE;
         if (need != Reject.NONE) return reject(p, slot, j.id(), need);
 
         long now = p.level().getGameTime();
@@ -156,7 +159,7 @@ public final class CastPipeline {
         ctx.spent = cost;
         if (j.tags().contains("fuinjutsu")) com.tylermessick.shinobipath.invasion.War08.sealWindow(p);
         int cd = Jutsus.cooldown(d, j);
-        if (cd > 0 && !j.isToggle()) d.cooldowns.put(j.id(), now + cd);
+        if (cd > 0 && !j.isToggle() && !d.testMode) d.cooldowns.put(j.id(), now + cd);
         Mastery.add(d, j.id(), com.tylermessick.shinobipath.gear.TrainingWeightsItem.mastery(p, j, Mastery.CAST_XP));
         d.charging = false;
         Chakra.markCombat(p);
@@ -202,9 +205,11 @@ public final class CastPipeline {
         if (com.tylermessick.shinobipath.move.war.WarExecs08.sealed(p)) return Reject.STATE;
         if ("taijutsu".equals(j.category()) && com.tylermessick.shinobipath.move.war.WarExecs08.taiLocked(p)) return Reject.STATE;
         if (!Jutsus.knows(p.registryAccess(), d, j)) return Reject.NOT_KNOWN;
+        if (!d.testMode && !d.mangekyo.isEmpty() && d.eyesight <= 0 && j.tags().stream().anyMatch(t -> t.startsWith("mangekyo_"))) return Reject.EXHAUSTED;
         if (Jutsus.learnBlock(p.registryAccess(), d, j) != null) return Reject.LOCKED;
         if (d.exhausted(now)) return Reject.EXHAUSTED;
         if (Freeze.isLocked(p) || CinematicLock.isActive(p) || Clones.bound(p)) return Reject.CINEMATIC;
+        if (d.testMode) return Reject.NONE;
         Long ready = d.cooldowns.get(j.id());
         if (ready != null && ready > now) return Reject.COOLDOWN;
         float need = j.isToggle() ? Jutsus.drainPerTick(d, j) : Jutsus.cost(d, j);

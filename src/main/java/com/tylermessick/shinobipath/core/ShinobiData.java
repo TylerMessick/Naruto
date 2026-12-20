@@ -96,6 +96,8 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public boolean sixPaths;
     /** 1.1: carries the Karma seal (taken from the Hollow Heir). */
     public boolean karma;
+    /** Test mode (on in creative, or pinned with /shinobi test on): every jutsu usable, no chakra, cooldowns or unlocks. */
+    public boolean testMode, testPinned;
     /** Ranked arena rating and the season it belongs to. */
     public int arenaElo = 1000, arenaSeason, arenaWins;
     /** Bosses this player has beaten (role ids): echoes Impure World Reincarnation can raise. */
@@ -135,7 +137,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     }
 
     public boolean exhausted(long now) {
-        return exhaustedUntil > now;
+        return !testMode && exhaustedUntil > now;
     }
 
     public boolean inCombat(long now) {
@@ -152,6 +154,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
 
     /** How many elements this rank allows (Genin 1, Chunin 2, Jonin/ANBU 3, Sannin 4, Kage 5). */
     public int elementSlots() {
+        if (testMode) return 5;
         return switch (rank) {
             case ACADEMY -> 0;
             case GENIN -> 1;
@@ -167,7 +170,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     }
 
     public int slots() {
-        return rank.slots;
+        return testMode ? MAX_SLOTS : rank.slots;
     }
 
     public int masteryXp(String id) {
@@ -238,6 +241,8 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         t.putBoolean("allied", allied);
         t.putBoolean("sixPaths", sixPaths);
         t.putBoolean("karma", karma);
+        t.putBoolean("testMode", testMode);
+        t.putBoolean("testPinned", testPinned);
         t.putInt("arenaElo", arenaElo);
         t.putInt("arenaSeason", arenaSeason);
         t.putInt("arenaWins", arenaWins);
@@ -320,6 +325,8 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         allied = t.getBoolean("allied");
         sixPaths = t.getBoolean("sixPaths");
         karma = t.getBoolean("karma");
+        testMode = t.getBoolean("testMode");
+        testPinned = t.getBoolean("testPinned");
         arenaElo = t.contains("arenaElo") ? t.getInt("arenaElo") : 1000;
         arenaSeason = t.getInt("arenaSeason");
         arenaWins = t.getInt("arenaWins");

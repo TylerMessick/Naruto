@@ -76,7 +76,6 @@ public final class MangekyoExecs {
             ctx.fx("black_fire_tiles").at(at).size(2.5f).life(burn / 2).spawn();
             ctx.fx("mangekyo_eye").follow(c).size(1f).life(20).spawn();
             Eyes.wear(c, ctx.f("eyesight", 6f));
-            c.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 40, 0, true, false));
             ctx.sound("cast", at, 1f, 0.6f);
         }
 

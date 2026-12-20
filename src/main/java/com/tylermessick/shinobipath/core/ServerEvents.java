@@ -19,7 +19,27 @@ public final class ServerEvents {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         if (d.charging && (!p.onGround() || p.getDeltaMovement().horizontalDistanceSqr() > 0.02)) d.charging = false;
         Mobility.serverTick(p, d);
+        testMode(p, d);
         Chakra.serverTick(p);
+    }
+
+    /** Creative turns test mode on by itself; /shinobi test on keeps it on in survival. In it chakra and sage energy stay full. */
+    static void testMode(ServerPlayer p, ShinobiData d) {
+        boolean want = p.isCreative() || d.testPinned;
+        if (want != d.testMode) {
+            d.testMode = want;
+            if (want) {
+                d.styles.add("strong_fist");
+                p.displayClientMessage(net.minecraft.network.chat.Component.translatable("shinobipath.test.on").withStyle(net.minecraft.ChatFormatting.GOLD), false);
+            } else p.displayClientMessage(net.minecraft.network.chat.Component.translatable("shinobipath.test.off").withStyle(net.minecraft.ChatFormatting.GRAY), false);
+            d.cooldowns.clear();
+            Chakra.sync(p, true);
+        }
+        if (d.testMode) {
+            d.chakra = Chakra.max(d);
+            d.nature = Math.max(d.nature, 100f);
+            d.exhaustedUntil = 0;
+        }
     }
 
     @SubscribeEvent

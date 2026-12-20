@@ -258,7 +258,6 @@ public final class WarExecs10 {
         public boolean tick(Ctx ctx) {
             LivingEntity c = ctx.caster();
             if (ctx.activeTicks() % 20 == 0) {
-                c.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, false, false));
                 for (LivingEntity e : ctx.level().getEntitiesOfClass(LivingEntity.class, c.getBoundingBox().inflate(ctx.tiered("radius")), e -> e != c))
                     e.addEffect(new MobEffectInstance(MobEffects.GLOWING, 30, 0, false, false));
             }
@@ -267,7 +266,6 @@ public final class WarExecs10 {
 
         @Override
         public void stop(Ctx ctx, MoveExecutor.StopReason r) {
-            ctx.caster().removeEffect(MobEffects.NIGHT_VISION);
             if (fx != null) fx.discard();
         }
     }

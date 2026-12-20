@@ -124,6 +124,8 @@ public final class BijuuJutsu {
             SpellKit.modify(c, Attributes.MOVEMENT_SPEED, SPD, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
             CLOAKED.add(c.getUUID());
             BeastKind k = BeastKind.of(c instanceof Player p ? p.getData(ModAttachments.SHINOBI).bijuu : "shukaku");
+            // a cloak jutsu names its beast (kurama_cloak carries bijuu_kurama), which matters in test mode
+            for (String t : ctx.jutsu().tags()) if (t.startsWith("bijuu_")) k = BeastKind.of(t.substring(6));
             fx = ctx.fx(k.id + "_cloak").follow(c).size(1f).life(0).spawn();
             ctx.fx(k.burstFx).at(c.position().add(0, 1, 0)).size(2f).life(16).spawn();
             regen = k == BeastKind.KURAMA;

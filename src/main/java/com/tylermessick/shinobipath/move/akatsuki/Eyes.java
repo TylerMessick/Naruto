@@ -31,6 +31,7 @@ public final class Eyes {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         if (d.mangekyo.isEmpty()) return;
         if (d.eyesight < 100) { d.eyesight = Math.min(100, d.eyesight + 1f); Chakra.sync(p, true); }
-        if (d.eyesight <= 0) p.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 1240, 0, true, false));
+        // worn-out eyes no longer blind you (the view stays clean); the Mangekyo just won't answer until they recover
+
     }
 }

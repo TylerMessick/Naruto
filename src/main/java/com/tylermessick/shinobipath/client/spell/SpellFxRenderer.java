@@ -35,12 +35,19 @@ public final class SpellFxRenderer extends EntityRenderer<SpellFx> {
         return fx.shouldRenderAtSqrDistance(fx.distanceToSqr(x, y, z));
     }
 
+    static final java.util.Set<String> EYE_KINDS = java.util.Set.of("eye_veins", "jogan_eye", "mangekyo_eye", "tomoe_stare", "rinnegan_wake");
+
     @Override
     public void render(SpellFx fx, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         Minecraft mc = Minecraft.getInstance();
         Vec3 world = fx.getPosition(partial);
         pose.pushPose();
         Entity f = fx.follow();
+        // eye powers never draw over your own first-person view
+        if (f != null && f == mc.getCameraEntity() && mc.options.getCameraType().isFirstPerson() && EYE_KINDS.contains(fx.kind())) {
+            pose.popPose();
+            return;
+        }
         if (f != null) {
             Vec3 fp = f.getPosition(partial);
             pose.translate(fp.x - world.x, fp.y - world.y, fp.z - world.z);

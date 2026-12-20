@@ -19,7 +19,13 @@ public final class EyesAndNature implements LayeredDraw.Layer {
         if (mc.player == null || mc.options.hideGui || mc.player.isSpectator()) return;
         ShinobiData d = mc.player.getData(ModAttachments.SHINOBI);
         int w = g.guiWidth(), h = g.guiHeight();
-        if (!d.mangekyo.isEmpty() && d.eyesight < 50) {
+        // worn Mangekyo eyes show as a small red bar instead of darkening the view (eye powers never touch the POV)
+        if (!d.mangekyo.isEmpty() && d.eyesight < 100) {
+            int x0 = w / 2 - 91, y = h - 59 - 12, bw = 81;
+            g.fill(x0 - 1, y - 1, x0 + bw + 1, y + 4, 0xC0101010);
+            g.fill(x0, y, x0 + (int) (bw * d.eyesight / 100f), y + 3, d.eyesight < 25 ? 0xFFE03020 : 0xFFB01818);
+        }
+        if (false) {
             float k = (50 - d.eyesight) / 50f;
             int steps = 6;
             for (int i = 0; i < steps; i++) {

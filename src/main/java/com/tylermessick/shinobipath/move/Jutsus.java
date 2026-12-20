@@ -83,6 +83,7 @@ public final class Jutsus {
     /** Why a jutsu cannot be learned yet, or null when it can. Lang keys: shinobipath.learn.&lt;reason&gt;. */
     @Nullable
     public static String learnBlock(RegistryAccess access, ShinobiData d, JutsuDef j) {
+        if (d.testMode) return null;
         if (d.rank.tier() < j.rankReq().tier()) return "rank";
         if (j.elemental() && !d.hasElement(j.element())) return "element";
         if (d.eff(Stat.CONTROL) < j.requires().control()) return "control";
@@ -113,6 +114,7 @@ public final class Jutsus {
 
     /** True when the player knows the jutsu (rare jutsu are known through the ability's stages). */
     public static boolean knows(RegistryAccess access, ShinobiData d, JutsuDef j) {
+        if (d.testMode) return true;
         if (j.isRare()) return rareUnlocked(access, d).contains(j.id());
         for (String t : j.tags()) if (t.startsWith("bijuu_") || t.equals("curse_mark") || t.startsWith("mangekyo_") || t.startsWith("sage_") || t.equals("six_paths") || t.equals("karma")) return learnBlock(access, d, j) == null;
         return d.learned.contains(j.id());
