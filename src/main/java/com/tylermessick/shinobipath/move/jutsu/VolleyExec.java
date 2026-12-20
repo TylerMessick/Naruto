@@ -15,7 +15,7 @@ import java.util.List;
  * A stream of small projectiles: Phoenix Flower (a fan of homing embers), Vacuum Sphere Barrage (air bullets for as
  * long as the key is held) and Earth Dragon Bullets (an earth dragon head rises and spits mud, magma for a caster who
  * also has Fire). Params: shape, count, speed, radius, damage, blast, spread, home, range, interval_t, max_t,
- * ignite, burn_t, from_dragon, magma_with_fire.
+ * ignite, burn_t, from_dragon, magma_with_fire, chill_t, slow_t, root_t (quicklime sets), poison_t (iron sand).
  */
 public final class VolleyExec implements MoveExecutor {
     private int fired, count, interval, firstT;
@@ -101,9 +101,11 @@ public final class VolleyExec implements MoveExecutor {
             default -> "air_burst";
         };
         p.onBurst = pr -> {
-            int chill = ctx.i("chill_t", 0);
+            int chill = ctx.i("chill_t", 0), rootT = ctx.i("root_t", 0), poisonT = ctx.i("poison_t", 0);
             for (LivingEntity e : Blast.burst(ctx, pr.pos, blast, magma ? damage * 1.3f : damage, 0.6f)) {
                 if (fire) e.igniteForTicks(burn > 0 ? burn : 60);
+                if (rootT > 0) Cc.root(ctx, e, rootT);
+                if (poisonT > 0) e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON, poisonT, 0));
                 if (chill > 0) e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, chill, 1));
                 if (slowT > 0) {
                     e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, slowT, slowAmp));

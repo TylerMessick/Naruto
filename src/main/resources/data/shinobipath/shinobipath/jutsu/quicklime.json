@@ -28,7 +28,8 @@
     "range": 24,
     "interval_t": 3,
     "slow_t": 60,
-    "slow": 3
+    "slow": 3,
+    "root_t": 30
   },
   "anim": {
     "cast": "fire_breath"

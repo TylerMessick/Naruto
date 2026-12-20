@@ -26,7 +26,8 @@
     "blast": 0.0,
     "spread": 14,
     "range": 30,
-    "interval_t": 1
+    "interval_t": 1,
+    "poison_t": 40
   },
   "anim": {
     "cast": "point_forward"
