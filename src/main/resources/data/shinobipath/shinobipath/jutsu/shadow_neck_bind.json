@@ -26,7 +26,7 @@
     "max_t": 120
   },
   "anim": {
-    "cast": "point_forward",
+    "cast": "shadow_kneel",
     "hold": "palm_hold"
   },
   "vfx": "shadow_neck_bind",

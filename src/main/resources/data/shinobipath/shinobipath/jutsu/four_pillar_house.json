@@ -22,7 +22,7 @@
     "regen": 1
   },
   "anim": {
-    "cast": "ground_slam"
+    "cast": "kneel_palm"
   },
   "vfx": "four_pillar_house",
   "sounds": {

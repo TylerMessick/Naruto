@@ -23,7 +23,7 @@
     "forbidden"
   ],
   "anim": {
-    "cast": "seal_release"
+    "cast": "kneel_palm"
   },
   "vfx": "impure_world",
   "sounds": {

@@ -27,7 +27,7 @@
     "restore_t": 400
   },
   "anim": {
-    "cast": "ground_slam"
+    "cast": "kneel_palm"
   },
   "vfx": "deep_forest",
   "sounds": {

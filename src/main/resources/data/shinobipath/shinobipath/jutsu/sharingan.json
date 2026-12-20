@@ -22,7 +22,7 @@
     "copy_range": 24.0
   },
   "anim": {
-    "cast": "seal_release"
+    "cast": "eye_focus"
   },
   "vfx": "sharingan",
   "sounds": {

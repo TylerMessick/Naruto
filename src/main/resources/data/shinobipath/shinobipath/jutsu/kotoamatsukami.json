@@ -23,7 +23,7 @@
     "mangekyo_kotoamatsukami"
   ],
   "anim": {
-    "cast": "point_forward"
+    "cast": "eye_focus"
   },
   "vfx": "kotoamatsukami",
   "sounds": {

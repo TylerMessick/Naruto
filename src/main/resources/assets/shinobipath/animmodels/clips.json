@@ -1,4 +1,11 @@
 {
+  "beast_roar": {
+    "contact": 10,
+    "kind": "FULL",
+    "length": 22,
+    "lock": 14,
+    "transition": 0.08
+  },
   "burrow": {
     "contact": 10,
     "kind": "FULL",
@@ -20,11 +27,25 @@
     "lock": 10,
     "transition": 0.08
   },
+  "clay_toss": {
+    "contact": 7,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 8,
+    "transition": 0.08
+  },
   "dragon_release": {
     "contact": 8,
     "kind": "FULL",
     "length": 20,
     "lock": 12,
+    "transition": 0.08
+  },
+  "eye_focus": {
+    "contact": 5,
+    "kind": "UPPER",
+    "length": 14,
+    "lock": 0,
     "transition": 0.08
   },
   "fire_breath": {
@@ -41,11 +62,32 @@
     "lock": 0,
     "transition": 0.08
   },
+  "gate_burst": {
+    "contact": 8,
+    "kind": "FULL",
+    "length": 20,
+    "lock": 12,
+    "transition": 0.08
+  },
+  "gentle_strike": {
+    "contact": 7,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 10,
+    "transition": 0.08
+  },
   "ground_slam": {
     "contact": 9,
     "kind": "FULL",
     "length": 20,
     "lock": 14,
+    "transition": 0.08
+  },
+  "gust_sweep": {
+    "contact": 6,
+    "kind": "FULL",
+    "length": 16,
+    "lock": 10,
     "transition": 0.08
   },
   "hand_signs": {
@@ -55,11 +97,25 @@
     "lock": 0,
     "transition": 0.05
   },
+  "kneel_palm": {
+    "contact": 9,
+    "kind": "FULL",
+    "length": 20,
+    "lock": 14,
+    "transition": 0.08
+  },
   "lotus_slam": {
     "contact": 16,
     "kind": "FULL",
     "length": 24,
     "lock": 20,
+    "transition": 0.08
+  },
+  "mind_frame": {
+    "contact": 5,
+    "kind": "UPPER",
+    "length": 14,
+    "lock": 0,
     "transition": 0.08
   },
   "orb_hold": {
@@ -123,6 +179,13 @@
     "kind": "UPPER",
     "length": 12,
     "lock": 0,
+    "transition": 0.08
+  },
+  "shadow_kneel": {
+    "contact": 7,
+    "kind": "FULL",
+    "length": 18,
+    "lock": 12,
     "transition": 0.08
   },
   "sky_call": {

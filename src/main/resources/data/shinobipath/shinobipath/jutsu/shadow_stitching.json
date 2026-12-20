@@ -29,7 +29,7 @@
     "pierce"
   ],
   "anim": {
-    "cast": "point_forward"
+    "cast": "shadow_kneel"
   },
   "vfx": "shadow_stitching",
   "sounds": {

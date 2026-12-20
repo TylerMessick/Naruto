@@ -24,7 +24,7 @@
     "curse_2"
   ],
   "anim": {
-    "cast": "power_flex"
+    "cast": "beast_roar"
   },
   "vfx": "curse_mark_2",
   "sounds": {

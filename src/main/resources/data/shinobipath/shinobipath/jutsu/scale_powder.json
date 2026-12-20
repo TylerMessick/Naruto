@@ -24,7 +24,7 @@
     "bijuu_chomei"
   ],
   "anim": {
-    "cast": "palm_push"
+    "cast": "gust_sweep"
   },
   "vfx": "scale_powder",
   "sounds": {

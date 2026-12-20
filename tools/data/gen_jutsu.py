@@ -9,6 +9,21 @@ DATA = os.path.join(ROOT, 'data', 'shinobipath', 'shinobipath')
 LANG = os.path.join(ROOT, 'assets', 'shinobipath', 'lang', 'en_us.json')
 BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lang_base.json')
 
+# 1.1.6: dedicated cast clips for families that shared the generic ones
+ANIM_OVERRIDE = {
+    **{j: 'eye_focus' for j in ['amaterasu', 'kamui', 'kotoamatsukami', 'tsukuyomi', 'tomoe_genjutsu', 'sharingan', 'sharingan_copy', 'byakugan', 'jogan_sight']},
+    **{j: 'shadow_kneel' for j in ['shadow_bind', 'shadow_neck_bind', 'shadow_stitching']},
+    **{j: 'mind_frame' for j in ['mind_transfer', 'mind_clone_switch', 'mind_disturbance']},
+    **{j: 'kneel_palm' for j in ['summoning', 'impure_world', 'earth_wall', 'mud_wall_rampart', 'four_pillar_house', 'deep_forest']},
+    **{j: 'beast_roar' for j in ['chomei_cloak', 'gyuki_cloak', 'isobu_cloak', 'kokuo_cloak', 'kurama_cloak', 'matatabi_cloak', 'saiken_cloak',
+                                 'shukaku_cloak', 'son_goku_cloak', 'curse_mark_2']},
+    **{j: 'gate_burst' for j in ['eight_gates', 'gates_4_6', 'gate_7', 'gate_8']},
+    **{j: 'gentle_strike' for j in ['sixty_four_palms', 'twin_lion_fists', 'vacuum_palm']},
+    **{j: 'clay_toss' for j in ['clay_spiders', 'exploding_clay_birds', 'c3']},
+    **{j: 'gust_sweep' for j in ['great_breakthrough', 'wing_gust', 'scale_powder']},
+}
+
+
 def J(id, name, category, rank, executor, input, chakra, cooldown, signs, anim, hold=None, novice=None, master=None,
       signless=9, per_s=0, charge=0, requires=None, params=None, tags=(), sounds=None, pvp=None, desc='', version='0.1'):
     d = {'id': id, 'category': category, 'rank': rank, 'version': version}
@@ -26,7 +41,7 @@ def J(id, name, category, rank, executor, input, chakra, cooldown, signs, anim, 
     d['executor'] = executor
     if params: d['params'] = params
     if tags: d['tags'] = list(tags)
-    d['anim'] = {'cast': anim, **({'hold': hold} if hold else {})}
+    d['anim'] = {'cast': ANIM_OVERRIDE.get(id, anim), **({'hold': hold} if hold else {})}
     d['vfx'] = id
     d['sounds'] = sounds or {}
     if pvp: d['pvp'] = pvp

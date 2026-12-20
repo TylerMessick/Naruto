@@ -208,5 +208,95 @@
       "recovery_end": 24
     },
     "loop": false
+  },
+  "eye_focus": {
+    "length_ticks": 14,
+    "layer": "upper",
+    "phases": {
+      "antic": 4,
+      "contact": 5,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "shadow_kneel": {
+    "length_ticks": 18,
+    "layer": "full",
+    "phases": {
+      "antic": 5,
+      "contact": 7,
+      "recovery_end": 18
+    },
+    "loop": false
+  },
+  "mind_frame": {
+    "length_ticks": 14,
+    "layer": "upper",
+    "phases": {
+      "antic": 4,
+      "contact": 5,
+      "recovery_end": 14
+    },
+    "loop": false
+  },
+  "kneel_palm": {
+    "length_ticks": 20,
+    "layer": "full",
+    "phases": {
+      "antic": 5,
+      "contact": 9,
+      "recovery_end": 20
+    },
+    "loop": false
+  },
+  "beast_roar": {
+    "length_ticks": 22,
+    "layer": "full",
+    "phases": {
+      "antic": 6,
+      "contact": 10,
+      "recovery_end": 22
+    },
+    "loop": false
+  },
+  "gate_burst": {
+    "length_ticks": 20,
+    "layer": "full",
+    "phases": {
+      "antic": 5,
+      "contact": 8,
+      "recovery_end": 20
+    },
+    "loop": false
+  },
+  "gentle_strike": {
+    "length_ticks": 16,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 7,
+      "recovery_end": 16
+    },
+    "loop": false
+  },
+  "clay_toss": {
+    "length_ticks": 16,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 7,
+      "recovery_end": 16
+    },
+    "loop": false
+  },
+  "gust_sweep": {
+    "length_ticks": 16,
+    "layer": "full",
+    "phases": {
+      "antic": 4,
+      "contact": 6,
+      "recovery_end": 16
+    },
+    "loop": false
   }
 }

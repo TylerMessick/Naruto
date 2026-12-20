@@ -19,7 +19,7 @@
     "cost_mult": 1.25
   },
   "anim": {
-    "cast": "seal_release"
+    "cast": "eye_focus"
   },
   "vfx": "sharingan_copy",
   "sounds": {

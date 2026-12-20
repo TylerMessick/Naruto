@@ -23,7 +23,7 @@
     "range_master": 80.0
   },
   "anim": {
-    "cast": "seal_release"
+    "cast": "eye_focus"
   },
   "vfx": "byakugan",
   "sounds": {

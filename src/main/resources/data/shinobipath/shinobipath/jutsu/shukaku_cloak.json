@@ -17,7 +17,7 @@
     "bond_1"
   ],
   "anim": {
-    "cast": "power_flex"
+    "cast": "beast_roar"
   },
   "vfx": "shukaku_cloak",
   "sounds": {

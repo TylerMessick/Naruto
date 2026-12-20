@@ -26,7 +26,7 @@
     "harden_t": 60
   },
   "anim": {
-    "cast": "ground_slam"
+    "cast": "kneel_palm"
   },
   "vfx": "mud_wall_rampart",
   "sounds": {

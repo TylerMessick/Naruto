@@ -30,7 +30,7 @@
     "interval_t": 2
   },
   "anim": {
-    "cast": "throw_overhand"
+    "cast": "clay_toss"
   },
   "vfx": "clay_spiders",
   "sounds": {

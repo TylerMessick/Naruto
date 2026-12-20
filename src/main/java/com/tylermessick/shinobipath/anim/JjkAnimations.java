@@ -66,6 +66,15 @@ public final class JjkAnimations {
         add(new Clip("slash_wide", Kind.UPPER, 12, 5, 0.08F, 0));
         add(new Clip("spin_kick", Kind.FULL, 14, 6, 0.08F, 10));
         add(new Clip("throw_overhand", Kind.FULL, 16, 7, 0.08F, 10));
+        add(new Clip("eye_focus", Kind.UPPER, 14, 5, 0.08F, 0));
+        add(new Clip("shadow_kneel", Kind.FULL, 18, 7, 0.08F, 12));
+        add(new Clip("mind_frame", Kind.UPPER, 14, 5, 0.08F, 0));
+        add(new Clip("kneel_palm", Kind.FULL, 20, 9, 0.08F, 14));
+        add(new Clip("beast_roar", Kind.FULL, 22, 10, 0.08F, 14));
+        add(new Clip("gate_burst", Kind.FULL, 20, 8, 0.08F, 12));
+        add(new Clip("gentle_strike", Kind.FULL, 16, 7, 0.08F, 10));
+        add(new Clip("clay_toss", Kind.FULL, 16, 7, 0.08F, 8));
+        add(new Clip("gust_sweep", Kind.FULL, 16, 6, 0.08F, 10));
     }
 
     private static void add(Clip c) {

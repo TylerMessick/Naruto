@@ -20,7 +20,7 @@
     "summoning"
   ],
   "anim": {
-    "cast": "ground_slam"
+    "cast": "kneel_palm"
   },
   "vfx": "summoning",
   "sounds": {

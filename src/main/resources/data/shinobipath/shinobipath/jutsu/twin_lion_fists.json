@@ -27,7 +27,7 @@
     "melee"
   ],
   "anim": {
-    "cast": "palm_push"
+    "cast": "gentle_strike"
   },
   "vfx": "twin_lion_fists",
   "sounds": {

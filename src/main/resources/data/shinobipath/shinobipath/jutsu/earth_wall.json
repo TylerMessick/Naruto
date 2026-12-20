@@ -26,7 +26,7 @@
     "rampart": 0
   },
   "anim": {
-    "cast": "ground_slam"
+    "cast": "kneel_palm"
   },
   "vfx": "earth_wall",
   "sounds": {

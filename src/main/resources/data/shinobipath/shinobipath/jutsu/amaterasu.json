@@ -23,7 +23,7 @@
     "mangekyo_amaterasu"
   ],
   "anim": {
-    "cast": "point_forward"
+    "cast": "eye_focus"
   },
   "vfx": "amaterasu",
   "sounds": {

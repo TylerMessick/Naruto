@@ -21,7 +21,7 @@
     "radius_master": 48.0
   },
   "anim": {
-    "cast": "point_forward"
+    "cast": "eye_focus"
   },
   "vfx": "jogan_sight",
   "sounds": {

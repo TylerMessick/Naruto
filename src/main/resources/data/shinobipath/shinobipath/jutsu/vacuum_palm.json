@@ -24,7 +24,7 @@
     "knock_master": 3.2
   },
   "anim": {
-    "cast": "palm_push"
+    "cast": "gentle_strike"
   },
   "vfx": "vacuum_palm",
   "sounds": {

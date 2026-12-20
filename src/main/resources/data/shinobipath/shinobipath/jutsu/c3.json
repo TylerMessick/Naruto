@@ -25,7 +25,7 @@
     "fuse_t": 40
   },
   "anim": {
-    "cast": "throw_overhand"
+    "cast": "clay_toss"
   },
   "vfx": "c3",
   "sounds": {

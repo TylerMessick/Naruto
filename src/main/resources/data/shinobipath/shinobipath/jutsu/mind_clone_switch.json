@@ -25,7 +25,7 @@
     "turn_t": 200
   },
   "anim": {
-    "cast": "point_forward"
+    "cast": "mind_frame"
   },
   "vfx": "mind_clone_switch",
   "sounds": {

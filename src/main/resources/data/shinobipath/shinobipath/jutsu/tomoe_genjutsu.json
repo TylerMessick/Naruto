@@ -22,7 +22,7 @@
     "life_t_master": 90
   },
   "anim": {
-    "cast": "point_forward"
+    "cast": "eye_focus"
   },
   "vfx": "tomoe_genjutsu",
   "sounds": {

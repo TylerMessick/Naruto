@@ -28,7 +28,7 @@
     "clear_projectiles": 1
   },
   "anim": {
-    "cast": "palm_push"
+    "cast": "gust_sweep"
   },
   "vfx": "great_breakthrough",
   "sounds": {

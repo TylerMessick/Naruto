@@ -26,7 +26,7 @@
     "strong_fist"
   ],
   "anim": {
-    "cast": "power_flex"
+    "cast": "gate_burst"
   },
   "vfx": "gates_4_6",
   "sounds": {

@@ -20,7 +20,7 @@
     "strong_fist"
   ],
   "anim": {
-    "cast": "power_flex"
+    "cast": "gate_burst"
   },
   "vfx": "eight_gates",
   "sounds": {

@@ -30,7 +30,7 @@
     "interval_t": 4
   },
   "anim": {
-    "cast": "throw_overhand"
+    "cast": "clay_toss"
   },
   "vfx": "exploding_clay_birds",
   "sounds": {
