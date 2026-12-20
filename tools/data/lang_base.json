@@ -1154,5 +1154,6 @@
   "eye.shinobipath.fail.own": "This is already your clan's eye",
   "eye.shinobipath.fail.unknown": "This eye has no power left",
   "eye.shinobipath.fail.mythic": "Another shinobi holds this eye's power",
-  "eye.shinobipath.lost": "Your transplanted %s faded: another shinobi now holds its power"
+  "eye.shinobipath.lost": "Your transplanted %s faded: another shinobi now holds its power",
+  "item.shinobipath.akatsuki_ring.taken": "This ring is bound to another member"
 }

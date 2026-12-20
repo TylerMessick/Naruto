@@ -31,7 +31,7 @@ public final class Sandstorm {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0 || p.isCreative() || p.isSpectator()) return;
         if (!in(p.level(), p.blockPosition())) return;
         if ("sand".equals(p.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI).village)) return;
-        if (p.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof FactionArmorItem f && f.faction.equals(Factions.ANBU)) return;
+        if (Factions.anbuMasked(p)) return;
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 0, true, false));
         p.addEffect(new MobEffectInstance(MobEffects.HUNGER, 60, 0, true, false));
     }

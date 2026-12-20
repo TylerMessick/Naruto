@@ -152,7 +152,7 @@ public final class WarExecs {
         public CastPipeline.Reject precheck(ServerPlayer p, JutsuDef j) {
             ShinobiData d = p.getData(ModAttachments.SHINOBI);
             if (com.tylermessick.shinobipath.village.Arena.inMatch(p.getUUID())) return CastPipeline.Reject.STATE;
-            boolean coffin = p.getAbilities().instabuild || p.getInventory().contains(new net.minecraft.world.item.ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.SOUL_COFFIN.get()));
+            boolean coffin = p.getAbilities().instabuild || com.tylermessick.shinobipath.core.Carried.has(p, st -> st.is(com.tylermessick.shinobipath.invasion.InvasionReg.SOUL_COFFIN.get()));
             return !d.echoes.isEmpty() && coffin ? CastPipeline.Reject.NONE : CastPipeline.Reject.NEEDS;
         }
 

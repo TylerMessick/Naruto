@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "shinobipath:headband",
+    "shinobipath:sand_headband",
+    "shinobipath:mist_headband",
+    "shinobipath:cloud_headband",
+    "shinobipath:stone_headband",
+    "shinobipath:slashed_headband",
+    "shinobipath:allied_headband",
+    "shinobipath:anbu_mask"
+  ]
+}

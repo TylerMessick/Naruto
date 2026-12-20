@@ -213,13 +213,11 @@ public final class ChuninExam {
     }
 
     static boolean has(Player p, Item it) {
-        for (ItemStack s : p.getInventory().items) if (s.is(it)) return true;
-        return p.getOffhandItem().is(it);
+        return com.tylermessick.shinobipath.core.Carried.has(p, s -> s.is(it));
     }
 
     static void take(Player p, Item it) {
-        for (ItemStack s : p.getInventory().items) if (s.is(it)) { s.shrink(1); return; }
-        if (p.getOffhandItem().is(it)) p.getOffhandItem().shrink(1);
+        com.tylermessick.shinobipath.core.Carried.take(p, s -> s.is(it), 1);
     }
 
     static void clearRivals(ServerPlayer p) {

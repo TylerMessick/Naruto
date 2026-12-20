@@ -56,7 +56,7 @@ public final class MistFogClient {
         if (!(e.getEntity() instanceof Player other)) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || other == mc.player) return;
-        if (other.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof FactionArmorItem f && f.faction.equals(Factions.ANBU)) {
+        if (Factions.anbuMasked(other)) {
             e.setCanRender(TriState.FALSE);
             return;
         }

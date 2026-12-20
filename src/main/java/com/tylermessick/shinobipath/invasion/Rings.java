@@ -78,8 +78,18 @@ public final class Rings extends SavedData {
         return stack(n);
     }
 
+    /** The bound ring a member keeps after joining: taken back when they lose membership, so it never duplicates. */
+    static void unbind(ServerPlayer p) {
+        com.tylermessick.shinobipath.core.Carried.take(p, st -> {
+            if (!st.is(InvasionReg.AKATSUKI_RING.get())) return false;
+            CustomData c = st.get(DataComponents.CUSTOM_DATA);
+            return c != null && c.copyTag().hasUUID("owner") && c.copyTag().getUUID("owner").equals(p.getUUID());
+        }, 64);
+    }
+
     /** Takes the ring off a player (pardon or death) and gives it back as an item. */
     static void give(ServerPlayer p, ShinobiData d) {
+        unbind(p);
         ItemStack ring = stack(d.ring);
         Rings r = get(p.server);
         r.held.putString(d.ring, "item");
@@ -93,6 +103,7 @@ public final class Rings extends SavedData {
         if (!(e.getEntity() instanceof ServerPlayer p) || e.isCanceled()) return;
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         if (d.ring.isEmpty()) return;
+        unbind(p);
         ItemStack ring = stack(d.ring);
         Rings r = get(p.server);
         r.held.putString(d.ring, "item");
@@ -117,7 +128,9 @@ public final class Rings extends SavedData {
             ShinobiData d = p.getData(ModAttachments.SHINOBI);
             String name = nameOf(s);
             int kills = p.getPersistentData().getInt(KILLS);
-            String why = name.isEmpty() ? "blank" : !d.ring.isEmpty() ? "already" : !Factions.rogue(d) ? "loyal" : kills < BOSS_KILLS ? "unproven" : null;
+            CustomData cd = s.get(DataComponents.CUSTOM_DATA);
+            boolean othersRing = cd != null && cd.copyTag().hasUUID("owner") && !cd.copyTag().getUUID("owner").equals(p.getUUID());
+            String why = name.isEmpty() ? "blank" : othersRing ? "taken" : !d.ring.isEmpty() ? "already" : !Factions.rogue(d) ? "loyal" : kills < BOSS_KILLS ? "unproven" : null;
             if (why != null) {
                 p.displayClientMessage(Component.translatable("item.shinobipath.akatsuki_ring." + why, BOSS_KILLS, kills).withStyle(ChatFormatting.GRAY), true);
                 return InteractionResultHolder.fail(s);
@@ -127,7 +140,10 @@ public final class Rings extends SavedData {
             Rings r = get(p.server);
             r.held.putUUID(name, p.getUUID());
             r.setDirty();
-            if (!p.getAbilities().instabuild) s.shrink(1);
+            // the ring stays yours to wear (a Curios ring slot shows it); it's bound so nobody else can join with it
+            CompoundTag bound = cd == null ? new CompoundTag() : cd.copyTag();
+            bound.putUUID("owner", p.getUUID());
+            s.set(DataComponents.CUSTOM_DATA, CustomData.of(bound));
             ItemStack cloak = new ItemStack(InvasionReg.AKATSUKI_CLOAK.get());
             if (!p.getInventory().add(cloak)) p.drop(cloak, false);
             p.displayClientMessage(Component.translatable("item.shinobipath.akatsuki_ring.joined", Component.translatable("ring.shinobipath." + name))

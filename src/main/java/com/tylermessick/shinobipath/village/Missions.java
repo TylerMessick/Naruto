@@ -126,9 +126,7 @@ public final class Missions {
 
     static int count(Player p, String item) {
         Item it = BuiltInRegistries.ITEM.get(ResourceLocation.parse(item));
-        int n = 0;
-        for (ItemStack s : p.getInventory().items) if (s.is(it)) n += s.getCount();
-        return n;
+        return com.tylermessick.shinobipath.core.Carried.count(p, s -> s.is(it));
     }
 
     static boolean complete(ServerPlayer p, CompoundTag t) {
@@ -194,11 +192,7 @@ public final class Missions {
         Plan m = Plan.load(t);
         if (m.kind().equals("gather")) {
             Item it = BuiltInRegistries.ITEM.get(ResourceLocation.parse(m.target()));
-            int left = m.need();
-            for (ItemStack s : p.getInventory().items) {
-                if (left <= 0) break;
-                if (s.is(it)) { int k = Math.min(left, s.getCount()); s.shrink(k); left -= k; }
-            }
+            com.tylermessick.shinobipath.core.Carried.take(p, s -> s.is(it), m.need());
         }
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         d.ryo += com.tylermessick.shinobipath.invasion.Factions.pay(d, m.ryo());

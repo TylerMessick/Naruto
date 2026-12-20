@@ -14,6 +14,9 @@ PINNED = {
     'xaeros-minimap': 'irjR7dHk',
     'xaeros-world-map': 'SnQ4SoDe',
     'jei': 'Eynzc0hl',
+    # newest NeoForge 1.21.1 release at run time (printed below); pin once a run records the ids
+    'curios': None,
+    'sophisticated-backpacks': None,
 }
 API = 'https://api.modrinth.com/v2'
 
@@ -32,7 +35,8 @@ def latest(project):
 
 def main(out):
     os.makedirs(out, exist_ok=True)
-    todo, seen = list(PINNED.values()), set()
+    todo, seen = [v or latest(k) for k, v in PINNED.items()], set()
+    todo = [v for v in todo if v]
     while todo:
         vid = todo.pop(0)
         if vid in seen:

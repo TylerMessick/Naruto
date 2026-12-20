@@ -73,6 +73,12 @@ final class VanillaScene {
             onServer(mc, p -> FAILS.addAll(com.tylermessick.shinobipath.village.SmokeChecks.screens(p)));
             // eye transplants: bar, cost, cap
             onServer(mc, p -> FAILS.addAll(com.tylermessick.shinobipath.village.SmokeChecks.eyes(p)));
+            // Curios slots and Sophisticated Backpacks, when loaded
+            onServer(mc, p -> {
+                List<String> notes = new java.util.ArrayList<>();
+                FAILS.addAll(com.tylermessick.shinobipath.village.SmokeChecks.compat(p, notes));
+                for (String n : notes) SmokeDriver.log("SMOKE compat: " + n);
+            });
         });
         // a summon and a boss fight beside the village, with test mode on (creative)
         SmokeDriver.add(10, () -> {

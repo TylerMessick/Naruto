@@ -88,10 +88,14 @@ public final class Factions {
         return true;
     }
 
+    /** Wearing the ANBU mask, on the head or in a Curios head slot. */
+    public static boolean anbuMasked(net.minecraft.world.entity.LivingEntity p) {
+        return com.tylermessick.shinobipath.compat.CuriosCompat.wearing(p, st -> st.getItem() instanceof FactionArmorItem f && f.faction.equals(ANBU));
+    }
+
     /** ANBU mask: mobs notice the wearer at half range. */
     @SubscribeEvent
     public static void visibility(LivingEvent.LivingVisibilityEvent e) {
-        if (e.getEntity() instanceof Player p && p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD).getItem() instanceof FactionArmorItem f
-                && f.faction.equals(ANBU)) e.modifyVisibility(0.5);
+        if (e.getEntity() instanceof Player p && anbuMasked(p)) e.modifyVisibility(0.5);
     }
 }

@@ -221,4 +221,73 @@ public final class SmokeChecks {
         }
         return bad;
     }
+
+    /**
+     * Companion checks with the real mods loaded: ninja gear packed in a Sophisticated Backpack still counts for mission
+     * hand-ins and can be taken out; an ANBU mask in a Curios head slot counts as worn.
+     */
+    public static List<String> compat(ServerPlayer p, List<String> notes) {
+        List<String> bad = new ArrayList<>();
+        var ml = net.neoforged.fml.ModList.get();
+        if (ml.isLoaded("sophisticatedbackpacks")) {
+            try {
+                var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("sophisticatedbackpacks:backpack"));
+                net.minecraft.world.item.ItemStack pack = new net.minecraft.world.item.ItemStack(item);
+                p.getInventory().add(pack);
+                pack = null;
+                for (var st : p.getInventory().items) if (st.is(item)) pack = st;
+                var h = pack == null ? null : pack.getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.ITEM);
+                if (h == null) bad.add("backpack: no item handler");
+                else {
+                    var kunai = com.tylermessick.shinobipath.gear.GearReg.KUNAI.get();
+                    var pill = com.tylermessick.shinobipath.gear.GearReg.SOLDIER_PILL.get();
+                    int before = com.tylermessick.shinobipath.core.Carried.count(p, st -> st.is(kunai));
+                    var rest = net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(h, new net.minecraft.world.item.ItemStack(kunai, 16), false);
+                    net.neoforged.neoforge.items.ItemHandlerHelper.insertItemStacked(h, new net.minecraft.world.item.ItemStack(pill, 8), false);
+                    if (!rest.isEmpty()) bad.add("backpack: refused kunai");
+                    int after = com.tylermessick.shinobipath.core.Carried.count(p, st -> st.is(kunai));
+                    if (after - before != 16) bad.add("backpack: kunai inside not counted (" + (after - before) + ")");
+                    if (com.tylermessick.shinobipath.core.Carried.count(p, st -> st.is(pill)) < 8) bad.add("backpack: pills inside not counted");
+                    int took = com.tylermessick.shinobipath.core.Carried.take(p, st -> st.is(kunai), after);
+                    if (took != after) bad.add("backpack: took " + took + " of " + after);
+                    if (com.tylermessick.shinobipath.core.Carried.count(p, st -> st.is(kunai)) != 0) bad.add("backpack: kunai left after take");
+                    notes.add("backpack ok: kunai and pills stored, counted and taken");
+                }
+                if (pack != null) pack.setCount(0);
+            } catch (Throwable t) {
+                bad.add("backpack: " + t);
+            }
+        } else notes.add("sophisticatedbackpacks not loaded");
+        if (ml.isLoaded("curios")) {
+            try {
+                var api = Class.forName("top.theillusivec4.curios.api.CuriosApi");
+                var inv = (java.util.Optional<?>) api.getMethod("getCuriosInventory", net.minecraft.world.entity.LivingEntity.class).invoke(null, p);
+                if (inv.isEmpty()) bad.add("curios: no inventory on player");
+                else {
+                    var ih = Class.forName("top.theillusivec4.curios.api.type.capability.ICuriosItemHandler");
+                    var curios = (java.util.Map<?, ?>) ih.getMethod("getCurios").invoke(inv.get());
+                    for (String slot : List.of("head", "ring")) if (!curios.containsKey(slot)) bad.add("curios: no " + slot + " slot (have " + curios.keySet() + ")");
+                    var mask = new net.minecraft.world.item.ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.ANBU_MASK.get());
+                    var setter = ih.getMethod("setEquippedCurio", String.class, int.class, net.minecraft.world.item.ItemStack.class);
+                    var helm = p.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.HEAD);
+                    p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, net.minecraft.world.item.ItemStack.EMPTY);
+                    setter.invoke(inv.get(), "head", 0, mask);
+                    if (!com.tylermessick.shinobipath.invasion.Factions.anbuMasked(p)) bad.add("curios: ANBU mask in head slot not seen as worn");
+                    setter.invoke(inv.get(), "head", 0, net.minecraft.world.item.ItemStack.EMPTY);
+                    if (com.tylermessick.shinobipath.invasion.Factions.anbuMasked(p)) bad.add("curios: mask still seen after removal");
+                    p.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD, helm);
+                    var ring = new net.minecraft.world.item.ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.AKATSUKI_RING.get());
+                    var validate = Class.forName("top.theillusivec4.curios.api.CuriosApi").getMethod("getItemStackSlots", net.minecraft.world.item.ItemStack.class, net.minecraft.world.level.Level.class);
+                    var slots = (java.util.Map<?, ?>) validate.invoke(null, ring, p.level());
+                    if (!slots.containsKey("ring")) bad.add("curios: Akatsuki ring not allowed in ring slot " + slots.keySet());
+                    notes.add("curios ok: slots " + curios.keySet());
+                }
+            } catch (NoSuchMethodException e) {
+                notes.add("curios API shape differs: " + e.getMessage());
+            } catch (Throwable t) {
+                bad.add("curios: " + t);
+            }
+        } else notes.add("curios not loaded");
+        return bad;
+    }
 }

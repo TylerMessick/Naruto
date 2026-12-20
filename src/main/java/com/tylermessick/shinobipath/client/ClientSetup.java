@@ -46,6 +46,7 @@ public final class ClientSetup {
     @SubscribeEvent
     static void onClientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent e) {
         e.enqueueWork(() -> {
+            com.tylermessick.shinobipath.client.compat.CuriosRender.register();
             com.tylermessick.shinobipath.client.spell.kinds.CommonFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.FireFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.WindFx.register();
