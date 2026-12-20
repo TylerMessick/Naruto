@@ -103,21 +103,7 @@ public final class Empress {
             o.level().playSound(null, o.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.AMBIENT, 0.6f, 0.4f);
         }
         ServerLevel realm = s.getLevel(Dims.EMPRESS);
-        if (realm != null) {
-            buildAll(realm);
-            if (realm.getEntitiesOfClass(NinjaFoe.class, new AABB(arena(0), arena(0)).inflate(SPACING * 5), f -> f.role() == Role.EMPRESS).isEmpty()) {
-                NinjaFoe e = VillageReg.SHINOBI.get().create(realm);
-                if (e != null) {
-                    e.setup(Role.EMPRESS, 0, 5);
-                    e.setPersistenceRequired();
-                    e.setCustomName(Component.translatable("npc.shinobipath.empress.name"));
-                    Vec3 at = arena(0).add(0, 0, 10);
-                    e.moveTo(at.x, at.y, at.z, 180, 0);
-                    realm.addFreshEntity(e);
-                    Bosses.fxPublic(realm, "empress_aura", e, 0);
-                }
-            }
-        }
+        if (realm != null) buildAll(realm);
         int i = 0;
         for (ServerPlayer p : sl.getEntitiesOfClass(ServerPlayer.class, new AABB(gate, gate).inflate(96))) {
             double a = i++ * 1.3;
@@ -155,6 +141,26 @@ public final class Empress {
         int k = currentArena(dl.getServer());
         Vec3 at = arena(k).add(dl.random.nextInt(9) - 4, 0, -10);
         Dims.hop(p, Dims.EMPRESS, at);
+        // she wakes once someone stands in her realm (and its entities have loaded), unless she's already there
+        Scheduler.schedule(40, () -> ensure(dl.getServer(), at));
+    }
+
+    static void ensure(MinecraftServer s, Vec3 near) {
+        ServerLevel realm = s.getLevel(Dims.EMPRESS);
+        if (realm == null) return;
+        if (!realm.getEntitiesOfClass(NinjaFoe.class, new AABB(near, near).inflate(SPACING), f -> f.role() == Role.EMPRESS && f.isAlive()).isEmpty()) return;
+        NinjaFoe e = VillageReg.SHINOBI.get().create(realm);
+        if (e == null) return;
+        e.setup(Role.EMPRESS, 0, 5);
+        e.setPersistenceRequired();
+        e.setCustomName(Component.translatable("npc.shinobipath.empress.name"));
+        int k = (int) Math.round(near.x / SPACING);
+        tag(e).putInt("arena", Math.max(0, Math.min(4, k)));
+        Vec3 at = arena(tag(e).getInt("arena")).add(0, 0, 10);
+        e.moveTo(at.x, at.y, at.z, 180, 0);
+        realm.addFreshEntity(e);
+        Bosses.fxPublic(realm, "empress_aura", e, 0);
+        realm.playSound(null, BlockPos.containing(at), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.5f, 0.8f);
     }
 
     static int currentArena(MinecraftServer s) {
@@ -182,6 +188,11 @@ public final class Empress {
 
     public static void tick(NinjaFoe f) {
         if (f.allyOf != null || !(f.level() instanceof ServerLevel sl)) return;
+        // only one of her: a stale copy from an abandoned fight steps aside for the oldest
+        if (f.tickCount % 40 == 5 && !sl.getEntitiesOfClass(NinjaFoe.class, f.getBoundingBox().inflate(96), o -> o != f && o.role() == Role.EMPRESS && o.isAlive() && o.getId() < f.getId()).isEmpty()) {
+            f.discard();
+            return;
+        }
         CompoundTag t = tag(f);
         long now = sl.getGameTime();
         // health grows with the number of shinobi in her realm (only ever up)
