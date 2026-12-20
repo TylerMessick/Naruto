@@ -276,6 +276,8 @@ CAST = {
     'dream_echo_0': Char(skin='#f0d8d0', hair='#f0b8c8', style='short', top='#f8e0e8', pants='#e8d0e0', shoes='#d0b8c8', extra=['paint'], eyes='#c8a0d8', accent='#e0a0c0'),
     'dream_echo_1': Char(skin='#e8d8e0', hair='#c8b8f0', style='ponytail', top='#e8e0f8', pants='#d8d0e8', shoes='#c0b8d8', extra=['paint'], eyes='#c8a0d8', accent='#b0a0e0'),
     'dream_echo_2': Char(skin='#f0e0d0', hair='#f0d8a0', style='spiky', top='#f8f0d8', pants='#e8e0c8', shoes='#d0c8b0', extra=['paint'], eyes='#c8a0d8', accent='#e0c890'),
+    'hollow_heir_0': Char(skin='#f0ece6', hair='#f4f2ee', style='bangs', top='#f4f2ee', vest='#e0d8e8', pants='#ece6f0', shoes='#b8b0c8', belt='#c02a2a', extra=['kimono', 'horn_mask'], eyes='#b8a0e8', accent='#c02a2a'),
+    'hollow_elder_0': Char(skin='#e8e2dc', hair='#f4f2ee', style='long', top='#e8e2dc', vest='#c8c0b0', pants='#d8d0c8', shoes='#a8a090', belt='#7a5ac8', extra=['kimono', 'horn_mask', 'mustache'], eyes='#e8e0d0', accent='#7a5ac8'),
 }
 
 def main():

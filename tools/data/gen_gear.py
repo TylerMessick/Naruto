@@ -20,7 +20,8 @@ FLAT = ['kunai', 'shuriken', 'explosive_tag', 'smoke_bomb', 'leaf_headband', 'ch
 HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan', 'kusanagi', 'zealot_scythe', 'samehada',
             'hiramekarei', 'kiba', 'shibuki', 'nuibari', 'kabutowari', 'gunbai']
 FLAT += ['rinnegan_fragment', 'kage_hat', 'mangekyo_eyes', 'kamui_scroll', 'soul_coffin']
-FLAT += ['god_tree_seed', 'sealing_tag', 'allied_headband', 'otsutsuki_tablet', 'horn_crest']
+FLAT += ['god_tree_seed', 'sealing_tag', 'allied_headband', 'otsutsuki_tablet', 'horn_crest', 'chakra_cartridge']
+HANDHELD += ['chakra_gauntlet']
 HANDHELD += ['chakra_receiver', 'ancient_fan']
 CUBES = ['chakra_metal_ore', 'deepslate_chakra_metal_ore', 'chakra_metal_block']
 
@@ -83,6 +84,8 @@ def recipes():
     # Ninja Workbench only
     ninja('slashed_headband', ['F', 'H'], {'F': 'minecraft:flint', 'H': 'leaf_headband'}, 'slashed_headband')
     ninja('ninken_contract', ['B', 'P', 'I'], {'B': 'minecraft:bone', 'P': 'minecraft:paper', 'I': 'ninja_ink'}, 'ninken_contract')
+    ninja('chakra_cartridge', [' M ', 'MRM', ' M '], {'M': 'chakra_metal_nugget', 'R': 'minecraft:redstone'}, 'chakra_cartridge', 2)
+    ninja('chakra_gauntlet', ['MMM', 'MRM', 'LML'], {'M': 'chakra_metal_ingot', 'R': 'minecraft:redstone_block', 'L': 'minecraft:leather'}, 'chakra_gauntlet')
     ninja('sealing_tag', [' P ', 'PIP', ' P '], {'P': 'minecraft:paper', 'I': 'ninja_ink'}, 'sealing_tag', 4)
     ninja('soul_coffin', ['PBP', 'BIB', 'PBP'], {'P': 'minecraft:dark_oak_planks', 'B': 'minecraft:bone', 'I': 'ninja_ink'}, 'soul_coffin')
     ninja('kunai', ['I', 'L'], {'I': I, 'L': 'minecraft:leather'}, 'kunai', 4)

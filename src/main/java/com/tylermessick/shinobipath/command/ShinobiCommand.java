@@ -94,6 +94,12 @@ public final class ShinobiCommand {
                     self(c).getData(ModAttachments.SHINOBI).echoes.add(StringArgumentType.getString(c, "role"));
                     return 1;
                 })))
+                .then(Commands.literal("karma").executes(c -> {
+                    ServerPlayer sp = self(c);
+                    sp.getData(ModAttachments.SHINOBI).karma = true;
+                    Chakra.sync(sp, true);
+                    return 1;
+                }))
                 .then(Commands.literal("sixpaths").executes(c -> {
                     ServerPlayer sp = self(c);
                     sp.getData(ModAttachments.SHINOBI).sixPaths = true;

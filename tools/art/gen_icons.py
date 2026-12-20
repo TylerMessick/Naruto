@@ -788,6 +788,42 @@ def ICONS():
         for x0 in (8, 40):
             d.rectangle([x0, 10, x0 + 16, 54], fill=C('#14204a')); d.rectangle([x0 + 4, 14, x0 + 12, 50], fill=C('#a0f0ff'))
 
+    # ---- 1.1
+    def diamond(d, cx, cy, r, c): d.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], fill=c)
+    @reg('karma_absorb')
+    def _(d):
+        d.rectangle([14, 14, 50, 50], fill=C('#d8a47a')); diamond(d, 32, 32, 10, C('#1a0e2a')); diamond(d, 32, 32, 4, C('#7a5ac8'))
+    @reg('karma_release')
+    def _(d):
+        diamond(d, 14, 32, 8, C('#1a0e2a'))
+        for i in range(5): d.rectangle([22 + i * 8, 28, 28 + i * 8, 36], fill=C('#7a5ac8') if i % 2 else C('#e8e0ff'))
+    @reg('karma_mark')
+    def _(d):
+        figure(d, 32, 36, 1.2, INK)
+        for (x, y) in ((22, 20), (42, 24), (30, 44), (40, 46)): diamond(d, x, y, 4, C('#1a0e2a'))
+    @reg('iron_spikes')
+    def _(d):
+        for i in range(6): d.polygon([(4 + i * 10, 56), (9 + i * 10, 56 - 10 - i * 5), (14 + i * 10, 56)], fill=C('#2a2a30'))
+    @reg('iron_arm')
+    def _(d):
+        d.rectangle([6, 28, 36, 40], fill=C('#2a2a30')); d.rectangle([36, 20, 56, 46], fill=C('#4a4a58')); d.rectangle([40, 24, 46, 30], fill=C('#a07ad0'))
+    @reg('iron_wall')
+    def _(d):
+        for x in range(4):
+            for y in range(4): d.rectangle([8 + x * 12, 10 + y * 11, 18 + x * 12, 19 + y * 11], fill=C('#2a2a30') if (x + y) % 2 else C('#4a4a58'))
+    @reg('purple_bolt')
+    def _(d):
+        pts = [(6, 32), (20, 24), (30, 38), (44, 22), (58, 32)]
+        d.line(pts, fill=C('#8a4ae0'), width=7); d.line(pts, fill=C('#e0c8ff'), width=3)
+    @reg('lightning_hound')
+    def _(d):
+        d.rectangle([12, 28, 42, 42], fill=C('#8a4ae0')); d.rectangle([38, 20, 54, 34], fill=C('#8a4ae0')); d.rectangle([46, 24, 50, 28], fill=C('#ffffff'))
+        for x in (14, 34): d.rectangle([x, 42, x + 5, 52], fill=C('#8a4ae0'))
+    @reg('purple_storm')
+    def _(d):
+        d.rectangle([6, 4, 58, 14], fill=C('#4a3a5a'))
+        for x in (12, 30, 48): d.line([(x, 14), (x - 4, 30), (x + 3, 34), (x - 2, 56)], fill=C('#e0c8ff'), width=3)
+
     return I
 
 def finish(im):

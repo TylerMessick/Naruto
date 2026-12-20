@@ -68,6 +68,9 @@ public final class ArcMissions {
         var ruins = com.tylermessick.shinobipath.invasion.Ruins09.State.get(p.server);
         if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("1.0") && ruins.cleared && ruins.gate != 0)
             out.add(new Missions.Plan("final", "S", "final", "", 1, 25000, 30000, BlockPos.of(ruins.gate)));
+        // 1.1: the wanderers come back to the ruins once the Empress is sealed
+        if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("1.1") && ruins.empressDown && ruins.gate != 0)
+            out.add(new Missions.Plan("wanderers", "S", "wanderers", "", 1, 20000, 24000, BlockPos.of(ruins.gate).offset(0, 0, -14)));
     }
 
     static Component goal(Missions.Plan m) {
@@ -199,6 +202,15 @@ public final class ArcMissions {
                     named(spawn(sl, p, Role.OLD_GHOST, 0, 5, Vec3.atCenterOf(field).add(0, 0, 20)), "old_ghost");
                 }
             }
+            case "wanderers" -> {
+                if (stage == 0 && d2 < 48 * 48) {
+                    t.putInt("stage", 1);
+                    say(p, "wander.arrive");
+                    Vec3 c = Vec3.atBottomCenterOf(at);
+                    named(spawn(sl, p, Role.HOLLOW_ELDER, 0, 5, c.add(-4, 0, 0)), "hollow_elder");
+                    named(spawn(sl, p, Role.HOLLOW_HEIR, 0, 5, c.add(4, 0, 0)), "hollow_heir");
+                }
+            }
             case "final" -> {
                 if (stage == 0 && d2 < 24 * 24) {
                     t.putInt("stage", 1);
@@ -309,6 +321,11 @@ public final class ArcMissions {
             say(p, "war.down");
             p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
         }
+        if (kind.equals("wanderers") && f.role() == Role.HOLLOW_HEIR) {
+            t.putInt("have", 1);
+            say(p, "wander.down");
+            p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
+        }
         if (kind.equals("ruins") && f.role() == Role.SENTINEL) {
             t.putInt("have", 1);
             say(p, "ruins.down");
@@ -414,13 +431,18 @@ public final class ArcMissions {
             case "ten_tails" -> new ItemStack(InvasionReg.CHAKRA_RECEIVER.get());
             case "ruins" -> new ItemStack(InvasionReg.OTSUTSUKI_TABLET.get());
             case "final" -> new ItemStack(InvasionReg.GOD_TREE_SEED.get());
+            case "wanderers" -> {
+                ItemStack carts = new ItemStack(InvasionReg.CHAKRA_CARTRIDGE.get(), 12);
+                if (!p.getInventory().add(carts)) p.drop(carts, false);
+                yield new ItemStack(InvasionReg.CHAKRA_GAUNTLET.get());
+            }
             default -> ItemStack.EMPTY;
         };
         if (!give.isEmpty() && !p.getInventory().add(give)) p.drop(give, false);
     }
 
     static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval") || kind.equals("valley")
-            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails") || kind.equals("ruins") || kind.equals("final"); }
+            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault") || kind.equals("war_front") || kind.equals("old_ghost") || kind.equals("ten_tails") || kind.equals("ruins") || kind.equals("final") || kind.equals("wanderers"); }
 
     static void named(NinjaFoe f, String key) {
         if (f != null) f.setCustomName(Component.translatable("npc.shinobipath." + key + ".name"));

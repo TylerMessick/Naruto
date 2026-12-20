@@ -44,6 +44,7 @@ final class SmokeScenes {
             SmokeDriver.cmd("shinobi echo swordsman");
             SmokeDriver.cmd("shinobi sage toad 100");
             SmokeDriver.cmd("shinobi sixpaths");
+            SmokeDriver.cmd("shinobi karma");
             SmokeDriver.cmd("fill -20 -60 -20 20 -40 40 air");
             SmokeDriver.cmd("summon shinobipath:training_dummy 0 -60 9");
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);

@@ -1,0 +1,24 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MMM",
+    "MRM",
+    "LML"
+  ],
+  "key": {
+    "M": {
+      "item": "shinobipath:chakra_metal_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "shinobipath:chakra_gauntlet",
+    "count": 1
+  }
+}

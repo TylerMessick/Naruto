@@ -125,6 +125,9 @@ public final class InvasionReg {
     public static final DeferredItem<net.minecraft.world.item.ArmorItem> HORN_CREST = item("horn_crest", () -> new net.minecraft.world.item.ArmorItem(com.tylermessick.shinobipath.gear.GearReg.CREST,
             net.minecraft.world.item.ArmorItem.Type.HELMET, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant().durability(net.minecraft.world.item.ArmorItem.Type.HELMET.getDurability(60))));
 
+    public static final DeferredItem<Wanderers11.Gauntlet> CHAKRA_GAUNTLET = item("chakra_gauntlet", () -> new Wanderers11.Gauntlet(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final DeferredItem<Item> CHAKRA_CARTRIDGE = item("chakra_cartridge", () -> new Item(new Item.Properties().stacksTo(32)));
+
     public static final DeferredItem<Item> WAR_SCROLL = ITEMS.register("war_scroll", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static List<Supplier<? extends ItemLike>> tabOrder() { return TAB; }
@@ -159,6 +162,7 @@ public final class InvasionReg {
             com.tylermessick.shinobipath.move.war.WarExecs08.register();
             com.tylermessick.shinobipath.move.war.WarExecs09.register();
             com.tylermessick.shinobipath.move.war.WarExecs10.register();
+            com.tylermessick.shinobipath.move.war.WarExecs11.register();
             com.tylermessick.shinobipath.move.akatsuki.MangekyoExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.SageExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.ScorchExecs.register();

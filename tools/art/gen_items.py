@@ -1108,6 +1108,43 @@ ITEMS.update({
 "................"],
 })
 
+ITEMS.update({
+'chakra_gauntlet': [
+"................",
+"....KKKKKK......",
+"...KSSSSSSK.....",
+"...KSddddSK.....",
+"..KSScccSSSK....",
+"..KSScCcSdSK....",
+"..KSScccSdSK....",
+"..KSSSSSSdSK....",
+"..KddddddddK....",
+"...KSSSSSSK.....",
+"...KSdSdSdK.....",
+"...KSSSSSSK.....",
+"....KKKKKK......",
+"................",
+"................",
+"................"],
+'chakra_cartridge': [
+"................",
+"................",
+"......KKKK......",
+".....KSSSSK.....",
+".....KScCSK.....",
+".....KScCSK.....",
+".....KScCSK.....",
+".....KScCSK.....",
+".....KScCSK.....",
+".....KScCSK.....",
+".....KSSSSK.....",
+".....KddddK.....",
+"......KKKK......",
+"................",
+"................",
+"................"],
+})
+
 def kage_layer():
     # a broad white hat with a red crown and band, on the head's outer layer (our own pixel layout)
     im = Image.new('RGBA', (64, 32))

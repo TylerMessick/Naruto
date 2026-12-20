@@ -765,6 +765,47 @@ RARES.update({
                'stages': [{'rank': 'chunin', 'jutsu': ['jogan_sight']}, {'rank': 'jonin', 'jutsu': ['rift_step']}, {'rank': 'kage', 'jutsu': ['rift_gate']}]}, 'Jogan'),
 })
 
+
+# ---------------------------------------------------------------- 1.1: the next generation
+JUTSU += [
+    J('karma_absorb', 'Karma: Absorb', 'none', 'jonin', 'karma_absorb', 'toggle', 0, 200, [], 'palm_hold', signless=0, per_s=3.0, tags=['karma'],
+      sounds=S('minecraft:block.beacon.activate', 'minecraft:block.beacon.ambient', 'minecraft:block.beacon.deactivate'), version='1.1',
+      desc='The seal opens in your palm: jutsu that hit you are drunk in and stored instead of hurting you. Blows still land.'),
+    J('karma_release', 'Karma: Release', 'none', 'jonin', 'karma_release', 'instant', 30, 200, [], 'palm_push', signless=0, tags=['karma'],
+      params={'damage': 10.0, 'damage_master': 14.0, 'ratio': 1.2, 'range': 24.0, 'range_master': 32.0},
+      sounds=S('minecraft:entity.warden.sonic_boom', '', ''), version='1.1',
+      desc='Fire everything your Karma has stored as one beam, a little stronger than it came in.'),
+    J('karma_mark', 'Karma Mark', 'none', 'jonin', 'karma_mark', 'instant', 60, 1800, ['ram', 'tiger'], 'power_flex', novice=8, master=2, tags=['karma'],
+      params={'life_t': 600, 'life_t_master': 800}, sounds=S('minecraft:entity.wither.ambient', '', ''), version='1.1',
+      desc='Let the seal spread over your body: thirty seconds of more strength, speed and jump, then a short weakness.'),
+]
+RARE_JUTSU += [
+    J('iron_spikes', 'Iron Sand: Spikes', 'rare', 'genin', 'iron_spikes', 'instant', 30, 160, ['ox', 'dog'], 'ground_slam', novice=8, master=2,
+      requires={'rare': 'iron_sand', 'rare_stage': 1}, params={'range': 12.0, 'range_master': 18.0, 'damage': 9.0, 'damage_master': 14.0},
+      sounds=S('minecraft:block.chain.place', '', ''), version='1.1', desc='Black iron sand bursts out of the ground in a straight line of spikes.'),
+    J('iron_arm', 'Iron Sand: Giant Arm', 'rare', 'chunin', 'iron_arm', 'instant', 50, 300, ['ox', 'tiger'], 'slash_wide', novice=8, master=2,
+      requires={'rare': 'iron_sand', 'rare_stage': 2}, params={'reach': 7.0, 'reach_master': 9.0, 'damage': 15.0, 'damage_master': 22.0},
+      sounds=S('minecraft:block.chain.break', '', 'minecraft:entity.player.attack.sweep'), version='1.1', desc='The sand forms a huge black arm that sweeps everything in front of you aside.'),
+    J('iron_wall', 'Iron Sand: Wall', 'rare', 'jonin', 'iron_wall', 'instant', 40, 400, ['ox'], 'palm_push', novice=6, master=2,
+      requires={'rare': 'iron_sand', 'rare_stage': 3}, params={'width': 5, 'width_master': 7, 'height': 4, 'life_t': 200, 'life_t_master': 300},
+      sounds=S('minecraft:block.chain.place', '', ''), version='1.1', desc='A wall of black iron rises in front of you for a while.'),
+    J('purple_bolt', 'Purple Lightning', 'rare', 'genin', 'purple_bolt', 'instant', 30, 120, ['ox', 'hare'], 'point_forward', novice=6, master=2,
+      requires={'rare': 'purple_lightning', 'rare_stage': 1}, params={'range': 22.0, 'range_master': 30.0, 'damage': 11.0, 'damage_master': 16.0},
+      sounds=S('minecraft:entity.lightning_bolt.impact', '', ''), version='1.1', desc='A straight bolt of purple lightning from your fingertip. It slows what it hits.'),
+    J('lightning_hound', 'Purple Lightning Hound', 'rare', 'chunin', 'lightning_hound', 'instant', 45, 300, ['ox', 'hare', 'dog'], 'throw_overhand', novice=8, master=2,
+      requires={'rare': 'purple_lightning', 'rare_stage': 2}, params={'range': 28.0, 'range_master': 36.0, 'damage': 16.0, 'damage_master': 22.0, 'stun_t': 30},
+      sounds=S('minecraft:entity.wolf.growl', '', 'minecraft:entity.lightning_bolt.impact'), version='1.1', desc='A hound of purple lightning runs low along the ground, hunts your target and pins it.'),
+    J('purple_storm', 'Purple Lightning Storm', 'rare', 'jonin', 'purple_storm', 'instant', 80, 700, ['ox', 'hare', 'dragon'], 'sky_call', novice=10, master=3,
+      requires={'rare': 'purple_lightning', 'rare_stage': 3}, params={'range': 28, 'radius': 8, 'bolts': 5, 'bolts_master': 8, 'damage': 12.0, 'damage_master': 16.0},
+      sounds=S('minecraft:item.trident.thunder', '', 'minecraft:entity.lightning_bolt.impact'), version='1.1', desc='Bolts rain down on the foes around where you point, each marked on the ground a moment before.'),
+]
+RARES.update({
+    'iron_sand': ({'tier': 'legendary', 'weight': 4, 'version': '1.1', 'palette': {'mid': '#2a2a30', 'light': '#6a6a78', 'dark': '#0a0a0e', 'accent': '#a07ad0'},
+                   'stages': [{'rank': 'genin', 'jutsu': ['iron_spikes']}, {'rank': 'chunin', 'jutsu': ['iron_arm']}, {'rank': 'jonin', 'jutsu': ['iron_wall']}]}, 'Iron Sand'),
+    'purple_lightning': ({'tier': 'rare', 'weight': 10, 'version': '1.1', 'palette': {'mid': '#8a4ae0', 'light': '#e0c8ff', 'dark': '#2a0a4a', 'accent': '#ffffff'},
+                          'stages': [{'rank': 'genin', 'jutsu': ['purple_bolt']}, {'rank': 'chunin', 'jutsu': ['lightning_hound']}, {'rank': 'jonin', 'jutsu': ['purple_storm']}]}, 'Purple Lightning'),
+})
+
 def main():
     os.makedirs(os.path.join(DATA, 'jutsu'), exist_ok=True); os.makedirs(os.path.join(DATA, 'rare_ability'), exist_ok=True)
     for f in os.listdir(os.path.join(DATA, 'jutsu')): os.remove(os.path.join(DATA, 'jutsu', f))
