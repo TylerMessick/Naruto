@@ -43,9 +43,11 @@ final class VanillaScene {
         SmokeDriver.add(4, () -> {
             SmokeDriver.cmd("kill @e[type=!player]");
             SmokeDriver.cmd("gamemode creative");
-            SmokeDriver.cmd("tp @s " + X + " -58 " + (Z - 40) + " 0 10");
+            SmokeDriver.cmd("tp @s " + X + " -58 " + Z + " 0 10");
+            // /place needs every chunk under the village loaded: keep them loaded for the play-through
+            SmokeDriver.cmd("forceload add " + (X - 80) + " " + (Z - 80) + " " + (X + 80) + " " + (Z + 80));
         });
-        SmokeDriver.add(60, () -> onServer(mc, p -> {
+        SmokeDriver.add(120, () -> onServer(mc, p -> {
             String r;
             try {
                 r = Integer.toString(p.server.getCommands().getDispatcher().execute("place structure minecraft:village_plains " + X + " -60 " + Z,
@@ -80,6 +82,7 @@ final class VanillaScene {
             SmokeDriver.cmd("kill @e[tag=sp_smoke]");
             SmokeDriver.cmd("kill @e[type=shinobipath:toad_summon]");
             SmokeDriver.cmd("kill @e[type=shinobipath:giant_toad]");
+            SmokeDriver.cmd("forceload remove all");
             for (String f : FAILS) SmokeDriver.log("SMOKE FAIL vanilla village: " + f);
             SmokeDriver.log("SMOKE vanilla village checks done, problems=" + FAILS.size());
         });
