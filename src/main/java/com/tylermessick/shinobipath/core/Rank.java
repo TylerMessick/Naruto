@@ -61,9 +61,13 @@ public enum Rank {
         };
     }
 
-    /** Shinobi XP needed to go from {@code level} to level + 1 inside this rank. */
+    /**
+     * Shinobi XP needed to go from {@code level} to level + 1 inside this rank. The Academy is quick (about 350 XP for all
+     * ten levels, so a few missions and some fights make Genin); every rank after that is a real climb.
+     */
     public long xpToNext(int level) {
-        return 80L + 30L * level + 120L * tier() + 15L * tier() * level;
+        if (this == ACADEMY) return 20L + 4L * level;
+        return 120L + 45L * level + 200L * tier() + 25L * tier() * level;
     }
 
     public static Rank byName(String s) {

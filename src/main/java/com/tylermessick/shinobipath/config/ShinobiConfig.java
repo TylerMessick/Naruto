@@ -24,6 +24,7 @@ public final class ShinobiConfig {
     public static ModConfigSpec.DoubleValue SCREEN_SHAKE_SCALE;
     public static ModConfigSpec.BooleanValue CUSTOM_VILLAGES;
     public static ModConfigSpec.BooleanValue EYE_DROPS;
+    public static ModConfigSpec.DoubleValue HUNGER_RATE;
     public static ModConfigSpec.ConfigValue<String> EFFECTS_QUALITY;
     public static ModConfigSpec.BooleanValue DAMAGE_NUMBERS;
     public static ModConfigSpec.BooleanValue FIRST_PERSON_SIGNS;
@@ -38,6 +39,8 @@ public final class ShinobiConfig {
         CINEMATIC_MAX_MODE = s.comment("Server cap on jutsu cinematics: full | short | off").defineInList("cinematic_max_mode", "full", CINE);
         CUSTOM_VILLAGES = s.comment("Build the mod's own Hidden Leaf, Sand, Mist, Cloud and Stone villages. Off: shinobi live in ordinary Minecraft villages.")
                 .define("custom_villages", false);
+        HUNGER_RATE = s.comment("How fast hunger drains, as a share of vanilla (1.0 = vanilla, 0.3 = a full bar lasts over three times as long).")
+                .defineInRange("hunger_rate", 0.3, 0.0, 1.0);
         EYE_DROPS = s.comment("Players drop a preserved eye when killed by another player: their clan dojutsu (Mythic eyes excluded), every transplanted eye, and a Mangekyo if awakened. Off: only shinobi NPCs drop eyes.")
                 .define("eye_drops", true);
         PVP_MAX_SHARE = s.comment("Most of a player's max health one jutsu hit can take in PvP.")
@@ -64,6 +67,10 @@ public final class ShinobiConfig {
 
     public static boolean customVillages() {
         return SERVER_SPEC.isLoaded() && CUSTOM_VILLAGES.get();
+    }
+
+    public static float hungerRate() {
+        return SERVER_SPEC.isLoaded() ? HUNGER_RATE.get().floatValue() : 0.3f;
     }
 
     public static boolean eyeDrops() {

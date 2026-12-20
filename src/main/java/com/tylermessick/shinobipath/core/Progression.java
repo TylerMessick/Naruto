@@ -7,8 +7,20 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 
 /** Shinobi XP, levels inside a rank, stat points, promotions (GDD: Core loop and progression). */
+@net.neoforged.fml.common.EventBusSubscriber(modid = com.tylermessick.shinobipath.ShinobiPath.MOD_ID)
 public final class Progression {
     private Progression() {}
+
+    /**
+     * Any hostile mob you kill gives a little Shinobi XP (about 4 for a zombie, more for tougher mobs), so an Academy
+     * student levels from ordinary fighting. Shinobi foes already pay their own XP.
+     */
+    @net.neoforged.bus.api.SubscribeEvent
+    static void onKill(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !(e.getEntity() instanceof net.minecraft.world.entity.monster.Enemy)) return;
+        if (e.getEntity() instanceof com.tylermessick.shinobipath.village.NinjaFoe) return;
+        addXp(p, 2 + Math.round(Math.min(200f, e.getEntity().getMaxHealth()) / 10f));
+    }
 
     /** Adds Shinobi XP. Levels stop at 10 until the rank exam is passed; XP past that is banked. */
     public static void addXp(ServerPlayer p, long amount) {
