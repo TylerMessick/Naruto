@@ -781,7 +781,7 @@ JUTSU += [
       desc='Let the seal spread over your body: thirty seconds of more strength, speed and jump, then a short weakness.'),
 ]
 RARE_JUTSU += [
-    J('iron_spikes', 'Iron Sand: Spikes', 'rare', 'genin', 'iron_spikes', 'instant', 30, 160, ['ox', 'dog'], 'ground_slam', novice=8, master=2,
+    J('iron_spikes', 'Iron Sand: Spike Line', 'rare', 'genin', 'iron_spikes', 'instant', 30, 160, ['ox', 'dog'], 'ground_slam', novice=8, master=2,
       requires={'rare': 'iron_sand', 'rare_stage': 1}, params={'range': 12.0, 'range_master': 18.0, 'damage': 9.0, 'damage_master': 14.0},
       sounds=S('minecraft:block.chain.place', '', ''), version='1.1', desc='Black iron sand bursts out of the ground in a straight line of spikes.'),
     J('iron_arm', 'Iron Sand: Giant Arm', 'rare', 'chunin', 'iron_arm', 'instant', 50, 300, ['ox', 'tiger'], 'slash_wide', novice=8, master=2,
