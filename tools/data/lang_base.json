@@ -949,5 +949,6 @@
   "item.shinobipath.cloud_headband": "Cloud Headband",
   "item.shinobipath.cloud_headband.desc": "The forehead protector of the Hidden Cloud. Sold to its own shinobi.",
   "item.shinobipath.stone_headband": "Stone Headband",
-  "item.shinobipath.stone_headband.desc": "The forehead protector of the Hidden Stone. Sold to its own shinobi."
+  "item.shinobipath.stone_headband.desc": "The forehead protector of the Hidden Stone. Sold to its own shinobi.",
+  "shinobipath.hud.bond": "%s bond"
 }

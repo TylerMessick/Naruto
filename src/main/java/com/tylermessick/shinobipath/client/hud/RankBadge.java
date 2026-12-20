@@ -20,7 +20,8 @@ public final class RankBadge implements LayeredDraw.Layer {
         if (mc.player == null || mc.options.hideGui || mc.level == null || mc.getDebugOverlay().showDebugScreen()) return;
         ShinobiData d = mc.player.getData(ModAttachments.SHINOBI);
         long now = mc.level.getGameTime();
-        boolean states = d.charging || d.exhausted(now) || d.statPoints > 0;
+        var modes = com.tylermessick.shinobipath.client.cast.CastClient.activeToggles();
+        boolean states = d.charging || d.exhausted(now) || d.statPoints > 0 || !modes.isEmpty();
         if (!d.ninjaMode && !states) return;
         int x = 4, y = 4;
         Component rank = Component.translatable(d.rank.langKey());
@@ -46,6 +47,27 @@ public final class RankBadge implements LayeredDraw.Layer {
         }
         if (d.statPoints > 0) {
             g.drawString(mc.font, Component.translatable("shinobipath.hud.stat_points", d.statPoints), x + 2, y, 0xFFFFD34A, true);
+            y += 10;
+        }
+        // active modes (Sage Mode, cloaks, gates, eyes...), each with how long it has been on
+        for (var m : modes.entrySet()) {
+            int sec = (int) Math.max(0, (now - m.getValue()) / 20);
+            Component name = Component.translatable("jutsu.shinobipath." + m.getKey());
+            g.fill(x, y - 1, x + 2, y + 8, 0xFFFFB040);
+            g.drawString(mc.font, name, x + 5, y, 0xFFFFE0A0, true);
+            String t = String.format("%d:%02d", sec / 60, sec % 60);
+            g.drawString(mc.font, t, x + 9 + mc.font.width(name), y, 0xFFB0A890, true);
+            y += 10;
+        }
+        // tailed beast bond: three square pips
+        if (!d.bijuu.isEmpty() && d.ninjaMode) {
+            Component bn = Component.translatable("shinobipath.hud.bond", Component.translatable("entity.shinobipath." + d.bijuu));
+            g.drawString(mc.font, bn, x + 2, y, 0xFFFF9A5A, true);
+            int px = x + 6 + mc.font.width(bn);
+            for (int i = 0; i < 3; i++) {
+                g.fill(px + i * 9, y, px + i * 9 + 7, y + 7, 0xFF2A2014);
+                if (i < d.bijuuBond) g.fill(px + i * 9 + 1, y + 1, px + i * 9 + 6, y + 6, 0xFFFF7A2A);
+            }
         }
     }
 }

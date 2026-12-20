@@ -950,6 +950,7 @@
   "item.shinobipath.cloud_headband.desc": "The forehead protector of the Hidden Cloud. Sold to its own shinobi.",
   "item.shinobipath.stone_headband": "Stone Headband",
   "item.shinobipath.stone_headband.desc": "The forehead protector of the Hidden Stone. Sold to its own shinobi.",
+  "shinobipath.hud.bond": "%s bond",
   "jutsu.shinobipath.clone_jutsu": "Clone Jutsu",
   "jutsu.shinobipath.clone_jutsu.desc": "Illusory copies that draw mob attention. They vanish when hit.",
   "jutsu.shinobipath.transformation": "Transformation",

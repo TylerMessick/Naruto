@@ -43,6 +43,8 @@ public final class CastClient {
     public static int startedCount;
     public static @Nullable String lastStarted;
     private static final Set<String> TOGGLES = new HashSet<>();
+    /** When each of the player's toggles came on (game time), in the order they started, for the mode readout. */
+    private static final java.util.LinkedHashMap<String, Long> TOGGLE_SINCE = new java.util.LinkedHashMap<>();
     private static @Nullable String castingJutsu;
     private static long castStart;
 
@@ -62,7 +64,7 @@ public final class CastClient {
             STARTED.add(p.jutsuId());
             startedCount++;
             lastStarted = p.jutsuId();
-            if (p.toggle()) TOGGLES.add(p.jutsuId());
+            if (p.toggle()) { TOGGLES.add(p.jutsuId()); TOGGLE_SINCE.put(p.jutsuId(), now()); }
             else {
                 castingJutsu = p.jutsuId();
                 castStart = now();
@@ -78,6 +80,7 @@ public final class CastClient {
         }
         if (mc.player == null || p.caster() != mc.player.getId()) return;
         TOGGLES.remove(p.moveId());
+        TOGGLE_SINCE.remove(p.moveId());
         if (p.moveId().equals(castingJutsu)) castingJutsu = null;
     }
 
@@ -134,6 +137,10 @@ public final class CastClient {
         return f != null && f.until() > now() ? f : null;
     }
 
+    public static java.util.Map<String, Long> activeToggles() {
+        return java.util.Collections.unmodifiableMap(TOGGLE_SINCE);
+    }
+
     public static boolean toggleOn(String id) {
         return TOGGLES.contains(id);
     }
@@ -150,6 +157,7 @@ public final class CastClient {
     public static void clear() {
         FIZZLES.clear();
         TOGGLES.clear();
+        TOGGLE_SINCE.clear();
         RUNS.clear();
         castingJutsu = null;
         HandSigns.clear();
