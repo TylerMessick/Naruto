@@ -10,7 +10,6 @@ import com.tylermessick.shinobipath.invasion.Summon;
 import com.tylermessick.shinobipath.village.NinjaFoe;
 import com.tylermessick.shinobipath.village.Role;
 import com.tylermessick.shinobipath.village.VillageReg;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
@@ -104,21 +103,25 @@ public final class ShinobiTests {
         });
     }
 
-    /** A target that can take every hit: bosses run their whole kit on it without killing it. */
-    private static ServerPlayer target(GameTestHelper h) {
-        ServerPlayer p = h.makeMockServerPlayerInLevel();
+    /** A target that can take every hit: bosses run their whole kit on it without killing it.
+     *  A mob, not a mock player: Epic Fight refuses to sync to the mock player's fake connection. */
+    private static Mob target(GameTestHelper h) {
+        Mob p = EntityType.IRON_GOLEM.create(h.getLevel());
         BlockPos abs = h.absolutePos(new BlockPos(1, 2, 1));
-        p.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5);
+        p.moveTo(abs.getX() + 0.5, abs.getY(), abs.getZ() + 0.5, 0, 0);
+        p.setNoAi(true);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 60, 10, false, false));
         p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 60, 10, false, false));
+        h.getLevel().addFreshEntity(p);
         return p;
     }
 
-    private static void fight(GameTestHelper h, List<Mob> foes, ServerPlayer p, int ticks, String what) {
+    private static void fight(GameTestHelper h, List<Mob> foes, Mob p, int ticks, String what) {
         List<String> bad = new ArrayList<>();
         if (foes.isEmpty()) bad.add("nothing spawned");
         h.runAfterDelay(ticks, () -> {
             for (Mob m : foes) m.discard();
+            p.discard();
             report(h, what, bad);
         });
     }
@@ -126,7 +129,7 @@ public final class ShinobiTests {
     /** Every foe role, bosses included, fights for ten seconds. A crash anywhere in their kits fails CI. */
     @GameTest(template = "empty", timeoutTicks = 400, batch = "foes")
     public static void foesFight(GameTestHelper h) {
-        ServerPlayer p = target(h);
+        Mob p = target(h);
         List<Mob> foes = new ArrayList<>();
         int k = 0;
         for (Role r : Role.values()) {
@@ -147,7 +150,7 @@ public final class ShinobiTests {
     /** Every tailed beast and the Ten-Tails fight for ten seconds. */
     @GameTest(template = "empty", timeoutTicks = 400, batch = "beasts")
     public static void beastsFight(GameTestHelper h) {
-        ServerPlayer p = target(h);
+        Mob p = target(h);
         List<Mob> foes = new ArrayList<>();
         for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
             if (!ShinobiPath.MOD_ID.equals(BuiltInRegistries.ENTITY_TYPE.getKey(type).getNamespace())) continue;
