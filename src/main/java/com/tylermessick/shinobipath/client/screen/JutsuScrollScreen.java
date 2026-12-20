@@ -48,6 +48,10 @@ public final class JutsuScrollScreen extends Screen {
         // learned list, grouped by category
         List<JutsuDef> known = new ArrayList<>();
         for (String id : d.learned) SpRegistries.jutsu(access, id).ifPresent(known::add);
+        // rare jutsu past the three on the Rare bar can be put in loadout slots too
+        List<String> bar = com.tylermessick.shinobipath.move.Jutsus.rareJutsu(access, d);
+        for (String id : com.tylermessick.shinobipath.move.Jutsus.rareUnlocked(access, d))
+            if (!bar.contains(id)) SpRegistries.jutsu(access, id).ifPresent(known::add);
         known.sort(Comparator.comparing((JutsuDef j) -> order(j.category())).thenComparing(j -> j.rankReq().tier()).thenComparing(JutsuDef::id));
         int lx = x0 + 10, ly = y0 + 24, rows = 12;
         JutsuDef hover = null;

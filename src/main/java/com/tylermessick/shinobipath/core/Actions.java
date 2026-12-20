@@ -63,7 +63,7 @@ public final class Actions {
     static void setSlot(ServerPlayer p, ShinobiData d, String id, int slot) {
         if (slot < 0 || slot >= d.slots()) return;
         Optional<JutsuDef> j = SpRegistries.jutsu(p.registryAccess(), id);
-        if (j.isEmpty() || j.get().isRare() || !Jutsus.knows(p.registryAccess(), d, j.get())) return;
+        if (j.isEmpty() || !Jutsus.knows(p.registryAccess(), d, j.get())) return;
         String[] lo = d.loadout();
         for (int i = 0; i < lo.length; i++) if (id.equals(lo[i])) lo[i] = "";
         lo[slot] = id;

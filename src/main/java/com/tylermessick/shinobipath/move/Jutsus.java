@@ -56,6 +56,16 @@ public final class Jutsus {
         return r < rare.size() ? get(access, rare.get(r)) : Optional.empty();
     }
 
+    /** Every jutsu of the rare ability unlocked so far, all stages (the Rare bar shows three; the rest can go in loadout slots). */
+    public static List<String> rareUnlocked(RegistryAccess access, ShinobiData d) {
+        List<String> out = new ArrayList<>();
+        Optional<RareDef> rd = SpRegistries.rare(access, d.rare);
+        if (rd.isEmpty()) return out;
+        List<RareDef.Stage> st = rd.get().stages();
+        for (int i = 0; i < st.size() && i <= d.rareStage; i++) out.addAll(st.get(i).jutsu());
+        return out;
+    }
+
     /** The rare ability's jutsu unlocked so far (stage by stage), in Rare bar order. */
     public static List<String> rareJutsu(RegistryAccess access, ShinobiData d) {
         List<String> out = new ArrayList<>();
@@ -103,7 +113,7 @@ public final class Jutsus {
 
     /** True when the player knows the jutsu (rare jutsu are known through the ability's stages). */
     public static boolean knows(RegistryAccess access, ShinobiData d, JutsuDef j) {
-        if (j.isRare()) return rareJutsu(access, d).contains(j.id());
+        if (j.isRare()) return rareUnlocked(access, d).contains(j.id());
         for (String t : j.tags()) if (t.startsWith("bijuu_") || t.equals("curse_mark") || t.startsWith("mangekyo_") || t.startsWith("sage_") || t.equals("six_paths") || t.equals("karma")) return learnBlock(access, d, j) == null;
         return d.learned.contains(j.id());
     }
