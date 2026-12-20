@@ -40,7 +40,7 @@ public final class NpcScreen extends PanelScreen {
     protected void draw(GuiGraphics g, int mx, int my, float pt) {
         Component ryo = Component.translatable("screen.shinobipath.ryo", minecraft.player.getData(ModAttachments.SHINOBI).ryo);
         int rw = Math.min(90, font.width(ryo));
-        Ui.fitRight(g, font, ryo, pw - 10, 9, 90, Parchment.GOLD);
+        Ui.fitRight(g, font, ryo, pw - 10, 9, 90, 0xFF8A5A10);
         Parchment.header(g, font, data.title(), 8, 8, pw - 30 - rw);
         Ui.fitBox(g, font, data.header(), 10, 24, pw - 20, 21, Parchment.INK_SOFT);
         scroll = Math.max(0, Math.min(scroll, Math.max(0, data.rows().size() - visible())));
@@ -57,7 +57,7 @@ public final class NpcScreen extends PanelScreen {
             if (r.price() > 0) {
                 Component p = Component.translatable("screen.shinobipath.ryo", r.price());
                 int w = Math.min(60, font.width(p));
-                Ui.fitRight(g, font, p, right, ry + 9, 60, Parchment.GOLD);
+                Ui.fitRight(g, font, p, right, ry + 9, 60, 0xFF8A5A10);
                 right -= w + 6;
             }
             int tw = right - 34;
