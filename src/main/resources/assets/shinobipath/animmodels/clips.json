@@ -118,6 +118,13 @@
     "lock": 0,
     "transition": 0.08
   },
+  "ninja_run": {
+    "contact": 0,
+    "kind": "UPPER_LOOP",
+    "length": 10,
+    "lock": 0,
+    "transition": 0.12
+  },
   "orb_hold": {
     "contact": 0,
     "kind": "UPPER_LOOP",

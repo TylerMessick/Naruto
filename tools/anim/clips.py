@@ -327,4 +327,13 @@ CLIPS = {
         K(15, 'back', arm_r=A((0.04, 0.58, 0.04), stretch=1.0, frame='reach'), arm_l=A((-0.04, 0.56, 0.04), stretch=1.0, frame='reach'), shake={'amp': 0.0}),
         K(22, 'inout', **REST_FULL),
     ]),
+    # ------------------------------------------------------------------ Naruto run (GDD: sprint after 2 seconds)
+    'ninja_run': dict(layer='upper', length=10, loop=True, phases={'loop': 10}, transition=0.12, keys=[
+        K(0, arm_r=A((0.26, -0.40, -0.16), pole=(0.6, -0.2, 1.0), roll=10), arm_l=A((-0.26, -0.40, -0.16), pole=(-0.6, -0.2, 1.0), roll=-10),
+          chest=S(lean=28), head=S(lean=-24)),
+        K(5, 'inout', arm_r=A((0.26, -0.42, -0.12), pole=(0.6, -0.2, 1.0), roll=10), arm_l=A((-0.26, -0.42, -0.12), pole=(-0.6, -0.2, 1.0), roll=-10),
+          chest=S(lean=30), head=S(lean=-26)),
+        K(10, 'inout', arm_r=A((0.26, -0.40, -0.16), pole=(0.6, -0.2, 1.0), roll=10), arm_l=A((-0.26, -0.40, -0.16), pole=(-0.6, -0.2, 1.0), roll=-10),
+          chest=S(lean=28), head=S(lean=-24)),
+    ]),
 }

@@ -318,5 +318,13 @@
       "recovery_end": 22
     },
     "loop": false
+  },
+  "ninja_run": {
+    "length_ticks": 10,
+    "layer": "upper",
+    "phases": {
+      "loop": 10
+    },
+    "loop": true
   }
 }
