@@ -37,7 +37,8 @@ public final class Services {
     /** A row plus what pressing it does on the server. */
     record Offer(Row row, Consumer<ServerPlayer> act) {}
 
-    static Offer buy(ItemLike item, int count, int price, ShinobiData d) {
+    static Offer buy(ItemLike item, int count, int basePrice, ShinobiData d) {
+        int price = com.tylermessick.shinobipath.invasion.Factions.price(d, basePrice);
         ItemStack s = new ItemStack(item, count);
         Component name = count > 1 ? Component.literal(count + "x ").append(s.getHoverName()) : s.getHoverName();
         return new Offer(new Row(s, name, Component.translatableWithFallback(s.getItem().getDescriptionId() + ".desc", ""), price,
@@ -102,6 +103,7 @@ public final class Services {
                 out.add(buy(GearReg.TRAINING_WEIGHTS.get(), 1, 200, d));
                 if (d.rank.tier() >= Rank.GENIN.tier()) out.add(buy(GearReg.CHAKRA_BLADE.get(), 1, 480, d));
                 out.add(buy(GearReg.NINKEN_PUP.get(), 1, 400, d));
+                out.add(buy(com.tylermessick.shinobipath.invasion.InvasionReg.NINKEN_CONTRACT.get(), 1, 800, d));
             }
             case RAMEN -> {
                 out.add(buy(GearReg.RAMEN.get(), 1, 30, d));
@@ -121,6 +123,8 @@ public final class Services {
                         Chakra.sync(sp, true);
                     }));
                 }
+                if (d.rank.tier() >= Rank.CHUNIN.tier() && d.contract.isEmpty())
+                    out.add(buy(com.tylermessick.shinobipath.invasion.InvasionReg.TOAD_CONTRACT.get(), 1, 1500, d));
                 List<JutsuDef> list = new ArrayList<>(SpRegistries.jutsu(p.registryAccess()));
                 list.removeIf(j -> j.isRare() || d.learned.contains(j.id()) || !com.tylermessick.shinobipath.core.Versions.live(j.version()));
                 list.sort(Comparator.comparingInt((JutsuDef j) -> j.rankReq().tier()).thenComparing(JutsuDef::id));
@@ -138,8 +142,17 @@ public final class Services {
                     }));
                 }
             }
-            case CLERK -> out.addAll(Missions.offers(p));
-            case PROCTOR -> out.addAll(Exams.offers(p));
+            case CLERK -> {
+                out.addAll(FactionOffers.clerk(p, d));
+                out.addAll(Missions.offers(p));
+            }
+            case PROCTOR -> {
+                if (com.tylermessick.shinobipath.invasion.Factions.rogue(d)) break;
+                out.addAll(FactionOffers.proctor(p, d));
+                out.addAll(Exams.offers(p));
+            }
+            case BROKER -> out.addAll(FactionOffers.broker(p, d));
+            case KAZEKAGE_AIDE -> out.addAll(FactionOffers.sand(p, d));
             default -> {}
         }
         return out;
@@ -148,7 +161,8 @@ public final class Services {
     static Component header(ServerPlayer p, Role r) {
         return switch (r) {
             case CLERK -> Missions.header(p);
-            case PROCTOR -> Exams.header(p);
+            case PROCTOR -> com.tylermessick.shinobipath.invasion.Factions.rogue(p.getData(ModAttachments.SHINOBI))
+                    ? Component.translatable("faction.shinobipath.proctor.refuse").withStyle(ChatFormatting.RED) : Exams.header(p);
             default -> Component.translatable("npc.shinobipath." + r.id() + ".greet");
         };
     }

@@ -1,0 +1,219 @@
+package com.tylermessick.shinobipath.village;
+
+import com.tylermessick.shinobipath.core.ModAttachments;
+import com.tylermessick.shinobipath.core.Rank;
+import com.tylermessick.shinobipath.core.ShinobiData;
+import com.tylermessick.shinobipath.invasion.InvasionReg;
+import com.tylermessick.shinobipath.invasion.Structures03;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
+
+/**
+ * The 0.3 story arc as A-rank missions at the desk (GDD: Invasion of the Leaf and Sasuke Retrieval), Chunin and up.
+ * All characters are original stand-ins.
+ *
+ * - The Invasion: Sound and Sand shinobi storm the Leaf in three waves. Then the Serpent Sage rises in the square,
+ *   and once he falls, the Sand Warden takes the arena; beaten down, he lets Shukaku loose if it is free.
+ * - The Serpent Lab: infiltrate the Sage's hidden lab and defeat him there. He carries the snake contract.
+ * - Retrieval: Kuro, a Leaf shinobi, has defected. Follow his trail past two Sound elites and the Bone Wraith to the
+ *   Valley of the End and bring him down there.
+ */
+public final class ArcMissions {
+    private ArcMissions() {}
+
+    public static final String TAG = "shinobipath_arc";
+
+    static void plans(ServerPlayer p, RandomSource r, BlockPos home, List<Missions.Plan> out) {
+        if (p.getData(ModAttachments.SHINOBI).rank.tier() < Rank.CHUNIN.tier()) return;
+        LeafSite leaf = LeafSite.get(p.server);
+        out.add(new Missions.Plan("invasion", "A", "invasion", "", 5, 1500, 2500, leaf.placed() ? leaf.marker("square") : home));
+        out.add(new Missions.Plan("serpent_lab", "A", "serpent_lab", "", 1, 1800, 2800, Missions.away(home, r, 700, 1100)));
+        out.add(new Missions.Plan("retrieval", "A", "retrieval", "", 4, 2200, 3400, Missions.away(home, r, 900, 1300)));
+    }
+
+    static Component goal(Missions.Plan m) {
+        return Component.translatable("mission.shinobipath.goal." + m.kind(), m.at().getX(), m.at().getZ());
+    }
+
+    static NinjaFoe spawn(ServerLevel sl, ServerPlayer p, Role role, int skin, int tier, Vec3 at) {
+        NinjaFoe f = (role == Role.SOUND || role == Role.PUPPETEER || role == Role.SAND_SHINOBI ? VillageReg.ROGUE_NINJA : VillageReg.SHINOBI).get().create(sl);
+        if (f == null) return null;
+        f.setup(role, skin, tier);
+        f.setPersistenceRequired();
+        f.getPersistentData().putString(TAG, p.getUUID().toString());
+        int y = sl.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) at.x, (int) at.z);
+        f.moveTo(at.x, y, at.z, sl.random.nextFloat() * 360, 0);
+        f.setTarget(p);
+        sl.addFreshEntity(f);
+        Bosses.fx(sl, "smoke_puff", f.position().add(0, 0.9, 0), 1.3f, 16, null);
+        return f;
+    }
+
+    static void say(ServerPlayer p, String key, Object... args) {
+        p.displayClientMessage(Component.translatable("arc.shinobipath." + key, args).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+    }
+
+    static int alive(ServerLevel sl, ServerPlayer p, BlockPos around) {
+        String me = p.getUUID().toString();
+        return sl.getEntitiesOfClass(NinjaFoe.class, new net.minecraft.world.phys.AABB(around).inflate(140, 60, 140),
+                f -> me.equals(f.getPersistentData().getString(TAG))).size();
+    }
+
+    /** Every second while an arc mission is active. */
+    static void tick(ServerPlayer p, CompoundTag t) {
+        ServerLevel sl = p.serverLevel();
+        BlockPos at = BlockPos.of(t.getLong("at"));
+        String kind = t.getString("kind");
+        int stage = t.getInt("stage");
+        double dx = p.getX() - at.getX(), dz = p.getZ() - at.getZ(), d2 = dx * dx + dz * dz;
+        RandomSource r = sl.random;
+        switch (kind) {
+            case "invasion" -> {
+                if (stage == 0 && d2 < 70 * 70) {
+                    t.putInt("stage", 1);
+                    say(p, "invasion.start");
+                    wave(sl, p, at, 1);
+                    sl.playSound(null, at, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 2f, 0.7f);
+                } else if (stage >= 1 && stage <= 3 && alive(sl, p, at) == 0) {
+                    t.putInt("have", stage);
+                    if (stage < 3) { t.putInt("stage", stage + 1); say(p, "invasion.wave", stage + 1); wave(sl, p, at, stage + 1); }
+                    else {
+                        t.putInt("stage", 4);
+                        say(p, "invasion.serpent");
+                        spawn(sl, p, Role.SERPENT, 0, 4, Vec3.atCenterOf(at));
+                    }
+                }
+            }
+            case "serpent_lab" -> {
+                if (stage == 0 && d2 < 64 * 64) {
+                    t.putInt("stage", 1);
+                    BlockPos room = Structures03.serpentLab(sl, new BlockPos(at.getX(), sl.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()), at.getZ()));
+                    t.putLong("at", room.asLong());
+                    say(p, "lab.found");
+                    spawn(sl, p, Role.SERPENT, 0, 4, Vec3.atCenterOf(room).add(0, 0, -6));
+                    for (int i = 0; i < 3; i++) spawn(sl, p, Role.SOUND, i % 2, 2, Vec3.atCenterOf(room).add(i * 2 - 2, 0, 4));
+                }
+            }
+            case "retrieval" -> {
+                // the trail runs from the Leaf gate to the valley; checkpoints at 35%, 60% and 85% of the way
+                LeafSite leaf = LeafSite.get(p.server);
+                BlockPos gate = leaf.placed() ? leaf.marker("gate") : BlockPos.of(t.getLong("from"));
+                if (!t.contains("from")) t.putLong("from", p.blockPosition().asLong());
+                float[] marks = {0.35f, 0.6f, 0.85f, 1f};
+                if (stage >= marks.length) return;
+                Vec3 g = Vec3.atCenterOf(gate), v = Vec3.atCenterOf(at);
+                Vec3 cp = g.add(v.subtract(g).scale(marks[stage]));
+                if (!t.getBoolean("spawned") && p.position().distanceTo(new Vec3(cp.x, p.getY(), cp.z)) < 48) {
+                    t.putBoolean("spawned", true);
+                    if (stage < 2) { say(p, "retrieval.elite", stage + 1); spawn(sl, p, Role.SOUND_ELITE, stage, 3, cp); }
+                    else if (stage == 2) { say(p, "retrieval.wraith"); spawn(sl, p, Role.BONE_WRAITH, 0, 4, cp); }
+                    else {
+                        BlockPos valley = Structures03.valley(sl, new BlockPos(at.getX(), sl.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()), at.getZ()));
+                        say(p, "retrieval.valley");
+                        NinjaFoe k = spawn(sl, p, Role.DEFECTOR, 0, 4, Vec3.atCenterOf(valley));
+                        if (k != null) k.setCustomName(Component.translatable("npc.shinobipath.defector"));
+                    }
+                }
+                if (stage == 0 && !t.getBoolean("told")) {
+                    t.putBoolean("told", true);
+                    p.displayClientMessage(Component.translatable("arc.shinobipath.retrieval.trail", (int) cp.x, (int) cp.z).withStyle(ChatFormatting.AQUA), false);
+                }
+            }
+            default -> {}
+        }
+    }
+
+    static void wave(ServerLevel sl, ServerPlayer p, BlockPos square, int n) {
+        LeafSite leaf = LeafSite.get(p.server);
+        Vec3 from = Vec3.atCenterOf(leaf.placed() ? leaf.marker("gate") : square.offset(30, 0, 0));
+        Vec3 sq = Vec3.atCenterOf(square);
+        Vec3 mid = from.add(sq.subtract(from).scale(0.4));
+        for (int i = 0; i < 2 + n; i++) spawn(sl, p, Role.SOUND, i % 2, 1 + n / 2, mid.add(sl.random.nextGaussian() * 4, 0, sl.random.nextGaussian() * 4));
+        for (int i = 0; i < n; i++) spawn(sl, p, Role.SAND_SHINOBI, i % 2, 1 + n / 2, mid.add(sl.random.nextGaussian() * 4, 0, sl.random.nextGaussian() * 4));
+        if (n >= 2) spawn(sl, p, Role.PUPPETEER, 0, 2, mid.add(sl.random.nextGaussian() * 3, 0, sl.random.nextGaussian() * 3));
+    }
+
+    static CompoundTag missionFor(ServerLevel sl, NinjaFoe f) {
+        String who = f.getPersistentData().getString(TAG);
+        if (who.isEmpty()) return null;
+        for (ServerPlayer p : sl.players()) if (p.getUUID().toString().equals(who)) {
+            CompoundTag t = Missions.active(p);
+            return t;
+        }
+        return null;
+    }
+
+    static ServerPlayer playerFor(ServerLevel sl, NinjaFoe f) {
+        String who = f.getPersistentData().getString(TAG);
+        for (ServerPlayer p : sl.players()) if (p.getUUID().toString().equals(who)) return p;
+        return null;
+    }
+
+    public static void foeDown(ServerLevel sl, NinjaFoe f, DamageSource src) {
+        ServerPlayer p = playerFor(sl, f);
+        CompoundTag t = p == null ? null : Missions.active(p);
+        if (t == null) return;
+        String kind = t.getString("kind");
+        if (kind.equals("invasion") && f.role() == Role.SERPENT && t.getInt("stage") == 4) {
+            t.putInt("have", 4);
+            t.putInt("stage", 5);
+            say(p, "invasion.warden");
+            LeafSite leaf = LeafSite.get(p.server);
+            BlockPos arena = leaf.placed() ? leaf.marker("arena") : BlockPos.of(t.getLong("at"));
+            spawn(sl, p, Role.SAND_WARDEN, 0, 4, Vec3.atCenterOf(arena));
+        }
+        if (kind.equals("serpent_lab") && f.role() == Role.SERPENT) {
+            t.putInt("have", 1);
+            p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
+        }
+        if (kind.equals("retrieval") && (f.role() == Role.SOUND_ELITE || f.role() == Role.BONE_WRAITH)) advance(p, t);
+    }
+
+    public static void bossDown(ServerLevel sl, NinjaFoe f) {
+        ServerPlayer p = playerFor(sl, f);
+        CompoundTag t = p == null ? null : Missions.active(p);
+        if (t == null) return;
+        String kind = t.getString("kind");
+        if (kind.equals("invasion") && f.role() == Role.SAND_WARDEN) {
+            t.putInt("have", 5);
+            say(p, "invasion.won");
+        }
+        if (kind.equals("retrieval") && f.role() == Role.DEFECTOR) {
+            advance(p, t);
+            say(p, "retrieval.won");
+        }
+    }
+
+    static void advance(ServerPlayer p, CompoundTag t) {
+        t.putInt("have", t.getInt("have") + 1);
+        t.putInt("stage", t.getInt("stage") + 1);
+        t.putBoolean("spawned", false);
+        t.putBoolean("told", false);
+        if (t.getInt("have") >= t.getInt("need")) p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
+    }
+
+    static void reward(ServerPlayer p, String kind) {
+        ItemStack give = switch (kind) {
+            case "invasion" -> new ItemStack(InvasionReg.TOAD_CONTRACT.get());
+            case "serpent_lab" -> new ItemStack(InvasionReg.SNAKE_CONTRACT.get());
+            case "retrieval" -> new ItemStack(InvasionReg.KUBIKIRIBOCHO.get());
+            default -> ItemStack.EMPTY;
+        };
+        if (!give.isEmpty() && !p.getInventory().add(give)) p.drop(give, false);
+    }
+
+    static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval"); }
+}

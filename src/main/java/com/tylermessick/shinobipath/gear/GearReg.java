@@ -83,6 +83,17 @@ public final class GearReg {
 
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> SHINOBI = armor("shinobi", 2, 5, 4, 2, 0.5f);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> JONIN = armor("jonin", 2, 7, 5, 2, 1.5f);
+    /** 0.3 faction headgear, each with its own armor texture. */
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ANBU = armorTex("anbu", 3, 1f);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ROGUE = armorTex("rogue", 2, 0.5f);
+
+    private static DeferredHolder<ArmorMaterial, ArmorMaterial> armorTex(String name, int head, float tough) {
+        return ARMOR.register(name, () -> new ArmorMaterial(Util.make(new EnumMap<>(ArmorItem.Type.class), m -> {
+            m.put(ArmorItem.Type.HELMET, head); m.put(ArmorItem.Type.CHESTPLATE, 1); m.put(ArmorItem.Type.LEGGINGS, 1);
+            m.put(ArmorItem.Type.BOOTS, 1); m.put(ArmorItem.Type.BODY, 1);
+        }), 15, SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(CHAKRA_METAL_INGOT.get()),
+                List.of(new ArmorMaterial.Layer(ShinobiPath.id(name))), tough, 0f));
+    }
 
     // ------------------------------------------------------------- blocks
 

@@ -157,4 +157,53 @@ public final class Models {
             m.get("ear_r").rz = 8 - Mth.sin(s.age() * 0.2f) * 2;
         };
     }
+
+    // ------------------------------------------------------------- battle puppet
+
+    /** A wooden battle puppet (original): jointed limbs, a hooded head with a carved three-eyed face, blades for forearms. */
+    public static VoxelModel puppet() {
+        VoxelModel m = new VoxelModel();
+        int wood = 0x8A5A32, woodL = 0xB07A44, cloth = 0x3A2A44, face = 0xD8C8A8, eyes = 0x7A1A1A, steel = 0xC8CFD9, joint = 0x2A1E14;
+        Part hips = m.root.child("hips", 0, 14, 0);
+        hips.box(-4, 0, -2.5f, 8, 3, 5, wood).box(-4.3f, 0.5f, -2.8f, 8.6f, 1.2f, 5.6f, cloth);
+        Part chest = hips.child("chest", 0, 3, 0);
+        chest.box(-5, 0, -3, 10, 9, 6, cloth).box(-3.5f, 1, 2.8f, 7, 6, 0.6f, woodL).box(-0.5f, 0, 3.2f, 1, 9, 0.3f, joint);
+        Part head = chest.child("head", 0, 9, 0);
+        head.box(-3.5f, 0, -3.5f, 7, 7, 7, wood).box(-4, 3, -4, 8, 5, 8, cloth);
+        head.box(-3, 0.5f, 3.5f, 6, 5, 0.6f, face);
+        head.box(-2.5f, 3, 4.1f, 1.2f, 1, 0.3f, eyes).box(1.3f, 3, 4.1f, 1.2f, 1, 0.3f, eyes).box(-0.5f, 4.4f, 4.1f, 1, 0.8f, 0.3f, eyes);
+        head.box(-2, 1, 4.1f, 4, 0.4f, 0.3f, joint);
+        for (int sx = -1; sx <= 1; sx += 2) {
+            Part up = chest.child(sx < 0 ? "arm_l" : "arm_r", sx * 6, 8, 0);
+            up.box(-1.5f, -6, -1.5f, 3, 6, 3, wood).box(-1.7f, -6.5f, -1.7f, 3.4f, 1, 3.4f, joint);
+            Part lo = up.child(sx < 0 ? "fore_l" : "fore_r", 0, -6.5f, 0);
+            lo.box(-1.2f, -5, -1.2f, 2.4f, 5, 2.4f, woodL).box(-0.3f, -11, -1.5f, 0.6f, 6, 3, steel);
+            Part leg = hips.child(sx < 0 ? "leg_l" : "leg_r", sx * 2.3f, 0, 0);
+            leg.box(-1.5f, -7, -1.5f, 3, 7, 3, wood).box(-1.7f, -7.5f, -1.7f, 3.4f, 1, 3.4f, joint);
+            Part shin = leg.child(sx < 0 ? "shin_l" : "shin_r", 0, -7.5f, 0);
+            shin.box(-1.3f, -6.5f, -1.3f, 2.6f, 6.5f, 2.6f, woodL).box(-1.5f, -6.5f, -1, 3, 1, 3.5f, wood);
+        }
+        // the scroll-box hump on its back where the puppeteer's threads attach
+        chest.box(-3, 2, -4.5f, 6, 6, 2, wood).box(-3.2f, 4.5f, -4.7f, 6.4f, 0.8f, 2.4f, joint);
+        return m;
+    }
+
+    public static VoxelModel.Anim<VoxelRenderer.State> puppetAnim() {
+        return (m, s) -> {
+            float sw = Mth.sin(s.walk() * 0.6f) * s.walkSpeed();
+            float jerk = Mth.sin(s.age() * 0.7f) * Mth.sin(s.age() * 0.13f);
+            m.get("leg_l").rx = sw * 40; m.get("leg_r").rx = -sw * 40;
+            m.get("shin_l").rx = Math.max(0, -sw) * 30; m.get("shin_r").rx = Math.max(0, sw) * 30;
+            float atk = attack(s);
+            m.get("arm_l").rx = -sw * 30 - atk * 100 + jerk * 6;
+            m.get("arm_r").rx = sw * 30 - atk * 140 - jerk * 6;
+            m.get("fore_l").rx = -30 - atk * 40;
+            m.get("fore_r").rx = -30 - atk * 40;
+            m.get("hips").oy = Math.abs(sw) * 1.5f + 1.5f + Mth.sin(s.age() * 0.15f) * 0.8f;
+            Part head = m.get("head");
+            head.ry = Mth.clamp(s.yawHead(), -50, 50) + jerk * 10;
+            head.rz = (s.age() % 50) < 4 ? 25 : jerk * 4;
+            m.get("chest").rx = 6 + atk * 15;
+        };
+    }
 }

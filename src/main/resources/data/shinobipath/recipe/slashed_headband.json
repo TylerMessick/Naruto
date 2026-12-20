@@ -1,0 +1,20 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "F",
+    "H"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:flint"
+    },
+    "H": {
+      "item": "shinobipath:leaf_headband"
+    }
+  },
+  "result": {
+    "id": "shinobipath:slashed_headband",
+    "count": 1
+  }
+}

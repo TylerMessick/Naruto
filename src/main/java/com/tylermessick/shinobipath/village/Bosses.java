@@ -57,6 +57,8 @@ public final class Bosses {
             }
         } else if (foe.role() == Role.MIRROR) {
             iceMirrors(foe, t);
+        } else {
+            com.tylermessick.shinobipath.invasion.ArcFoes.special(foe, t);
         }
     }
 

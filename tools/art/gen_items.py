@@ -581,6 +581,160 @@ ITEMS.update({
 "................"],
 })
 
+# 0.3 items
+ITEMS.update({
+'kubikiribocho': [
+"................",
+".......KKKKK....",
+"......KhsssSK...",
+".....KhssKsSSK..",
+"....KhssKKKsSK..",
+"...KhssssKsSK...",
+"..KhssssssSK....",
+".KhsssssssK.....",
+".KssssssSK......",
+"..KSSSSdK.......",
+"...KKdaK........",
+"....KaaK........",
+"...KaKaK........",
+"..KaK...........",
+".KaK............",
+"..K............."],
+'giant_fan': [
+"..KKKKKKKKKKKK..",
+".KpPpPpPpPpPpPK.",
+".KPpRRpPpPpPpPK.",
+".KpPRRPpPpPpPpK.",
+".KPpPpPpRRPpPpK.",
+".KpPpPpPRRpPpPK.",
+".KPpPpPpPpPpRRK.",
+".KpPpPpPpPpPRRK.",
+".KKKKKKKKKKKKKK.",
+"......KaaK......",
+"......KaaK......",
+"......KaaK......",
+"......KaaK......",
+"......KaaK......",
+"......KKKK......",
+"................"],
+'anbu_mask': [
+"................",
+".....KKKKKK.....",
+"....KxxxxxxK....",
+"...KxxRxxRxxK...",
+"...KxRxxxxRxK...",
+"..KxxxxxxxxxxK..",
+"..KxKKxxxxKKxK..",
+"..KxKKxxxxKKxK..",
+"..KxxxxRRxxxxK..",
+"..KxxxRxxRxxxK..",
+"...KxxxxxxxxK...",
+"...KxxxRRxxxK...",
+"....KxxxxxxK....",
+".....KxxxxK.....",
+"......KKKK......",
+"................"],
+'slashed_headband': [
+"................",
+"................",
+"................",
+"................",
+"bbbbb......bbbbb",
+"BbbbKKKKKKKKbbbB",
+"bBbKhsssKsshKbBb",
+"bbBKsSSdKSSsKBbb",
+"bbbKsSKdSKSsKbbb",
+"bbBKsKSdSSKsKBbb",
+"bBbKKssssssKKbBb",
+"BbbbKKKKKKKKbbbB",
+"bbbbb......bbbbb",
+"................",
+"................",
+"................"],
+'toad_contract': [
+"................",
+"..KKKKKKKKKKKK..",
+".KZzKppppppKzZK.",
+".KzZKpPpPppKZzK.",
+".KZzKppppppKzZK.",
+".KzZKpRpRRpKZzK.",
+".KZzKppppppKzZK.",
+".KzZKpRRpRpKZzK.",
+".KZzKppppppKzZK.",
+".KzZKpPppPpKZzK.",
+".KZzKppppppKzZK.",
+"..KKKKKKKKKKKK..",
+"....KOOOOOOK....",
+"................",
+"................",
+"................"],
+'snake_contract': [
+"................",
+"..KKKKKKKKKKKK..",
+".KgGKppppppKGgK.",
+".KGgKpPpPppKgGK.",
+".KgGKppppppKGgK.",
+".KGgKpkpkkpKgGK.",
+".KgGKppppppKGgK.",
+".KGgKpkkpkpKgGK.",
+".KgGKppppppKGgK.",
+".KGgKpPppPpKgGK.",
+".KgGKppppppKGgK.",
+"..KKKKKKKKKKKK..",
+"....KkkkkkkK....",
+"................",
+"................",
+"................"],
+'ninken_contract': [
+"................",
+"..KKKKKKKKKKKK..",
+".KbBKppppppKBbK.",
+".KBbKpPpPppKbBK.",
+".KbBKppppppKBbK.",
+".KBbKpnpnnpKbBK.",
+".KbBKppppppKBbK.",
+".KBbKpnnpnpKbBK.",
+".KbBKppppppKBbK.",
+".KBbKpPppPpKbBK.",
+".KbBKppppppKBbK.",
+"..KKKKKKKKKKKK..",
+"....KNNNNNNK....",
+"................",
+"................",
+"................"],
+})
+
+def faction_layers():
+    """64x32 armor layer_1 for the ANBU mask (white porcelain face, red stripes) and the slashed headband (a scratch across the plate)."""
+    out = {}
+    def mk(painter):
+        im = Image.new('RGBA', (64, 32))
+        u, v, w, h, d = 32, 0, 8, 8, 8
+        faces = {'top': (u + d, v, w, d), 'right': (u, v + d, d, h), 'front': (u + d, v + d, w, h), 'left': (u + d + w, v + d, d, h), 'back': (u + 2 * d + w, v + d, w, h)}
+        for f, (x0, y0, fw, fh) in faces.items():
+            for yy in range(fh):
+                for xx in range(fw):
+                    c = painter(f, xx, yy, fw, fh)
+                    if c: im.putpixel((x0 + xx, y0 + yy), c)
+        return im
+    def mask(f, x, y, w, h):
+        if f == 'front':
+            if y in (3, 4) and x in (1, 2, 5, 6): return PAL['K']
+            if (x == 1 and y in (1, 2)) or (x == 6 and y in (1, 2)) or (y == 6 and x in (3, 4)): return PAL['R']
+            return PAL['x'] if (x + y) % 5 else PAL['X']
+        if f in ('right', 'left') and y in (3, 4): return PAL['a']
+        if f == 'back' and y in (3, 4): return PAL['a']
+        return None
+    out['anbu'] = mk(mask)
+    def band(f, x, y, w, h):
+        if f == 'top' or not (2 <= y <= 4): return None
+        if f == 'front' and 1 <= x <= w - 2:
+            if y in (2, 4): return PAL['K']
+            return PAL['K'] if x in (3, 4) else PAL['s'] if x < w // 2 else PAL['S']
+        return PAL['b'] if (x + y) % 3 else PAL['B']
+    out['rogue'] = mk(band)
+    return out
+
 def grid(rows):
     im = Image.new('RGBA', (16, 16))
     for y, row in enumerate(rows):
@@ -723,6 +877,9 @@ def main():
     L1, L2 = armor_layers()
     L1.save(os.path.join(ROOT, 'models', 'armor', 'shinobi_layer_1.png'))
     L2.save(os.path.join(ROOT, 'models', 'armor', 'shinobi_layer_2.png'))
+    for k, im in faction_layers().items():
+        im.save(os.path.join(ROOT, 'models', 'armor', k + '_layer_1.png'))
+        Image.new('RGBA', (64, 32)).save(os.path.join(ROOT, 'models', 'armor', k + '_layer_2.png'))
     if '--preview' in sys.argv:
         out = sys.argv[sys.argv.index('--preview') + 1]
         n = len(made); cols = 8; rows = (n + cols - 1) // cols

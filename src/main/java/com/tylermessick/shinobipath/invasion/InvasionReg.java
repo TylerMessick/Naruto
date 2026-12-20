@@ -43,6 +43,10 @@ public final class InvasionReg {
             () -> EntityType.Builder.<Bijuu>of(Bijuu::new, MobCategory.MONSTER).sized(6.0f, 11.0f).clientTrackingRange(16).fireImmune()
                     .build(ShinobiPath.id("shukaku").toString()));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<Puppet>> PUPPET = ENTITIES.register("battle_puppet",
+            () -> EntityType.Builder.<Puppet>of(Puppet::new, MobCategory.MONSTER).sized(0.7f, 1.9f).clientTrackingRange(10)
+                    .build(ShinobiPath.id("battle_puppet").toString()));
+
     static <T extends Item> DeferredItem<T> item(String id, Supplier<T> s) {
         DeferredItem<T> d = ITEMS.register(id, s);
         TAB.add(d);
@@ -52,6 +56,14 @@ public final class InvasionReg {
     public static final DeferredItem<ContractScrollItem> TOAD_CONTRACT = item("toad_contract", () -> new ContractScrollItem("toad", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<ContractScrollItem> SNAKE_CONTRACT = item("snake_contract", () -> new ContractScrollItem("snake", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<ContractScrollItem> NINKEN_CONTRACT = item("ninken_contract", () -> new ContractScrollItem("ninken", new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+
+    public static final DeferredItem<CleaverItem> KUBIKIRIBOCHO = item("kubikiribocho", () -> new CleaverItem(new Item.Properties().rarity(Rarity.EPIC)
+            .attributes(net.minecraft.world.item.SwordItem.createAttributes(com.tylermessick.shinobipath.gear.GearReg.CHAKRA_METAL, 8, -3.0f))));
+    public static final DeferredItem<GiantFanItem> GIANT_FAN = item("giant_fan", () -> new GiantFanItem(new Item.Properties().durability(500).rarity(Rarity.RARE)));
+    public static final DeferredItem<FactionArmorItem> ANBU_MASK = item("anbu_mask", () -> new FactionArmorItem(com.tylermessick.shinobipath.gear.GearReg.ANBU, Factions.ANBU,
+            new Item.Properties().durability(net.minecraft.world.item.ArmorItem.Type.HELMET.getDurability(25)).rarity(Rarity.UNCOMMON)));
+    public static final DeferredItem<FactionArmorItem> SLASHED_HEADBAND = item("slashed_headband", () -> new FactionArmorItem(com.tylermessick.shinobipath.gear.GearReg.ROGUE, Factions.ROGUE,
+            new Item.Properties().durability(net.minecraft.world.item.ArmorItem.Type.HELMET.getDurability(20))));
 
     public static List<Supplier<? extends ItemLike>> tabOrder() { return TAB; }
 
@@ -67,6 +79,7 @@ public final class InvasionReg {
         e.put(SNAKE.get(), Summon.attributes(Summon.Kind.SNAKE).build());
         e.put(GIANT_SNAKE.get(), Summon.attributes(Summon.Kind.GIANT_SNAKE).build());
         e.put(SHUKAKU.get(), Bijuu.attributes().build());
+        e.put(PUPPET.get(), Puppet.attributes().build());
     }
 
     @SubscribeEvent

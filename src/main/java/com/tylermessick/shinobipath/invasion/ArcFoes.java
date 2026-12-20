@@ -1,0 +1,185 @@
+package com.tylermessick.shinobipath.invasion;
+
+import com.tylermessick.shinobipath.core.Chakra;
+import com.tylermessick.shinobipath.core.ModAttachments;
+import com.tylermessick.shinobipath.core.ShinobiData;
+import com.tylermessick.shinobipath.entity.SpellFx;
+import com.tylermessick.shinobipath.move.Fx;
+import com.tylermessick.shinobipath.move.NpcCast;
+import com.tylermessick.shinobipath.village.NinjaFoe;
+import com.tylermessick.shinobipath.village.Role;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * What the 0.3 foes and bosses do beyond their jutsu (all original characters):
+ * Sound ninja and elites send a blocky shock of sound down a cone (dizzy, thrown back). Puppeteers raise two battle
+ * puppets. The Serpent Sage calls snakes, lashes out with snake hands, and his bite can leave the Curse Mark. The Sand
+ * Warden hides behind his sand; beaten down, he lets Shukaku loose if it is free. The Bone Wraith raises a bone forest.
+ * Kuro, the defector, burns with a curse of his own at half health.
+ */
+public final class ArcFoes {
+    private ArcFoes() {}
+
+    public static boolean hasSpecial(Role r) {
+        return r == Role.SOUND || r == Role.SOUND_ELITE || r == Role.PUPPETEER;
+    }
+
+    /** Health fraction where this foe stops fighting, or 0 if it fights to the end. */
+    public static float yieldAt(NinjaFoe f) {
+        return switch (f.role()) {
+            case SAND_WARDEN -> 0.3f;
+            case DEFECTOR -> 0.12f;
+            default -> 0f;
+        };
+    }
+
+    static void fx(ServerLevel sl, String kind, Vec3 at, float size, int life, Vec3 dir) {
+        SpellFx f = SpellFx.create(sl, kind, "arc", at);
+        f.setSize(size).setLife(life);
+        if (dir != null) f.setDir(dir);
+        sl.addFreshEntity(f);
+    }
+
+    public static void special(NinjaFoe f, LivingEntity t) {
+        ServerLevel sl = (ServerLevel) f.level();
+        switch (f.role()) {
+            case SOUND, SOUND_ELITE -> soundWave(f, t, f.role() == Role.SOUND_ELITE ? 8 : 6);
+            case PUPPETEER -> puppets(f, t);
+            case SERPENT -> {
+                switch (f.getRandom().nextInt(3)) {
+                    case 0 -> snakes(f, t);
+                    case 1 -> snakeHands(f, t);
+                    default -> curseBite(f, t);
+                }
+            }
+            case SAND_WARDEN -> NpcCast.cast(f, f.getRandom().nextBoolean() ? "sand_coffin" : "sand_burial", t);
+            case BONE_WRAITH -> NpcCast.cast(f, "bracken_dance", t);
+            case DEFECTOR -> {
+                if (f.getHealth() < f.getMaxHealth() * 0.5f && !f.getPersistentData().getBoolean("cursed")) {
+                    f.getPersistentData().putBoolean("cursed", true);
+                    f.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 60, 1));
+                    f.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 60, 1));
+                    fx(sl, "curse_marks", f.position(), 1f, 20 * 60, null);
+                    for (ServerPlayer p : sl.getEntitiesOfClass(ServerPlayer.class, f.getBoundingBox().inflate(32)))
+                        p.displayClientMessage(Component.translatable("arc.shinobipath.defector.curse").withStyle(ChatFormatting.DARK_PURPLE), false);
+                } else NpcCast.cast(f, "chidori", t);
+            }
+            default -> {}
+        }
+    }
+
+    static void soundWave(NinjaFoe f, LivingEntity t, float len) {
+        if (f.distanceTo(t) > len) return;
+        ServerLevel sl = (ServerLevel) f.level();
+        Vec3 dir = t.position().subtract(f.position()).normalize();
+        fx(sl, "sound_wave", f.position().add(0, 1.2, 0), len, 14, dir);
+        sl.playSound(null, f.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 0.6f, 1.8f);
+        for (LivingEntity e : Fx.cone(sl, f.getEyePosition(), dir, 30, len, f)) {
+            e.hurt(f.damageSources().mobAttack(f), 4f);
+            e.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 0));
+            e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
+            e.setDeltaMovement(dir.scale(1.1).add(0, 0.3, 0));
+            e.hurtMarked = true;
+        }
+    }
+
+    static void puppets(NinjaFoe f, LivingEntity t) {
+        ServerLevel sl = (ServerLevel) f.level();
+        long alive = sl.getEntitiesOfClass(Puppet.class, f.getBoundingBox().inflate(32), p -> f.getUUID().equals(p.master)).size();
+        if (alive >= 2) return;
+        for (int i = 0; i < 2 - alive; i++) {
+            Puppet p = InvasionReg.PUPPET.get().create(sl);
+            if (p == null) return;
+            Vec3 at = f.position().add(i == 0 ? 1.5 : -1.5, 0, 1);
+            p.master = f.getUUID();
+            p.moveTo(at.x, at.y, at.z, f.getYRot(), 0);
+            p.setTarget(t);
+            sl.addFreshEntity(p);
+            fx(sl, "smoke_puff", at.add(0, 1, 0), 1.2f, 14, null);
+        }
+        sl.playSound(null, f.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 1f, 1.5f);
+    }
+
+    static void snakes(NinjaFoe f, LivingEntity t) {
+        ServerLevel sl = (ServerLevel) f.level();
+        for (int i = 0; i < 2; i++) {
+            Summon s = InvasionReg.SNAKE.get().create(sl);
+            if (s == null) return;
+            s.wild = true;
+            Vec3 at = f.position().add(f.getRandom().nextGaussian() * 2, 0, f.getRandom().nextGaussian() * 2);
+            s.moveTo(at.x, at.y, at.z, 0, 0);
+            s.setTarget(t);
+            sl.addFreshEntity(s);
+            fx(sl, "summon_smoke", at.add(0, 0.6, 0), 1.4f, 20, null);
+        }
+    }
+
+    /** Hidden Shadow Snake Hands: snakes shoot from the sleeve, bite and drag the target in. */
+    static void snakeHands(NinjaFoe f, LivingEntity t) {
+        if (f.distanceTo(t) > 14) return;
+        ServerLevel sl = (ServerLevel) f.level();
+        Vec3 from = f.position().add(0, 1.3, 0);
+        fx(sl, "snake_hands", from, (float) from.distanceTo(t.position().add(0, 1, 0)), 14, t.position().add(0, 1, 0).subtract(from));
+        t.hurt(f.damageSources().mobAttack(f), 7f);
+        t.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 1));
+        t.setDeltaMovement(from.subtract(t.position()).normalize().scale(1.2).add(0, 0.3, 0));
+        t.hurtMarked = true;
+        sl.playSound(null, f.blockPosition(), SoundEvents.SILVERFISH_AMBIENT, SoundSource.HOSTILE, 1.5f, 0.6f);
+    }
+
+    /** A lunge and a bite on the neck. One time in three it leaves the Curse Mark on a shinobi who has none. */
+    static void curseBite(NinjaFoe f, LivingEntity t) {
+        if (f.distanceTo(t) > 10) return;
+        Vec3 to = t.position().subtract(f.position());
+        f.teleportTo(t.getX() - to.normalize().x * 1.2, t.getY(), t.getZ() - to.normalize().z * 1.2);
+        f.doHurtTarget(t);
+        if (t instanceof ServerPlayer p && f.getRandom().nextInt(3) == 0) {
+            ShinobiData d = p.getData(ModAttachments.SHINOBI);
+            if (d.curseMark == 0) {
+                d.curseMark = 1;
+                p.displayClientMessage(Component.translatable("arc.shinobipath.curse_mark").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD), false);
+                Chakra.sync(p, true);
+            }
+        }
+    }
+
+    public static void yielded(NinjaFoe f) {
+        if (f.isRemoved() || !(f.level() instanceof ServerLevel sl)) return;
+        if (f.role() == Role.SAND_WARDEN) {
+            fx(sl, "sand_collapse", f.position().add(0, 1, 0), 2f, 30, null);
+            boolean free = !BijuuSite.held(sl.getServer(), "shukaku");
+            for (ServerPlayer p : sl.getEntitiesOfClass(ServerPlayer.class, f.getBoundingBox().inflate(48)))
+                p.displayClientMessage(Component.translatable(free ? "arc.shinobipath.warden.unleash" : "arc.shinobipath.warden.yield")
+                        .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+            if (free) {
+                Bijuu b = InvasionReg.SHUKAKU.get().create(sl);
+                if (b != null) {
+                    b.moveTo(f.getX(), f.getY(), f.getZ(), f.getYRot(), 0);
+                    b.setMode(Bijuu.Mode.WILD);
+                    sl.addFreshEntity(b);
+                    sl.playSound(null, f.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1.2f, 0.5f);
+                }
+            }
+            InvasionArc.bossDown(sl, f);
+            f.discard();
+        } else if (f.role() == Role.DEFECTOR) {
+            fx(sl, "smoke_puff", f.position().add(0, 0.9, 0), 1.6f, 16, null);
+            InvasionArc.bossDown(sl, f);
+            f.discard();
+        }
+    }
+
+    public static void down(NinjaFoe f, DamageSource src) {
+        if (f.level() instanceof ServerLevel sl) InvasionArc.foeDown(sl, f, src);
+    }
+}

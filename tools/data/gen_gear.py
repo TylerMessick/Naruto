@@ -14,8 +14,9 @@ def w(path, obj):
 FLAT = ['kunai', 'shuriken', 'explosive_tag', 'smoke_bomb', 'leaf_headband', 'chunin_vest', 'jonin_vest', 'shinobi_pants',
         'shinobi_sandals', 'chakra_paper', 'soldier_pill', 'food_pill', 'blood_pill', 'ichiraku_ramen', 'jutsu_scroll',
         'raw_chakra_metal', 'chakra_metal_ingot', 'chakra_metal_nugget', 'ninja_ink', 'leaf_map',
-        'fuma_shuriken', 'senbon', 'flash_bomb', 'ninja_wire', 'training_weights', 'ninken_pup', 'heaven_scroll', 'earth_scroll']
-HANDHELD = ['katana', 'chakra_blade', 'bo_staff']
+        'fuma_shuriken', 'senbon', 'flash_bomb', 'ninja_wire', 'training_weights', 'ninken_pup', 'heaven_scroll', 'earth_scroll',
+        'anbu_mask', 'slashed_headband', 'toad_contract', 'snake_contract', 'ninken_contract']
+HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan']
 CUBES = ['chakra_metal_ore', 'deepslate_chakra_metal_ore', 'chakra_metal_block']
 
 def models():
@@ -75,6 +76,8 @@ def recipes():
     shapeless('ichiraku_ramen', ['minecraft:bowl', 'minecraft:wheat', 'minecraft:wheat', 'minecraft:cooked_porkchop', 'minecraft:egg', 'minecraft:dried_kelp'],
               'ichiraku_ramen', cat='misc')
     # Ninja Workbench only
+    ninja('slashed_headband', ['F', 'H'], {'F': 'minecraft:flint', 'H': 'leaf_headband'}, 'slashed_headband')
+    ninja('ninken_contract', ['B', 'P', 'I'], {'B': 'minecraft:bone', 'P': 'minecraft:paper', 'I': 'ninja_ink'}, 'ninken_contract')
     ninja('kunai', ['I', 'L'], {'I': I, 'L': 'minecraft:leather'}, 'kunai', 4)
     ninja('shuriken', [' N ', 'NIN', ' N '], {'N': 'minecraft:iron_nugget', 'I': I}, 'shuriken', 8)
     ninja('explosive_tag', ['PGP', 'PIP'], {'P': 'minecraft:paper', 'G': 'minecraft:gunpowder', 'I': 'ninja_ink'}, 'explosive_tag', 3)
@@ -125,6 +128,7 @@ def epicfight():
     w(f'data/{NS}/capabilities/weapons/katana.json', {'attributes': {'common': {'impact': 1.4, 'max_strikes': 1, 'armor_negation': 10.0}}, 'type': 'epicfight:uchigatana'})
     w(f'data/{NS}/capabilities/weapons/chakra_blade.json', {'attributes': {'common': {'impact': 0.7, 'max_strikes': 1, 'armor_negation': 15.0}}, 'type': 'epicfight:dagger'})
     w(f'data/{NS}/capabilities/weapons/bo_staff.json', {'attributes': {'common': {'impact': 1.6, 'max_strikes': 3}}, 'type': 'epicfight:spear'})
+    w(f'data/{NS}/capabilities/weapons/kubikiribocho.json', {'attributes': {'common': {'impact': 2.6, 'max_strikes': 3, 'armor_negation': 10.0}}, 'type': 'epicfight:greatsword'})
     w(f'data/{NS}/capabilities/weapons/kunai.json', {'attributes': {'common': {'impact': 0.6, 'max_strikes': 1}}, 'type': 'epicfight:dagger'})
 
 if __name__ == '__main__':

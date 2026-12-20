@@ -61,6 +61,7 @@ public final class Missions {
                 case "hunt" -> Component.translatable("mission.shinobipath.goal.hunt", need, Component.translatable("npc.shinobipath." + target));
                 case "hideout" -> Component.translatable("mission.shinobipath.goal.hideout", need, at.getX(), at.getZ());
                 case "outpost" -> Component.translatable("mission.shinobipath.goal.outpost", need, at.getX(), at.getZ());
+                case "invasion", "serpent_lab", "retrieval" -> ArcMissions.goal(this);
                 default -> Component.translatable("mission.shinobipath.goal.waves");
             };
         }
@@ -100,6 +101,7 @@ public final class Missions {
             out.add(new Plan("hideout", "B", "hideout", "rogue", 5, 650 + r.nextInt(150), 950, away(home, r, 450, 800)));
             out.add(new Plan("outpost", "B", "outpost", "rogue", 3, 700 + r.nextInt(150), 1000, away(home, r, 500, 850)));
         }
+        ArcMissions.plans(p, r, home, out);
         return out;
     }
 
@@ -156,9 +158,12 @@ public final class Missions {
                 case "hunt" -> GearReg.KUNAI.get();
                 case "hideout" -> Items.MOSSY_STONE_BRICKS;
                 case "outpost" -> Items.SPRUCE_FENCE;
+                case "invasion" -> Items.BELL;
+                case "serpent_lab" -> Items.SLIME_BALL;
+                case "retrieval" -> Items.COMPASS;
                 default -> Items.PRISMARINE_SHARD;
             });
-            Component name = Component.literal("[" + m.rank() + "] ").withStyle(m.rank().equals("B") ? ChatFormatting.GOLD : m.rank().equals("C") ? ChatFormatting.DARK_RED : ChatFormatting.DARK_GREEN).append(m.name());
+            Component name = Component.literal("[" + m.rank() + "] ").withStyle(m.rank().equals("A") ? ChatFormatting.LIGHT_PURPLE : m.rank().equals("B") ? ChatFormatting.GOLD : m.rank().equals("C") ? ChatFormatting.DARK_RED : ChatFormatting.DARK_GREEN).append(m.name());
             out.add(new Services.Offer(new Row(icon, name, m.goal(), m.ryo(), Component.translatable("npc.shinobipath.accept"), true), sp -> accept(sp, m)));
         }
         return out;
@@ -190,10 +195,11 @@ public final class Missions {
             }
         }
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
-        d.ryo += m.ryo();
+        d.ryo += com.tylermessick.shinobipath.invasion.Factions.pay(d, m.ryo());
         d.missionsDone++;
         setActive(p, null);
         Progression.addXp(p, m.xp());
+        if (ArcMissions.arc(m.kind())) ArcMissions.reward(p, m.kind());
         if (m.kind().equals("hideout")) {
             ItemStack scroll = BRank.scrollFor(p);
             if (!p.getInventory().add(scroll)) p.drop(scroll, false);
@@ -250,5 +256,6 @@ public final class Missions {
             if (dx * dx + dz * dz < 64 * 64) BRank.wakeHideout(p, t);
         }
         if (kind.equals("outpost") && t.getInt("have") < t.getInt("need")) BRank.outpostTick(p, t);
+        if (ArcMissions.arc(kind) && t.getInt("have") < t.getInt("need")) ArcMissions.tick(p, t);
     }
 }

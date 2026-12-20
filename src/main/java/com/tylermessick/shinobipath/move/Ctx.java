@@ -86,19 +86,25 @@ public final class Ctx {
     /** Alias of {@link #jutsu()}. */
     public JutsuDef move() { return jutsu; }
     public Params params() { return params; }
-    public float f(String key) { return params.f(key); }
+    public float f(String key) { return fan(key, params.f(key)); }
     public int i(String key) { return params.i(key); }
     public int i(String key, int fallback) { return params.i(key, fallback); }
-    public float f(String key, float fallback) { return params.f(key, fallback); }
+    public float f(String key, float fallback) { return fan(key, params.f(key, fallback)); }
+
+    /** Giant Iron Fan: a Wind jutsu cast with the fan in hand reaches 50% farther (range, length and radius keys). */
+    private float fan(String key, float v) {
+        if (!"wind".equals(jutsu.category()) || !com.tylermessick.shinobipath.invasion.GiantFanItem.held(caster)) return v;
+        return key.startsWith("range") || key.startsWith("length") || key.startsWith("radius") || key.startsWith("reach") ? v * 1.5f : v;
+    }
     public boolean b(String key) { return params.b(key); }
     public String s(String key) { return params.s(key); }
 
     /** A param that scales by mastery tier: "key" at Novice up to "key_master" at Master (linear), or just "key". */
     public float tiered(String key) {
         float a = params.f(key);
-        if (!params.has(key + "_master")) return a;
+        if (!params.has(key + "_master")) return fan(key, a);
         float b = params.f(key + "_master");
-        return a + (b - a) * tier / (float) Mastery.MASTER;
+        return fan(key, a + (b - a) * tier / (float) Mastery.MASTER);
     }
 
     /** Palette key for SpellFx: the element ("fire"), "none", or the rare ability id. */

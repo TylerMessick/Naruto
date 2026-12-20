@@ -96,6 +96,14 @@ public class NinjaFoe extends Monster implements HasRole {
             case MIRROR -> { hp = 160; dmg = 6; speed = 0.36; }
             case EXAMINEE -> { hp = 34 + tier * 12; dmg = 4 + tier; speed = 0.32; }
             case AMBUSHER -> { hp = 240; dmg = 9; speed = 0.36; }
+            case SOUND -> { hp = 40 + tier * 10; dmg = 5; speed = 0.32; }
+            case SAND_SHINOBI -> { hp = 40 + tier * 10; dmg = 5; speed = 0.31; }
+            case PUPPETEER -> { hp = 34; dmg = 3; speed = 0.28; }
+            case SOUND_ELITE -> { hp = 140; dmg = 8; speed = 0.34; }
+            case SERPENT -> { hp = 420; dmg = 11; speed = 0.36; }
+            case SAND_WARDEN -> { hp = 380; dmg = 9; speed = 0.3; }
+            case BONE_WRAITH -> { hp = 400; dmg = 12; speed = 0.35; }
+            case DEFECTOR -> { hp = 360; dmg = 10; speed = 0.38; }
             default -> { hp = 30; dmg = 4; }
         }
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
@@ -111,7 +119,7 @@ public class NinjaFoe extends Monster implements HasRole {
         };
         setItemSlot(EquipmentSlot.MAINHAND, main);
         setDropChance(EquipmentSlot.MAINHAND, r == Role.ROGUE ? 0.25f : 0f);
-        if (r == Role.ROGUE || r == Role.SPAR || r == Role.EXAMINEE) setItemSlot(EquipmentSlot.HEAD, new ItemStack(GearReg.HEADBAND.get()));
+        if (r == Role.ROGUE || r == Role.SPAR || r == Role.EXAMINEE || r == Role.SOUND || r == Role.SAND_SHINOBI || r == Role.SOUND_ELITE) setItemSlot(EquipmentSlot.HEAD, new ItemStack(GearReg.HEADBAND.get()));
         setDropChance(EquipmentSlot.HEAD, 0f);
         setCustomName(Component.translatable(r.langKey()));
         setCustomNameVisible(r.boss() || r == Role.SPAR);
@@ -154,6 +162,13 @@ public class NinjaFoe extends Monster implements HasRole {
                 default -> tier() >= 2 ? List.of("great_fireball", "phoenix_flower") : List.of("phoenix_flower");
             };
             case AMBUSHER -> List.of("great_fire_annihilation", "earth_dragon_bullets", "water_shark_bomb", "vacuum_blade");
+            case SOUND -> List.of("great_breakthrough");
+            case SAND_SHINOBI -> skin() == 0 ? List.of("great_breakthrough", "vacuum_blade") : List.of("earth_dragon_bullets");
+            case SOUND_ELITE -> skin() == 0 ? List.of("great_fireball", "earth_dragon_bullets") : List.of("water_shark_bomb", "vacuum_blade");
+            case SERPENT -> List.of("vacuum_blade", "great_breakthrough", "great_fire_annihilation");
+            case SAND_WARDEN -> List.of("sand_coffin", "sand_burial", "drilling_air_bullet");
+            case BONE_WRAITH -> List.of("finger_bullets", "larch_dance");
+            case DEFECTOR -> List.of("chidori", "great_fireball", "phoenix_flower");
             case MIRROR -> List.of();
             default -> List.of();
         };
@@ -183,7 +198,7 @@ public class NinjaFoe extends Monster implements HasRole {
             jutsuCd = role().boss() ? 90 : role() == Role.SPAR ? 110 - Math.min(60, examRank * 12) : 160;
             getNavigation().stop();
         }
-        if (role().boss() && !waterClone && --specialCd <= 0) {
+        if ((role().boss() || com.tylermessick.shinobipath.invasion.ArcFoes.hasSpecial(role())) && !waterClone && --specialCd <= 0) {
             Bosses.special(this, t);
             specialCd = role() == Role.SWORDSMAN ? 240 : 200;
         }
@@ -222,6 +237,9 @@ public class NinjaFoe extends Monster implements HasRole {
         if (!level().isClientSide && role() == Role.SPAR && getHealth() <= getMaxHealth() * 0.15f && isAlive()) {
             Exams.opponentYields(this);
         }
+        if (!level().isClientSide && isAlive() && com.tylermessick.shinobipath.invasion.ArcFoes.yieldAt(this) > 0 && getHealth() <= getMaxHealth() * com.tylermessick.shinobipath.invasion.ArcFoes.yieldAt(this)) {
+            com.tylermessick.shinobipath.invasion.ArcFoes.yielded(this);
+        }
         if (!level().isClientSide && role() == Role.AMBUSHER && getHealth() <= getMaxHealth() * 0.35f && isAlive()) {
             ChuninExam.ambusherYields(this);
         }
@@ -239,6 +257,7 @@ public class NinjaFoe extends Monster implements HasRole {
             return;
         }
         if (role() == Role.EXAMINEE && !level().isClientSide && !carries.isEmpty()) ChuninExam.dropScroll(this);
+        if (!level().isClientSide) com.tylermessick.shinobipath.invasion.ArcFoes.down(this, src);
         super.die(src);
         if (!level().isClientSide) Missions.onFoeDown(this, src);
     }

@@ -42,6 +42,9 @@ public class Summon extends TamableAnimal implements PlayerRideableJumping {
     public enum Kind { TOAD, GIANT_TOAD, SNAKE, GIANT_SNAKE }
 
     private int specialCd = 40;
+    /** A wild summon (called by a boss): hunts players and fades after {@code wildLife} ticks. */
+    public boolean wild;
+    public int wildLife = 600;
     private float jumpPower;
     private boolean leaping;
 
@@ -86,6 +89,7 @@ public class Summon extends TamableAnimal implements PlayerRideableJumping {
         targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
         targetSelector.addGoal(3, new HurtByTargetGoal(this));
+        targetSelector.addGoal(4, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, e -> wild));
     }
 
     @Override
@@ -121,6 +125,12 @@ public class Summon extends TamableAnimal implements PlayerRideableJumping {
     public void tick() {
         super.tick();
         if (level().isClientSide) return;
+        if (wild) {
+            if (--wildLife <= 0) poof();
+            LivingEntity t0 = getTarget();
+            if (t0 != null && t0.isAlive() && --specialCd <= 0) special(t0);
+            return;
+        }
         LivingEntity owner = getOwner();
         if (owner == null || !owner.isAlive() || owner.level() != level()) { poof(); return; }
         if (tickCount % 20 == 0 && owner instanceof ServerPlayer p && !p.getAbilities().instabuild) {

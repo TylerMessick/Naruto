@@ -73,7 +73,11 @@ def paint(ch):
         e = ch.extra
         if 'headband' in e and f != 'top' and f != 'bottom' and y in (2, 3):
             if f == 'front' and 2 <= x <= 5: return C('#c9d0da') if not ('slashed' in e and x == 3 + (y - 2)) else C('#3a3f48')
-            return C('#2b3570')
+            return C('#5a2a6a') if 'band_purple' in e else C('#8a6a3a') if 'band_tan' in e else C('#2b3570')
+        if 'paint' in e and f == 'front' and ((y == 5 and x in (1, 6)) or (y in (3, 6) and x in (2, 5))): return C('#6a2a8a')
+        if 'dots' in e and f == 'front' and y == 1 and x in (2, 5): return C('#c0303a')
+        if 'snake_eyes' in e and f == 'front' and y == 4 and x in (2, 5): return C('#e8c030')
+        if 'snake_eyes' in e and f == 'front' and y == 5 and x in (1, 2, 5, 6): return C('#6a3a7a')
         if 'headscarf' in e and f != 'bottom' and (f == 'top' or y < 3): return ch.wrap
         if 'hood' in e and f != 'bottom':
             if f == 'front': return ch.wrap if (y < 2 or x in (0, 7)) else None
@@ -101,6 +105,8 @@ def paint(ch):
         if y >= 10: return ch.pants
         if f == 'front' and y == 0 and 2 <= x <= 5 and ch.sleeve != 'coat': return shade(ch.skin, 0.95)
         if 'coat' in ch.extra and f == 'front' and x in (3, 4): return shade(t, 0.75)
+        if 'gourd' in ch.extra and f == 'back' and 1 <= x <= 6 and 1 <= y <= 10 and (x - 3.5) ** 2 / 9 + ((y - 4) if y < 5 else (y - 7) * 0.7) ** 2 / 9 <= 1: return C('#b8865a') if (x + y) % 4 else C('#9a6a40')
+        if 'rope' in ch.extra and y == 7: return C('#7a4a9a')
         return t
     part('body', body)
     def jacket(f, x, y, w, h):
@@ -193,6 +199,33 @@ CAST = {
                        extra=['headband', 'sash', 'wraps'], accent='#d0b090'),
     'ambusher_0': Char(skin='#c8b49a', hair='#283020', style='long', top='#3a4a30', pants='#2a3424', shoes='#181c14',
                        extra=['visor', 'coat', 'leg_wraps'], accent='#c8902a', eyes='#c8902a', wrap='#5a6a48'),
+    # 0.3: Sound, Sand and the original arc bosses (all original designs)
+    'sound_0': Char(skin='#d0a07c', hair='#2a2228', style='spiky', top='#7a7468', pants='#4a4440', shoes='#24201e',
+                    extra=['headband', 'band_purple', 'rope', 'wraps'], accent='#7a4a9a', wrap='#c8bca8'),
+    'sound_1': Char(skin='#e0b898', hair='#3a3040', style='long', top='#5a5450', pants='#3a3634', shoes='#1c1a18',
+                    extra=['headband', 'band_purple', 'rope', 'scarf', 'leg_wraps'], accent='#7a4a9a', wrap='#a89c88'),
+    'puppeteer_0': Char(skin='#d8aa84', hair='#2a2420', style='bald', top='#1a1a24', pants='#1a1a24', shoes='#141418',
+                        extra=['hood', 'paint', 'leg_wraps'], wrap='#1a1a24'),
+    'sound_elite_0': Char(skin='#d6a884', hair='#1a181e', style='spiky', top='#e8e2d4', pants='#2a2630', shoes='#18161a',
+                          extra=['headband', 'band_purple', 'rope', 'dots', 'wraps'], accent='#7a4a9a', wrap='#3a3440'),
+    'sound_elite_1': Char(skin='#c8946c', hair='#d8d8d8', style='long', top='#e8e2d4', pants='#2a2630', shoes='#18161a',
+                          extra=['headband', 'band_purple', 'rope', 'leg_wraps'], accent='#7a4a9a', wrap='#3a3440'),
+    'serpent_0': Char(skin='#ece6e0', hair='#141418', style='long', top='#d8d2c2', pants='#2a2440', shoes='#1a1828',
+                      extra=['snake_eyes', 'rope', 'coat', 'leg_wraps'], eyes='#e8c030', accent='#7a4a9a', wrap='#3a3260'),
+    'sand_warden_0': Char(skin='#e8c4a0', hair='#a83a2a', style='spiky', top='#6a3a2a', pants='#3a2a20', shoes='#241a14',
+                          extra=['gourd', 'headband', 'band_tan', 'wraps'], eyes='#5ab890', wrap='#c8a878', belt='#d8c8a8'),
+    'bone_wraith_0': Char(skin='#f0e8de', hair='#e8e8ec', style='long', top='#eeeae2', pants='#eeeae2', shoes='#9a9488',
+                          extra=['dots', 'kimono', 'rope'], eyes='#3a6a4a', accent='#7a4a9a'),
+    'defector_0': Char(skin='#e4c2a2', hair='#1a1a2a', style='spiky', top='#e8e2d4', pants='#2a2630', shoes='#18161a',
+                       extra=['rope', 'wraps', 'leg_wraps'], eyes='#a01818', accent='#7a4a9a', wrap='#3a3440'),
+    'sand_shinobi_0': Char(skin='#c89068', hair='#3a2418', style='short', top='#b8a078', vest='#8a7a52', pants='#5a4a34', shoes='#2a2018',
+                           extra=['headband', 'band_tan', 'headscarf', 'wraps'], wrap='#d8c8a0'),
+    'sand_shinobi_1': Char(skin='#e0b490', hair='#5a3a22', style='long', top='#a89068', vest='#7a6a48', pants='#4a3c2a', shoes='#241a12',
+                           extra=['headband', 'band_tan', 'scarf', 'leg_wraps'], wrap='#d8c8a0', accent='#a87a40'),
+    'broker_0': Char(skin='#c8946c', hair='#2a2a2a', style='short', top='#3a3428', pants='#2a261e', shoes='#1a1812',
+                     extra=['hood', 'mask_lower', 'wraps'], wrap='#4a4232'),
+    'kazekage_aide_0': Char(skin='#d8aa84', hair='#3a2a22', style='ponytail', top='#e8e0cc', pants='#c8b898', shoes='#6a5a40',
+                            extra=['headband', 'band_tan', 'kimono', 'sash'], accent='#3a6a9a'),
 }
 
 def main():

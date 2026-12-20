@@ -6,7 +6,7 @@ import java.util.Set;
 public final class Versions {
     private Versions() {}
 
-    public static final Set<String> LIVE = Set.of("0.1", "0.2");
+    public static final Set<String> LIVE = Set.of("0.1", "0.2", "0.3");
 
     public static boolean live(String v) {
         return LIVE.contains(v);
