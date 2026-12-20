@@ -1162,5 +1162,13 @@
   "screen.shinobipath.scroll_keys": "Click a jutsu, then a card to equip it. Right-click a card to clear it. Scroll to see more.",
   "screen.shinobipath.xp_line": "XP %s / %s",
   "screen.shinobipath.xp_ready": "XP %s (exam ready)",
-  "screen.shinobipath.none_equipped": "Nothing equipped yet. Open the Jutsu Scroll to fill your loadout."
+  "screen.shinobipath.none_equipped": "Nothing equipped yet. Open the Jutsu Scroll to fill your loadout.",
+  "contract_title.shinobipath.toad": "Toad",
+  "contract_title.shinobipath.snake": "Snake",
+  "contract_title.shinobipath.slug": "Slug",
+  "contract_title.shinobipath.ninken": "Ninken",
+  "contract_title.shinobipath.monkey": "Monkey",
+  "contract_title.shinobipath.salamander": "Salamander",
+  "contract_title.shinobipath.clam": "Clam",
+  "contract_title.shinobipath.hawk": "Hawk"
 }

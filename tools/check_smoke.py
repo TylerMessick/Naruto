@@ -58,7 +58,6 @@ if problems and text:
 if problems and log:
     print('==== latest.log tail')
     print('\n'.join(log.splitlines()[-80:]))
-sys.exit(1 if problems else 0)
 
 # effect cost per jutsu (1.2.0): the ten heaviest by blocks asked for in one frame, and any that hit the block budget
 perf = re.findall(r'SMOKE perf (\S+) boxes=(\d+) wanted=(\d+) avg_ms=([\d.]+) max_ms=([\d.]+)', text)
@@ -67,3 +66,4 @@ if perf:
     out = ['effect cost (heaviest frame): name blocks_drawn blocks_wanted avg_ms max_ms'] + [' '.join(r) for r in rows]
     open(os.path.join(run, 'smoke-perf.txt'), 'w').write('\n'.join(out) + '\n')
     print('==== heaviest effects'); print('\n'.join(out[:11]))
+sys.exit(1 if problems else 0)

@@ -55,6 +55,13 @@ public final class TerrainChange {
     private record Pending(BlockState original, BlockState placed, long restoreAt) {}
 
     private static final Map<GlobalPos, Pending> PENDING = new LinkedHashMap<>();
+    /** Changes of more than this many blocks at once are applied quietly. */
+    static final int BULK = 24;
+    static final int QUIET = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
+    /** Most blocks put back in one tick; the rest follow on the next ticks, so a big restore never lands in one frame. */
+    static final int RESTORE_PER_TICK = 96;
+    /** The earliest game time anything is due back: until then the tick handler does not walk the list at all. */
+    private static long nextDue = Long.MAX_VALUE;
 
     /** Erases {@code blocks} (sets them to air) under {@code mode}. Returns how many changed. */
     public static int apply(ServerLevel level, Collection<BlockPos> blocks, Mode mode) {
@@ -78,13 +85,17 @@ public final class TerrainChange {
         if (mode == Mode.OFF) return 0;
         long now = level.getGameTime();
         int n = 0;
+        // a big change (a crater, a flood, a wall) is sent to clients without waking every neighbouring block: no
+        // cascade of neighbour and shape updates in one tick, which is what made large jutsu hitch
+        int flags = changes.size() > BULK ? QUIET : Block.UPDATE_ALL;
+        if (mode == Mode.TEMPORARY) nextDue = Math.min(nextDue, now + restoreT);
         for (Map.Entry<BlockPos, BlockState> e : changes.entrySet()) {
             BlockPos pos = e.getKey().immutable();
             BlockState to = e.getValue();
             BlockState from = level.getBlockState(pos);
             if (from == to || !level.isLoaded(pos)) continue;
             if (!changeable(level, pos, from, cause, maxHardness)) continue;
-            if (!level.setBlock(pos, to, Block.UPDATE_ALL)) continue;
+            if (!level.setBlock(pos, to, flags)) continue;
             n++;
             if (mode == Mode.TEMPORARY) {
                 GlobalPos g = GlobalPos.of(level.dimension(), pos);
@@ -107,9 +118,14 @@ public final class TerrainChange {
 
     @SubscribeEvent
     static void onTick(ServerTickEvent.Post e) {
-        if (PENDING.isEmpty()) return;
+        if (PENDING.isEmpty()) { nextDue = Long.MAX_VALUE; return; }
         MinecraftServer server = e.getServer();
+        long clock = server.overworld().getGameTime();
+        // game time is shared by every dimension, so one clock says whether anything can be due yet
+        if (clock < nextDue) return;
         Iterator<Map.Entry<GlobalPos, Pending>> it = PENDING.entrySet().iterator();
+        int done = 0;
+        long next = Long.MAX_VALUE;
         while (it.hasNext()) {
             Map.Entry<GlobalPos, Pending> en = it.next();
             ServerLevel level = server.getLevel(en.getKey().dimension());
@@ -117,23 +133,28 @@ public final class TerrainChange {
                 it.remove();
                 continue;
             }
-            if (level.getGameTime() < en.getValue().restoreAt()) continue;
-            restore(level, en.getKey().pos(), en.getValue());
+            long at = en.getValue().restoreAt();
+            if (level.getGameTime() < at) { next = Math.min(next, at); continue; }
+            if (done >= RESTORE_PER_TICK) { next = clock; continue; }
+            restore(level, en.getKey().pos(), en.getValue(), QUIET);
             it.remove();
+            done++;
         }
+        nextDue = next;
     }
 
-    private static void restore(ServerLevel level, BlockPos pos, Pending p) {
-        if (level.getBlockState(pos) == p.placed()) level.setBlock(pos, p.original(), Block.UPDATE_ALL);
+    private static void restore(ServerLevel level, BlockPos pos, Pending p, int flags) {
+        if (level.getBlockState(pos) == p.placed()) level.setBlock(pos, p.original(), flags);
     }
 
     /** Puts every pending temporary change back now. */
     public static void restoreAll(MinecraftServer server) {
         for (Map.Entry<GlobalPos, Pending> en : PENDING.entrySet()) {
             ServerLevel level = server.getLevel(en.getKey().dimension());
-            if (level != null) restore(level, en.getKey().pos(), en.getValue());
+            if (level != null) restore(level, en.getKey().pos(), en.getValue(), Block.UPDATE_ALL);
         }
         PENDING.clear();
+        nextDue = Long.MAX_VALUE;
     }
 
     public static int pending() {

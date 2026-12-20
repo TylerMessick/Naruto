@@ -25,7 +25,7 @@ import java.util.Locale;
  * the mouse is on. Click a jutsu, then a card, to equip it; right-click a card to clear it.
  */
 public final class JutsuScrollScreen extends PanelScreen {
-    private static final int ROWS = 10, ROW_H = 18;
+    private static final int ROWS = 10, ROW_H = 19;
     private static final int LX = 10, LW = 166, RX = 188, RW = 206;
 
     private String picked;
@@ -40,7 +40,7 @@ public final class JutsuScrollScreen extends PanelScreen {
     private String listKey = "";
 
     public JutsuScrollScreen() {
-        super(Component.translatable("screen.shinobipath.scroll"), 404, 250);
+        super(Component.translatable("screen.shinobipath.scroll"), 404, 262);
     }
 
     /** Selects a jutsu so its detail panel shows (the CI scene uses this for its menu screenshots). */
@@ -146,14 +146,14 @@ public final class JutsuScrollScreen extends PanelScreen {
             g.fill(LX, ry, LX + LW - 4, ry + ROW_H - 1, sel ? 0x609E2A1E : hv ? 0x40000000 : (i & 1) == 0 ? 0x18000000 : 0x0C000000);
             g.fill(LX, ry, LX + 2, ry + ROW_H - 1, 0xFF000000 | Ui.tint(j));
             RenderSystem.enableBlend();
-            g.blit(JutsuBar.icon(j.id()), LX + 4, ry, 0, 0, 16, 16, 16, 16);
+            g.blit(JutsuBar.icon(j.id()), LX + 4, ry + 1, 0, 0, 16, 16, 16, 16);
             // long names wrap onto a second line and shrink, so the whole name is always readable
-            Ui.fitBox(g, font, Component.translatable(j.langKey()), LX + 23, ry + (font.width(Component.translatable(j.langKey())) <= LW - 70 ? 4 : 0), LW - 70, ROW_H - 1, Parchment.INK);
+            Ui.fitBox(g, font, Component.translatable(j.langKey()), LX + 23, ry + (font.width(Component.translatable(j.langKey())) <= LW - 70 ? 5 : 0), LW - 70, ROW_H - 1, Parchment.INK);
             int xp = d.masteryXp(j.id());
             int tier = Mastery.tier(xp);
             int bx = LX + LW - 44;
-            for (int p = 0; p < 5; p++) g.fill(bx + p * 7, ry + 3, bx + p * 7 + 5, ry + 8, p <= tier ? 0xFFB0802A : 0x40000000);
-            Ui.bar(g, bx, ry + 10, 34, 5, Mastery.progress(xp), tier >= Mastery.MASTER ? 0xB0802A : 0x3A7A3A);
+            for (int p = 0; p < 5; p++) g.fill(bx + p * 7, ry + 4, bx + p * 7 + 5, ry + 9, p <= tier ? 0xFFB0802A : 0x40000000);
+            Ui.bar(g, bx, ry + 11, 34, 5, Mastery.progress(xp), tier >= Mastery.MASTER ? 0xB0802A : 0x3A7A3A);
             String id = j.id();
             click(LX, ry, LW - 4, ROW_H - 1, () -> picked = id.equals(picked) ? null : id);
         }
@@ -165,7 +165,7 @@ public final class JutsuScrollScreen extends PanelScreen {
             g.fill(LX + LW - 2, ly + (th - bh) * scroll / max, LX + LW, ly + (th - bh) * scroll / max + bh, 0xFF6A4A2A);
         }
         String count = known.isEmpty() ? "0" : (scroll + 1) + "-" + Math.min(known.size(), scroll + ROWS) + " / " + known.size();
-        Ui.fit(g, font, Component.empty().append(catName(hoverCat != null ? hoverCat : cat)).append("  " + count), LX, 224, LW, Parchment.INK_SOFT);
+        Ui.fit(g, font, Component.empty().append(catName(hoverCat != null ? hoverCat : cat)).append("  " + count), LX, 233, LW, Parchment.INK_SOFT);
 
         // loadout: ten cards, each showing its jutsu
         int head = Parchment.header(g, font, Component.translatable("screen.shinobipath.loadout", d.preset + 1), RX - 2, 24, RW - 5 * 18 - 4);
@@ -193,10 +193,10 @@ public final class JutsuScrollScreen extends PanelScreen {
 
         // detail: the hovered jutsu, else the picked one
         JutsuDef show = hover != null ? hover : picked == null ? null : SpRegistries.jutsu(access, picked).orElse(null);
-        Ui.well(g, RX - 2, 142, RW + 4, 92);
+        Ui.well(g, RX - 2, 142, RW + 4, 101);
         if (show != null) detail(g, d, show);
-        else Ui.fitBox(g, font, Component.translatable("screen.shinobipath.scroll_hint"), RX + 4, 148, RW - 8, 80, Parchment.INK_SOFT);
-        Ui.fit(g, font, Component.translatable("screen.shinobipath.scroll_keys"), LX, 238, pw - 20, Parchment.INK_SOFT);
+        else Ui.fitBox(g, font, Component.translatable("screen.shinobipath.scroll_hint"), RX + 4, 148, RW - 8, 90, Parchment.INK_SOFT);
+        Ui.fit(g, font, Component.translatable("screen.shinobipath.scroll_keys"), LX, 247, pw - 20, Parchment.INK_SOFT);
     }
 
     /** One loadout card: the equipped jutsu's painting, its key, mastery pips and chakra cost. */
@@ -254,7 +254,7 @@ public final class JutsuScrollScreen extends PanelScreen {
                 g.blit(JutsuBar.signIcon(j.signs().get(i)), x + (step - 13) / 2, sy, 12, 12, 0f, 0f, 32, 32, 32, 32);
             }
         }
-        Ui.fitBox(g, font, Component.translatable(j.langKey() + ".desc"), RX + 2, 212, RW - 4, 21, Parchment.INK);
+        Ui.fitBox(g, font, Component.translatable(j.langKey() + ".desc"), RX + 2, 212, RW - 4, 29, Parchment.INK);
     }
 
     public static int order(String category) {
