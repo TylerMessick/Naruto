@@ -1,0 +1,36 @@
+{
+  "id": "steaming_murder",
+  "category": "rare",
+  "rank": "chunin",
+  "version": "0.5",
+  "requires": {
+    "rare": "scorch_release",
+    "rare_stage": 2
+  },
+  "signs": [
+    "ram",
+    "ox",
+    "tiger"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 50,
+  "cooldown_t": 500,
+  "executor": "scorch_strike",
+  "params": {
+    "range": 24,
+    "damage": 26.0,
+    "damage_master": 38.0,
+    "dry_t": 200
+  },
+  "anim": {
+    "cast": "orb_thrust"
+  },
+  "vfx": "steaming_murder",
+  "sounds": {
+    "cast": "minecraft:entity.blaze.shoot",
+    "travel": "minecraft:block.fire.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

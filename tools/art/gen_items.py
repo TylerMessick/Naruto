@@ -736,6 +736,40 @@ def faction_layers():
     out['rogue'] = mk(band)
     return out
 
+def akatsuki_layer():
+    # black cloak with a high collar and red cloud blocks outlined in white (a faction emblem, our own pixel layout)
+    im = Image.new('RGBA', (64, 32))
+    def put(u, v, w, h, d, painter):
+        faces = {'top': (u + d, v, w, d), 'bottom': (u + d + w, v, w, d), 'right': (u, v + d, d, h), 'front': (u + d, v + d, w, h),
+                 'left': (u + d + w, v + d, d, h), 'back': (u + 2 * d + w, v + d, w, h)}
+        for f, (x0, y0, fw, fh) in faces.items():
+            for yy in range(fh):
+                for xx in range(fw):
+                    c = painter(f, xx, yy, fw, fh)
+                    if c: im.putpixel((x0 + xx, y0 + yy), c)
+    black, red, white = C('#16141a'), C('#c0303a'), C('#e8e4dc')
+    clouds = {(1, 3), (2, 3), (2, 2), (3, 3), (5, 7), (6, 7), (6, 6), (1, 9), (2, 9)}
+    def body(f, x, y, w, h):
+        if f == 'top': return black if (x < 2 or x > w - 3) else None
+        if (x, y) in clouds: return red
+        if any(abs(x - cx) + abs(y - cy) == 1 for (cx, cy) in clouds) and (x + y) % 3 == 0: return white
+        if f == 'front' and x in (w // 2 - 1, w // 2): return C('#2a2830')
+        return black
+    put(16, 16, 8, 12, 4, body)
+    def sleeve(f, x, y, w, h):
+        if f == 'top': return None
+        if (x + y * 2) % 11 == 0: return red
+        return black
+    put(40, 16, 4, 12, 4, sleeve)
+    def collar(f, x, y, w, h):
+        if f in ('top', 'bottom') or y < 5: return None
+        return black if not (f == 'front' and x in (3, 4)) else None
+    put(32, 0, 8, 8, 8, collar)
+    return im
+
+# 0.5 items
+ITEMS.update({'mangekyo_feather': ['................', '.........KK.....', '........KaaK....', '.......KaKaK....', '......KaKaaK....', '.....KaKaaK.....', '....KaKaaK......', '....KaaaK.......', '...KaKaK........', '...KaaK...KKK...', '..KaaK...KzZzK..', '..KaK....KZKZK..', '.KaK.....KzZzK..', '.KK.......KKK...', 'K...............', '................'], 'akatsuki_ring': ['................', '................', '.....KKKKKK.....', '....KyyyyyyK....', '...KyKKKKKKyK...', '...KyK....KyK...', '..KyK......KyK..', '..KyK.KZZK.KyK..', '..KyK.KzZK.KyK..', '..KyK......KyK..', '...KyK....KyK...', '...KyKKKKKKyK...', '....KyyyyyyK....', '.....KKKKKK.....', '................', '................'], 'akatsuki_cloak': ['..KKKK....KKKK..', '..KaaKKKKKKaaK..', '..KaaaaaaaaaaK..', '.KaaZZaaaaaaaaK.', '.KaZzZaaaaZZaaK.', '.KaaZaaaaaZzZaK.', '.KaaaaaaaaaZaaK.', '.KaaaaZZaaaaaaK.', '.KaaaZzZaaaaaaK.', '.KaaaaZaaaaaaaK.', '.KaaaaaaaaZZaaK.', '.KaaaaaaaZzZaaK.', '.KaaaaaaaaZaaaK.', '.KaaaaaaaaaaaaK.', '.KKKKKKKKKKKKKK.', '................'], 'clay_pouch': ['................', '................', '......KKKK......', '.....KnNNnK.....', '....KnNNNNnK....', '...KxxxxxxxxK...', '...KxXxxxxXxK...', '...KxxxXXxxxK...', '...KxxxxxxxxK...', '...KxXxxxxXxK...', '...KxxxxxxxxK...', '....KxxxxxxK....', '.....KKKKKK.....', '................', '................', '................'], 'zealot_scythe': ['KKKKKK..........', 'KZZZZZKK........', '.KKZZZZZK.......', '...KKZZZZK......', 'KKKKKKKZZK......', 'KZZZZZKKZZK.....', '.KKZZZZZKZK.....', '...KKKZZKoK.....', '.....KKKoK......', '......KoK.......', '.....KoK........', '....KoK.........', '...KoK..........', '..KoK...........', '.KoK............', 'KK..............'], 'samehada': ['..........KKK...', '.........KbBbK..', '........KbBBbK..', '.......KbBhBbK..', '......KbBhBBK...', '.....KbBhBBK....', '....KbBhBBK.....', '...KbBhBBK......', '..KbBBBBK.......', '..KbBBbK........', '..KKbbK.........', '.KaK.KK.........', 'KaK.............', 'KaK.............', 'KK..............', '................'], 'war_scroll': ['................', '..KKKKKKKKKKKK..', '.KRQKppppppKQRK.', '.KQRKpZpZppKRQK.', '.KRQKppppppKQRK.', '.KQRKpZZpZpKRQK.', '.KRQKppppppKQRK.', '.KQRKpZpZZpKRQK.', '.KRQKppppppKQRK.', '.KQRKppZpZpKRQK.', '.KRQKppppppKQRK.', '..KKKKKKKKKKKK..', '................', '................', '................', '................']})
+
 def grid(rows):
     im = Image.new('RGBA', (16, 16))
     for y, row in enumerate(rows):
@@ -878,6 +912,8 @@ def main():
     L1, L2 = armor_layers()
     L1.save(os.path.join(ROOT, 'models', 'armor', 'shinobi_layer_1.png'))
     L2.save(os.path.join(ROOT, 'models', 'armor', 'shinobi_layer_2.png'))
+    akatsuki_layer().save(os.path.join(ROOT, 'models', 'armor', 'akatsuki_layer_1.png'))
+    Image.new('RGBA', (64, 32)).save(os.path.join(ROOT, 'models', 'armor', 'akatsuki_layer_2.png'))
     for k, im in faction_layers().items():
         im.save(os.path.join(ROOT, 'models', 'armor', k + '_layer_1.png'))
         Image.new('RGBA', (64, 32)).save(os.path.join(ROOT, 'models', 'armor', k + '_layer_2.png'))

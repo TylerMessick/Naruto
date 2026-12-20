@@ -1,0 +1,26 @@
+{
+  "id": "scorch_release",
+  "tier": "uncommon",
+  "weight": 20,
+  "version": "0.5",
+  "palette": {
+    "mid": "#ff7a2a",
+    "light": "#ffe0a0",
+    "dark": "#7a2a0a",
+    "accent": "#ffffff"
+  },
+  "stages": [
+    {
+      "rank": "genin",
+      "jutsu": [
+        "scorch_orbs"
+      ]
+    },
+    {
+      "rank": "chunin",
+      "jutsu": [
+        "steaming_murder"
+      ]
+    }
+  ]
+}

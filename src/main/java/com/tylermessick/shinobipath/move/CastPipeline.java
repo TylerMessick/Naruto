@@ -140,6 +140,7 @@ public final class CastPipeline {
             ShinobiPath.LOG.error("precheck of jutsu {} failed", j.id(), ex);
             need = Reject.UNKNOWN;
         }
+        if (need == Reject.NONE && j.tags().contains("in_sage_mode") && !com.tylermessick.shinobipath.move.akatsuki.SageExecs.active(p)) need = Reject.NEEDS;
         if (need != Reject.NONE) return reject(p, slot, j.id(), need);
 
         long now = p.level().getGameTime();

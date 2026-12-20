@@ -13,7 +13,9 @@
   "cooldown_t": 100,
   "executor": "meditate",
   "tags": [
-    "bijuu_shukaku"
+    "bijuu_shukaku",
+    "bijuu_gyuki",
+    "bijuu_kurama"
   ],
   "anim": {
     "cast": "seal_release"

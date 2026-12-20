@@ -52,7 +52,7 @@ public final class Mindscape {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         if (d.bijuuBond < 2) {
             for (Bijuu old : ms.getEntitiesOfClass(Bijuu.class, new net.minecraft.world.phys.AABB(-40, 50, -40, 40, 100, 40))) old.discard();
-            Bijuu will = InvasionReg.SHUKAKU.get().create(ms);
+            Bijuu will = BeastKind.of(d.bijuu).type().create(ms);
             if (will != null) {
                 will.moveTo(0.5, 66, -12.5, 0, 0);
                 will.setMode(Bijuu.Mode.WILL);

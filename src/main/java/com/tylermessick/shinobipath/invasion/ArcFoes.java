@@ -75,6 +75,7 @@ public final class ArcFoes {
                 } else NpcCast.cast(f, "chidori", t);
             }
             case AWAKENED -> awakened(f, t);
+            case CLAY_ARTIST, STITCHED, ZEALOT, CROW, SHARK -> AkatsukiFoes.special(f, t);
             default -> {}
         }
     }

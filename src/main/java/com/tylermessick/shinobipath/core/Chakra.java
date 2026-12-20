@@ -27,7 +27,8 @@ public final class Chakra {
             case SANNIN -> 260;
             case KAGE -> 350;
         };
-        return 100 + d.eff(Stat.CAPACITY) * 10 + rankBonus + (d.level - 1) * 4;
+        float base = 100 + d.eff(Stat.CAPACITY) * 10 + rankBonus + (d.level - 1) * 4;
+        return d.ring.isEmpty() ? base : base * 1.25f;
     }
 
     /** Regen per tick (fraction of max per second / 20). */

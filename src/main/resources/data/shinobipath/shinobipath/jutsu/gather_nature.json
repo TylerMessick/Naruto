@@ -1,0 +1,25 @@
+{
+  "id": "gather_nature",
+  "category": "sage",
+  "rank": "jonin",
+  "version": "0.5",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "channel",
+  "chakra": 0,
+  "cooldown_t": 40,
+  "executor": "gather_nature",
+  "tags": [
+    "sage_any"
+  ],
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "gather_nature",
+  "sounds": {
+    "cast": "minecraft:block.amethyst_block.resonate",
+    "travel": "minecraft:block.amethyst_block.chime"
+  }
+}

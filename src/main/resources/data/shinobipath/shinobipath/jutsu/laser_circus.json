@@ -1,0 +1,43 @@
+{
+  "id": "laser_circus",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.5",
+  "requires": {
+    "rare": "storm_release",
+    "rare_stage": 1
+  },
+  "signs": [
+    "tiger",
+    "dragon"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 35,
+  "cooldown_t": 200,
+  "executor": "volley",
+  "params": {
+    "shape": "laser",
+    "count": 6,
+    "count_master": 10,
+    "speed": 2.4,
+    "radius": 0.25,
+    "damage": 6.0,
+    "damage_master": 9.0,
+    "blast": 0.0,
+    "spread": 40,
+    "home": 0.35,
+    "range": 40,
+    "interval_t": 1
+  },
+  "anim": {
+    "cast": "point_forward"
+  },
+  "vfx": "laser_circus",
+  "sounds": {
+    "cast": "minecraft:entity.lightning_bolt.thunder",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.lightning_bolt.impact"
+  }
+}

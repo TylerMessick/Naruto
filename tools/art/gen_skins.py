@@ -235,6 +235,19 @@ CAST = {
                          extra=['headband', 'band_tan', 'scarf', 'leg_wraps'], wrap='#c8a070', accent='#c84a2a'),
     'awakened_0': Char(skin='#9a929e', hair='#3a3448', style='spiky', top='#e8e2d4', pants='#2a2630', shoes='#18161a',
                        extra=['rope', 'paint', 'wraps', 'leg_wraps'], eyes='#e8c030', accent='#7a4a9a', wrap='#3a3440'),
+    # 0.5: the Akatsuki stand-ins and the toad elder (original designs: black coats with red trim, each their own look)
+    'clay_artist_0': Char(skin='#ecc8a4', hair='#e8c860', style='ponytail', top='#16141a', pants='#2a2830', shoes='#18161a',
+                          extra=['coat', 'scarf'], accent='#c0303a', eyes='#4a7ab0'),
+    'stitched_0': Char(skin='#8a6a50', hair='#1a1a1a', style='short', top='#16141a', pants='#2a2830', shoes='#18161a',
+                       extra=['coat', 'mask_lower', 'hood'], wrap='#3a3440', eyes='#2a9a4a'),
+    'zealot_0': Char(skin='#e8d8c8', hair='#c8ccd4', style='short', top='#16141a', pants='#2a2830', shoes='#18161a',
+                     extra=['coat', 'dots'], eyes='#a03070'),
+    'crow_0': Char(skin='#e4caa8', hair='#141418', style='long', top='#16141a', pants='#2a2830', shoes='#18161a',
+                   extra=['coat', 'headband', 'slashed'], eyes='#c0101a'),
+    'shark_0': Char(skin='#6a8aa0', hair='#2a3a5a', style='spiky', top='#16141a', pants='#2a2830', shoes='#18161a',
+                    extra=['coat', 'headband', 'slashed', 'wraps'], wrap='#d8d0c0', eyes='#e8e4d0'),
+    'toad_elder_0': Char(skin='#c8a07a', hair='#e8e8e8', style='long', top='#3a6a3a', pants='#4a3a2a', shoes='#2a2018',
+                         extra=['kimono', 'sash', 'mustache'], accent='#c04a2a'),
 }
 
 def main():

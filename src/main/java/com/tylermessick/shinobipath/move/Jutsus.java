@@ -86,12 +86,14 @@ public final class Jutsus {
             if (d.rareStage + 1 < j.requires().rareStage()) return "stage";
         }
         if (j.tags().contains("strong_fist") && !d.styles.contains("strong_fist")) return "style";
+        if (j.tags().stream().anyMatch(t -> t.startsWith("bijuu_")) && !j.tags().contains("bijuu_" + d.bijuu)) return "bijuu";
         for (String t : j.tags()) {
-            if (t.startsWith("bijuu_") && !t.substring(6).equals(d.bijuu)) return "bijuu";
             if (t.startsWith("bond_") && d.bijuuBond < Integer.parseInt(t.substring(5))) return "bond";
             if (t.equals("summoning") && d.contract.isEmpty()) return "contract";
             if (t.equals("curse_mark") && d.curseMark < 1) return "curse_mark";
             if (t.equals("curse_2") && d.curseMark < 2) return "curse_mark_2";
+            if (t.startsWith("mangekyo_") && !d.hasMangekyo(t.substring(9))) return "mangekyo";
+            if (t.equals("sage_any") ? d.sage.isEmpty() : t.startsWith("sage_") && !t.substring(5).equals(d.sage)) return "sage";
         }
         if (!com.tylermessick.shinobipath.core.Versions.live(j.version())) return "version";
         return null;
@@ -100,7 +102,7 @@ public final class Jutsus {
     /** True when the player knows the jutsu (rare jutsu are known through the ability's stages). */
     public static boolean knows(RegistryAccess access, ShinobiData d, JutsuDef j) {
         if (j.isRare()) return rareJutsu(access, d).contains(j.id());
-        for (String t : j.tags()) if (t.startsWith("bijuu_") || t.equals("curse_mark")) return learnBlock(access, d, j) == null;
+        for (String t : j.tags()) if (t.startsWith("bijuu_") || t.equals("curse_mark") || t.startsWith("mangekyo_") || t.startsWith("sage_")) return learnBlock(access, d, j) == null;
         return d.learned.contains(j.id());
     }
 

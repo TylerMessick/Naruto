@@ -206,4 +206,106 @@ public final class Models {
             m.get("chest").rx = 6 + atk * 15;
         };
     }
+
+    // ------------------------------------------------------------- Nine-Tails (original design: a great blocky fox)
+
+    public static VoxelModel kurama() {
+        VoxelModel m = new VoxelModel();
+        int fur = 0xE0601A, light = 0xF09A3A, dark = 0x8A2A0A, mark = 0x2A0A06, eye = 0xF8E040;
+        Part body = m.root.child("body", 0, 10, 0);
+        body.box(-7, 0, -10, 14, 10, 20, fur).box(-6, -0.5f, -8, 12, 2, 16, light).box(-7.2f, 7, -10.2f, 14.4f, 1, 20.4f, dark);
+        Part head = body.child("head", 0, 6, 10);
+        head.box(-6, 0, -2, 12, 10, 10, fur).box(-3.5f, 0.5f, 7, 7, 5, 6, light).box(-1.5f, 4.5f, 12.6f, 3, 1.5f, 0.6f, mark);
+        head.box(-3.4f, 0.4f, 12.9f, 6.8f, 0.6f, 0.3f, mark);
+        for (int sx = -1; sx <= 1; sx += 2) {
+            head.box(sx < 0 ? -5 : 2, 6, 7.9f, 3, 1.5f, 0.4f, eye).box(sx < 0 ? -4 : 3, 6, 8.2f, 1, 1.5f, 0.2f, mark);
+            head.box(sx < 0 ? -6.2f : 3.2f, 4, 7.6f, 3, 0.8f, 0.4f, mark);
+            head.child(sx < 0 ? "ear_l" : "ear_r", sx * 4, 10, 2).box(-2, 0, -1.5f, 4, 7, 3, fur).box(-1, 1, 1.4f, 2, 5, 0.4f, dark);
+        }
+        for (int sx = -1; sx <= 1; sx += 2) {
+            body.child(sx < 0 ? "fl" : "fr", sx * 5, 1, 7).box(-2, -11, -2, 4, 11, 4, fur).box(-2.5f, -11, -1, 5, 2, 5, mark);
+            body.child(sx < 0 ? "bl" : "br", sx * 5, 1, -7).box(-2.5f, -11, -2.5f, 5, 11, 5, fur).box(-3, -11, -1, 6, 2, 5, mark);
+        }
+        for (int t = 0; t < 9; t++) {
+            Part prev = body.child("t" + t + "_0", (t - 4) * 1.4f, 8, -10);
+            prev.rest(-30 - Math.abs(t - 4) * 4, (t - 4) * 12, 0).box(-2, -2, -6, 4, 4, 6, t % 2 == 0 ? fur : light);
+            for (int k = 1; k < 4; k++) {
+                Part seg = prev.child("t" + t + "_" + k, 0, 0, -5.5f);
+                float w = 4 - k * 0.6f;
+                seg.rest(-14, 0, 0).box(-w / 2, -w / 2, -6, w, w, 6, k == 3 ? light : fur);
+                prev = seg;
+            }
+        }
+        return m;
+    }
+
+    public static VoxelModel.Anim<VoxelRenderer.State> kuramaAnim() {
+        return (m, s) -> {
+            float sw = Mth.sin(s.walk() * 0.5f) * s.walkSpeed();
+            m.get("fl").rx = sw * 35; m.get("br").rx = sw * 35;
+            m.get("fr").rx = -sw * 35; m.get("bl").rx = -sw * 35;
+            Part head = m.get("head");
+            head.ry = Mth.clamp(s.yawHead(), -40, 40);
+            head.rx = -attack(s) * 30 + Mth.sin(s.age() * 0.05f) * 2;
+            m.get("body").oy = Math.abs(sw) * 1.5f;
+            for (int t = 0; t < 9; t++) for (int k = 0; k < 4; k++) {
+                Part p = m.get("t" + t + "_" + k);
+                p.ry = Mth.sin(s.age() * 0.07f - k * 0.6f + t) * 10;
+                p.rx = Mth.sin(s.age() * 0.05f - k * 0.5f + t * 0.7f) * 6;
+            }
+            m.get("ear_l").rz = -6 + Mth.sin(s.age() * 0.2f) * 3;
+            m.get("ear_r").rz = 6 - Mth.sin(s.age() * 0.2f) * 3;
+        };
+    }
+
+    // ------------------------------------------------------------- Eight-Tails (original design: horned ox head, octopus tails)
+
+    public static VoxelModel gyuki() {
+        VoxelModel m = new VoxelModel();
+        int hide = 0x8A5A9A, light = 0xB08AC0, dark = 0x4A2A5A, horn = 0xE8DCC8, eye = 0xF0E0F0;
+        Part hips = m.root.child("hips", 0, 10, 0);
+        hips.box(-7, 0, -6, 14, 8, 12, hide).box(-6, 1, 5.6f, 12, 6, 1, light);
+        Part chest = hips.child("chest", 0, 8, 0);
+        chest.box(-9, 0, -6, 18, 10, 12, hide).box(-7, 1, 5.6f, 14, 8, 1, light).box(-9.2f, 7, -6.2f, 18.4f, 1, 12.4f, dark);
+        Part head = chest.child("head", 0, 10, 2);
+        head.box(-5, 0, -4, 10, 8, 9, hide).box(-4, 0, 4.5f, 8, 4, 3, light).box(-3, 1.5f, 7.4f, 1.5f, 1, 0.3f, dark).box(1.5f, 1.5f, 7.4f, 1.5f, 1, 0.3f, dark);
+        for (int sx = -1; sx <= 1; sx += 2) {
+            head.box(sx < 0 ? -4 : 1.5f, 5, 4.4f, 2.5f, 1.5f, 0.4f, eye);
+            Part hn = head.child(sx < 0 ? "horn_l" : "horn_r", sx * 5, 6, 0);
+            hn.rest(0, 0, sx * -40).box(-1.5f, 0, -1.5f, 3, 6, 3, horn);
+            hn.child("tip", 0, 6, 0).rest(0, 0, sx * -40).box(-1, 0, -1, 2, 5, 2, horn);
+            Part arm = chest.child(sx < 0 ? "arm_l" : "arm_r", sx * 11, 8, 0);
+            arm.box(-2.5f, -14, -3, 5, 14, 6, hide).box(-3, -16, -2, 6, 3, 5, dark);
+        }
+        for (int t = 0; t < 8; t++) {
+            double a = (t - 3.5) * 0.35;
+            Part prev = hips.child("t" + t + "_0", (float) (Math.sin(a) * 6), 1, -5);
+            prev.rest(-20, (float) Math.toDegrees(a) * 1.6f, 0).box(-2.5f, -2.5f, -6, 5, 5, 6, hide);
+            for (int k = 1; k < 5; k++) {
+                Part seg = prev.child("t" + t + "_" + k, 0, 0, -5.5f);
+                float w = 5 - k * 0.8f;
+                seg.rest(-8, 0, 0).box(-w / 2, -w / 2, -6, w, w, 6, k % 2 == 0 ? hide : light);
+                seg.box(-w / 4, -w / 2 - 0.3f, -4, w / 2, 0.4f, 2, horn);
+                prev = seg;
+            }
+        }
+        return m;
+    }
+
+    public static VoxelModel.Anim<VoxelRenderer.State> gyukiAnim() {
+        return (m, s) -> {
+            float sw = Mth.sin(s.walk() * 0.4f) * s.walkSpeed(), atk = attack(s);
+            m.get("arm_l").rx = -sw * 25 - atk * 110;
+            m.get("arm_r").rx = sw * 25 - atk * 110;
+            m.get("hips").oy = Math.abs(sw) * 1.2f + Mth.sin(s.age() * 0.06f) * 0.6f;
+            Part head = m.get("head");
+            head.ry = Mth.clamp(s.yawHead(), -40, 40);
+            head.rx = atk * 20;
+            for (int t = 0; t < 8; t++) for (int k = 0; k < 5; k++) {
+                Part p = m.get("t" + t + "_" + k);
+                p.ry = Mth.sin(s.age() * 0.09f - k * 0.7f + t * 0.8f) * 12;
+                p.rx = Mth.sin(s.age() * 0.06f - k * 0.5f + t) * 10 - sw * 6;
+            }
+        };
+    }
 }

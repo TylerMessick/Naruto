@@ -105,6 +105,11 @@ public class NinjaFoe extends Monster implements HasRole {
             case BONE_WRAITH -> { hp = 400; dmg = 12; speed = 0.35; }
             case DEFECTOR -> { hp = 360; dmg = 10; speed = 0.38; }
             case AWAKENED -> { hp = 700; dmg = 14; speed = 0.42; }
+            case CLAY_ARTIST -> { hp = 520; dmg = 10; speed = 0.36; }
+            case STITCHED -> { hp = 300; dmg = 13; speed = 0.32; }
+            case ZEALOT -> { hp = 560; dmg = 15; speed = 0.4; }
+            case CROW -> { hp = 760; dmg = 14; speed = 0.4; }
+            case SHARK -> { hp = 820; dmg = 16; speed = 0.36; }
             default -> { hp = 30; dmg = 4; }
         }
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
@@ -171,6 +176,11 @@ public class NinjaFoe extends Monster implements HasRole {
             case BONE_WRAITH -> List.of("finger_bullets", "larch_dance");
             case DEFECTOR -> List.of("chidori", "great_fireball", "phoenix_flower");
             case AWAKENED -> List.of("chidori", "great_fire_annihilation", "kirin", "lightning_hound", "dragon_flame");
+            case CLAY_ARTIST -> List.of("exploding_clay_birds", "clay_spiders");
+            case STITCHED -> com.tylermessick.shinobipath.invasion.AkatsukiFoes.heartJutsu(this);
+            case ZEALOT -> List.of();
+            case CROW -> List.of("great_fireball", "phoenix_flower", "amaterasu");
+            case SHARK -> List.of("water_shark_bomb", "water_prison", "exploding_water_shockwave");
             case MIRROR -> List.of();
             default -> List.of();
         };
@@ -185,6 +195,7 @@ public class NinjaFoe extends Monster implements HasRole {
         super.customServerAiStep();
         if (waterClone) { if (bar != null) { bar.removeAllPlayers(); bar = null; } }
         if (bar != null) bar.setProgress(getHealth() / getMaxHealth());
+        if (role().akatsuki()) com.tylermessick.shinobipath.invasion.AkatsukiFoes.tick(this);
         LivingEntity t = getTarget();
         if (t == null || !t.isAlive()) return;
         double d = distanceTo(t);
@@ -235,6 +246,11 @@ public class NinjaFoe extends Monster implements HasRole {
             Bosses.substitute(this, src.getEntity());
             return false;
         }
+        if (!level().isClientSide && role().akatsuki()) {
+            float a = com.tylermessick.shinobipath.invasion.AkatsukiFoes.onHurt(this, src, amount);
+            if (a <= 0) return false;
+            amount = a;
+        }
         boolean r = super.hurt(src, amount);
         if (!level().isClientSide && role() == Role.SPAR && getHealth() <= getMaxHealth() * 0.15f && isAlive()) {
             Exams.opponentYields(this);
@@ -260,6 +276,7 @@ public class NinjaFoe extends Monster implements HasRole {
         }
         if (role() == Role.EXAMINEE && !level().isClientSide && !carries.isEmpty()) ChuninExam.dropScroll(this);
         if (!level().isClientSide) com.tylermessick.shinobipath.invasion.ArcFoes.down(this, src);
+        if (!level().isClientSide && role().boss() && src.getEntity() instanceof ServerPlayer killer) com.tylermessick.shinobipath.invasion.Rings.bossKilled(killer);
         super.die(src);
         if (!level().isClientSide) Missions.onFoeDown(this, src);
     }

@@ -144,6 +144,7 @@ public final class Services {
             }
             case CLERK -> {
                 out.addAll(FactionOffers.clerk(p, d));
+                if ("leaf".equals(d.village)) out.addAll(VillageWars.offers(p, d));
                 out.addAll(Missions.offers(p));
             }
             case PROCTOR -> {
@@ -156,6 +157,7 @@ public final class Services {
             case MIST_AIDE -> out.addAll(FactionOffers.village(p, d, "mist"));
             case CLOUD_AIDE -> out.addAll(FactionOffers.village(p, d, "cloud"));
             case STONE_AIDE -> out.addAll(FactionOffers.village(p, d, "stone"));
+            case TOAD_ELDER -> out.addAll(FactionOffers.toadElder(p, d));
             default -> {}
         }
         return out;

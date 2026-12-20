@@ -40,6 +40,8 @@ final class SmokeScenes {
             SmokeDriver.cmd("shinobi contract toad");
             SmokeDriver.cmd("shinobi bijuu shukaku 2");
             SmokeDriver.cmd("shinobi cursemark 2");
+            SmokeDriver.cmd("shinobi mangekyo amaterasu+tsukuyomi+susanoo+kagutsuchi");
+            SmokeDriver.cmd("shinobi sage toad 100");
             SmokeDriver.cmd("fill -20 -60 -20 20 -40 40 air");
             SmokeDriver.cmd("summon shinobipath:training_dummy 0 -60 9");
             mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
@@ -69,6 +71,10 @@ final class SmokeScenes {
         if (j.params().containsKey("needs_storm")) SmokeDriver.add(2, () -> SmokeDriver.cmd("weather thunder"));
         if (j.id().equals("reverse_lotus")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast eight_gates"));
         if (j.id().equals("morning_peacock")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast gates_4_6"));
+        j.tags().stream().filter(t -> t.startsWith("bijuu_")).findFirst()
+                .ifPresent(t -> SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi bijuu " + t.substring(6) + " 2")));
+        if (j.category().equals("sage")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi sage toad 100"));
+        if (j.id().equals("sage_rasengan")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast sage_mode"));
         if (j.id().equals("sharingan_copy")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi copy great_fireball"));
         SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
         // the previous jutsu may still be running: try again a little later until this one starts
@@ -91,6 +97,8 @@ final class SmokeScenes {
         if (j.isToggle()) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
         if (j.id().equals("reverse_lotus")) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast eight_gates"));
         if (j.id().equals("morning_peacock")) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast gates_4_6"));
+        if (j.id().equals("sage_rasengan")) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast sage_mode"));
+        if (j.id().equals("tailed_beast")) SmokeDriver.add(2, () -> SmokeDriver.cmd("kill @e[type=shinobipath:kurama]"));
         if (j.id().equals("meditate")) SmokeDriver.add(40, () -> SmokeDriver.cmd("shinobi cast meditate"));
         if (j.id().equals("tailed_beast")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=shinobipath:shukaku]"));
         if (j.id().equals("summoning")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=shinobipath:toad_summon]"));

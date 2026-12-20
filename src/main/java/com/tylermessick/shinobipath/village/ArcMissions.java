@@ -44,6 +44,14 @@ public final class ArcMissions {
         out.add(new Missions.Plan("retrieval", "A", "retrieval", "", 4, 2200, 3400, Missions.away(home, r, 900, 1300)));
         if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.4"))
             out.add(new Missions.Plan("valley", "S", "valley", "", 1, 5000, 6000, Missions.away(home, r, 1000, 1400)));
+        if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.5")) {
+            out.add(new Missions.Plan("clay_artist", "S", "clay_artist", "", 1, 6000, 7000, Missions.away(home, r, 900, 1300)));
+            out.add(new Missions.Plan("immortals", "S", "immortals", "", 2, 7000, 8000, Missions.away(home, r, 900, 1300)));
+            out.add(new Missions.Plan("crow", "S", "crow", "", 1, 8000, 9000, Missions.away(home, r, 1000, 1400)));
+            out.add(new Missions.Plan("shark", "S", "shark", "", 1, 7000, 8000, Missions.away(home, r, 1000, 1400)));
+            if (p.getData(ModAttachments.SHINOBI).contract.equals("toad") && p.getData(ModAttachments.SHINOBI).sage.isEmpty())
+                out.add(new Missions.Plan("myoboku", "S", "myoboku", "", 1, 500, 4000, Missions.away(home, r, 1200, 1600)));
+        }
     }
 
     static Component goal(Missions.Plan m) {
@@ -134,6 +142,38 @@ public final class ArcMissions {
                     p.displayClientMessage(Component.translatable("arc.shinobipath.retrieval.trail", (int) cp.x, (int) cp.z).withStyle(ChatFormatting.AQUA), false);
                 }
             }
+            case "clay_artist", "immortals", "crow", "shark" -> {
+                if (stage == 0 && d2 < 64 * 64) {
+                    t.putInt("stage", 1);
+                    Vec3 c = Vec3.atCenterOf(new BlockPos(at.getX(), sl.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()), at.getZ()));
+                    say(p, "akatsuki." + kind);
+                    switch (kind) {
+                        case "clay_artist" -> named(spawn(sl, p, Role.CLAY_ARTIST, 0, 5, c), "clay_artist");
+                        case "immortals" -> {
+                            named(spawn(sl, p, Role.STITCHED, 0, 5, c.add(-3, 0, 0)), "stitched");
+                            named(spawn(sl, p, Role.ZEALOT, 0, 5, c.add(3, 0, 0)), "zealot");
+                        }
+                        case "crow" -> named(spawn(sl, p, Role.CROW, 0, 5, c), "crow");
+                        default -> named(spawn(sl, p, Role.SHARK, 0, 5, c), "shark");
+                    }
+                }
+            }
+            case "myoboku" -> {
+                if (stage == 0 && d2 < 64 * 64) {
+                    t.putInt("stage", 1);
+                    BlockPos grove = com.tylermessick.shinobipath.invasion.Myoboku.build(sl, new BlockPos(at.getX(), sl.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, at.getX(), at.getZ()), at.getZ()));
+                    t.putLong("at", grove.asLong());
+                    say(p, "myoboku.found");
+                }
+                if (stage == 1) {
+                    com.tylermessick.shinobipath.invasion.Myoboku.staff(sl, BlockPos.of(t.getLong("at")));
+                    if (!p.getData(ModAttachments.SHINOBI).sage.isEmpty() && p.getData(ModAttachments.SHINOBI).sage.equals("toad")) {
+                        t.putInt("have", 1);
+                        t.putInt("stage", 2);
+                        p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
+                    }
+                }
+            }
             case "valley" -> {
                 if (stage == 0 && d2 < 80 * 80) {
                     t.putInt("stage", 1);
@@ -192,6 +232,13 @@ public final class ArcMissions {
             p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
         }
         if (kind.equals("retrieval") && (f.role() == Role.SOUND_ELITE || f.role() == Role.BONE_WRAITH)) advance(p, t);
+        if (f.role().akatsuki() && arc(kind)) {
+            t.putInt("have", t.getInt("have") + 1);
+            if (t.getInt("have") >= t.getInt("need")) {
+                say(p, "akatsuki.down");
+                p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
+            }
+        }
     }
 
     public static void bossDown(ServerLevel sl, NinjaFoe f) {
@@ -232,10 +279,23 @@ public final class ArcMissions {
             }
             case "retrieval" -> new ItemStack(InvasionReg.KUBIKIRIBOCHO.get());
             case "valley" -> com.tylermessick.shinobipath.gear.JutsuScrollItem.of("chidori_stream");
+            case "clay_artist" -> new ItemStack(InvasionReg.CLAY_POUCH.get());
+            case "immortals" -> {
+                ItemStack ring = com.tylermessick.shinobipath.invasion.Rings.reward(p.server);
+                if (!ring.isEmpty() && !p.getInventory().add(ring)) p.drop(ring, false);
+                yield new ItemStack(InvasionReg.ZEALOT_SCYTHE.get());
+            }
+            case "crow" -> new ItemStack(InvasionReg.MANGEKYO_FEATHER.get());
+            case "shark" -> new ItemStack(InvasionReg.SAMEHADA.get());
             default -> ItemStack.EMPTY;
         };
         if (!give.isEmpty() && !p.getInventory().add(give)) p.drop(give, false);
     }
 
-    static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval") || kind.equals("valley"); }
+    static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval") || kind.equals("valley")
+            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku"); }
+
+    static void named(NinjaFoe f, String key) {
+        if (f != null) f.setCustomName(Component.translatable("npc.shinobipath." + key + ".name"));
+    }
 }

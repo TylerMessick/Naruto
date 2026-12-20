@@ -74,15 +74,20 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
 
     public Mode mode() { return Mode.values()[entityData.get(MODE)]; }
 
+    public BeastKind kind() { return BeastKind.of(getType()); }
+
     public Bijuu setMode(Mode m) {
         entityData.set(MODE, m.ordinal());
         if (m == Mode.WILL) {
-            getAttribute(Attributes.MAX_HEALTH).setBaseValue(260);
-            setHealth(260);
+            getAttribute(Attributes.MAX_HEALTH).setBaseValue(kind().hp * 0.3);
+            setHealth((float) (kind().hp * 0.3));
+        } else if (getAttribute(Attributes.MAX_HEALTH).getBaseValue() != kind().hp) {
+            getAttribute(Attributes.MAX_HEALTH).setBaseValue(kind().hp);
+            setHealth(kind().hp);
         }
         if (m != Mode.FORM) {
-            bar = new ServerBossEvent(Component.translatable(m == Mode.WILL ? "entity.shinobipath.shukaku.will" : "entity.shinobipath.shukaku"),
-                    BossEvent.BossBarColor.YELLOW, BossEvent.BossBarOverlay.NOTCHED_10);
+            bar = new ServerBossEvent(Component.translatable("entity.shinobipath." + kind().id + (m == Mode.WILL ? ".will" : "")),
+                    kind().bar, BossEvent.BossBarOverlay.NOTCHED_10);
         }
         return this;
     }
@@ -127,6 +132,7 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
     protected void customServerAiStep() {
         super.customServerAiStep();
         if (bar != null) bar.setProgress(getHealth() / getMaxHealth());
+        if (kind() == BeastKind.KURAMA && tickCount % 20 == 0 && getHealth() > 1f) heal(mode() == Mode.FORM ? 2f : 4f);
         if (mode() == Mode.FORM) { formTick(); return; }
         if (level().getGameTime() < suppressedUntil) return;
         LivingEntity t = getTarget();
@@ -134,7 +140,8 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
         double d = distanceTo(t);
         if (--slamCd <= 0 && d < 9) { slam(); slamCd = 60; }
         if (--castCd <= 0 && d > 6 && d < 40 && hasLineOfSight(t)) {
-            String j = random.nextInt(3) == 0 ? "sand_coffin" : "drilling_air_bullet";
+            java.util.List<String> r = kind().ranged;
+            String j = r.get(random.nextInt(3) == 0 ? 0 : r.size() - 1);
             NpcCast.cast(this, j, t);
             castCd = mode() == Mode.WILL ? 70 : 90;
         }
@@ -153,7 +160,7 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
             e.setDeltaMovement(e.position().subtract(position()).normalize().scale(1.4).add(0, 0.6, 0));
             e.hurtMarked = true;
         }
-        SpellFx fx = SpellFx.create(sl, "sand_slam", "shukaku", at);
+        SpellFx fx = SpellFx.create(sl, kind().slamFx, kind().id, at);
         fx.setSize(r).setLife(18);
         sl.addFreshEntity(fx);
         sl.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.5f, 0.5f);
@@ -180,7 +187,7 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
             ServerPlayer p = sl.getServer().getPlayerList().getPlayer(e.getKey());
             if (p != null && e.getValue() > most) { most = e.getValue(); best = p; }
         }
-        SpellFx fx = SpellFx.create(sl, "sand_collapse", "shukaku", position().add(0, getBbHeight() * 0.4, 0));
+        SpellFx fx = SpellFx.create(sl, kind().collapseFx, kind().id, position().add(0, getBbHeight() * 0.4, 0));
         fx.setSize(getBbWidth()).setLife(40);
         sl.addFreshEntity(fx);
         sl.playSound(null, blockPosition(), SoundEvents.RAVAGER_DEATH, SoundSource.HOSTILE, 2f, 0.4f);
@@ -190,7 +197,7 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
             return;
         }
         if (best != null) BijuuSite.seal(best, this);
-        else BijuuSite.release(sl, "shukaku");
+        else BijuuSite.release(sl, kind().id);
         discard();
     }
 
@@ -224,7 +231,7 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
 
     void endForm() {
         if (level() instanceof ServerLevel sl && !isRemoved()) {
-            SpellFx fx = SpellFx.create(sl, "sand_collapse", "shukaku", position().add(0, getBbHeight() * 0.4, 0));
+            SpellFx fx = SpellFx.create(sl, kind().collapseFx, kind().id, position().add(0, getBbHeight() * 0.4, 0));
             fx.setSize(getBbWidth()).setLife(30);
             sl.addFreshEntity(fx);
             ejectPassengers();
@@ -245,7 +252,7 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
         yRotO = yBodyRot = yHeadRot = getYRot();
         if (jump > 0 && rider instanceof ServerPlayer sp) {
             LivingEntity t = com.tylermessick.shinobipath.move.Fx.lookTarget(sp, sp.getLookAngle(), 48);
-            NpcCast.cast(this, "drilling_air_bullet", t != null ? t : sp);
+            NpcCast.cast(this, kind().riderJutsu, t != null ? t : sp);
             jump = 0;
         }
     }

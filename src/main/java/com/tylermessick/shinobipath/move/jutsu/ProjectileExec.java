@@ -89,6 +89,20 @@ public final class ProjectileExec implements MoveExecutor {
                     Feel.shake(ctx.level(), pr.pos, 0.5f, 14);
                 };
             }
+            case "air_bullet" -> p.onBurst = pr -> {
+                Blast.burst(ctx, pr.pos, blast, damage, knock);
+                ctx.fx("air_burst").at(pr.pos).dir(pr.vel).size(blast).life(18).spawn();
+                ctx.sound("impact", pr.pos, 1.4f, 0.9f);
+                Feel.shake(ctx.level(), pr.pos, 0.6f, 18);
+            };
+            case "storm_dragon" -> p.onBurst = pr -> {
+                for (LivingEntity e : Blast.burst(ctx, pr.pos, blast, damage, knock))
+                    e.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 3));
+                ctx.fx("bolt_burst").at(pr.pos).dir(pr.vel).size(blast).life(18).spawn();
+                ctx.fx("water_burst").at(pr.pos).dir(pr.vel).size(blast * 0.8f).life(20).spawn();
+                ctx.sound("impact", pr.pos, 1.6f, 1.1f);
+                Feel.shake(ctx.level(), pr.pos, 0.8f, 20);
+            };
             default -> { // fireball
                 int burn = ctx.i("burn_t");
                 p.onEntity = (pr, e) -> e.igniteForTicks(burn);

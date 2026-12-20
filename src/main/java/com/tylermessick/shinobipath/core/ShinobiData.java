@@ -73,6 +73,15 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public int bijuuBond;
     /** Curse Mark stage (0 none). */
     public int curseMark;
+    /** Mangekyo powers awakened (comma list: amaterasu, tsukuyomi, susanoo, kagutsuchi), "" for none. */
+    public String mangekyo = "";
+    /** Eyesight 0..100: Mangekyo use wears it down; low eyesight blurs the screen. */
+    public float eyesight = 100;
+    /** Sage Mode trained ("toad") and stored natural energy 0..100+ (past 100 you start turning to stone). */
+    public String sage = "";
+    public float nature;
+    /** Akatsuki ring held ("" for none). */
+    public String ring = "";
     public final Set<String> styles = new LinkedHashSet<>(List.of("academy_basics"));
 
     public long ryo = 100;
@@ -196,6 +205,11 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         t.putString("bijuu", bijuu);
         t.putInt("bijuuBond", bijuuBond);
         t.putInt("curseMark", curseMark);
+        t.putString("mangekyo", mangekyo);
+        t.putFloat("eyesight", eyesight);
+        t.putString("sage", sage);
+        t.putFloat("nature", nature);
+        t.putString("ring", ring);
         ListTag sl = new ListTag();
         for (String s : styles) sl.add(StringTag.valueOf(s));
         t.put("styles", sl);
@@ -259,6 +273,11 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         bijuu = t.getString("bijuu");
         bijuuBond = t.getInt("bijuuBond");
         curseMark = t.getInt("curseMark");
+        mangekyo = t.getString("mangekyo");
+        eyesight = t.contains("eyesight") ? t.getFloat("eyesight") : 100;
+        sage = t.getString("sage");
+        nature = t.getFloat("nature");
+        ring = t.getString("ring");
         styles.clear();
         for (Tag s : t.getList("styles", Tag.TAG_STRING)) styles.add(s.getAsString());
         if (styles.isEmpty()) styles.add("academy_basics");
@@ -280,9 +299,12 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         }
     }
 
+    public boolean hasMangekyo(String power) { return !mangekyo.isEmpty() && java.util.Arrays.asList(mangekyo.split(",")).contains(power); }
+
     /** Hash of everything the HUD shows except chakra, so the server resyncs when any of it changes. */
     public int visibleHash(long now) {
         int h = rank.ordinal();
+        h = h * 31 + Math.round(eyesight) + Math.round(nature) * 1000 + mangekyo.hashCode() + sage.hashCode() + ring.hashCode();
         h = h * 31 + level;
         h = h * 31 + Long.hashCode(xp);
         h = h * 31 + statPoints + stats.hashCode();

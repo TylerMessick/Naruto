@@ -113,6 +113,7 @@ public final class BijuuJutsu {
     public static final class Cloak implements MoveExecutor {
         static final ResourceLocation DMG = ShinobiPath.id("cloak_damage"), ARM = ShinobiPath.id("cloak_armor"), SPD = ShinobiPath.id("cloak_speed");
         SpellFx fx;
+        boolean regen;
 
         @Override
         public void start(Ctx ctx) {
@@ -121,12 +122,17 @@ public final class BijuuJutsu {
             SpellKit.modify(c, Attributes.ARMOR, ARM, 4, AttributeModifier.Operation.ADD_VALUE);
             SpellKit.modify(c, Attributes.MOVEMENT_SPEED, SPD, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
             CLOAKED.add(c.getUUID());
-            fx = ctx.fx("shukaku_cloak").follow(c).size(1f).life(0).spawn();
-            ctx.fx("sand_burst").at(c.position().add(0, 1, 0)).size(2f).life(16).spawn();
+            BeastKind k = BeastKind.of(c instanceof Player p ? p.getData(ModAttachments.SHINOBI).bijuu : "shukaku");
+            fx = ctx.fx(k.id + "_cloak").follow(c).size(1f).life(0).spawn();
+            ctx.fx(k.burstFx).at(c.position().add(0, 1, 0)).size(2f).life(16).spawn();
+            regen = k == BeastKind.KURAMA;
         }
 
         @Override
-        public boolean tick(Ctx ctx) { return true; }
+        public boolean tick(Ctx ctx) {
+            if (regen && ctx.activeTicks() % 20 == 0) ctx.caster().heal(1f);
+            return true;
+        }
 
         @Override
         public void stop(Ctx ctx, StopReason r) {
@@ -149,12 +155,13 @@ public final class BijuuJutsu {
         @Override
         public void start(Ctx ctx) {
             if (!(ctx.caster() instanceof ServerPlayer p)) return;
-            Bijuu b = InvasionReg.SHUKAKU.get().create(ctx.level());
+            BeastKind k = BeastKind.of(p.getData(ModAttachments.SHINOBI).bijuu);
+            Bijuu b = k.type().create(ctx.level());
             if (b == null) return;
             b.moveTo(p.getX(), p.getY(), p.getZ(), p.getYRot(), 0);
             ctx.level().addFreshEntity(b);
             b.startForm(p, (int) ctx.tiered("life_t"));
-            ctx.fx("sand_burst").at(p.position().add(0, 2, 0)).size(8f).life(30).spawn();
+            ctx.fx(k.burstFx).at(p.position().add(0, 2, 0)).size(8f).life(30).spawn();
             com.tylermessick.shinobipath.move.jutsu.Feel.shake(ctx.level(), p.position(), 1f, 40);
         }
 

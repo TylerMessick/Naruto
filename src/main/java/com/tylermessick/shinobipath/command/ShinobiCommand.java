@@ -78,6 +78,18 @@ public final class ShinobiCommand {
                             bd.bijuuBond = IntegerArgumentType.getInteger(c, "bond");
                             return 1;
                         }))))
+                .then(Commands.literal("mangekyo").then(Commands.argument("powers", StringArgumentType.word()).executes(c -> {
+                    ShinobiData md = self(c).getData(ModAttachments.SHINOBI);
+                    md.mangekyo = StringArgumentType.getString(c, "powers").equals("none") ? "" : StringArgumentType.getString(c, "powers").replace('+', ',');
+                    md.eyesight = 100;
+                    return 1;
+                })))
+                .then(Commands.literal("sage").then(Commands.argument("kind", StringArgumentType.word()).then(Commands.argument("nature", IntegerArgumentType.integer(0, 110)).executes(c -> {
+                    ShinobiData sd = self(c).getData(ModAttachments.SHINOBI);
+                    sd.sage = StringArgumentType.getString(c, "kind").equals("none") ? "" : StringArgumentType.getString(c, "kind");
+                    sd.nature = IntegerArgumentType.getInteger(c, "nature");
+                    return 1;
+                }))))
                 .then(Commands.literal("cursemark").then(Commands.argument("stage", IntegerArgumentType.integer(0, 2)).executes(c -> {
                     self(c).getData(ModAttachments.SHINOBI).curseMark = IntegerArgumentType.getInteger(c, "stage");
                     return 1;

@@ -1,0 +1,31 @@
+{
+  "id": "tentacle_grab",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.5",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 25,
+  "cooldown_t": 160,
+  "executor": "tentacle_grab",
+  "params": {
+    "range": 16,
+    "damage": 8.0,
+    "damage_master": 12.0,
+    "hold_t": 40
+  },
+  "tags": [
+    "bijuu_gyuki"
+  ],
+  "anim": {
+    "cast": "point_forward"
+  },
+  "vfx": "tentacle_grab",
+  "sounds": {
+    "cast": "minecraft:entity.squid.squirt",
+    "impact": "minecraft:entity.player.attack.strong"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "storm_dragon",
+  "category": "rare",
+  "rank": "jonin",
+  "version": "0.5",
+  "requires": {
+    "rare": "storm_release",
+    "rare_stage": 2
+  },
+  "signs": [
+    "dragon",
+    "tiger",
+    "ox"
+  ],
+  "sign_novice_t": 14,
+  "sign_master_t": 4,
+  "input": "instant",
+  "chakra": 70,
+  "cooldown_t": 700,
+  "executor": "projectile",
+  "params": {
+    "shape": "storm_dragon",
+    "speed": 1.1,
+    "radius": 1.4,
+    "radius_master": 2.0,
+    "damage": 30.0,
+    "damage_master": 44.0,
+    "blast": 4.5,
+    "range": 50,
+    "knock": 2.0
+  },
+  "anim": {
+    "cast": "dragon_release"
+  },
+  "vfx": "storm_dragon",
+  "sounds": {
+    "cast": "minecraft:entity.lightning_bolt.thunder",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.lightning_bolt.impact"
+  }
+}

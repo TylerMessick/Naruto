@@ -94,6 +94,8 @@ public final class VolleyExec implements MoveExecutor {
             case "ice_needle" -> "ice_shatter";
             case "quicklime" -> "quicklime_set";
             case "lava_glob" -> "lava_splash";
+            case "fox_fire" -> "fox_burst";
+            case "laser" -> "bolt_burst";
             default -> "air_burst";
         };
         p.onBurst = pr -> {

@@ -1,0 +1,39 @@
+{
+  "id": "scorch_orbs",
+  "category": "rare",
+  "rank": "genin",
+  "version": "0.5",
+  "requires": {
+    "rare": "scorch_release",
+    "rare_stage": 1
+  },
+  "signs": [
+    "ram",
+    "ox"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 300,
+  "executor": "scorch_orbs",
+  "params": {
+    "count": 3,
+    "count_master": 5,
+    "radius": 6.0,
+    "damage": 4.0,
+    "damage_master": 6.0,
+    "every_t": 15,
+    "life_t": 200,
+    "dry_t": 80
+  },
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "scorch_orbs",
+  "sounds": {
+    "cast": "minecraft:entity.blaze.shoot",
+    "travel": "minecraft:block.fire.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

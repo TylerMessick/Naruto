@@ -1,0 +1,34 @@
+{
+  "id": "lariat",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.5",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 35,
+  "cooldown_t": 240,
+  "executor": "lariat",
+  "params": {
+    "length": 14,
+    "damage": 18.0,
+    "damage_master": 26.0,
+    "knock": 2.8
+  },
+  "tags": [
+    "bijuu_gyuki",
+    "bond_1",
+    "melee"
+  ],
+  "anim": {
+    "cast": "chidori_lunge"
+  },
+  "vfx": "lariat",
+  "sounds": {
+    "cast": "minecraft:entity.lightning_bolt.thunder",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.lightning_bolt.impact"
+  }
+}

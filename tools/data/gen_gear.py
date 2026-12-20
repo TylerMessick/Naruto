@@ -15,8 +15,9 @@ FLAT = ['kunai', 'shuriken', 'explosive_tag', 'smoke_bomb', 'leaf_headband', 'ch
         'shinobi_sandals', 'chakra_paper', 'soldier_pill', 'food_pill', 'blood_pill', 'ichiraku_ramen', 'jutsu_scroll',
         'raw_chakra_metal', 'chakra_metal_ingot', 'chakra_metal_nugget', 'ninja_ink', 'leaf_map',
         'fuma_shuriken', 'senbon', 'flash_bomb', 'ninja_wire', 'training_weights', 'ninken_pup', 'heaven_scroll', 'earth_scroll',
-        'anbu_mask', 'slashed_headband', 'toad_contract', 'snake_contract', 'ninken_contract']
-HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan', 'kusanagi']
+        'anbu_mask', 'slashed_headband', 'toad_contract', 'snake_contract', 'ninken_contract',
+        'mangekyo_feather', 'akatsuki_ring', 'akatsuki_cloak', 'clay_pouch', 'war_scroll']
+HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan', 'kusanagi', 'zealot_scythe', 'samehada']
 CUBES = ['chakra_metal_ore', 'deepslate_chakra_metal_ore', 'chakra_metal_block']
 
 def models():
@@ -130,6 +131,8 @@ def epicfight():
     w(f'data/{NS}/capabilities/weapons/bo_staff.json', {'attributes': {'common': {'impact': 1.6, 'max_strikes': 3}}, 'type': 'epicfight:spear'})
     w(f'data/{NS}/capabilities/weapons/kubikiribocho.json', {'attributes': {'common': {'impact': 2.6, 'max_strikes': 3, 'armor_negation': 10.0}}, 'type': 'epicfight:greatsword'})
     w(f'data/{NS}/capabilities/weapons/kusanagi.json', {'attributes': {'common': {'impact': 0.9, 'max_strikes': 1, 'armor_negation': 20.0}}, 'type': 'epicfight:uchigatana'})
+    w(f'data/{NS}/capabilities/weapons/zealot_scythe.json', {'attributes': {'common': {'impact': 2.2, 'max_strikes': 3}}, 'type': 'epicfight:spear'})
+    w(f'data/{NS}/capabilities/weapons/samehada.json', {'attributes': {'common': {'impact': 2.8, 'max_strikes': 3, 'armor_negation': 5.0}}, 'type': 'epicfight:greatsword'})
     w(f'data/{NS}/capabilities/weapons/kunai.json', {'attributes': {'common': {'impact': 0.6, 'max_strikes': 1}}, 'type': 'epicfight:dagger'})
 
 if __name__ == '__main__':

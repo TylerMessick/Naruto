@@ -26,7 +26,11 @@ public class FactionArmorItem extends ArmorItem {
     public final String faction;
 
     public FactionArmorItem(Holder<ArmorMaterial> mat, String faction, Properties p) {
-        super(mat, Type.HELMET, p);
+        this(mat, Type.HELMET, faction, p);
+    }
+
+    public FactionArmorItem(Holder<ArmorMaterial> mat, Type type, String faction, Properties p) {
+        super(mat, type, p);
         this.faction = faction;
     }
 
@@ -44,7 +48,7 @@ public class FactionArmorItem extends ArmorItem {
         if (level.isClientSide || !(e instanceof ServerPlayer p) || e.tickCount % 20 != 0 || p.isCreative()) return;
         if (p.getItemBySlot(getEquipmentSlot()) != stack) return;
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
-        if (faction.equals(d.faction)) return;
+        if (faction.equals(d.faction) || faction.equals(Factions.ROGUE) && Factions.AKATSUKI.equals(d.faction)) return;
         ItemStack off = stack.copy();
         p.setItemSlot(getEquipmentSlot(), ItemStack.EMPTY);
         if (!p.getInventory().add(off)) p.drop(off, false);
@@ -53,6 +57,6 @@ public class FactionArmorItem extends ArmorItem {
 
     @Override
     public void appendHoverText(ItemStack s, TooltipContext c, List<Component> out, TooltipFlag f) {
-        out.add(Component.translatable("item.shinobipath." + (faction.equals(Factions.ANBU) ? "anbu_mask" : "slashed_headband") + ".desc").withStyle(ChatFormatting.GRAY));
+        out.add(Component.translatable("item.shinobipath." + (faction.equals(Factions.ANBU) ? "anbu_mask" : faction.equals(Factions.AKATSUKI) ? "akatsuki_cloak" : "slashed_headband") + ".desc").withStyle(ChatFormatting.GRAY));
     }
 }

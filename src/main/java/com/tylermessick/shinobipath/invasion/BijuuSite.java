@@ -31,7 +31,7 @@ import java.util.UUID;
  */
 @EventBusSubscriber(modid = ShinobiPath.MOD_ID)
 public final class BijuuSite extends SavedData {
-    public static final List<String> ALL = List.of("shukaku");
+    public static final List<String> ALL = java.util.Arrays.stream(BeastKind.values()).map(k -> k.id).toList();
     /** Jutsu a jinchuriki of each beast knows, by the bond they unlock at (0 sealed, 1 cloak, 2 full beast). */
     public static final List<String> SHUKAKU_JUTSU = List.of("sand_coffin", "sand_burial", "sand_shield", "meditate", "shukaku_cloak",
             "drilling_air_bullet", "tailed_beast");
@@ -72,7 +72,7 @@ public final class BijuuSite extends SavedData {
     static void seal(ServerPlayer p, Bijuu b) {
         BijuuSite s = get(p.server);
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
-        String id = "shukaku";
+        String id = b.kind().id;
         if (!d.bijuu.isEmpty() || held(p.server, id)) {
             release(p.serverLevel(), id);
             p.displayClientMessage(Component.translatable("bijuu.shinobipath.escaped").withStyle(ChatFormatting.YELLOW), false);
@@ -128,7 +128,9 @@ public final class BijuuSite extends SavedData {
             BlockPos den = BlockPos.of(b.getLong("den"));
             boolean near = l.players().stream().anyMatch(p -> p.blockPosition().distSqr(den) < 100 * 100);
             if (!near) continue;
-            Bijuu beast = InvasionReg.SHUKAKU.get().create(l);
+            if (id.equals("kurama") && l.players().stream().noneMatch(p -> p.blockPosition().distSqr(den) < 100 * 100
+                    && p.getData(ModAttachments.SHINOBI).rank.tier() >= com.tylermessick.shinobipath.core.Rank.JONIN.tier())) continue;
+            Bijuu beast = BeastKind.of(id).type().create(l);
             if (beast == null) continue;
             int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, den.getX(), den.getZ());
             beast.moveTo(den.getX() + 0.5, y, den.getZ() + 0.5, l.random.nextFloat() * 360, 0);

@@ -29,12 +29,13 @@ import java.util.UUID;
 public final class Factions {
     private Factions() {}
 
-    public static final String ANBU = "anbu", ROGUE = "rogue";
+    public static final String ANBU = "anbu", ROGUE = "rogue", AKATSUKI = "akatsuki";
     public static final int ANBU_MISSIONS = 10, PARDON = 5000;
     private static final Map<UUID, Long> CONFIRM = new HashMap<>();
 
     public static boolean anbu(ShinobiData d) { return ANBU.equals(d.faction); }
-    public static boolean rogue(ShinobiData d) { return ROGUE.equals(d.faction); }
+    /** Akatsuki members are rogues too as far as the villages are concerned. */
+    public static boolean rogue(ShinobiData d) { return ROGUE.equals(d.faction) || AKATSUKI.equals(d.faction); }
 
     /** Village shop price for this shinobi. */
     public static int price(ShinobiData d, int base) { return rogue(d) ? Math.round(base * 1.5f) : base; }
@@ -78,6 +79,7 @@ public final class Factions {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         if (!rogue(d) || d.ryo < PARDON) return false;
         d.ryo -= PARDON;
+        if (!d.ring.isEmpty()) Rings.give(p, d);
         d.faction = "";
         p.displayClientMessage(Component.translatable("faction.shinobipath.rogue.pardoned").withStyle(ChatFormatting.GREEN), false);
         Chakra.sync(p, true);

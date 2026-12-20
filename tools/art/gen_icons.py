@@ -476,6 +476,76 @@ def ICONS():
     def _(d):
         d.rectangle([18, 26, 46, 50], fill=SKIN)
         for (x, y) in ((14, 18), (32, 10), (50, 18)): d.rectangle([x - 5, y - 5, x + 5, y + 5], fill=C('#f4f8f0', 210))
+
+    @reg('kurama_cloak')
+    def _(d):
+        figure(d, 32, 36, 1.3, C('#5a1a0a'))
+        for i in range(4): d.rectangle([40 + i * 5, 12 + i * 8, 46 + i * 5, 18 + i * 8], fill=C('#ff6a1a'))
+        d.rectangle([20, 6, 26, 14], fill=C('#ff6a1a')); d.rectangle([38, 6, 44, 14], fill=C('#ff6a1a'))
+    @reg('gyuki_cloak')
+    def _(d):
+        figure(d, 32, 36, 1.3, C('#2a1a3a'))
+        d.polygon([(22, 14), (10, 4), (18, 18)], fill=C('#e8dcc8')); d.polygon([(42, 14), (54, 4), (46, 18)], fill=C('#e8dcc8'))
+        for i in range(4): d.rectangle([44 + i * 4, 30 + i * 6, 50 + i * 4, 36 + i * 6], fill=C('#8a5a9a'))
+    @reg('tailed_beast_bomb')
+    def _(d):
+        d.rectangle([12, 12, 52, 52], fill=C('#0a0610')); d.rectangle([18, 18, 46, 46], fill=C('#2a1a3a'))
+        for (x, y) in ((8, 8), (54, 10), (10, 52), (52, 54)): d.rectangle([x - 3, y - 3, x + 3, y + 3], fill=C('#ffffff'))
+    @reg('fox_fire')
+    def _(d):
+        for (x, y, r) in ((16, 40, 8), (34, 26, 9), (50, 40, 7)): d.rectangle([x - r, y - r, x + r, y + r], fill=C('#ff6a1a')); d.rectangle([x - r // 2, y - r // 2, x + r // 2, y + r // 2], fill=C('#ffc060'))
+    @reg('tentacle_grab')
+    def _(d):
+        for i in range(8): d.rectangle([4 + i * 7, 44 - i * 4, 14 + i * 7, 54 - i * 4], fill=C('#8a5a9a') if i % 2 else C('#6a3a7a'))
+    @reg('lariat')
+    def _(d):
+        figure(d, 22, 36, 1.2, C('#2a1a3a'))
+        d.rectangle([26, 24, 58, 30], fill=C('#8a5a9a'))
+        for x in (34, 44, 54): d.line([(x, 16), (x - 4, 24), (x + 2, 32)], fill=L_['light'], width=2)
+    @reg('amaterasu')
+    def _(d):
+        for i in range(7): d.rectangle([6 + i * 8, 56 - (10 + (i * 7) % 26), 12 + i * 8, 58], fill=C('#0c0810'))
+        for i in range(7): d.rectangle([7 + i * 8, 58 - (10 + (i * 7) % 26), 11 + i * 8, 62 - (10 + (i * 7) % 26)], fill=C('#3a1a4a'))
+    @reg('tsukuyomi')
+    def _(d):
+        d.rectangle([0, 0, S, S], fill=C('#3a0508')); disc(d, 32, 32, 18, C('#c8141e'))
+        for a in (0, 120, 240): r = math.radians(a); d.rectangle([32 + math.cos(r) * 9 - 3, 32 + math.sin(r) * 9 - 3, 32 + math.cos(r) * 9 + 3, 32 + math.sin(r) * 9 + 3], fill=C('#101010'))
+    @reg('susanoo')
+    def _(d):
+        for i in range(5): d.rectangle([14, 20 + i * 7, 50, 23 + i * 7], fill=C('#8a4ae0'))
+        d.rectangle([30, 14, 34, 56], fill=C('#c8a0ff')); d.rectangle([24, 4, 40, 16], fill=C('#8a4ae0'))
+    @reg('kagutsuchi')
+    def _(d):
+        for i, h in enumerate((22, 34, 46, 34, 24)): d.polygon([(8 + i * 12 - 5, 62), (8 + i * 12, 62 - h), (8 + i * 12 + 5, 62)], fill=C('#0c0810') if i % 2 else C('#3a1a4a'))
+    @reg('gather_nature')
+    def _(d):
+        figure(d, 32, 36, 1.2, C('#2a3a1a'))
+        for i in range(8):
+            a = math.radians(i * 45); d.rectangle([32 + math.cos(a) * 26 - 3, 32 + math.sin(a) * 22 - 3, 32 + math.cos(a) * 26 + 3, 32 + math.sin(a) * 22 + 3], fill=C('#9ae07a'))
+    @reg('sage_mode')
+    def _(d):
+        disc(d, 32, 32, 24, SKIN)
+        for x in (18, 38): d.rectangle([x, 22, x + 8, 30], fill=C('#e07a2a')); d.rectangle([x + 2, 26, x + 6, 28], fill=INK)
+    @reg('sage_rasengan')
+    def _(d):
+        d.rectangle([8, 8, 56, 56], fill=C('#4f8cff')); d.rectangle([16, 16, 48, 48], fill=C('#bfe0ff')); d.rectangle([26, 26, 38, 38], fill=C('#ffffff'))
+        d.rectangle([4, 4, 12, 12], fill=C('#e07a2a'))
+    @reg('laser_circus')
+    def _(d):
+        for i in range(6): d.line([(6, 56), (20 + i * 7, 30 - i * 3), (40 + i * 4, 8 + i * 6)], fill=C('#40e0d0') if i % 2 else C('#e0f0ff'), width=3)
+    @reg('storm_dragon')
+    def _(d):
+        d.rectangle([30, 12, 58, 30], fill=C('#4a5a7a'))
+        for (x, y) in ((24, 30), (16, 38), (8, 48)): d.rectangle([x - 6, y - 6, x + 6, y + 6], fill=C('#3a4a6a'))
+        d.line([(40, 30), (34, 44), (44, 52)], fill=C('#e0f0ff'), width=3)
+    @reg('scorch_orbs')
+    def _(d):
+        for i in range(3):
+            a = math.radians(i * 120 - 90); d.rectangle([32 + math.cos(a) * 18 - 7, 32 + math.sin(a) * 18 - 7, 32 + math.cos(a) * 18 + 7, 32 + math.sin(a) * 18 + 7], fill=C('#ff7a2a'))
+    @reg('steaming_murder')
+    def _(d):
+        d.rectangle([20, 20, 44, 44], fill=C('#ff7a2a')); d.rectangle([26, 26, 38, 38], fill=C('#ffe0a0'))
+        for (x, y) in ((10, 10), (52, 12), (12, 50), (50, 52)): d.rectangle([x - 4, y - 4, x + 4, y + 4], fill=C('#f4f4f0', 200))
     return I
 
 def finish(im):

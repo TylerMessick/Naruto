@@ -58,6 +58,7 @@ final class FactionOffers {
     static List<Services.Offer> sand(ServerPlayer p, ShinobiData d) {
         List<Services.Offer> out = new ArrayList<>();
         out.addAll(register(d, "sand", new ItemStack(net.minecraft.world.item.Items.SAND)));
+        if ("sand".equals(d.village)) out.addAll(VillageWars.offers(p, d));
         if (d.rank.tier() >= Rank.CHUNIN.tier()) out.add(Services.buy(InvasionReg.GIANT_FAN.get(), 1, 1200, d));
         out.add(Services.buy(GearReg.KUNAI.get(), 4, 40, d));
         out.add(Services.buy(GearReg.FOOD_PILL.get(), 3, 45, d));
@@ -76,6 +77,7 @@ final class FactionOffers {
             default -> net.minecraft.world.item.Items.TERRACOTTA;
         });
         out.addAll(register(d, id, icon));
+        if (id.equals(d.village)) out.addAll(VillageWars.offers(p, d));
         switch (id) {
             case "mist" -> {
                 out.add(Services.buy(GearReg.SENBON.get(), 16, 50, d));
@@ -95,6 +97,22 @@ final class FactionOffers {
         }
         out.addAll(Missions.offers(p));
         return out;
+    }
+
+    /** The toad elder on Mount Myoboku starts Sage training for a toad-contract Jonin. */
+    static List<Services.Offer> toadElder(ServerPlayer p, ShinobiData d) {
+        boolean can = d.contract.equals("toad") && d.rank.tier() >= Rank.JONIN.tier() && d.sage.isEmpty();
+        Component detail = d.sage.equals("toad") ? Component.translatable("sage.shinobipath.elder.done")
+                : d.sage.equals("toad_trial") ? Component.translatable("sage.shinobipath.elder.trial") : can ? Component.translatable("sage.shinobipath.elder.offer")
+                : Component.translatable("sage.shinobipath.elder.need");
+        return List.of(new Services.Offer(new Row(new ItemStack(net.minecraft.world.item.Items.MOSS_BLOCK), Component.translatable("sage.shinobipath.elder.train"),
+                detail, 0, Component.translatable("sage.shinobipath.elder.button"), can), sp -> {
+            ShinobiData dd = sp.getData(ModAttachments.SHINOBI);
+            dd.sage = "toad_trial";
+            dd.nature = 0;
+            sp.displayClientMessage(Component.translatable("sage.shinobipath.elder.begin").withStyle(net.minecraft.ChatFormatting.GREEN), false);
+            com.tylermessick.shinobipath.core.Chakra.sync(sp, true);
+        }));
     }
 
     /** Move your registration to this village (free; rogues can't): its home nature gets +10% and its perks apply. */

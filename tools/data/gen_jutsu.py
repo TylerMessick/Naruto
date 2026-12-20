@@ -279,7 +279,7 @@ JUTSU += [
       desc='The sand crushes inward. A target held in Sand Coffin takes double.'),
     J('sand_shield', 'Sand Shield', 'bijuu', 'genin', 'sand_shield', 'toggle', 0, 60, [], 'seal_release', signless=0, per_s=0.5, tags=['bijuu_shukaku'],
       sounds=SAND, version='0.3', desc='Sand rises on its own to meet blows: 60% of each hit is stopped, for 2 chakra a block.'),
-    J('meditate', 'Meditate', 'bijuu', 'genin', 'meditate', 'instant', 0, 100, ['ram'], 'seal_release', novice=20, master=10, tags=['bijuu_shukaku'],
+    J('meditate', 'Meditate', 'bijuu', 'genin', 'meditate', 'instant', 0, 100, ['ram'], 'seal_release', novice=20, master=10, tags=['bijuu_shukaku', 'bijuu_gyuki', 'bijuu_kurama'],
       version='0.3', desc='Enter your Mindscape, where the beast waits. Beat its will to deepen your bond. Meditate again to leave.'),
     J('shukaku_cloak', 'One-Tail Cloak', 'bijuu', 'genin', 'bijuu_cloak', 'toggle', 0, 200, [], 'power_flex', signless=0, per_s=2, tags=['bijuu_shukaku', 'bond_1'],
       sounds=SAND, version='0.3', desc='A coat of sand and a tail: 30% more damage, more armor and speed.'),
@@ -288,8 +288,8 @@ JUTSU += [
       sounds=S('minecraft:entity.breeze.shoot', '', 'minecraft:entity.generic.explode'), version='0.3',
       desc='A huge ball of compressed air that bores through and bursts.'),
     J('tailed_beast', 'Tailed Beast Transformation', 'bijuu', 'genin', 'tailed_beast', 'instant', 100, 2400, ['ram', 'tiger'], 'sky_call', novice=20, master=8,
-      tags=['bijuu_shukaku', 'bond_2'], params={'life_t': 1200, 'life_t_master': 1800}, sounds=SAND, version='0.3',
-      desc='Become Shukaku for a minute. Ride from its head; jump fires Air Bullets and it claws what is in front of it.'),
+      tags=['bijuu_shukaku', 'bijuu_gyuki', 'bijuu_kurama', 'bond_2'], params={'life_t': 1200, 'life_t_master': 1800}, sounds=SAND, version='0.3',
+      desc='Become your tailed beast for a minute. Ride from its head; jump fires its great attack and it claws what is in front of it.'),
 ]
 
 RARE_JUTSU += [
@@ -440,6 +440,89 @@ RARES.update({
                                  {'rank': 'jonin', 'jutsu': ['melting_apparition']}]}, 'Lava Release'),
     'boil_release': ({'tier': 'uncommon', 'weight': 22, 'version': '0.4', 'palette': {'mid': '#d8e8d0', 'light': '#ffffff', 'dark': '#7a9a6a', 'accent': '#c8f040'},
                       'stages': [{'rank': 'genin', 'jutsu': ['acid_mist']}, {'rank': 'chunin', 'jutsu': ['unrivaled_strength']}]}, 'Boil Release'),
+})
+
+
+# ---------------------------------------------------------------- 0.5: Rescue the Kazekage and Akatsuki Hunt (beasts)
+BEAST = S('minecraft:entity.ravager.roar', 'minecraft:block.beacon.ambient', 'minecraft:entity.generic.explode')
+JUTSU += [
+    J('kurama_cloak', 'Nine-Tails Chakra Cloak', 'bijuu', 'genin', 'bijuu_cloak', 'toggle', 0, 200, [], 'power_flex', signless=0, per_s=2,
+      tags=['bijuu_kurama', 'bond_1'], sounds=BEAST, version='0.5', desc='A boiling red-orange shroud with fox ears and tails: 30% more damage, armor and speed, and you heal while it burns.'),
+    J('gyuki_cloak', 'Eight-Tails Chakra Cloak', 'bijuu', 'genin', 'bijuu_cloak', 'toggle', 0, 200, [], 'power_flex', signless=0, per_s=2,
+      tags=['bijuu_gyuki', 'bond_1'], sounds=BEAST, version='0.5', desc='A dark violet shroud with horns and tentacle tails: 30% more damage, armor and speed.'),
+    J('tailed_beast_bomb', 'Tailed Beast Bomb', 'bijuu', 'genin', 'beast_bomb', 'charge', 60, 600, [], 'orb_thrust', signless=0, charge=30,
+      tags=['bijuu_kurama', 'bijuu_gyuki', 'bond_1'],
+      params={'range': 60, 'speed': 1.4, 'radius': 1.2, 'radius_master': 1.6, 'damage': 30.0, 'damage_master': 44.0, 'blast': 6.0, 'blast_master': 8.0},
+      sounds=BEAST, version='0.5', desc='Pull black and white chakra into a dense sphere, swallow it and fire it out. A huge blast where it lands.'),
+    J('fox_fire', 'Fox Fire', 'bijuu', 'genin', 'volley', 'instant', 25, 120, [], 'palm_push', signless=0, tags=['bijuu_kurama'],
+      params={'shape': 'fox_fire', 'count': 5, 'count_master': 9, 'speed': 1.2, 'radius': 0.6, 'damage': 7.0, 'damage_master': 10.0, 'blast': 1.8,
+              'spread': 24, 'home': 0.15, 'range': 36, 'interval_t': 2, 'burn_t': 80}, sounds=FIRE, version='0.5',
+      desc='Balls of the fox\'s red chakra that seek out foes and burst into flame.'),
+    J('tentacle_grab', 'Tentacle Grab', 'bijuu', 'genin', 'tentacle_grab', 'instant', 25, 160, [], 'point_forward', signless=0, tags=['bijuu_gyuki'],
+      params={'range': 16, 'damage': 8.0, 'damage_master': 12.0, 'hold_t': 40}, sounds=S('minecraft:entity.squid.squirt', '', 'minecraft:entity.player.attack.strong'),
+      version='0.5', desc='A great tentacle lashes out, wraps a foe and drags it to you.'),
+    J('lariat', 'Lariat', 'bijuu', 'genin', 'lariat', 'instant', 35, 240, [], 'chidori_lunge', signless=0, tags=['bijuu_gyuki', 'bond_1', 'melee'],
+      params={'length': 14, 'damage': 18.0, 'damage_master': 26.0, 'knock': 2.8}, sounds=BOLT, version='0.5',
+      desc='Charge forward wrapped in lightning, arm out, and clothesline everything in your path.'),
+]
+
+
+# ---------------------------------------------------------------- 0.5: Mangekyo, Sage Mode, Storm and Scorch Release
+MS = S('minecraft:block.beacon.deactivate', 'minecraft:block.respawn_anchor.charge', 'minecraft:entity.wither.shoot')
+JUTSU += [
+    J('amaterasu', 'Amaterasu', 'mangekyo', 'genin', 'amaterasu', 'instant', 40, 400, [], 'point_forward', signless=0, tags=['mangekyo_amaterasu'],
+      params={'range': 32, 'damage': 2.0, 'damage_master': 3.5, 'burn_t': 200, 'burn_t_master': 300, 'eyesight': 6}, sounds=MS, version='0.5',
+      desc='Black flames burst into being wherever you look. They cling and burn, and water won\'t put them out. Wears on your eyesight.'),
+    J('tsukuyomi', 'Tsukuyomi', 'mangekyo', 'genin', 'tsukuyomi', 'instant', 40, 600, [], 'seal_release', signless=0, tags=['mangekyo_tsukuyomi'],
+      params={'range': 16, 'hold_t': 80, 'hold_t_master': 140, 'damage': 10.0, 'damage_master': 18.0, 'eyesight': 8}, sounds=MS, version='0.5',
+      desc='Meet their eyes and trap their mind in your world for what feels like days. Frozen, blinded and hurt. Wears on your eyesight.'),
+    J('susanoo', 'Susanoo', 'mangekyo', 'genin', 'susanoo', 'toggle', 30, 600, [], 'power_flex', signless=0, per_s=4, tags=['mangekyo_susanoo'],
+      params={'eyesight_per_s': 0.25}, sounds=S('minecraft:block.respawn_anchor.charge', 'minecraft:block.beacon.ambient', 'minecraft:entity.player.attack.sweep'),
+      version='0.5', desc='A spectral warrior of chakra forms around you. It grows with mastery: ribcage, then a skeleton with an arm, then a full warrior with a sword.'),
+    J('kagutsuchi', 'Blaze Release: Kagutsuchi', 'mangekyo', 'genin', 'kagutsuchi', 'instant', 45, 500, [], 'ground_slam', signless=0, tags=['mangekyo_kagutsuchi'],
+      params={'length': 14, 'length_master': 20, 'width': 2.5, 'damage': 14.0, 'damage_master': 22.0, 'burn_t': 160, 'eyesight': 6}, sounds=MS, version='0.5',
+      desc='Shape the black flames into a line of spikes that tears up the ground ahead.'),
+    # Sage Mode (toads)
+    J('gather_nature', 'Gather Natural Energy', 'sage', 'jonin', 'gather_nature', 'channel', 0, 40, [], 'seal_release', signless=0, tags=['sage_any'],
+      sounds=S('minecraft:block.amethyst_block.resonate', 'minecraft:block.amethyst_block.chime', ''), version='0.5',
+      desc='Stand perfectly still and draw nature\'s energy into you. Stop before the bar overfills, or you turn to stone.'),
+    J('sage_mode', 'Sage Mode', 'sage', 'jonin', 'sage_mode', 'toggle', 0, 200, [], 'power_flex', signless=0, tags=['sage_toad'],
+      params={'damage': 0.3, 'reach': 1.5, 'drain_per_s': 1.5}, sounds=S('minecraft:block.amethyst_block.resonate', '', ''), version='0.5',
+      desc='Spend natural energy: 30% more damage, Frog Kumite (your blows reach farther) and sensing. Ends when the energy runs out.'),
+    J('sage_rasengan', 'Sage Art: Massive Rasengan', 'sage', 'jonin', 'rasengan', 'charge', 40, 300, [], 'orb_thrust', hold='orb_hold', signless=0, charge=30,
+      tags=['sage_toad', 'melee', 'in_sage_mode'],
+      params={'damage': 34.0, 'damage_master': 50.0, 'radius': 1.4, 'radius_master': 2.0, 'lunge': 1.3, 'knock': 3.6, 'knock_master': 4.6, 'grind_t': 12},
+      sounds=S('minecraft:block.beacon.activate', 'minecraft:block.beacon.ambient', 'minecraft:entity.generic.explode'), version='0.5',
+      desc='In Sage Mode only: a Rasengan the size of a boulder, driven home with nature\'s strength.'),
+]
+
+RARE_JUTSU += [
+    # Storm Release
+    J('laser_circus', 'Laser Circus', 'rare', 'genin', 'volley', 'instant', 35, 200, ['tiger', 'dragon'], 'point_forward', novice=8, master=2,
+      requires={'rare': 'storm_release', 'rare_stage': 1},
+      params={'shape': 'laser', 'count': 6, 'count_master': 10, 'speed': 2.4, 'radius': 0.25, 'damage': 6.0, 'damage_master': 9.0, 'blast': 0.0,
+              'spread': 40, 'home': 0.35, 'range': 40, 'interval_t': 1}, sounds=BOLT, version='0.5',
+      desc='Beams of storm light that bend in the air and hunt down every foe in front of you.'),
+    J('storm_dragon', 'Storm Release: Thunder Dragon', 'rare', 'jonin', 'projectile', 'instant', 70, 700, ['dragon', 'tiger', 'ox'], 'dragon_release', novice=14, master=4,
+      requires={'rare': 'storm_release', 'rare_stage': 2},
+      params={'shape': 'storm_dragon', 'speed': 1.1, 'radius': 1.4, 'radius_master': 2.0, 'damage': 30.0, 'damage_master': 44.0, 'blast': 4.5, 'range': 50, 'knock': 2.0},
+      sounds=BOLT, version='0.5', desc='A dragon of storm-cloud and lightning roars out and bursts over its target.'),
+    # Scorch Release
+    J('scorch_orbs', 'Scorch Release: Orbs', 'rare', 'genin', 'scorch_orbs', 'instant', 30, 300, ['ram', 'ox'], 'sky_call', novice=8, master=2,
+      requires={'rare': 'scorch_release', 'rare_stage': 1},
+      params={'count': 3, 'count_master': 5, 'radius': 6.0, 'damage': 4.0, 'damage_master': 6.0, 'every_t': 15, 'life_t': 200, 'dry_t': 80}, sounds=FIRE, version='0.5',
+      desc='Spinning orbs of scorching heat circle you and sear whoever comes close, drying them out.'),
+    J('steaming_murder', 'Extreme Steaming Murder', 'rare', 'chunin', 'scorch_strike', 'instant', 50, 500, ['ram', 'ox', 'tiger'], 'orb_thrust', novice=10, master=3,
+      requires={'rare': 'scorch_release', 'rare_stage': 2},
+      params={'range': 24, 'damage': 26.0, 'damage_master': 38.0, 'dry_t': 200}, sounds=FIRE, version='0.5',
+      desc='The orbs fly into a single foe and boil the water out of them: heavy damage and they wither.'),
+]
+
+RARES.update({
+    'storm_release': ({'tier': 'rare', 'weight': 10, 'version': '0.5', 'palette': {'mid': '#5aa8ff', 'light': '#e0f0ff', 'dark': '#1a2a5a', 'accent': '#40e0d0'},
+                       'stages': [{'rank': 'genin', 'jutsu': ['laser_circus']}, {'rank': 'jonin', 'jutsu': ['storm_dragon']}]}, 'Storm Release'),
+    'scorch_release': ({'tier': 'uncommon', 'weight': 20, 'version': '0.5', 'palette': {'mid': '#ff7a2a', 'light': '#ffe0a0', 'dark': '#7a2a0a', 'accent': '#ffffff'},
+                        'stages': [{'rank': 'genin', 'jutsu': ['scorch_orbs']}, {'rank': 'chunin', 'jutsu': ['steaming_murder']}]}, 'Scorch Release'),
 })
 
 def main():

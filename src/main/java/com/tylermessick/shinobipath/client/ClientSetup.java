@@ -59,6 +59,8 @@ public final class ClientSetup {
             com.tylermessick.shinobipath.client.spell.kinds.RareFx03.register();
             com.tylermessick.shinobipath.client.spell.kinds.ArcFx03.register();
             com.tylermessick.shinobipath.client.spell.kinds.ShippudenFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.BeastFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.MangekyoFx.register();
         });
     }
 
@@ -73,6 +75,7 @@ public final class ClientSetup {
         e.registerAbove(VanillaGuiLayers.HOTBAR, ShinobiPath.id("jutsu_bar"), new JutsuBar());
         e.registerAbove(VanillaGuiLayers.HOTBAR, ShinobiPath.id("rank_badge"), new RankBadge());
         e.registerAboveAll(ShinobiPath.id("banner"), new Banner());
+        e.registerAbove(VanillaGuiLayers.FOOD_LEVEL, ShinobiPath.id("eyes_nature"), new com.tylermessick.shinobipath.client.hud.EyesAndNature());
         e.registerAboveAll(ShinobiPath.id("cinematic"), new com.tylermessick.shinobipath.client.cinematic.CinematicOverlay());
     }
 }
