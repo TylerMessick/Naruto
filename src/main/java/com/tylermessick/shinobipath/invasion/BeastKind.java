@@ -13,7 +13,19 @@ public enum BeastKind {
     GYUKI("gyuki", 8, BossEvent.BossBarColor.PURPLE, List.of("tentacle_grab", "tailed_beast_bomb"), "tailed_beast_bomb",
             "ink_slam", "ink_collapse", "ink_burst", () -> InvasionReg.GYUKI.get(), 1500),
     KURAMA("kurama", 9, BossEvent.BossBarColor.RED, List.of("tailed_beast_bomb", "fox_fire"), "tailed_beast_bomb",
-            "chakra_slam", "chakra_collapse", "chakra_burst", () -> InvasionReg.KURAMA.get(), 1800);
+            "chakra_slam", "chakra_collapse", "chakra_burst", () -> InvasionReg.KURAMA.get(), 1800),
+    MATATABI("matatabi", 2, BossEvent.BossBarColor.BLUE, List.of("cat_claws", "will_o_wisp", "tailed_beast_bomb"), "will_o_wisp",
+            "blue_slam", "blue_collapse", "blue_burst", () -> InvasionReg.MATATABI.get(), 1000),
+    ISOBU("isobu", 3, BossEvent.BossBarColor.GREEN, List.of("coral_spikes", "tailed_beast_bomb"), "coral_spikes",
+            "coral_slam", "coral_collapse", "coral_burst", () -> InvasionReg.ISOBU.get(), 1300),
+    SON_GOKU("son_goku", 4, BossEvent.BossBarColor.RED, List.of("magma_fist", "lava_spit", "tailed_beast_bomb"), "lava_spit",
+            "magma_slam", "magma_collapse", "magma_burst", () -> InvasionReg.SON_GOKU.get(), 1350),
+    KOKUO("kokuo", 5, BossEvent.BossBarColor.WHITE, List.of("steam_ram", "tailed_beast_bomb"), "steam_ram",
+            "steam_slam", "steam_collapse", "steam_burst", () -> InvasionReg.KOKUO.get(), 1350),
+    SAIKEN("saiken", 6, BossEvent.BossBarColor.GREEN, List.of("acid_bubbles", "tailed_beast_bomb"), "acid_bubbles",
+            "slime_slam", "slime_collapse", "slime_burst", () -> InvasionReg.SAIKEN.get(), 1400),
+    CHOMEI("chomei", 7, BossEvent.BossBarColor.GREEN, List.of("scale_powder", "wing_gust", "tailed_beast_bomb"), "wing_gust",
+            "scale_slam", "scale_collapse", "scale_burst", () -> InvasionReg.CHOMEI.get(), 1450);
 
     public final String id;
     public final int tails;

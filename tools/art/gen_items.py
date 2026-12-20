@@ -21,6 +21,7 @@ PAL = {
     'x': C('#f4efe2'), 'X': C('#cfc6ae'), 'f': C('#e9c07a'), 'F': C('#b07a35'),
     'z': C('#8c1d1d'), 'Z': C('#c6403a'), 't': C('#f2d38a'), 'T': C('#d9a23f'), 'i': C('#ffffff'),
     'k': C('#5c6b3a'), 'l': C('#a7b86a'), 'a': C('#3a3a3a'), 'A': C('#6a6a6a'),
+    'q': C('#b8a0e8'), 'j': C('#5a3a8a'),
 }
 
 ITEMS = {
@@ -770,6 +771,152 @@ def akatsuki_layer():
 # 0.5 items
 ITEMS.update({'mangekyo_feather': ['................', '.........KK.....', '........KaaK....', '.......KaKaK....', '......KaKaaK....', '.....KaKaaK.....', '....KaKaaK......', '....KaaaK.......', '...KaKaK........', '...KaaK...KKK...', '..KaaK...KzZzK..', '..KaK....KZKZK..', '.KaK.....KzZzK..', '.KK.......KKK...', 'K...............', '................'], 'akatsuki_ring': ['................', '................', '.....KKKKKK.....', '....KyyyyyyK....', '...KyKKKKKKyK...', '...KyK....KyK...', '..KyK......KyK..', '..KyK.KZZK.KyK..', '..KyK.KzZK.KyK..', '..KyK......KyK..', '...KyK....KyK...', '...KyKKKKKKyK...', '....KyyyyyyK....', '.....KKKKKK.....', '................', '................'], 'akatsuki_cloak': ['..KKKK....KKKK..', '..KaaKKKKKKaaK..', '..KaaaaaaaaaaK..', '.KaaZZaaaaaaaaK.', '.KaZzZaaaaZZaaK.', '.KaaZaaaaaZzZaK.', '.KaaaaaaaaaZaaK.', '.KaaaaZZaaaaaaK.', '.KaaaZzZaaaaaaK.', '.KaaaaZaaaaaaaK.', '.KaaaaaaaaZZaaK.', '.KaaaaaaaZzZaaK.', '.KaaaaaaaaZaaaK.', '.KaaaaaaaaaaaaK.', '.KKKKKKKKKKKKKK.', '................'], 'clay_pouch': ['................', '................', '......KKKK......', '.....KnNNnK.....', '....KnNNNNnK....', '...KxxxxxxxxK...', '...KxXxxxxXxK...', '...KxxxXXxxxK...', '...KxxxxxxxxK...', '...KxXxxxxXxK...', '...KxxxxxxxxK...', '....KxxxxxxK....', '.....KKKKKK.....', '................', '................', '................'], 'zealot_scythe': ['KKKKKK..........', 'KZZZZZKK........', '.KKZZZZZK.......', '...KKZZZZK......', 'KKKKKKKZZK......', 'KZZZZZKKZZK.....', '.KKZZZZZKZK.....', '...KKKZZKoK.....', '.....KKKoK......', '......KoK.......', '.....KoK........', '....KoK.........', '...KoK..........', '..KoK...........', '.KoK............', 'KK..............'], 'samehada': ['..........KKK...', '.........KbBbK..', '........KbBBbK..', '.......KbBhBbK..', '......KbBhBBK...', '.....KbBhBBK....', '....KbBhBBK.....', '...KbBhBBK......', '..KbBBBBK.......', '..KbBBbK........', '..KKbbK.........', '.KaK.KK.........', 'KaK.............', 'KaK.............', 'KK..............', '................'], 'war_scroll': ['................', '..KKKKKKKKKKKK..', '.KRQKppppppKQRK.', '.KQRKpZpZppKRQK.', '.KRQKppppppKQRK.', '.KQRKpZZpZpKRQK.', '.KRQKppppppKQRK.', '.KQRKpZpZZpKRQK.', '.KRQKppppppKQRK.', '.KQRKppZpZpKRQK.', '.KRQKppppppKQRK.', '..KKKKKKKKKKKK..', '................', '................', '................', '................']})
 
+# 0.6 items
+ITEMS.update({
+'hiramekarei': [
+"............KKK.",
+"...........KCCcK",
+"..........KCCcmK",
+".........KCCcmK.",
+"........KCCcmK..",
+".......KCCcmK...",
+"......KCCcmK....",
+".....KCCcmK.....",
+"....KCCcmK......",
+"...KCCcmK.......",
+"..KKcmKK........",
+".KoKKKoK........",
+"KoK.KoK.........",
+"KoK.KoK.........",
+"KK..KK..........",
+"................"],
+'kiba': [
+"Kh............hK",
+"KvK..........KvK",
+".KvK........KvK.",
+"..KvK......KvK..",
+"...KvK....KvK...",
+"....KvK..KvK....",
+".....KvKKvK.....",
+"......KhhK......",
+"......KhhK......",
+".....KBKKBK.....",
+"....KoK..KoK....",
+"...KoK....KoK...",
+"..KoK......KoK..",
+"..KK........KK..",
+"................",
+"................"],
+'shibuki': [
+"..........KKKK..",
+".........KsSSdK.",
+"........KpRpSdK.",
+".......KpRpSdK..",
+"......KpRpSdK...",
+".....KpRpSdK....",
+"....KpRpSdK.....",
+"...KpRpSdK......",
+"..KpRpSdK.......",
+"..KsSSdK........",
+"..KKKKK.........",
+".KoK............",
+"KoK.............",
+"KoK.............",
+"KK..............",
+"................"],
+'nuibari': [
+"..............Kh",
+".............KhK",
+"............KhK.",
+"...........KhK..",
+"..........KhK...",
+".........KsK....",
+"........KsK.....",
+".......KsK......",
+"......KSK.......",
+".....KSK........",
+"....KdK...RRR...",
+"...KoK...R...R..",
+"..KoK.....R..R..",
+".KoK.......RR...",
+"KK..............",
+"................"],
+'kabutowari': [
+"..KKKKK.........",
+".KSSSSSK........",
+"KSssSSdK........",
+"KshsSddK........",
+"KSssSSdK........",
+".KSSSSKoK.......",
+"..KKKK.KoK......",
+"........KoK.....",
+".........KoK....",
+"..........KoK...",
+"...........KoK..",
+"........KK..KoK.",
+".......KdSK..KoK",
+".......KSdK...KK",
+"........KK......",
+"................"],
+'rinnegan_fragment': [
+"................",
+"......KKKK......",
+"....KKqqqqKK....",
+"...KqqjjjjqqK...",
+"..KqjjqqqqjjqK..",
+"..KqjqjjjjqjqK..",
+".KqjqjqqqqjqjqK.",
+".KqjqjqKKqjqjqK.",
+".KqjqjqKKqjqjqK.",
+".KqjqjqqqqjqjqK.",
+"..KqjqjjjjqjqK..",
+"..KqjjqqqqjjqK..",
+"...KqqjjjjqqK...",
+"....KKqqqqKK....",
+"......KKKK......",
+"................"],
+'kage_hat': [
+"................",
+"................",
+".......KK.......",
+"......KRRK......",
+".....KxRRxK.....",
+"....KxxRRxxK....",
+"...KxxxxxxxxK...",
+"..KxxxXXXXxxxK..",
+".KxxxXRRRRXxxxK.",
+"KxxxXRxxxxRXxxxK",
+"KKKKKKKKKKKKKKKK",
+".KQQQQQQQQQQQQK.",
+"..KKKKKKKKKKKK..",
+"................",
+"................",
+"................"],
+})
+
+def kage_layer():
+    # a broad white hat with a red crown and band, on the head's outer layer (our own pixel layout)
+    im = Image.new('RGBA', (64, 32))
+    white, red, shade = C('#f4efe2'), C('#c0303a'), C('#cfc6ae')
+    def put(u, v, w, h, d, painter):
+        faces = {'top': (u + d, v, w, d), 'bottom': (u + d + w, v, w, d), 'right': (u, v + d, d, h), 'front': (u + d, v + d, w, h),
+                 'left': (u + d + w, v + d, d, h), 'back': (u + 2 * d + w, v + d, w, h)}
+        for f, (x0, y0, fw, fh) in faces.items():
+            for yy in range(fh):
+                for xx in range(fw):
+                    c = painter(f, xx, yy, fw, fh)
+                    if c: im.putpixel((x0 + xx, y0 + yy), c)
+    def hat(f, x, y, w, h):
+        if f == 'top': return red if 2 <= x <= w - 3 and 2 <= y <= h - 3 else white
+        if f == 'bottom': return None
+        if y <= 1: return white
+        if y == 2: return red
+        if y == 3: return shade
+        return None
+    put(32, 0, 8, 8, 8, hat)
+    put(0, 0, 8, 8, 8, lambda f, x, y, w, h: (red if f == 'top' else None))
+    return im
+
 def grid(rows):
     im = Image.new('RGBA', (16, 16))
     for y, row in enumerate(rows):
@@ -913,6 +1060,8 @@ def main():
     L1.save(os.path.join(ROOT, 'models', 'armor', 'shinobi_layer_1.png'))
     L2.save(os.path.join(ROOT, 'models', 'armor', 'shinobi_layer_2.png'))
     akatsuki_layer().save(os.path.join(ROOT, 'models', 'armor', 'akatsuki_layer_1.png'))
+    kage_layer().save(os.path.join(ROOT, 'models', 'armor', 'kage_layer_1.png'))
+    Image.new('RGBA', (64, 32)).save(os.path.join(ROOT, 'models', 'armor', 'kage_layer_2.png'))
     Image.new('RGBA', (64, 32)).save(os.path.join(ROOT, 'models', 'armor', 'akatsuki_layer_2.png'))
     for k, im in faction_layers().items():
         im.save(os.path.join(ROOT, 'models', 'armor', k + '_layer_1.png'))

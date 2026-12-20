@@ -60,6 +60,8 @@ public final class ClientSetup {
             com.tylermessick.shinobipath.client.spell.kinds.ArcFx03.register();
             com.tylermessick.shinobipath.client.spell.kinds.ShippudenFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.BeastFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.BeastFx06.register();
+            com.tylermessick.shinobipath.client.spell.kinds.KageFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.MangekyoFx.register();
         });
     }

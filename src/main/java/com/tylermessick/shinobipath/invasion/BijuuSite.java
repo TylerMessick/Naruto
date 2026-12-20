@@ -80,6 +80,7 @@ public final class BijuuSite extends SavedData {
         }
         d.bijuu = id;
         d.bijuuBond = 0;
+        BijuuHunt.sealed(p, id);
         s.beast(id).putUUID("holder", p.getUUID());
         s.beast(id).remove("alive");
         s.setDirty();
@@ -128,7 +129,8 @@ public final class BijuuSite extends SavedData {
             BlockPos den = BlockPos.of(b.getLong("den"));
             boolean near = l.players().stream().anyMatch(p -> p.blockPosition().distSqr(den) < 100 * 100);
             if (!near) continue;
-            if (id.equals("kurama") && l.players().stream().noneMatch(p -> p.blockPosition().distSqr(den) < 100 * 100
+            if (id.equals("matatabi") && l.isDay()) continue;
+            if (!id.equals("shukaku") && !id.equals("gyuki") && l.players().stream().noneMatch(p -> p.blockPosition().distSqr(den) < 100 * 100
                     && p.getData(ModAttachments.SHINOBI).rank.tier() >= com.tylermessick.shinobipath.core.Rank.JONIN.tier())) continue;
             Bijuu beast = BeastKind.of(id).type().create(l);
             if (beast == null) continue;
@@ -141,6 +143,7 @@ public final class BijuuSite extends SavedData {
             for (ServerPlayer p : l.players())
                 if (p.blockPosition().distSqr(den) < 160 * 160)
                     p.displayClientMessage(Component.translatable("bijuu.shinobipath.rises").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+            BijuuHunt.risen(server, id, den);
             l.playSound(null, den, SoundEvents.WITHER_SPAWN, SoundSource.HOSTILE, 1f, 0.5f);
         }
     }

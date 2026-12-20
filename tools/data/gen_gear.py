@@ -17,7 +17,9 @@ FLAT = ['kunai', 'shuriken', 'explosive_tag', 'smoke_bomb', 'leaf_headband', 'ch
         'fuma_shuriken', 'senbon', 'flash_bomb', 'ninja_wire', 'training_weights', 'ninken_pup', 'heaven_scroll', 'earth_scroll',
         'anbu_mask', 'slashed_headband', 'toad_contract', 'snake_contract', 'ninken_contract',
         'mangekyo_feather', 'akatsuki_ring', 'akatsuki_cloak', 'clay_pouch', 'war_scroll']
-HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan', 'kusanagi', 'zealot_scythe', 'samehada']
+HANDHELD = ['katana', 'chakra_blade', 'bo_staff', 'kubikiribocho', 'giant_fan', 'kusanagi', 'zealot_scythe', 'samehada',
+            'hiramekarei', 'kiba', 'shibuki', 'nuibari', 'kabutowari']
+FLAT += ['rinnegan_fragment', 'kage_hat']
 CUBES = ['chakra_metal_ore', 'deepslate_chakra_metal_ore', 'chakra_metal_block']
 
 def models():
@@ -132,6 +134,11 @@ def epicfight():
     w(f'data/{NS}/capabilities/weapons/kubikiribocho.json', {'attributes': {'common': {'impact': 2.6, 'max_strikes': 3, 'armor_negation': 10.0}}, 'type': 'epicfight:greatsword'})
     w(f'data/{NS}/capabilities/weapons/kusanagi.json', {'attributes': {'common': {'impact': 0.9, 'max_strikes': 1, 'armor_negation': 20.0}}, 'type': 'epicfight:uchigatana'})
     w(f'data/{NS}/capabilities/weapons/zealot_scythe.json', {'attributes': {'common': {'impact': 2.2, 'max_strikes': 3}}, 'type': 'epicfight:spear'})
+    w(f'data/{NS}/capabilities/weapons/hiramekarei.json', {'attributes': {'common': {'impact': 2.4, 'max_strikes': 3}}, 'type': 'epicfight:greatsword'})
+    w(f'data/{NS}/capabilities/weapons/kiba.json', {'attributes': {'common': {'impact': 1.2, 'max_strikes': 2}}, 'type': 'epicfight:sword'})
+    w(f'data/{NS}/capabilities/weapons/shibuki.json', {'attributes': {'common': {'impact': 2.6, 'max_strikes': 3}}, 'type': 'epicfight:greatsword'})
+    w(f'data/{NS}/capabilities/weapons/nuibari.json', {'attributes': {'common': {'impact': 0.8, 'max_strikes': 2, 'armor_negation': 15.0}}, 'type': 'epicfight:longsword'})
+    w(f'data/{NS}/capabilities/weapons/kabutowari.json', {'attributes': {'common': {'impact': 3.0, 'max_strikes': 2, 'armor_negation': 10.0}}, 'type': 'epicfight:axe'})
     w(f'data/{NS}/capabilities/weapons/samehada.json', {'attributes': {'common': {'impact': 2.8, 'max_strikes': 3, 'armor_negation': 5.0}}, 'type': 'epicfight:greatsword'})
     w(f'data/{NS}/capabilities/weapons/kunai.json', {'attributes': {'common': {'impact': 0.6, 'max_strikes': 1}}, 'type': 'epicfight:dagger'})
 

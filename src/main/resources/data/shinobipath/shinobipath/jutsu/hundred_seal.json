@@ -1,0 +1,29 @@
+{
+  "id": "hundred_seal",
+  "category": "medical",
+  "rank": "kage",
+  "version": "0.6",
+  "signs": [
+    "ram",
+    "snake"
+  ],
+  "sign_novice_t": 10,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 0,
+  "cooldown_t": 60,
+  "executor": "hundred_seal",
+  "params": {
+    "heal": 3.0,
+    "heal_master": 4.0,
+    "heal_t": 600
+  },
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "hundred_seal",
+  "sounds": {
+    "cast": "minecraft:block.amethyst_block.chime",
+    "impact": "minecraft:block.beacon.activate"
+  }
+}

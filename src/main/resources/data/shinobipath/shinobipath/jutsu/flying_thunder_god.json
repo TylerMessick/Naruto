@@ -1,0 +1,33 @@
+{
+  "id": "flying_thunder_god",
+  "category": "none",
+  "rank": "kage",
+  "version": "0.6",
+  "signs": [
+    "tiger"
+  ],
+  "sign_novice_t": 6,
+  "sign_master_t": 1,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 40,
+  "executor": "flying_thunder_god",
+  "params": {
+    "range": 120,
+    "range_master": 300,
+    "mark_range": 24,
+    "damage": 8.0,
+    "damage_master": 14.0
+  },
+  "tags": [
+    "fuinjutsu"
+  ],
+  "anim": {
+    "cast": "seal_release"
+  },
+  "vfx": "flying_thunder_god",
+  "sounds": {
+    "cast": "minecraft:entity.enderman.teleport",
+    "impact": "minecraft:entity.player.attack.sweep"
+  }
+}

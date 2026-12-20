@@ -52,6 +52,8 @@ public final class ArcMissions {
             if (p.getData(ModAttachments.SHINOBI).contract.equals("toad") && p.getData(ModAttachments.SHINOBI).sage.isEmpty())
                 out.add(new Missions.Plan("myoboku", "S", "myoboku", "", 1, 500, 4000, Missions.away(home, r, 1200, 1600)));
         }
+        if (p.getData(ModAttachments.SHINOBI).rank.tier() >= Rank.JONIN.tier() && com.tylermessick.shinobipath.core.Versions.live("0.6") && leaf.placed())
+            out.add(new Missions.Plan("assault", "S", "assault", "", 1, 9000, 10000, leaf.marker("square")));
     }
 
     static Component goal(Missions.Plan m) {
@@ -158,6 +160,12 @@ public final class ArcMissions {
                     }
                 }
             }
+            case "assault" -> {
+                if (stage == 0 && d2 < 60 * 60) {
+                    t.putInt("stage", 1);
+                    RainVillage.assault(sl, p, Vec3.atCenterOf(at));
+                }
+            }
             case "myoboku" -> {
                 if (stage == 0 && d2 < 64 * 64) {
                     t.putInt("stage", 1);
@@ -232,6 +240,12 @@ public final class ArcMissions {
             p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
         }
         if (kind.equals("retrieval") && (f.role() == Role.SOUND_ELITE || f.role() == Role.BONE_WRAITH)) advance(p, t);
+        if (kind.equals("assault") && f.role() == Role.VESSEL) RainVillage.down(sl, f, p, t);
+        if (kind.equals("assault") && f.role() == Role.RAIN_LORD) {
+            t.putInt("have", 1);
+            say(p, "assault.lord");
+            p.displayClientMessage(Component.translatable("mission.shinobipath.return").withStyle(ChatFormatting.GOLD), false);
+        }
         if (f.role().akatsuki() && arc(kind)) {
             t.putInt("have", t.getInt("have") + 1);
             if (t.getInt("have") >= t.getInt("need")) {
@@ -287,13 +301,14 @@ public final class ArcMissions {
             }
             case "crow" -> new ItemStack(InvasionReg.MANGEKYO_FEATHER.get());
             case "shark" -> new ItemStack(InvasionReg.SAMEHADA.get());
+            case "assault" -> new ItemStack(InvasionReg.RINNEGAN_FRAGMENT.get());
             default -> ItemStack.EMPTY;
         };
         if (!give.isEmpty() && !p.getInventory().add(give)) p.drop(give, false);
     }
 
     static boolean arc(String kind) { return kind.equals("invasion") || kind.equals("serpent_lab") || kind.equals("retrieval") || kind.equals("valley")
-            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku"); }
+            || kind.equals("clay_artist") || kind.equals("immortals") || kind.equals("crow") || kind.equals("shark") || kind.equals("myoboku") || kind.equals("assault"); }
 
     static void named(NinjaFoe f, String key) {
         if (f != null) f.setCustomName(Component.translatable("npc.shinobipath." + key + ".name"));

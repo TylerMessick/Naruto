@@ -134,6 +134,7 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
         if (bar != null) bar.setProgress(getHealth() / getMaxHealth());
         if (kind() == BeastKind.KURAMA && tickCount % 20 == 0 && getHealth() > 1f) heal(mode() == Mode.FORM ? 2f : 4f);
         if (mode() == Mode.FORM) { formTick(); return; }
+        if (kind() == BeastKind.CHOMEI) hover();
         if (level().getGameTime() < suppressedUntil) return;
         LivingEntity t = getTarget();
         if (t == null || !t.isAlive()) return;
@@ -141,10 +142,25 @@ public class Bijuu extends Monster implements PlayerRideableJumping {
         if (--slamCd <= 0 && d < 9) { slam(); slamCd = 60; }
         if (--castCd <= 0 && d > 6 && d < 40 && hasLineOfSight(t)) {
             java.util.List<String> r = kind().ranged;
-            String j = r.get(random.nextInt(3) == 0 ? 0 : r.size() - 1);
+            String j = random.nextInt(4) == 0 ? r.get(r.size() - 1) : r.get(random.nextInt(Math.max(1, r.size() - 1)));
             NpcCast.cast(this, j, t);
             castCd = mode() == Mode.WILL ? 70 : 90;
         }
+    }
+
+    /** The Seven-Tails flies: it holds a few blocks over the ground (or over its target) and drifts toward its prey. */
+    void hover() {
+        setNoGravity(true);
+        LivingEntity t = getTarget();
+        int ground = level().getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, getBlockX(), getBlockZ());
+        double want = Math.max(ground + 4, t != null ? t.getY() + 3 : ground + 6);
+        Vec3 v = getDeltaMovement();
+        double vy = Math.max(-0.25, Math.min(0.25, (want - getY()) * 0.08));
+        if (t != null && distanceTo(t) > 8) {
+            Vec3 to = t.position().subtract(position()).multiply(1, 0, 1).normalize().scale(0.22);
+            setDeltaMovement(to.x, vy, to.z);
+        } else setDeltaMovement(v.x * 0.8, vy, v.z * 0.8);
+        fallDistance = 0;
     }
 
     /** Both forelimbs come down: everything in front is crushed and thrown. */

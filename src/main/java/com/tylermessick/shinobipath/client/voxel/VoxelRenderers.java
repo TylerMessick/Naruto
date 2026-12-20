@@ -22,9 +22,23 @@ public final class VoxelRenderers {
             @Override
             protected float scaleFor(Bijuu b) { return 8f * b.renderScale(); }
         });
+        beast(e, InvasionReg.MATATABI.get(), Models06::matatabi, Models06.matatabiAnim());
+        beast(e, InvasionReg.ISOBU.get(), Models06::isobu, Models06.isobuAnim());
+        beast(e, InvasionReg.SON_GOKU.get(), Models06::sonGoku, Models06.sonGokuAnim());
+        beast(e, InvasionReg.KOKUO.get(), Models06::kokuo, Models06.kokuoAnim());
+        beast(e, InvasionReg.SAIKEN.get(), Models06::saiken, Models06.saikenAnim());
+        beast(e, InvasionReg.CHOMEI.get(), Models06::chomei, Models06.chomeiAnim());
         e.registerEntityRenderer(InvasionReg.SHUKAKU.get(), c -> new VoxelRenderer<Bijuu>(c, Models::shukaku, Models.shukakuAnim(), 8f, 4f) {
             @Override
             protected float scaleFor(Bijuu b) { return 8f * b.renderScale(); }
+        });
+    }
+
+    static void beast(net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e, net.minecraft.world.entity.EntityType<com.tylermessick.shinobipath.invasion.Bijuu> t,
+                      java.util.function.Supplier<VoxelModel> m, VoxelModel.Anim<VoxelRenderer.State> a) {
+        e.registerEntityRenderer(t, c -> new VoxelRenderer<com.tylermessick.shinobipath.invasion.Bijuu>(c, m, a, 8f, 4f) {
+            @Override
+            protected float scaleFor(com.tylermessick.shinobipath.invasion.Bijuu b) { return 8f * b.renderScale(); }
         });
     }
 }

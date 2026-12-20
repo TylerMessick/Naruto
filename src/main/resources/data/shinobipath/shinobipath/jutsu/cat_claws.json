@@ -1,0 +1,37 @@
+{
+  "id": "cat_claws",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.6",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 20,
+  "cooldown_t": 80,
+  "executor": "claw_swipe",
+  "params": {
+    "reach": 5.0,
+    "reach_master": 6.5,
+    "angle": 80,
+    "damage": 11.0,
+    "damage_master": 15.0,
+    "burn_t": 80,
+    "knock": 0.8,
+    "fx": "cat_claws"
+  },
+  "tags": [
+    "bijuu_matatabi",
+    "melee"
+  ],
+  "anim": {
+    "cast": "slash_wide"
+  },
+  "vfx": "cat_claws",
+  "sounds": {
+    "cast": "minecraft:entity.blaze.shoot",
+    "travel": "minecraft:block.fire.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

@@ -86,6 +86,7 @@ public final class GearReg {
     /** 0.3 faction headgear, each with its own armor texture. */
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ANBU = armorTex("anbu", 3, 1f);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ROGUE = armorTex("rogue", 2, 0.5f);
+    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> KAGE = armorTex("kage", 4, 2f);
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> AKATSUKI = ARMOR.register("akatsuki", () -> new ArmorMaterial(Util.make(new EnumMap<>(ArmorItem.Type.class), m -> {
         m.put(ArmorItem.Type.HELMET, 2); m.put(ArmorItem.Type.CHESTPLATE, 7); m.put(ArmorItem.Type.LEGGINGS, 5);
         m.put(ArmorItem.Type.BOOTS, 2); m.put(ArmorItem.Type.BODY, 7);

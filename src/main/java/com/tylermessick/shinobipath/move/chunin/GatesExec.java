@@ -24,7 +24,10 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class GatesExec implements MoveExecutor {
     static final ResourceLocation SPEED = ShinobiPath.id("gates_speed"), DAMAGE = ShinobiPath.id("gates_damage");
-    public static final Set<UUID> OPEN = ConcurrentHashMap.newKeySet(), HIGH = ConcurrentHashMap.newKeySet();
+    public static final Set<UUID> OPEN = ConcurrentHashMap.newKeySet(), HIGH = ConcurrentHashMap.newKeySet(), SEVEN = ConcurrentHashMap.newKeySet();
+
+    /** Gate 7 (Wonder) is open: Daytime Tiger can be thrown. */
+    public static boolean seventh(LivingEntity e) { return SEVEN.contains(e.getUUID()); }
     private SpellFx steam;
     private float owed;
 
@@ -46,7 +49,8 @@ public final class GatesExec implements MoveExecutor {
         OPEN.add(c.getUUID());
         boolean hi = ctx.i("high", 0) > 0;
         if (hi) HIGH.add(c.getUUID());
-        steam = ctx.fx(hi ? "gate_steam_high" : "gate_steam").follow(c).size(1f).life(0).spawn();
+        if (ctx.i("high", 0) >= 2) SEVEN.add(c.getUUID());
+        steam = ctx.fx(ctx.i("high", 0) >= 2 ? "gate_steam_seven" : hi ? "gate_steam_high" : "gate_steam").follow(c).size(1f).life(0).spawn();
         ctx.fx("air_burst").at(c.position().add(0, 1, 0)).size(1.6f).life(12).spawn();
         com.tylermessick.shinobipath.move.jutsu.Feel.shake(ctx.level(), c.position(), 0.6f, 10);
     }
@@ -70,6 +74,12 @@ public final class GatesExec implements MoveExecutor {
         SpellKit.unmodify(c, Attributes.ATTACK_DAMAGE, DAMAGE);
         OPEN.remove(c.getUUID());
         HIGH.remove(c.getUUID());
+        SEVEN.remove(c.getUUID());
         if (steam != null) steam.discard();
+        int weak = ctx.i("weak_after_t", 0);
+        if (weak > 0) {
+            c.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, weak, 1));
+            c.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, weak, 0));
+        }
     }
 }

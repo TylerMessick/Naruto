@@ -546,6 +546,99 @@ def ICONS():
     def _(d):
         d.rectangle([20, 20, 44, 44], fill=C('#ff7a2a')); d.rectangle([26, 26, 38, 38], fill=C('#ffe0a0'))
         for (x, y) in ((10, 10), (52, 12), (12, 50), (50, 52)): d.rectangle([x - 4, y - 4, x + 4, y + 4], fill=C('#f4f4f0', 200))
+    # ---- 0.6
+    def beast_cloak(d, body, ears, tail, n, horns=False):
+        figure(d, 32, 36, 1.3, body)
+        for i in range(min(n, 5)): d.rectangle([40 + i * 4, 12 + i * 7, 46 + i * 4, 18 + i * 7], fill=tail)
+        if horns: d.polygon([(22, 14), (12, 4), (18, 18)], fill=ears); d.polygon([(42, 14), (52, 4), (46, 18)], fill=ears)
+        else: d.rectangle([20, 6, 26, 14], fill=ears); d.rectangle([38, 6, 44, 14], fill=ears)
+    @reg('matatabi_cloak')
+    def _(d): beast_cloak(d, C('#1a2a6a'), C('#3a8af0'), C('#a0e0ff'), 2)
+    @reg('isobu_cloak')
+    def _(d):
+        beast_cloak(d, C('#3a4a40'), C('#5a8a7a'), C('#f07a6a'), 3)
+        for x in (24, 32, 40): d.rectangle([x - 2, 14, x + 2, 20], fill=C('#f07a6a'))
+    @reg('son_goku_cloak')
+    def _(d): beast_cloak(d, C('#5a1a0a'), C('#ff8a1a'), C('#a02a1a'), 4, horns=True)
+    @reg('kokuo_cloak')
+    def _(d): beast_cloak(d, C('#7a7a7a'), C('#d8c8a0'), C('#f0f4f4'), 5, horns=True)
+    @reg('saiken_cloak')
+    def _(d): beast_cloak(d, C('#5a7a3a'), C('#a8d878'), C('#e8f4d0'), 5)
+    @reg('chomei_cloak')
+    def _(d):
+        figure(d, 32, 36, 1.3, C('#1a3a1a'))
+        for k in (-1, 1): d.polygon([(32, 26), (32 + k * 30, 12), (32 + k * 26, 30)], fill=C('#9ae0c0'))
+    @reg('will_o_wisp')
+    def _(d):
+        for (x, y, r) in ((18, 42, 8), (34, 24, 10), (50, 42, 7)):
+            d.rectangle([x - r, y - r, x + r, y + r], fill=C('#3a8af0')); d.rectangle([x - r // 2, y - r // 2, x + r // 2, y + r // 2], fill=C('#a0e0ff'))
+    @reg('cat_claws')
+    def _(d):
+        for i in range(3): d.line([(14 + i * 10, 8), (26 + i * 10, 56)], fill=C('#3a8af0'), width=6); d.line([(14 + i * 10, 8), (26 + i * 10, 56)], fill=C('#a0e0ff'), width=2)
+    @reg('coral_spikes')
+    def _(d):
+        for i, h in enumerate((18, 30, 40, 26, 34)):
+            x = 8 + i * 11; d.rectangle([x, 58 - h, x + 7, 58], fill=C('#f07a6a') if i % 2 else C('#e8e0d0'))
+    @reg('shell_spin')
+    def _(d):
+        d.rectangle([12, 20, 52, 46], fill=C('#5a6a5a')); d.rectangle([18, 14, 46, 22], fill=C('#3a4a40'))
+        for x in (20, 32, 44): d.rectangle([x - 2, 8, x + 2, 16], fill=C('#f07a6a'))
+        for i in range(3): d.line([(4, 30 + i * 6), (12, 30 + i * 6)], fill=C('#e8e0d0'), width=2)
+    @reg('magma_fist')
+    def _(d):
+        d.rectangle([28, 20, 56, 44], fill=C('#4a3a36')); d.rectangle([32, 24, 52, 40], fill=C('#ff8a1a'))
+        for (x, y) in ((20, 30), (12, 34), (6, 28)): d.rectangle([x - 3, y - 3, x + 3, y + 3], fill=C('#ff8a1a'))
+    @reg('steam_ram')
+    def _(d):
+        d.rectangle([24, 22, 54, 42], fill=C('#e8e8e0')); d.polygon([(46, 22), (58, 8), (52, 24)], fill=C('#d8c8a0'))
+        for (x, y, r) in ((14, 26, 7), (8, 38, 6), (18, 44, 5)): d.rectangle([x - r, y - r, x + r, y + r], fill=C('#f0f4f4'))
+    @reg('acid_bubbles')
+    def _(d):
+        for (x, y, r) in ((18, 40, 9), (36, 26, 8), (48, 44, 7), (28, 50, 5)):
+            d.rectangle([x - r, y - r, x + r, y + r], fill=C('#a8d878')); d.rectangle([x - r + 2, y - r + 2, x - r + 5, y - r + 5], fill=C('#f0fae0'))
+    @reg('scale_powder')
+    def _(d):
+        for i in range(18):
+            x, y = 8 + (i * 13) % 48, 8 + (i * 29) % 48; d.rectangle([x, y, x + 4, y + 4], fill=C('#e8ffb0') if i % 2 else C('#7ac04a'))
+    @reg('wing_gust')
+    def _(d):
+        for k in (-1, 1): d.polygon([(32, 34), (32 + k * 28, 14), (32 + k * 24, 38)], fill=C('#9ae0c0'))
+        for i in range(3): d.line([(14 + i * 14, 46), (20 + i * 14, 58)], fill=C('#e8fff4'), width=3)
+    @reg('gate_7')
+    def _(d):
+        figure(d, 32, 36, 1.2, C('#0a2a4a'))
+        for i in range(7): d.rectangle([6 + i * 8, 4, 10 + i * 8, 10], fill=C('#5ab8ff') if i == 6 else C('#4caf3c'))
+    @reg('daytime_tiger')
+    def _(d):
+        d.rectangle([14, 14, 50, 46], fill=C('#bfe8ff')); d.rectangle([18, 20, 46, 40], fill=C('#ffffff'))
+        for x in (22, 38): d.rectangle([x, 24, x + 4, 28], fill=C('#1a2c5e'))
+        d.polygon([(14, 14), (20, 4), (24, 14)], fill=C('#bfe8ff')); d.polygon([(40, 14), (44, 4), (50, 14)], fill=C('#bfe8ff'))
+        for x in (24, 30, 36): d.rectangle([x, 40, x + 3, 46], fill=C('#1a2c5e'))
+    @reg('flying_thunder_god')
+    def _(d):
+        d.rectangle([28, 6, 36, 40], fill=STEEL); d.polygon([(26, 40), (38, 40), (32, 58)], fill=STEEL)
+        d.rectangle([12, 18, 26, 30], fill=PAPER); d.line([(15, 21), (23, 27)], fill=INK, width=2); d.line([(23, 21), (15, 27)], fill=INK, width=2)
+        bolt(d, zig(40, 10, 58, 50, 4, 5, 6), PAL['lightning'], 3)
+    @reg('hundred_seal')
+    def _(d):
+        disc(d, 32, 34, 24, SKIN); d.polygon([(32, 10), (40, 18), (32, 26), (24, 18)], fill=C('#b03ad0'))
+        for i in range(4): d.line([(32, 26), (14 + i * 12, 54)], fill=C('#b03ad0'), width=2)
+    @reg('white_snake')
+    def _(d):
+        pts = [(10, 50), (20, 40), (30, 46), (40, 34), (50, 40), (56, 26)]
+        d.line(pts, fill=C('#e8e8f0'), width=9, joint='curve'); d.line(pts, fill=C('#ffffff'), width=4, joint='curve')
+        d.rectangle([52, 20, 60, 28], fill=C('#ffffff')); d.rectangle([56, 22, 58, 24], fill=C('#c0303a'))
+    @reg('mitotic_regen')
+    def _(d):
+        for (x, y, r) in ((22, 26, 12), (42, 26, 12), (32, 44, 12)): d.rectangle([x - r, y - r, x + r, y + r], fill=C('#3fd47a')); d.rectangle([x - 4, y - 4, x + 4, y + 4], fill=C('#bff7d2'))
+    @reg('dust_cube')
+    def _(d):
+        d.rectangle([18, 18, 46, 46], fill=C('#e8eef2')); d.rectangle([24, 24, 40, 40], fill=C('#ffffff'))
+        for (x, y) in ((8, 8), (54, 8), (8, 54), (54, 54)): d.line([(x, y), (32, 32)], fill=C('#a0e0ff'), width=2)
+    @reg('primitive_world')
+    def _(d):
+        d.rectangle([6, 6, 58, 58], fill=C('#a0e0ff')); d.rectangle([12, 12, 52, 52], fill=C('#e8eef2')); d.rectangle([22, 22, 42, 42], fill=C('#ffffff'))
+
     return I
 
 def finish(im):

@@ -83,8 +83,8 @@ public final class SageExecs {
             if (!(ctx.caster() instanceof ServerPlayer p)) return;
             ShinobiData d = p.getData(ModAttachments.SHINOBI);
             if (d.nature > 100) d.nature = 100;
-            if ("toad_trial".equals(d.sage) && d.nature >= 100) {
-                d.sage = "toad";
+            if (d.sage.endsWith("_trial") && d.nature >= 100) {
+                d.sage = d.sage.substring(0, d.sage.length() - "_trial".length());
                 p.displayClientMessage(Component.translatable("sage.shinobipath.learned").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
             }
             Chakra.sync(p, true);
@@ -93,8 +93,9 @@ public final class SageExecs {
 
     /** Sage Mode (toggle): toad marks round the eyes, +30% damage and longer reach while natural energy lasts. */
     public static final class Mode implements MoveExecutor {
-        static final ResourceLocation DMG = ShinobiPath.id("sage_damage"), REACH = ShinobiPath.id("sage_reach");
+        static final ResourceLocation DMG = ShinobiPath.id("sage_damage"), REACH = ShinobiPath.id("sage_reach"), ARM = ShinobiPath.id("sage_armor");
         SpellFx fx;
+        String kind = "toad";
 
         @Override
         public CastPipeline.Reject precheck(ServerPlayer p, JutsuDef j) {
@@ -104,10 +105,15 @@ public final class SageExecs {
         @Override
         public void start(Ctx ctx) {
             LivingEntity c = ctx.caster();
-            SpellKit.modify(c, Attributes.ATTACK_DAMAGE, DMG, ctx.f("damage", 0.3f), AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-            SpellKit.modify(c, Attributes.ENTITY_INTERACTION_RANGE, REACH, ctx.f("reach", 1.5f), AttributeModifier.Operation.ADD_VALUE);
+            kind = c instanceof ServerPlayer sp && !sp.getData(ModAttachments.SHINOBI).sage.isEmpty() ? sp.getData(ModAttachments.SHINOBI).sage : "toad";
+            // toad: +30% damage and reach; snake: less damage, fast regen and poison immunity, but softer; slug: healing
+            // aura for you and allies, but weaker blows
+            float dmg = switch (kind) { case "snake" -> 0.15f; case "slug" -> -0.1f; default -> ctx.f("damage", 0.3f); };
+            SpellKit.modify(c, Attributes.ATTACK_DAMAGE, DMG, dmg, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+            if (kind.equals("toad")) SpellKit.modify(c, Attributes.ENTITY_INTERACTION_RANGE, REACH, ctx.f("reach", 1.5f), AttributeModifier.Operation.ADD_VALUE);
+            if (kind.equals("snake")) SpellKit.modify(c, Attributes.ARMOR, ARM, -4, AttributeModifier.Operation.ADD_VALUE);
             ACTIVE.add(c.getUUID());
-            fx = ctx.fx("sage_marks").follow(c).size(1f).life(0).spawn();
+            fx = ctx.fx("sage_marks").follow(c).size(1f).style(kind.equals("snake") ? 1 : kind.equals("slug") ? 2 : 0).life(0).spawn();
         }
 
         @Override
@@ -117,6 +123,10 @@ public final class SageExecs {
             d.nature -= ctx.f("drain_per_s", 1.5f) / 20f;
             if (ctx.activeTicks() % 20 == 0) {
                 Chakra.sync(p, true);
+                if (kind.equals("snake")) { p.heal(1.5f); p.removeEffect(MobEffects.POISON); }
+                if (kind.equals("slug"))
+                    for (LivingEntity e : com.tylermessick.shinobipath.move.Fx.around(ctx.level(), p.position(), 8, null))
+                        if (e == p || e instanceof net.minecraft.world.entity.player.Player || e.isAlliedTo(p)) e.heal(1f);
                 // Sage Sensing: hostile chakra nearby shows through walls for a moment
                 for (LivingEntity e : com.tylermessick.shinobipath.move.Fx.around(ctx.level(), p.position(), 32, p))
                     if (e instanceof net.minecraft.world.entity.monster.Enemy || e instanceof net.minecraft.world.entity.player.Player)
@@ -130,6 +140,7 @@ public final class SageExecs {
             LivingEntity c = ctx.caster();
             SpellKit.unmodify(c, Attributes.ATTACK_DAMAGE, DMG);
             SpellKit.unmodify(c, Attributes.ENTITY_INTERACTION_RANGE, REACH);
+            SpellKit.unmodify(c, Attributes.ARMOR, ARM);
             ACTIVE.remove(c.getUUID());
             if (fx != null) fx.discard();
             if (c instanceof ServerPlayer p) { ShinobiData d = p.getData(ModAttachments.SHINOBI); d.nature = Math.max(0, d.nature); Chakra.sync(p, true); }

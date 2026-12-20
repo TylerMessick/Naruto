@@ -82,6 +82,16 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public float nature;
     /** Akatsuki ring held ("" for none). */
     public String ring = "";
+    /** Flying Thunder God marks (block positions, as longs). */
+    public final java.util.List<Long> marks = new java.util.ArrayList<>();
+    /** Chakra stored in the Strength of a Hundred Seal (0 to 100). */
+    public float sealStore;
+    /** Area the player stands in, set by the server each second ("rain" in the Rain Village); synced for weather. */
+    public String zone = "";
+    /** Kage title held ("" or a village id). */
+    public String kage = "";
+    /** Ranked arena rating and the season it belongs to. */
+    public int arenaElo = 1000, arenaSeason, arenaWins;
     public final Set<String> styles = new LinkedHashSet<>(List.of("academy_basics"));
 
     public long ryo = 100;
@@ -210,6 +220,13 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         t.putString("sage", sage);
         t.putFloat("nature", nature);
         t.putString("ring", ring);
+        t.putLongArray("marks", marks.stream().mapToLong(Long::longValue).toArray());
+        t.putFloat("sealStore", sealStore);
+        t.putString("zone", zone);
+        t.putString("kage", kage);
+        t.putInt("arenaElo", arenaElo);
+        t.putInt("arenaSeason", arenaSeason);
+        t.putInt("arenaWins", arenaWins);
         ListTag sl = new ListTag();
         for (String s : styles) sl.add(StringTag.valueOf(s));
         t.put("styles", sl);
@@ -278,6 +295,14 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         sage = t.getString("sage");
         nature = t.getFloat("nature");
         ring = t.getString("ring");
+        marks.clear();
+        for (long m : t.getLongArray("marks")) marks.add(m);
+        sealStore = t.getFloat("sealStore");
+        zone = t.getString("zone");
+        kage = t.getString("kage");
+        arenaElo = t.contains("arenaElo") ? t.getInt("arenaElo") : 1000;
+        arenaSeason = t.getInt("arenaSeason");
+        arenaWins = t.getInt("arenaWins");
         styles.clear();
         for (Tag s : t.getList("styles", Tag.TAG_STRING)) styles.add(s.getAsString());
         if (styles.isEmpty()) styles.add("academy_basics");
@@ -305,6 +330,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public int visibleHash(long now) {
         int h = rank.ordinal();
         h = h * 31 + Math.round(eyesight) + Math.round(nature) * 1000 + mangekyo.hashCode() + sage.hashCode() + ring.hashCode();
+        h = h * 31 + marks.hashCode() + Math.round(sealStore) + zone.hashCode() + kage.hashCode() + arenaElo + arenaWins * 7;
         h = h * 31 + level;
         h = h * 31 + Long.hashCode(xp);
         h = h * 31 + statPoints + stats.hashCode();

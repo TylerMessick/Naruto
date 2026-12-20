@@ -28,7 +28,8 @@ public final class RareRolls {
 
     /** Rolls a rare ability and shows the banner. Returns the id, or null when none can be rolled. */
     public static ResourceLocation roll(ServerPlayer p, ShinobiData d, RandomSource rnd) {
-        List<RareDef> pool = SpRegistries.rares(p.registryAccess()).stream().filter(r -> com.tylermessick.shinobipath.core.Versions.live(r.version()) && r.weight() > 0).toList();
+        List<RareDef> pool = SpRegistries.rares(p.registryAccess()).stream().filter(r -> com.tylermessick.shinobipath.core.Versions.live(r.version()) && r.weight() > 0)
+                .filter(r -> !"mythic".equals(r.tier()) || !Unique.taken(p.server, r.id(), p.getUUID())).toList();
         if (pool.isEmpty()) return null;
         int total = pool.stream().mapToInt(RareDef::weight).sum();
         int pick = rnd.nextInt(total);
@@ -47,6 +48,7 @@ public final class RareRolls {
     public static void set(ServerPlayer p, ShinobiData d, ResourceLocation id) {
         d.rare = id;
         d.rareRolled = true;
+        SpRegistries.rare(p.registryAccess(), id).ifPresent(r -> { if ("mythic".equals(r.tier())) Unique.claim(p.server, r.id(), p.getUUID()); });
         d.rareStage = 0;
         updateStage(p, d);
         SpRegistries.rare(p.registryAccess(), id).ifPresent(r ->

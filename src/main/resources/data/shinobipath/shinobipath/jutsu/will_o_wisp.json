@@ -1,0 +1,41 @@
+{
+  "id": "will_o_wisp",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.6",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 25,
+  "cooldown_t": 120,
+  "executor": "volley",
+  "params": {
+    "shape": "blue_fire",
+    "count": 4,
+    "count_master": 7,
+    "speed": 1.0,
+    "radius": 0.7,
+    "damage": 7.0,
+    "damage_master": 10.0,
+    "blast": 2.0,
+    "spread": 30,
+    "home": 0.18,
+    "range": 36,
+    "interval_t": 3,
+    "burn_t": 120
+  },
+  "tags": [
+    "bijuu_matatabi"
+  ],
+  "anim": {
+    "cast": "palm_push"
+  },
+  "vfx": "will_o_wisp",
+  "sounds": {
+    "cast": "minecraft:entity.blaze.shoot",
+    "travel": "minecraft:block.fire.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

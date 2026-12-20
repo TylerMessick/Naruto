@@ -49,6 +49,17 @@ public final class InvasionReg {
             () -> EntityType.Builder.<Bijuu>of(Bijuu::new, MobCategory.MONSTER).sized(7.0f, 13.0f).clientTrackingRange(16).fireImmune()
                     .build(ShinobiPath.id("kurama").toString()));
 
+    static DeferredHolder<EntityType<?>, EntityType<Bijuu>> beast(String id, float w, float h) {
+        return ENTITIES.register(id, () -> EntityType.Builder.<Bijuu>of(Bijuu::new, MobCategory.MONSTER).sized(w, h).clientTrackingRange(16).fireImmune()
+                .build(ShinobiPath.id(id).toString()));
+    }
+    public static final DeferredHolder<EntityType<?>, EntityType<Bijuu>> MATATABI = beast("matatabi", 5.5f, 10.0f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Bijuu>> ISOBU = beast("isobu", 8.0f, 8.0f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Bijuu>> SON_GOKU = beast("son_goku", 6.5f, 13.0f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Bijuu>> KOKUO = beast("kokuo", 5.5f, 12.0f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Bijuu>> SAIKEN = beast("saiken", 6.5f, 7.0f);
+    public static final DeferredHolder<EntityType<?>, EntityType<Bijuu>> CHOMEI = beast("chomei", 7.0f, 7.0f);
+
     public static final DeferredHolder<EntityType<?>, EntityType<Puppet>> PUPPET = ENTITIES.register("battle_puppet",
             () -> EntityType.Builder.<Puppet>of(Puppet::new, MobCategory.MONSTER).sized(0.7f, 1.9f).clientTrackingRange(10)
                     .build(ShinobiPath.id("battle_puppet").toString()));
@@ -85,6 +96,18 @@ public final class InvasionReg {
     public static final DeferredItem<AkatsukiGear.Samehada> SAMEHADA = item("samehada", () -> new AkatsukiGear.Samehada(new Item.Properties().rarity(Rarity.EPIC)
             .attributes(net.minecraft.world.item.SwordItem.createAttributes(com.tylermessick.shinobipath.gear.GearReg.CHAKRA_METAL, 9, -3.1f))));
 
+    static net.minecraft.world.item.Item.Properties sword(int dmg, float spd) {
+        return new Item.Properties().rarity(Rarity.EPIC).attributes(net.minecraft.world.item.SwordItem.createAttributes(com.tylermessick.shinobipath.gear.GearReg.CHAKRA_METAL, dmg, spd));
+    }
+    public static final DeferredItem<MistSwords.Hiramekarei> HIRAMEKAREI = item("hiramekarei", () -> new MistSwords.Hiramekarei(sword(7, -2.6f)));
+    public static final DeferredItem<MistSwords.Kiba> KIBA = item("kiba", () -> new MistSwords.Kiba(sword(5, -2.0f)));
+    public static final DeferredItem<MistSwords.Shibuki> SHIBUKI = item("shibuki", () -> new MistSwords.Shibuki(sword(8, -3.0f)));
+    public static final DeferredItem<MistSwords.Nuibari> NUIBARI = item("nuibari", () -> new MistSwords.Nuibari(sword(5, -2.2f)));
+    public static final DeferredItem<MistSwords.Kabutowari> KABUTOWARI = item("kabutowari", () -> new MistSwords.Kabutowari(sword(8, -3.1f)));
+    public static final DeferredItem<com.tylermessick.shinobipath.village.RainVillage.Fragment> RINNEGAN_FRAGMENT = item("rinnegan_fragment", () -> new com.tylermessick.shinobipath.village.RainVillage.Fragment(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
+    public static final DeferredItem<com.tylermessick.shinobipath.village.KageSeats.HatItem> KAGE_HAT = item("kage_hat", () -> new com.tylermessick.shinobipath.village.KageSeats.HatItem(
+            new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
     public static final DeferredItem<Item> WAR_SCROLL = ITEMS.register("war_scroll", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static List<Supplier<? extends ItemLike>> tabOrder() { return TAB; }
@@ -103,6 +126,7 @@ public final class InvasionReg {
         e.put(SHUKAKU.get(), Bijuu.attributes().build());
         e.put(GYUKI.get(), Bijuu.attributes().build());
         e.put(KURAMA.get(), Bijuu.attributes().build());
+        for (var h : java.util.List.of(MATATABI, ISOBU, SON_GOKU, KOKUO, SAIKEN, CHOMEI)) e.put(h.get(), Bijuu.attributes().build());
         e.put(PUPPET.get(), Puppet.attributes().build());
     }
 
@@ -112,6 +136,8 @@ public final class InvasionReg {
             Executors.register("summon", SummonExec::new);
             com.tylermessick.shinobipath.move.shippuden.ShippudenExecs.register();
             BeastJutsu.register();
+            BeastJutsu06.register();
+            com.tylermessick.shinobipath.move.kage.KageExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.MangekyoExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.SageExecs.register();
             com.tylermessick.shinobipath.move.akatsuki.ScorchExecs.register();

@@ -115,6 +115,36 @@ final class FactionOffers {
         }));
     }
 
+    /** The Mist's remaining legendary blades (0.6), for Jonin. */
+    static List<Services.Offer> mistSwords(ServerPlayer p, ShinobiData d) {
+        List<Services.Offer> out = new ArrayList<>();
+        if (d.rank.tier() < Rank.JONIN.tier() || !com.tylermessick.shinobipath.core.Versions.live("0.6")) return out;
+        out.add(Services.buy(InvasionReg.HIRAMEKAREI.get(), 1, 6500, d));
+        out.add(Services.buy(InvasionReg.KIBA.get(), 1, 7000, d));
+        out.add(Services.buy(InvasionReg.SHIBUKI.get(), 1, 6000, d));
+        out.add(Services.buy(InvasionReg.NUIBARI.get(), 1, 5500, d));
+        out.add(Services.buy(InvasionReg.KABUTOWARI.get(), 1, 6000, d));
+        return out;
+    }
+
+    /** The Snake and Slug Sages (0.6) set the same trial as the toad elder, each for their own art. */
+    static List<Services.Offer> sageElder(ServerPlayer p, ShinobiData d, String kind) {
+        boolean contractOk = !kind.equals("snake") || d.contract.equals("snake");
+        boolean can = contractOk && d.rank.tier() >= Rank.JONIN.tier() && d.sage.isEmpty();
+        Component detail = d.sage.equals(kind) ? Component.translatable("sage.shinobipath.elder.done")
+                : d.sage.equals(kind + "_trial") ? Component.translatable("sage.shinobipath.elder.trial")
+                : can ? Component.translatable("sage.shinobipath." + kind + ".offer") : Component.translatable("sage.shinobipath." + kind + ".need");
+        ItemStack icon = new ItemStack(kind.equals("snake") ? net.minecraft.world.item.Items.BONE_BLOCK : net.minecraft.world.item.Items.SLIME_BLOCK);
+        return List.of(new Services.Offer(new Row(icon, Component.translatable("sage.shinobipath." + kind + ".train"),
+                detail, 0, Component.translatable("sage.shinobipath.elder.button"), can), sp -> {
+            ShinobiData dd = sp.getData(ModAttachments.SHINOBI);
+            dd.sage = kind + "_trial";
+            dd.nature = 0;
+            sp.displayClientMessage(Component.translatable("sage.shinobipath.elder.begin").withStyle(net.minecraft.ChatFormatting.GREEN), false);
+            com.tylermessick.shinobipath.core.Chakra.sync(sp, true);
+        }));
+    }
+
     /** Move your registration to this village (free; rogues can't): its home nature gets +10% and its perks apply. */
     static List<Services.Offer> register(ShinobiData d, String village, ItemStack icon) {
         if (village.equals(d.village) || Factions.rogue(d)) return List.of();

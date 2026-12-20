@@ -90,6 +90,11 @@ public final class ShinobiCommand {
                     sd.nature = IntegerArgumentType.getInteger(c, "nature");
                     return 1;
                 }))))
+                .then(Commands.literal("ftgmark").executes(c -> {
+                    ServerPlayer sp = self(c);
+                    com.tylermessick.shinobipath.move.kage.KageExecs.Ftg.mark(sp, sp.blockPosition().relative(sp.getDirection(), 6));
+                    return 1;
+                }))
                 .then(Commands.literal("cursemark").then(Commands.argument("stage", IntegerArgumentType.integer(0, 2)).executes(c -> {
                     self(c).getData(ModAttachments.SHINOBI).curseMark = IntegerArgumentType.getInteger(c, "stage");
                     return 1;

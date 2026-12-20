@@ -85,6 +85,10 @@ public class ThrownTool extends AbstractArrow implements ItemSupplier {
     @Override
     protected void onHitBlock(BlockHitResult hit) {
         super.onHitBlock(hit);
+        // a kunai thrown by someone who knows Flying Thunder God carries a mark where it lands
+        if (!level().isClientSide && !isShuriken() && !isSenbon() && getOwner() instanceof net.minecraft.server.level.ServerPlayer sp
+                && sp.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI).learned.contains("flying_thunder_god"))
+            com.tylermessick.shinobipath.move.kage.KageExecs.Ftg.mark(sp, hit.getBlockPos().relative(hit.getDirection()));
         if (tagged() && !level().isClientSide) {
             ExplosiveTagEntity.placeAt(level(), hit.getLocation(), hit.getDirection(), getOwner(), 30);
             setTagged(false);

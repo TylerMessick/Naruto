@@ -1,0 +1,28 @@
+{
+  "id": "son_goku_cloak",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.6",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "toggle",
+  "chakra": 0,
+  "chakra_per_s": 2,
+  "cooldown_t": 200,
+  "executor": "bijuu_cloak",
+  "tags": [
+    "bijuu_son_goku",
+    "bond_1"
+  ],
+  "anim": {
+    "cast": "power_flex"
+  },
+  "vfx": "son_goku_cloak",
+  "sounds": {
+    "cast": "minecraft:entity.ravager.roar",
+    "travel": "minecraft:block.beacon.ambient",
+    "impact": "minecraft:entity.generic.explode"
+  }
+}

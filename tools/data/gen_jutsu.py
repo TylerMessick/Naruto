@@ -279,7 +279,7 @@ JUTSU += [
       desc='The sand crushes inward. A target held in Sand Coffin takes double.'),
     J('sand_shield', 'Sand Shield', 'bijuu', 'genin', 'sand_shield', 'toggle', 0, 60, [], 'seal_release', signless=0, per_s=0.5, tags=['bijuu_shukaku'],
       sounds=SAND, version='0.3', desc='Sand rises on its own to meet blows: 60% of each hit is stopped, for 2 chakra a block.'),
-    J('meditate', 'Meditate', 'bijuu', 'genin', 'meditate', 'instant', 0, 100, ['ram'], 'seal_release', novice=20, master=10, tags=['bijuu_shukaku', 'bijuu_gyuki', 'bijuu_kurama'],
+    J('meditate', 'Meditate', 'bijuu', 'genin', 'meditate', 'instant', 0, 100, ['ram'], 'seal_release', novice=20, master=10, tags=['bijuu_shukaku', 'bijuu_gyuki', 'bijuu_kurama', 'bijuu_matatabi', 'bijuu_isobu', 'bijuu_son_goku', 'bijuu_kokuo', 'bijuu_saiken', 'bijuu_chomei'],
       version='0.3', desc='Enter your Mindscape, where the beast waits. Beat its will to deepen your bond. Meditate again to leave.'),
     J('shukaku_cloak', 'One-Tail Cloak', 'bijuu', 'genin', 'bijuu_cloak', 'toggle', 0, 200, [], 'power_flex', signless=0, per_s=2, tags=['bijuu_shukaku', 'bond_1'],
       sounds=SAND, version='0.3', desc='A coat of sand and a tail: 30% more damage, more armor and speed.'),
@@ -288,7 +288,7 @@ JUTSU += [
       sounds=S('minecraft:entity.breeze.shoot', '', 'minecraft:entity.generic.explode'), version='0.3',
       desc='A huge ball of compressed air that bores through and bursts.'),
     J('tailed_beast', 'Tailed Beast Transformation', 'bijuu', 'genin', 'tailed_beast', 'instant', 100, 2400, ['ram', 'tiger'], 'sky_call', novice=20, master=8,
-      tags=['bijuu_shukaku', 'bijuu_gyuki', 'bijuu_kurama', 'bond_2'], params={'life_t': 1200, 'life_t_master': 1800}, sounds=SAND, version='0.3',
+      tags=['bijuu_shukaku', 'bijuu_gyuki', 'bijuu_kurama', 'bijuu_matatabi', 'bijuu_isobu', 'bijuu_son_goku', 'bijuu_kokuo', 'bijuu_saiken', 'bijuu_chomei', 'bond_2'], params={'life_t': 1200, 'life_t_master': 1800}, sounds=SAND, version='0.3',
       desc='Become your tailed beast for a minute. Ride from its head; jump fires its great attack and it claws what is in front of it.'),
 ]
 
@@ -451,7 +451,7 @@ JUTSU += [
     J('gyuki_cloak', 'Eight-Tails Chakra Cloak', 'bijuu', 'genin', 'bijuu_cloak', 'toggle', 0, 200, [], 'power_flex', signless=0, per_s=2,
       tags=['bijuu_gyuki', 'bond_1'], sounds=BEAST, version='0.5', desc='A dark violet shroud with horns and tentacle tails: 30% more damage, armor and speed.'),
     J('tailed_beast_bomb', 'Tailed Beast Bomb', 'bijuu', 'genin', 'beast_bomb', 'charge', 60, 600, [], 'orb_thrust', signless=0, charge=30,
-      tags=['bijuu_kurama', 'bijuu_gyuki', 'bond_1'],
+      tags=['bijuu_kurama', 'bijuu_gyuki', 'bijuu_matatabi', 'bijuu_isobu', 'bijuu_son_goku', 'bijuu_kokuo', 'bijuu_saiken', 'bijuu_chomei', 'bond_1'],
       params={'range': 60, 'speed': 1.4, 'radius': 1.2, 'radius_master': 1.6, 'damage': 30.0, 'damage_master': 44.0, 'blast': 6.0, 'blast_master': 8.0},
       sounds=BEAST, version='0.5', desc='Pull black and white chakra into a dense sphere, swallow it and fire it out. A huge blast where it lands.'),
     J('fox_fire', 'Fox Fire', 'bijuu', 'genin', 'volley', 'instant', 25, 120, [], 'palm_push', signless=0, tags=['bijuu_kurama'],
@@ -464,6 +464,53 @@ JUTSU += [
     J('lariat', 'Lariat', 'bijuu', 'genin', 'lariat', 'instant', 35, 240, [], 'chidori_lunge', signless=0, tags=['bijuu_gyuki', 'bond_1', 'melee'],
       params={'length': 14, 'damage': 18.0, 'damage_master': 26.0, 'knock': 2.8}, sounds=BOLT, version='0.5',
       desc='Charge forward wrapped in lightning, arm out, and clothesline everything in your path.'),
+]
+
+
+# ---------------------------------------------------------------- 0.6: the six remaining tailed beasts
+def CLOAK(id, beast, name, desc):
+    return J(id, name, 'bijuu', 'genin', 'bijuu_cloak', 'toggle', 0, 200, [], 'power_flex', signless=0, per_s=2,
+             tags=['bijuu_' + beast, 'bond_1'], sounds=BEAST, version='0.6', desc=desc)
+
+JUTSU += [
+    CLOAK('matatabi_cloak', 'matatabi', 'Two-Tails Chakra Cloak', 'A shroud of blue flame with cat ears and two tails: 30% more damage, armor and speed.'),
+    CLOAK('isobu_cloak', 'isobu', 'Three-Tails Chakra Cloak', 'A sea-green shroud with a coral-spiked back and three tails: 30% more damage, armor and speed.'),
+    CLOAK('son_goku_cloak', 'son_goku', 'Four-Tails Chakra Cloak', 'A red shroud veined with magma and four tails: 30% more damage, armor and speed.'),
+    CLOAK('kokuo_cloak', 'kokuo', 'Five-Tails Chakra Cloak', 'A white shroud trailing steam, with horns and five tails: 30% more damage, armor and speed.'),
+    CLOAK('saiken_cloak', 'saiken', 'Six-Tails Chakra Cloak', 'A pale, slick shroud with six short tails: 30% more damage, armor and speed.'),
+    CLOAK('chomei_cloak', 'chomei', 'Seven-Tails Chakra Cloak', 'A green shroud with glassy wings: 30% more damage, armor and speed, and you fall slowly.'),
+    J('will_o_wisp', 'Will-o\'-Wisp', 'bijuu', 'genin', 'volley', 'instant', 25, 120, [], 'palm_push', signless=0, tags=['bijuu_matatabi'],
+      params={'shape': 'blue_fire', 'count': 4, 'count_master': 7, 'speed': 1.0, 'radius': 0.7, 'damage': 7.0, 'damage_master': 10.0, 'blast': 2.0,
+              'spread': 30, 'home': 0.18, 'range': 36, 'interval_t': 3, 'burn_t': 120}, sounds=FIRE, version='0.6',
+      desc='Floating blocks of blue flame drift out, hunt down foes and burst. The fire clings longer than normal fire.'),
+    J('cat_claws', 'Blue Fire Claws', 'bijuu', 'genin', 'claw_swipe', 'instant', 20, 80, [], 'slash_wide', signless=0, tags=['bijuu_matatabi', 'melee'],
+      params={'reach': 5.0, 'reach_master': 6.5, 'angle': 80, 'damage': 11.0, 'damage_master': 15.0, 'burn_t': 80, 'knock': 0.8, 'fx': 'cat_claws'},
+      sounds=FIRE, version='0.6', desc='A wide raking swipe of blue-fire claws that sets everything in front of you alight.'),
+    J('coral_spikes', 'Coral Spikes', 'bijuu', 'genin', 'coral_spikes', 'instant', 25, 140, [], 'ground_slam', signless=0, tags=['bijuu_isobu'],
+      params={'length': 14, 'length_master': 20, 'damage': 10.0, 'damage_master': 14.0, 'root_t': 40, 'restore_t': 140}, sounds=EARTH, version='0.6',
+      desc='A line of jagged coral bursts out of the ground ahead, spearing foes and pinning them where they stand.'),
+    J('shell_spin', 'Shell Spin', 'bijuu', 'genin', 'beast_ram', 'instant', 30, 200, [], 'chidori_lunge', signless=0, tags=['bijuu_isobu', 'melee'],
+      params={'length': 12, 'length_master': 16, 'damage': 14.0, 'damage_master': 20.0, 'knock': 2.6, 'trail': 'shell', 'fx': 'shell_spin'},
+      sounds=S('minecraft:entity.turtle.shamble', '', 'minecraft:entity.player.attack.knockback'), version='0.6',
+      desc='Pull in tight behind a spinning shell of chakra and roll straight through everything ahead.'),
+    J('magma_fist', 'Magma Fist', 'bijuu', 'genin', 'beast_ram', 'instant', 30, 200, [], 'chidori_lunge', signless=0, tags=['bijuu_son_goku', 'melee'],
+      params={'length': 10, 'length_master': 14, 'damage': 16.0, 'damage_master': 22.0, 'knock': 2.8, 'trail': 'magma', 'fx': 'magma_fist'},
+      sounds=FIRE, version='0.6', desc='Charge behind a fist of molten stone. Foes are set on fire and the path is left a trail of magma.'),
+    J('steam_ram', 'Steam Ram', 'bijuu', 'genin', 'beast_ram', 'instant', 30, 200, [], 'chidori_lunge', signless=0, tags=['bijuu_kokuo', 'melee'],
+      params={'length': 16, 'length_master': 22, 'damage': 14.0, 'damage_master': 20.0, 'knock': 3.2, 'trail': 'steam', 'fx': 'steam_ram'},
+      sounds=S('minecraft:block.fire.extinguish', '', 'minecraft:entity.player.attack.knockback'), version='0.6',
+      desc='Wrapped in scalding steam, gallop straight ahead and toss everything in your path.'),
+    J('acid_bubbles', 'Corrosive Bubbles', 'bijuu', 'genin', 'volley', 'instant', 25, 140, [], 'palm_push', signless=0, tags=['bijuu_saiken'],
+      params={'shape': 'acid_bubble', 'count': 6, 'count_master': 10, 'speed': 0.7, 'radius': 0.8, 'damage': 5.0, 'damage_master': 8.0, 'blast': 2.4,
+              'spread': 34, 'home': 0.08, 'range': 28, 'interval_t': 2, 'slow_t': 80, 'slow': 1}, sounds=S('minecraft:entity.slime.squish', '', 'minecraft:entity.slime.squish_small'),
+      version='0.6', desc='Spit a stream of sticky acid bubbles that pop on contact, burning and slowing what they touch.'),
+    J('scale_powder', 'Scale Powder', 'bijuu', 'genin', 'claw_swipe', 'instant', 20, 160, [], 'palm_push', signless=0, tags=['bijuu_chomei'],
+      params={'reach': 10.0, 'reach_master': 13.0, 'angle': 60, 'damage': 4.0, 'damage_master': 6.0, 'blind_t': 100, 'fx': 'scale_powder'},
+      sounds=S('minecraft:entity.bee.loop_aggressive', '', ''), version='0.6',
+      desc='Beat your wings and throw a glittering cloud of scale powder ahead. Foes caught in it are blinded and weakened.'),
+    J('wing_gust', 'Wing Gust', 'bijuu', 'genin', 'claw_swipe', 'instant', 20, 120, [], 'palm_push', signless=0, tags=['bijuu_chomei'],
+      params={'reach': 14.0, 'reach_master': 18.0, 'angle': 50, 'damage': 8.0, 'damage_master': 12.0, 'knock': 3.0, 'fx': 'wing_gust'},
+      sounds=WIND, version='0.6', desc='One huge downbeat of the wings: a wall of wind that hurls foes away.'),
 ]
 
 
@@ -523,6 +570,49 @@ RARES.update({
                        'stages': [{'rank': 'genin', 'jutsu': ['laser_circus']}, {'rank': 'jonin', 'jutsu': ['storm_dragon']}]}, 'Storm Release'),
     'scorch_release': ({'tier': 'uncommon', 'weight': 20, 'version': '0.5', 'palette': {'mid': '#ff7a2a', 'light': '#ffe0a0', 'dark': '#7a2a0a', 'accent': '#ffffff'},
                         'stages': [{'rank': 'genin', 'jutsu': ['scorch_orbs']}, {'rank': 'chunin', 'jutsu': ['steaming_murder']}]}, 'Scorch Release'),
+})
+
+
+# ---------------------------------------------------------------- 0.6: Pain's Assault and Five Kage Summit
+KAGE_S = S('minecraft:block.respawn_anchor.set_spawn', 'minecraft:block.beacon.ambient', 'minecraft:entity.generic.explode')
+JUTSU += [
+    J('gate_7', 'Eight Gates: Gate of Wonder', 'taijutsu', 'jonin', 'gates', 'toggle', 0, 900, [], 'power_flex', signless=0, tags=['strong_fist'],
+      requires={'mastery_tier': {'gates_4_6': 2}}, params={'speed': 0.6, 'damage': 0.8, 'hp_per_s': 3.0, 'high': 2, 'weak_after_t': 400},
+      sounds=S('minecraft:entity.warden.heartbeat', 'minecraft:block.fire.ambient', ''), version='0.6',
+      desc='Force the seventh gate: 60% more speed, 80% more damage, blue steam pouring off you, 3 HP a second, and weakness when it closes. Unlocks Daytime Tiger.'),
+    J('daytime_tiger', 'Daytime Tiger', 'taijutsu', 'jonin', 'daytime_tiger', 'instant', 0, 800, [], 'palm_push', signless=0, tags=['strong_fist'],
+      params={'radius': 2.0, 'radius_master': 2.6, 'speed': 1.6, 'range': 48, 'damage': 32.0, 'damage_master': 46.0, 'blast': 5.0, 'blast_master': 7.0,
+              'knock': 3.5, 'self_hp': 4.0}, sounds=S('minecraft:entity.player.attack.strong', 'minecraft:entity.breeze.wind_burst', 'minecraft:entity.generic.explode'),
+      version='0.6', desc='With the seventh gate open: one punch compresses the air into a tiger\'s head that tears down the line and bursts.'),
+    J('flying_thunder_god', 'Flying Thunder God', 'none', 'kage', 'flying_thunder_god', 'instant', 30, 40, ['tiger'], 'seal_release', novice=6, master=1, tags=['fuinjutsu'],
+      params={'range': 120, 'range_master': 300, 'mark_range': 24, 'damage': 8.0, 'damage_master': 14.0},
+      sounds=S('minecraft:entity.enderman.teleport', '', 'minecraft:entity.player.attack.sweep'), version='0.6',
+      desc='Crouch and cast to set a seal mark where you look; any kunai you throw leaves one too. Cast to flash to the mark closest to where you look and strike whoever stands there. Five marks.'),
+    J('hundred_seal', 'Strength of a Hundred Seal', 'medical', 'kage', 'hundred_seal', 'instant', 0, 60, ['ram', 'snake'], 'seal_release', novice=10, master=3,
+      params={'heal': 3.0, 'heal_master': 4.0, 'heal_t': 600}, sounds=S('minecraft:block.amethyst_block.chime', '', 'minecraft:block.beacon.activate'), version='0.6',
+      desc='Cast to start feeding chakra into the seal on your forehead. Once it holds 100, cast to release Hundred Healings: 30 seconds of steady healing that clears poison.'),
+    J('white_snake', 'White Snake Rebirth', 'sage', 'genin', 'white_snake', 'instant', 40, 900, ['snake'], 'power_flex', novice=8, master=2, tags=['sage_snake'],
+      params={'heal': 16.0, 'heal_master': 24.0}, sounds=S('minecraft:entity.silverfish.ambient', '', ''), version='0.6',
+      desc='Snake Sage art: shed your skin like a serpent. A big heal, every bad effect gone, and you slip out backward.'),
+    J('mitotic_regen', 'Mitotic Regeneration', 'sage', 'genin', 'mitotic_regen', 'instant', 50, 900, ['boar', 'snake'], 'seal_release', novice=10, master=3, tags=['sage_slug'],
+      params={'heal': 14.0, 'heal_master': 20.0, 'radius': 8.0, 'regen_t': 160}, sounds=S('minecraft:entity.slime.squish', '', 'minecraft:block.beacon.activate'), version='0.6',
+      desc='Slug Sage art: your cells split and knit. A large heal for you and a smaller one for every ally near you.'),
+]
+RARE_JUTSU += [
+    J('dust_cube', 'Detachment of the Primitive World', 'rare', 'jonin', 'dust_cube', 'charge', 80, 800, ['ox', 'ram', 'dragon'], 'orb_hold', novice=12, master=3, charge=30,
+      requires={'rare': 'dust_release', 'rare_stage': 0},
+      params={'half': 2.0, 'half_master': 3.0, 'damage': 30.0, 'damage_master': 44.0, 'speed': 1.2, 'range': 40},
+      sounds=S('minecraft:block.beacon.power_select', 'minecraft:block.beacon.ambient', 'minecraft:block.glass.break'), version='0.6',
+      desc='A tiny glowing cube forms between your hands, flies out and swells. Everything inside it, earth and enemy, is torn apart. The ground knits back later.'),
+    J('primitive_world', 'Detachment of the Primitive World: Full Cube', 'rare', 'kage', 'dust_cube', 'charge', 140, 1600, ['ox', 'ram', 'dragon', 'tiger'], 'orb_hold', novice=14, master=4, charge=50,
+      requires={'rare': 'dust_release', 'rare_stage': 1},
+      params={'half': 4.0, 'half_master': 5.0, 'damage': 50.0, 'damage_master': 70.0, 'speed': 1.0, 'range': 50},
+      sounds=S('minecraft:block.beacon.power_select', 'minecraft:block.beacon.ambient', 'minecraft:block.glass.break'), version='0.6',
+      desc='The full cube: a much larger field of erasure. Capped by the server\'s terrain setting.'),
+]
+RARES.update({
+    'dust_release': ({'tier': 'mythic', 'weight': 2, 'version': '0.6', 'palette': {'mid': '#e8eef2', 'light': '#ffffff', 'dark': '#7a8a96', 'accent': '#a0e0ff'},
+                      'stages': [{'rank': 'jonin', 'jutsu': ['dust_cube']}, {'rank': 'kage', 'jutsu': ['primitive_world']}]}, 'Dust Release'),
 })
 
 def main():

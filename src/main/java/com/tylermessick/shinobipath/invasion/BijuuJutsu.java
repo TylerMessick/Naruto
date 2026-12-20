@@ -114,6 +114,7 @@ public final class BijuuJutsu {
         static final ResourceLocation DMG = ShinobiPath.id("cloak_damage"), ARM = ShinobiPath.id("cloak_armor"), SPD = ShinobiPath.id("cloak_speed");
         SpellFx fx;
         boolean regen;
+        BeastKind kind;
 
         @Override
         public void start(Ctx ctx) {
@@ -126,11 +127,20 @@ public final class BijuuJutsu {
             fx = ctx.fx(k.id + "_cloak").follow(c).size(1f).life(0).spawn();
             ctx.fx(k.burstFx).at(c.position().add(0, 1, 0)).size(2f).life(16).spawn();
             regen = k == BeastKind.KURAMA;
+            kind = k;
         }
 
         @Override
         public boolean tick(Ctx ctx) {
             if (regen && ctx.activeTicks() % 20 == 0) ctx.caster().heal(1f);
+            if (ctx.activeTicks() % 20 == 0) {
+                LivingEntity c = ctx.caster();
+                if (kind == BeastKind.CHOMEI) c.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 40, 0, false, false));
+                if (kind == BeastKind.MATATABI || kind == BeastKind.SON_GOKU)
+                    c.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 40, 0, false, false));
+                if (kind == BeastKind.ISOBU) c.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WATER_BREATHING, 40, 0, false, false));
+                if (kind == BeastKind.SAIKEN) c.removeEffect(net.minecraft.world.effect.MobEffects.POISON);
+            }
             return true;
         }
 

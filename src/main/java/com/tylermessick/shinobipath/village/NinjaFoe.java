@@ -110,6 +110,9 @@ public class NinjaFoe extends Monster implements HasRole {
             case ZEALOT -> { hp = 560; dmg = 15; speed = 0.4; }
             case CROW -> { hp = 760; dmg = 14; speed = 0.4; }
             case SHARK -> { hp = 820; dmg = 16; speed = 0.36; }
+            case VESSEL -> { hp = 380; dmg = 12; speed = 0.36; }
+            case RAIN_LORD -> { hp = 600; dmg = 8; speed = 0.0; }
+            case RAIN_SHINOBI -> { hp = 60 + tier * 10; dmg = 6; speed = 0.33; }
             default -> { hp = 30; dmg = 4; }
         }
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
@@ -181,6 +184,13 @@ public class NinjaFoe extends Monster implements HasRole {
             case ZEALOT -> List.of();
             case CROW -> List.of("great_fireball", "phoenix_flower", "amaterasu");
             case SHARK -> List.of("water_shark_bomb", "water_prison", "exploding_water_shockwave");
+            case VESSEL -> switch (skin()) {
+                case 1 -> List.of("great_fireball", "earth_dragon_bullets", "lightning_hound");
+                case 5 -> List.of("water_dragon");
+                default -> List.of();
+            };
+            case RAIN_LORD -> List.of("water_dragon", "lightning_hound", "vacuum_blade", "water_shark_bomb");
+            case RAIN_SHINOBI -> List.of("water_shark_bomb", "vacuum_blade");
             case MIRROR -> List.of();
             default -> List.of();
         };
@@ -196,6 +206,7 @@ public class NinjaFoe extends Monster implements HasRole {
         if (waterClone) { if (bar != null) { bar.removeAllPlayers(); bar = null; } }
         if (bar != null) bar.setProgress(getHealth() / getMaxHealth());
         if (role().akatsuki()) com.tylermessick.shinobipath.invasion.AkatsukiFoes.tick(this);
+        if (role() == Role.VESSEL || role() == Role.RAIN_LORD) RainVillage.tick(this);
         LivingEntity t = getTarget();
         if (t == null || !t.isAlive()) return;
         double d = distanceTo(t);
@@ -245,6 +256,10 @@ public class NinjaFoe extends Monster implements HasRole {
             subCd = 200;
             Bosses.substitute(this, src.getEntity());
             return false;
+        }
+        if (!level().isClientSide && role() == Role.VESSEL) {
+            amount = RainVillage.onHurt(this, src, amount);
+            if (amount <= 0) return false;
         }
         if (!level().isClientSide && role().akatsuki()) {
             float a = com.tylermessick.shinobipath.invasion.AkatsukiFoes.onHurt(this, src, amount);

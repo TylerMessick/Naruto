@@ -1,0 +1,35 @@
+{
+  "id": "steam_ram",
+  "category": "bijuu",
+  "rank": "genin",
+  "version": "0.6",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 30,
+  "cooldown_t": 200,
+  "executor": "beast_ram",
+  "params": {
+    "length": 16,
+    "length_master": 22,
+    "damage": 14.0,
+    "damage_master": 20.0,
+    "knock": 3.2,
+    "trail": "steam",
+    "fx": "steam_ram"
+  },
+  "tags": [
+    "bijuu_kokuo",
+    "melee"
+  ],
+  "anim": {
+    "cast": "chidori_lunge"
+  },
+  "vfx": "steam_ram",
+  "sounds": {
+    "cast": "minecraft:block.fire.extinguish",
+    "impact": "minecraft:entity.player.attack.knockback"
+  }
+}

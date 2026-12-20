@@ -68,6 +68,7 @@ public final class Duels {
         ACTIVE.remove(loser);
         STARTS.remove(winner);
         STARTS.remove(loser);
+        KageSeats.duelEnded(server, winner, loser);
         ServerPlayer w = server.getPlayerList().getPlayer(winner), l = server.getPlayerList().getPlayer(loser);
         if (w == null || l == null) return;
         ShinobiData dw = w.getData(ModAttachments.SHINOBI), dl = l.getData(ModAttachments.SHINOBI);
