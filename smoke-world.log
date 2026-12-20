@@ -1,0 +1,38 @@
+SMOKE begin
+SMOKE in world
+SMOKE shot 00_spawn_academy
+SMOKE shot 01_ninja_mode_hud_rare_roll
+SMOKE shot 02_shinobi_card
+SMOKE shot 03_jutsu_scroll
+SMOKE shot 03b_jutsu_scroll_full
+SMOKE shot 03c_shinobi_card_full
+SMOKE shot 03d_summons_panel_full
+SMOKE shot 03e_jutsu_scroll_small_window
+SMOKE shot 03f_shinobi_card_small_window
+SMOKE shot 90_gear_outfits
+SMOKE shot 91_gear_thrown
+SMOKE shot 92_gear_stuck
+SMOKE shot 93_gear_tag
+SMOKE shot 94_gear_tag_blast
+SMOKE shot 95_gear_smoke_pop
+SMOKE shot 96_gear_smoke_cloud
+SMOKE shot 97_gear_smoke_thin
+SMOKE vanilla village placed result=1
+SMOKE shot 97_vanilla_village
+SMOKE compat: curios ok: slots [head, back, ring]
+SMOKE shot 97_vanilla_summon
+SMOKE shot 97_vanilla_boss
+SMOKE FAIL vanilla village: backpack: refused kunai (slots 0, valid false, limit 0, data {sophisticatedcore:number_of_inventory_slots=>27, sophisticatedcore:number_of_upgrade_slots=>1})
+SMOKE FAIL vanilla village: backpack: kunai inside not counted (0)
+SMOKE FAIL vanilla village: backpack: pills inside not counted
+SMOKE vanilla village checks done, problems=3
+SMOKE shot 98_people
+SMOKE shot 98_foes
+SMOKE shot 99_leaf_gate
+SMOKE shot 99_leaf_aerial
+SMOKE shot 99_leaf_tower
+SMOKE shot 99_leaf_ramen
+SMOKE shot 99_leaf_academy
+SMOKE shot 99_leaf_shop
+SMOKE jutsu registered=172 cast=1 missing=0
+SMOKE OK

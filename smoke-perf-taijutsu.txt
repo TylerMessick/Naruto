@@ -1,0 +1,12 @@
+effect cost (heaviest frame): name blocks_drawn blocks_wanted avg_ms max_ms
+59_leaf_hurricane_master 110 110 29.7 43.1
+61_morning_peacock_master 76 76 32.0 45.4
+62_night_guy_master 73 73 35.6 93.0
+54_daytime_tiger_master 54 54 37.2 133.8
+57_gate_8_master 48 48 33.4 56.3
+56_gate_7_master 40 40 33.0 66.5
+58_gates_4_6_master 36 36 32.1 64.5
+55_eight_gates_master 30 30 32.0 47.6
+64_reverse_lotus_master 30 30 31.5 55.8
+60_leaf_rising_wind_master 0 0 30.2 53.0
+63_primary_lotus_master 0 0 29.7 41.8

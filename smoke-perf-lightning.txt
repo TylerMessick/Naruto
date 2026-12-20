@@ -1,0 +1,6 @@
+effect cost (heaviest frame): name blocks_drawn blocks_wanted avg_ms max_ms
+41_kirin_master 503 503 38.3 110.0
+39_chidori_master 341 341 31.3 110.9
+43_lightning_current_master 314 314 27.7 54.3
+42_lightning_armor_master 175 175 31.7 56.4
+40_chidori_stream_master 57 57 27.8 49.9

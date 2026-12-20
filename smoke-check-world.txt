@@ -1,0 +1,7 @@
+part: world
+screenshots: 28
+jutsu cast: 0/0
+PROBLEMS:
+SMOKE FAIL vanilla village: backpack: refused kunai (slots 0, valid false, limit 0, data {sophisticatedcore:number_of_inventory_slots=>27, sophisticatedcore:number_of_upgrade_slots=>1})
+SMOKE FAIL vanilla village: backpack: kunai inside not counted (0)
+SMOKE FAIL vanilla village: backpack: pills inside not counted

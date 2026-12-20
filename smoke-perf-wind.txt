@@ -1,0 +1,6 @@
+effect cost (heaviest frame): name blocks_drawn blocks_wanted avg_ms max_ms
+34_great_breakthrough_master 1213 1213 26.6 128.0
+35_rasenshuriken_master 354 354 24.9 51.3
+37_vacuum_sphere_barrage_master 154 154 24.8 50.0
+36_vacuum_blade_master 145 145 23.8 48.7
+38_wind_chakra_blade_master 6 6 24.8 37.1

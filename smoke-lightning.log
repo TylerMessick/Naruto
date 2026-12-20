@@ -1,0 +1,28 @@
+SMOKE begin
+SMOKE in world
+SMOKE step 00_spawn_academy
+SMOKE step 01_ninja_mode_hud_rare_roll
+SMOKE step 02_shinobi_card
+SMOKE step 03_jutsu_scroll
+SMOKE step 39_chidori_master_a
+SMOKE step 39_chidori_master_b
+SMOKE perf 39_chidori_master boxes=341 wanted=341 avg_ms=31.3 max_ms=110.9
+SMOKE step 40_chidori_stream_master_a
+SMOKE step 40_chidori_stream_master_b
+SMOKE perf 40_chidori_stream_master boxes=57 wanted=57 avg_ms=27.8 max_ms=49.9
+SMOKE step 41_kirin_master_a
+SMOKE step 41_kirin_master_b
+SMOKE perf 41_kirin_master boxes=503 wanted=503 avg_ms=38.3 max_ms=110.0
+SMOKE step 42_lightning_armor_master_a
+SMOKE step 42_lightning_armor_master_b
+SMOKE perf 42_lightning_armor_master boxes=175 wanted=175 avg_ms=31.7 max_ms=56.4
+SMOKE step 43_lightning_current_master_a
+SMOKE step 43_lightning_current_master_b
+SMOKE perf 43_lightning_current_master boxes=314 wanted=314 avg_ms=27.7 max_ms=54.3
+SMOKE cast ok chidori
+SMOKE cast ok chidori_stream
+SMOKE cast ok kirin
+SMOKE cast ok lightning_armor
+SMOKE cast ok lightning_current
+SMOKE jutsu registered=172 cast=5 missing=0
+SMOKE OK

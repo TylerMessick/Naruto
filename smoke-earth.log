@@ -1,0 +1,28 @@
+SMOKE begin
+SMOKE in world
+SMOKE step 00_spawn_academy
+SMOKE step 01_ninja_mode_hud_rare_roll
+SMOKE step 02_shinobi_card
+SMOKE step 03_jutsu_scroll
+SMOKE step 49_earth_dragon_bullets_master_a
+SMOKE step 49_earth_dragon_bullets_master_b
+SMOKE perf 49_earth_dragon_bullets_master boxes=65 wanted=65 avg_ms=31.6 max_ms=104.7
+SMOKE step 50_earth_wall_master_a
+SMOKE step 50_earth_wall_master_b
+SMOKE perf 50_earth_wall_master boxes=13 wanted=13 avg_ms=29.5 max_ms=52.6
+SMOKE step 51_headhunter_master_a
+SMOKE step 51_headhunter_master_b
+SMOKE perf 51_headhunter_master boxes=6 wanted=6 avg_ms=28.2 max_ms=55.6
+SMOKE step 52_light_weight_rock_master_a
+SMOKE step 52_light_weight_rock_master_b
+SMOKE perf 52_light_weight_rock_master boxes=0 wanted=0 avg_ms=29.1 max_ms=47.5
+SMOKE step 53_mud_wall_rampart_master_a
+SMOKE step 53_mud_wall_rampart_master_b
+SMOKE perf 53_mud_wall_rampart_master boxes=23 wanted=23 avg_ms=29.0 max_ms=79.8
+SMOKE cast ok earth_dragon_bullets
+SMOKE cast ok earth_wall
+SMOKE cast ok headhunter
+SMOKE cast ok light_weight_rock
+SMOKE cast ok mud_wall_rampart
+SMOKE jutsu registered=172 cast=5 missing=0
+SMOKE OK

@@ -1,0 +1,4 @@
+part: other
+screenshots: 0
+jutsu cast: 68/68
+smoke OK

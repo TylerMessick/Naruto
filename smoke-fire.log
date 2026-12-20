@@ -1,0 +1,28 @@
+SMOKE begin
+SMOKE in world
+SMOKE step 00_spawn_academy
+SMOKE step 01_ninja_mode_hud_rare_roll
+SMOKE step 02_shinobi_card
+SMOKE step 03_jutsu_scroll
+SMOKE step 29_dragon_flame_master_a
+SMOKE step 29_dragon_flame_master_b
+SMOKE perf 29_dragon_flame_master boxes=56 wanted=56 avg_ms=32.1 max_ms=101.5
+SMOKE step 30_great_fire_annihilation_master_a
+SMOKE step 30_great_fire_annihilation_master_b
+SMOKE perf 30_great_fire_annihilation_master boxes=177 wanted=177 avg_ms=35.7 max_ms=193.8
+SMOKE step 31_great_fireball_master_a
+SMOKE step 31_great_fireball_master_b
+SMOKE perf 31_great_fireball_master boxes=62 wanted=62 avg_ms=30.6 max_ms=56.6
+SMOKE step 32_majestic_destroyer_flame_master_a
+SMOKE step 32_majestic_destroyer_flame_master_b
+SMOKE perf 32_majestic_destroyer_flame_master boxes=388 wanted=388 avg_ms=29.7 max_ms=66.7
+SMOKE step 33_phoenix_flower_master_a
+SMOKE step 33_phoenix_flower_master_b
+SMOKE perf 33_phoenix_flower_master boxes=186 wanted=186 avg_ms=28.3 max_ms=67.8
+SMOKE cast ok dragon_flame
+SMOKE cast ok great_fire_annihilation
+SMOKE cast ok great_fireball
+SMOKE cast ok majestic_destroyer_flame
+SMOKE cast ok phoenix_flower
+SMOKE jutsu registered=172 cast=5 missing=0
+SMOKE OK
