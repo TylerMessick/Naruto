@@ -22,6 +22,7 @@ public final class ClientEvents {
 
     @SubscribeEvent
     static void onRenderStage(RenderLevelStageEvent e) {
+        if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) com.tylermessick.shinobipath.client.spell.FxCanvas.newFrame();
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
         float partial = e.getPartialTick().getGameTimeDeltaPartialTick(false);
         PostFx.process(partial);

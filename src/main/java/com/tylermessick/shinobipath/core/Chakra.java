@@ -96,6 +96,11 @@ public final class Chakra {
                 || (d.chakra != d.sentChakra && (d.chakra == 0 || d.chakra >= m));
         if (!force && !moved && hash == d.sentHash) return;
         d.sentChakra = d.chakra;
+        if (!force && hash == d.sentHash) {
+            // only chakra moved: a few bytes instead of the whole save
+            PacketDistributor.sendToPlayer(p, new com.tylermessick.shinobipath.net.S2CChakra(d.chakra, m));
+            return;
+        }
         d.sentHash = hash;
         PacketDistributor.sendToPlayer(p, new ShinobiSync(d.serializeNBT(p.registryAccess()), m, now));
     }

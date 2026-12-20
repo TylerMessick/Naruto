@@ -32,7 +32,7 @@ public final class ModRegistries {
     /** The synced technique shape (Build spec section 8). Never saved; tracked every tick so projectiles stay smooth. */
     public static final DeferredHolder<EntityType<?>, EntityType<com.tylermessick.shinobipath.entity.SpellFx>> SPELL_FX = ENTITIES.register("spell_fx",
             () -> EntityType.Builder.<com.tylermessick.shinobipath.entity.SpellFx>of(com.tylermessick.shinobipath.entity.SpellFx::new, MobCategory.MISC)
-                    .sized(0.25f, 0.25f).clientTrackingRange(10).updateInterval(1).noSave().noSummon().fireImmune()
+                    .sized(0.25f, 0.25f).clientTrackingRange(6).updateInterval(2).noSave().noSummon().fireImmune()
                     .build(ShinobiPath.id("spell_fx").toString()));
 
     public static final DeferredHolder<Item, TrainingDummyItem> TRAINING_DUMMY_ITEM = ITEMS.register("training_dummy",

@@ -128,7 +128,9 @@ public class SpellFx extends Entity {
 
     @Override
     public void tick() {
-        super.tick();
+        // no super.tick(): an effect needs none of a normal entity's fluid, fire or portal checks every tick
+        firstTick = false;
+        if (getY() < level().getMinBuildHeight() - 64) { discard(); return; }
         if (level().isClientSide) {
             Entity hf = follow();
             history.addFirst(hf != null ? hf.position() : position());
@@ -136,7 +138,8 @@ public class SpellFx extends Entity {
         }
         Entity f = follow();
         if (f != null) {
-            setPos(f.getX(), f.getY(), f.getZ());
+            // the client follows on its own every tick; the server only keeps the shape near its owner for tracking
+            if (level().isClientSide || tickCount % 10 == 0 || distanceToSqr(f) > 16) setPos(f.getX(), f.getY(), f.getZ());
         } else if (getDeltaMovement().lengthSqr() > 0) {
             setPos(position().add(getDeltaMovement()));
         }

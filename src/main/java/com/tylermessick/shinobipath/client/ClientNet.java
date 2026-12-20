@@ -28,6 +28,13 @@ public final class ClientNet {
         serverTimeAtSync = p.serverTime();
     }
 
+    public static void onChakra(com.tylermessick.shinobipath.net.S2CChakra p) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return;
+        mc.player.getData(ModAttachments.SHINOBI).chakra = p.chakra();
+        maxChakra = p.max();
+    }
+
     public static void onFx(S2CFxSpawn p) {
         ClientFx.spawn(p);
     }

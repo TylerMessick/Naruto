@@ -1076,6 +1076,8 @@
   "screen.shinobipath.search": "Search",
   "shinobipath.welcome_vanilla": "Welcome, shinobi. Find a Minecraft village: the shinobi living there will sign you up, teach you jutsu and give you missions.",
   "village.shinobipath.vanilla_found": "Shinobi live in this village. It counts as a %s village: look for the Mission Desk or the Kage's aide by the bell.",
+  "shinobipath.configuration.effects_quality": "Jutsu effects quality",
+  "shinobipath.configuration.custom_villages": "Build custom villages",
   "jutsu.shinobipath.clone_jutsu": "Clone Jutsu",
   "jutsu.shinobipath.clone_jutsu.desc": "Illusory copies that draw mob attention. They vanish when hit.",
   "jutsu.shinobipath.transformation": "Transformation",

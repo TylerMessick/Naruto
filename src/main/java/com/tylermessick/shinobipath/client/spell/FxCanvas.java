@@ -325,7 +325,24 @@ public final class FxCanvas {
      * An oriented box centred at {@code c} with half-extent axes {@code ax}, {@code ay}, {@code az}. Faces are shaded
      * like Minecraft blocks (top brightest, bottom darkest) by how they face up, so solid colours still read as 3D.
      */
+    /** Boxes drawn this frame across every effect, and the frame they belong to (see {@link #newFrame}). */
+    static int frameBoxes;
+    static int budget = 6000;
+    private int own;
+    private final boolean thin = com.tylermessick.shinobipath.config.ShinobiConfig.fxQuality() < 2;
+
+    /** Called once per frame: resets the shared block budget from the effects quality setting. */
+    public static void newFrame() {
+        frameBoxes = 0;
+        int q = com.tylermessick.shinobipath.config.ShinobiConfig.fxQuality();
+        budget = q == 0 ? 2500 : q == 1 ? 6000 : 16000;
+    }
+
     public void box(Layer l, Vec3 c, Vec3 ax, Vec3 ay, Vec3 az, int argb) {
+        // the budget keeps a screen full of jutsu from dropping frames; far effects draw every other block below high
+        if (frameBoxes >= budget) return;
+        if (thin && (own++ & 1) == 1 && cam.lengthSqr() > 32 * 32) return;
+        frameBoxes++;
         Vec3[] axes = {ax, ay, az};
         for (int i = 0; i < 3; i++) {
             Vec3 n = axes[i], u = axes[(i + 1) % 3], v = axes[(i + 2) % 3];

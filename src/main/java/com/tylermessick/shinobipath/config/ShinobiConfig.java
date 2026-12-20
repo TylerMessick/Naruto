@@ -23,6 +23,7 @@ public final class ShinobiConfig {
     public static ModConfigSpec.BooleanValue KANJI_TITLES;
     public static ModConfigSpec.DoubleValue SCREEN_SHAKE_SCALE;
     public static ModConfigSpec.BooleanValue CUSTOM_VILLAGES;
+    public static ModConfigSpec.ConfigValue<String> EFFECTS_QUALITY;
     public static ModConfigSpec.BooleanValue DAMAGE_NUMBERS;
     public static ModConfigSpec.BooleanValue FIRST_PERSON_SIGNS;
 
@@ -46,8 +47,16 @@ public final class ShinobiConfig {
         KANJI_TITLES = c.comment("Show the kanji title card on big jutsu.").define("kanji_titles", true);
         SCREEN_SHAKE_SCALE = c.defineInRange("screen_shake_scale", 1.0, 0.0, 1.5);
         DAMAGE_NUMBERS = c.comment("Show element-colored damage numbers on your jutsu hits.").define("damage_numbers", true);
+        EFFECTS_QUALITY = c.comment("Jutsu effects: low (fewest blocks, short view range), medium, high (every block, far range).")
+                .defineInList("effects_quality", "medium", java.util.List.of("low", "medium", "high"));
         FIRST_PERSON_SIGNS = c.comment("Draw your own hand signs in first person.").define("first_person_signs", true);
         CLIENT_SPEC = c.build();
+    }
+
+    /** 0 low, 1 medium, 2 high. */
+    public static int fxQuality() {
+        if (!CLIENT_SPEC.isLoaded()) return 1;
+        return switch (EFFECTS_QUALITY.get()) { case "low" -> 0; case "high" -> 2; default -> 1; };
     }
 
     public static boolean customVillages() {

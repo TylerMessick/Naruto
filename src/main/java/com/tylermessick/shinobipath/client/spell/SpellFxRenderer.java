@@ -32,7 +32,14 @@ public final class SpellFxRenderer extends EntityRenderer<SpellFx> {
 
     @Override
     public boolean shouldRender(SpellFx fx, Frustum frustum, double x, double y, double z) {
-        return fx.shouldRenderAtSqrDistance(fx.distanceToSqr(x, y, z));
+        // effects behind you or out of view aren't drawn; the effects quality setting caps how far away they are drawn
+        double d = fx.distanceToSqr(x, y, z);
+        int q = com.tylermessick.shinobipath.config.ShinobiConfig.fxQuality();
+        double cap = q == 0 ? 48 : q == 1 ? 80 : 160;
+        if (d > cap * cap || !fx.shouldRenderAtSqrDistance(d)) return false;
+        Entity f = fx.follow();
+        var box = (f != null ? f.getBoundingBox() : fx.getBoundingBox()).inflate(Math.max(6, (fx.len() + fx.size()) * 3));
+        return frustum.isVisible(box);
     }
 
     static final java.util.Set<String> EYE_KINDS = java.util.Set.of("eye_veins", "jogan_eye", "mangekyo_eye", "tomoe_stare", "rinnegan_wake");
