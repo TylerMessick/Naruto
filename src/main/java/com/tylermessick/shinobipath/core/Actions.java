@@ -54,6 +54,7 @@ public final class Actions {
             }
             case "respec" -> respec(p, d);
             case "npc" -> com.tylermessick.shinobipath.village.Services.act(p, a.num(), (int) a.x());
+            case "panel" -> com.tylermessick.shinobipath.village.Panels.open(p, a.arg());
             case "mind_move" -> com.tylermessick.shinobipath.move.jutsu.MindExec.input(p, a.x(), a.y(), a.z(), a.num());
             default -> {}
         }

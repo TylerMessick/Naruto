@@ -74,6 +74,9 @@ public final class KageSeats extends SavedData {
         return t.hasUUID("holder") ? t.getUUID("holder") : null;
     }
 
+    /** The Kage's name as it was when the seat was taken, or "". */
+    public static String holderName(MinecraftServer s, String v) { return get(s).seat(v).getString("name"); }
+
     static Component title(String v) { return Component.translatable("kage.shinobipath.title." + v); }
 
     static List<Services.Offer> offers(ServerPlayer p, ShinobiData d, String v) {

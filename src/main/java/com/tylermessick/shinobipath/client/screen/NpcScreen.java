@@ -55,13 +55,13 @@ public final class NpcScreen extends Screen {
             g.fill(x0 + 8, ry - 2, x0 + W - 8, ry + ROW - 4, (i % 2 == 0) ? 0x22A07A40 : 0x11A07A40);
             if (!r.icon().isEmpty()) g.renderItem(r.icon(), x0 + 12, ry + 1);
             g.drawString(font, r.name(), x0 + 32, ry, r.enabled() ? Parchment.INK : Parchment.INK_SOFT, false);
-            g.drawString(font, font.substrByWidth(r.detail(), W - 120).getString(), x0 + 32, ry + 11, Parchment.INK_SOFT, false);
+            g.drawString(font, font.substrByWidth(r.detail(), r.button().getString().isEmpty() ? W - 44 : W - 120).getString(), x0 + 32, ry + 11, Parchment.INK_SOFT, false);
             int bw = Math.max(44, font.width(r.button()) + 10), bx = x0 + W - 12 - bw;
             if (r.price() > 0) {
                 String p = r.price() + " Ryo";
                 g.drawString(font, p, bx - 6 - font.width(p), ry + 4, Parchment.GOLD, false);
             }
-            Parchment.button(g, font, r.button(), bx, ry + 2, bw, mx, my, r.enabled());
+            if (!r.button().getString().isEmpty()) Parchment.button(g, font, r.button(), bx, ry + 2, bw, mx, my, r.enabled());
             ry += ROW;
         }
         if (data.rows().size() > visible()) {

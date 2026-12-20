@@ -117,6 +117,16 @@ public final class ShinobiCardScreen extends Screen {
             bx += w + 3;
         }
         Parchment.soft(g, font, Component.translatable("screen.shinobipath.card_hint"), x0 + 10, y0 + H - 12);
+        // panels the card opens (GDD: Village Panel, Summon Contract)
+        int tx = x0 + W - 8;
+        for (String tab : new String[]{"summons", "village"}) {
+            Component c = Component.translatable("screen.shinobipath.tab_" + tab);
+            int tw = font.width(c) + 10;
+            tx -= tw;
+            Parchment.button(g, font, c, tx, y0 + H - 15, tw, mx, my, true);
+            regions.add(new Region(tx, y0 + H - 15, tw, 12, () -> Keys.send(C2SAction.of("panel", tab, 0))));
+            tx -= 4;
+        }
     }
 
     @Override

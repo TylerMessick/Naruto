@@ -44,6 +44,15 @@ public final class VillageWars extends SavedData {
     private String a = "", b = "";
     private int scoreA, scoreB;
     private long endsAt;
+    private final CompoundTag wins = new CompoundTag();
+
+    String a() { return a; }
+    String b() { return b; }
+    int scoreA() { return scoreA; }
+    int scoreB() { return scoreB; }
+    long endsAt() { return endsAt; }
+    /** Wars this village has won on this server. */
+    int wins(String v) { return wins.getInt(v); }
     private static final Factory<VillageWars> FACTORY = new Factory<>(VillageWars::new, VillageWars::load, null);
 
     static VillageWars get(MinecraftServer s) { return s.overworld().getDataStorage().computeIfAbsent(FACTORY, "shinobipath_wars"); }
@@ -51,12 +60,13 @@ public final class VillageWars extends SavedData {
     private static VillageWars load(CompoundTag t, HolderLookup.Provider p) {
         VillageWars w = new VillageWars();
         w.a = t.getString("a"); w.b = t.getString("b"); w.scoreA = t.getInt("sa"); w.scoreB = t.getInt("sb"); w.endsAt = t.getLong("ends");
+        w.wins.merge(t.getCompound("wins"));
         return w;
     }
 
     @Override
     public CompoundTag save(CompoundTag t, HolderLookup.Provider p) {
-        t.putString("a", a); t.putString("b", b); t.putInt("sa", scoreA); t.putInt("sb", scoreB); t.putLong("ends", endsAt);
+        t.putString("a", a); t.putString("b", b); t.putInt("sa", scoreA); t.putInt("sb", scoreB); t.putLong("ends", endsAt); t.put("wins", wins.copy());
         return t;
     }
 
@@ -189,6 +199,7 @@ public final class VillageWars extends SavedData {
             BlockPos sq = square(s, v);
             if (sq != null) for (ItemEntity it : l.getEntitiesOfClass(ItemEntity.class, new net.minecraft.world.phys.AABB(sq).inflate(64), i -> i.getItem().is(InvasionReg.WAR_SCROLL.get()))) it.discard();
         }
+        if (!winner.isEmpty()) w.wins.putInt(winner, w.wins.getInt(winner) + 1);
         w.a = ""; w.b = ""; w.scoreA = 0; w.scoreB = 0;
         w.setDirty();
     }
