@@ -1,0 +1,240 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :
+Creating Minecraft artifacts without recompilation.
+
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :generateModMetadata UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 131 artifacts from /home/runner/work/Naruto/Naruto/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 17
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/c1feca4b523888876f22164a64feb377e463085f/17.json
+
+> Task :writeGameTestServerLegacyClasspath
+> Task :prepareGameTestServerRun
+
+> Task :runGameTestServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[21:15:03] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.268, --fml.neoFormVersion, 20240808.144430]
+[21:15:03] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[21:15:03] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[21:15:03] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[21:15:03] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[21:15:04] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[21:15:04] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Epic Fight 21.17.3.1 (epicfight)
+		GeckoLib 4 4.9.6 (geckolib)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.268 (neoforge)
+		Shinobi Path 1.2.0 (shinobipath)
+[21:15:05] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[21:15:05] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[21:15:05] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, .]
+[21:15:05] [main/WARN] [mixin/]: Reference map 'geckolib.refmap.json' for geckolib.mixins.json could not be read. If this is a development environment you can ignore this message
+[21:15:05] [main/WARN] [mixin/]: Reference map 'epicfight.mixins.refmap.json' for epicfight.mixins.json could not be read. If this is a development environment you can ignore this message
+[21:15:06] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[21:15:13] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:15:13] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:15:13] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[21:15:13] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[21:15:13] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[21:15:13] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.268, for MC 1.21.1
+[21:15:13] [modloading-worker-0/INFO] [co.ty.sh.ShinobiPath/]: Shinobi Path loading
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:combo_attacks
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:guard
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:penalty] for epicfight:impact_guard
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:penalty_restore_counter, epicfight:parry_motion_counter, epicfight:last_active, epicfight:penalty] for epicfight:parrying
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks, epicfight:tick_record, epicfight:resisting_damage_type] for epicfight:adaptive_skin
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record] for epicfight:adrenaline_fiend
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks, epicfight:entity_id] for epicfight:bonebreaker
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:tick_record, epicfight:entity_id] for epicfight:vengeance
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:fall_distance, epicfight:slam_protect_next_fall] for epicfight:meteor_slam
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:stacks] for epicfight:revelation
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall] for epicfight:demolition_leap
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:slam_protect_next_fall, epicfight:jump_key_pressed_last_tick, epicfight:jump_count] for epicfight:phantom_ascent
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:last_hit_count] for epicfight:grasping_spire
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:combo_counter] for epicfight:blade_rush
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:thrown_trident_entity_id] for epicfight:everlasting_allegiance
+[21:15:14] [modloading-sync-worker/INFO] [epicfight/]: Data keys [epicfight:sheath] for epicfight:battojutsu_passive
+[21:15:14] [modloading-sync-worker/WARN] [co.ty.sh.ShinobiPath/]: executor 'iron_spikes' registered twice; the later registration wins
+[21:15:14] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) ~[?:?] {}
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:261) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380) ~[?:?] {}
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432) ~[?:?] {}
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:420) ~[?:?] {}
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160) ~[?:?] {}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:38) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:132) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.Main.main(Main.java:125) ~[neoforge-21.1.268.jar%23125!/:?] {re:classloading}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.45.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.serverService(CommonLaunchHandler.java:128) ~[loader-4.0.45.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.NeoForgeServerDevLaunchHandler.runService(NeoForgeServerDevLaunchHandler.java:23) ~[loader-4.0.45.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/fml_loader@4.0.45/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.45.jar%23102!/:4.0] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%2382!/:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?] {}
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?] {}
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?] {}
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?] {}
+	at net.neoforged.devlaunch.Main.main(Main.java:57) [DevLaunch-1.0.2.jar:?] {}
+[21:15:14] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[21:15:14] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Naruto/Naruto/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[21:15:14] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/Naruto/Naruto/build/moddev/artifacts/neoforge-21.1.268.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[21:15:14] [main/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [shinobipath]
+[21:15:15] [Worker-Main-1/ERROR] [minecraft/TagLoader]: Couldn't load tag curios:head as it is missing following references: 
+	shinobipath:headband (from mod/shinobipath)
+[21:15:15] [Worker-Main-3/INFO] [epicfight/]: Generated conditional modifier: epicfight:bokken/generated/modifier/ochs
+[21:15:15] [Worker-Main-3/INFO] [epicfight/]: Generated moveset modifier: epicfight:bokken/generated/modifier/ochs
+[21:15:15] [main/INFO] [minecraft/RecipeManager]: Loaded 1398 recipes
+[21:15:16] [main/INFO] [minecraft/AdvancementTree]: Loaded 1431 advancements
+[21:15:16] [main/WARN] [epicfight/]: Skill epicfight:air_slash doesn't exist in the registry.
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:tachi from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:armor from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:bow from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:fist from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:longsword from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:sword from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:pickaxe from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:shield from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:shovel from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:dagger from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:map from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:crossbow from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:spear from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:hoe from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:trident from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:uchigatana from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:bokken from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:axe from register
+[21:15:16] [main/INFO] [epicfight/]: Pulling epicfight:greatsword from register
+[21:15:16] [main/WARN] [epicfight/]: Error while deserializing datapack for minecraft:wooden_sword: No value present
+[21:15:17] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[21:15:17] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[21:15:17] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 302 ms
+[21:15:17] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[21:15:18] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[21:15:18] [Server thread/INFO] [minecraft/GameTestServer]: 8 tests are now running at position 10100111, -59, -3379763!
+[21:15:18] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'screens:0' (1 tests)...
+[21:15:18] [Server thread/INFO] [minecraft/GameTestServer]: [        ]
+[21:15:18] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (2 tests)...
+[21:15:18] [Server thread/INFO] [minecraft/GameTestServer]: [+       ]
+[21:15:18] [Server thread/INFO] [minecraft/GameTestServer]: [++      ]
+[21:15:18] [Server thread/INFO] [minecraft/GameTestServer]: [++      ]
+[21:15:18] [Server thread/INFO] [minecraft/GameTestServer]: [++_     ]
+[21:15:18] [Server thread/INFO] [minecraft/GameTestServer]: [++_     ]
+[21:15:18] [Server thread/INFO] [minecraft/GameTestServer]: [++_     ]
+[21:15:18] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'foes:0' (1 tests)...
+[21:15:18] [Server thread/INFO] [minecraft/GameTestServer]: [+++     ]
+[21:15:18] [Server thread/INFO] [minecraft/GameTestServer]: [+++     ]
+[21:15:19] [Server thread/INFO] [minecraft/GameTestServer]: [+++_    ]
+[21:15:19] [Server thread/INFO] [minecraft/GameTestServer]: [+++_    ]
+[21:15:19] [Server thread/INFO] [minecraft/GameTestServer]: [+++_    ]
+[21:15:19] [Server thread/INFO] [minecraft/GameTestServer]: [+++_    ]
+[21:15:19] [Server thread/INFO] [minecraft/GameTestServer]: [+++_    ]
+[21:15:19] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Bandit'/61, l='ServerLevel[Test Level]', x=10100143.53, y=-58.00, z=-3379762.70] died: Bandit was struck down by a jutsu
+[21:15:19] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Dream Echo'/92, l='ServerLevel[Test Level]', x=10100141.30, y=-58.00, z=-3379762.70] died: Dream Echo was struck down by a jutsu
+[21:15:19] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Puppeteer'/69, l='ServerLevel[Test Level]', x=10100143.99, y=-58.00, z=-3379762.64] died: Puppeteer was struck down by a jutsu
+[21:15:19] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Sand Shinobi'/75, l='ServerLevel[Test Level]', x=10100141.30, y=-58.00, z=-3379761.66] died: Sand Shinobi was struck down by a jutsu
+[21:15:19] [Server thread/INFO] [minecraft/GameTestServer]: [+++_    ]
+[21:15:19] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Spore Clone'/87, l='ServerLevel[Test Level]', x=10100141.30, y=-58.00, z=-3379762.41] died: Spore Clone was struck down by a jutsu
+[21:15:19] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Rogue Ninja'/62, l='ServerLevel[Test Level]', x=10100141.30, y=-58.00, z=-3379761.15] died: Rogue Ninja was struck down by a jutsu
+[21:15:19] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Exam rival'/66, l='ServerLevel[Test Level]', x=10100141.30, y=-58.00, z=-3379761.63] died: Exam rival was struck down by a jutsu
+[21:15:20] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Rain Shinobi'/84, l='ServerLevel[Test Level]', x=10100141.30, y=-58.00, z=-3379762.09] died: Rain Shinobi was slain by Horned Sentinel
+[21:15:20] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Sound Ninja'/68, l='ServerLevel[Test Level]', x=10100142.95, y=-58.00, z=-3379761.94] died: Sound Ninja was slain by Horned Sentinel
+[21:15:20] [Server thread/INFO] [minecraft/GameTestServer]: [+++_    ]
+[21:15:20] [Server thread/INFO] [minecraft/GameTestServer]: [+++_    ]
+[21:15:20] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Sound Elite'/70, l='ServerLevel[Test Level]', x=10100141.74, y=-58.00, z=-3379762.29] died: Sound Elite was struck down by a jutsu
+[21:15:20] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Yukine of the Ice Mirrors'/65, l='ServerLevel[Test Level]', x=10100138.97, y=-59.82, z=-3379764.98] died: Yukine of the Ice Mirrors was struck down by a jutsu
+[21:15:20] [Server thread/INFO] [minecraft/GameTestServer]: [+++_    ]
+[21:15:20] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Raizen, Demon of the Mist'/64, l='ServerLevel[Test Level]', x=10100136.66, y=-59.97, z=-3379765.17] died: Raizen, Demon of the Mist was struck down by a jutsu
+[21:15:20] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Vessel'/82, l='ServerLevel[Test Level]', x=10100141.56, y=-58.00, z=-3379760.77] died: Vessel was struck down by a jutsu
+[21:15:20] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Dark Self'/85, l='ServerLevel[Test Level]', x=10100142.27, y=-58.00, z=-3379762.70] died: Dark Self was killed by Horned Sentinel using magic
+[21:15:20] [Server thread/INFO] [minecraft/GameTestServer]: [+++_    ]
+[21:15:20] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'hard:0' (2 tests)...
+[21:15:20] [Server thread/INFO] [minecraft/GameTestServer]: [++++    ]
+[21:15:20] [Server thread/INFO] [minecraft/GameTestServer]: [++++_   ]
+[21:15:20] [Server thread/INFO] [minecraft/GameTestServer]: [++++__  ]
+[21:15:20] [Server thread/INFO] [minecraft/GameTestServer]: [++++__  ]
+[21:15:20] [Server thread/INFO] [minecraft/GameTestServer]: [++++__  ]
+[21:15:20] [Server thread/INFO] [minecraft/GameTestServer]: [++++_+  ]
+[21:15:21] [Server thread/INFO] [minecraft/GameTestServer]: [++++_+  ]
+[21:15:21] [Server thread/INFO] [minecraft/GameTestServer]: [++++_+  ]
+[21:15:21] [Server thread/INFO] [minecraft/GameTestServer]: [++++_+  ]
+[21:15:21] [Server thread/INFO] [minecraft/GameTestServer]: [++++_+  ]
+[21:15:21] [Server thread/INFO] [minecraft/GameTestServer]: [++++_+  ]
+[21:15:21] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'beasts:0' (1 tests)...
+[21:15:21] [Server thread/INFO] [minecraft/GameTestServer]: [++++++  ]
+[21:15:21] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_ ]
+[21:15:21] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_ ]
+[21:15:21] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_ ]
+[21:15:21] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_ ]
+[21:15:21] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_ ]
+[21:15:22] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_ ]
+[21:15:22] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_ ]
+[21:15:22] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_ ]
+[21:15:22] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_ ]
+[21:15:22] [Server thread/INFO] [minecraft/GameTestServer]: [++++++_ ]
+[21:15:22] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'late_phases:0' (1 tests)...
+[21:15:22] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++ ]
+[21:15:22] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++ ]
+[21:15:22] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++ ]
+[21:15:22] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++ ]
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_]
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_]
+[21:15:23] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Yukine of the Ice Mirrors'/652, l='ServerLevel[Test Level]', x=10100182.70, y=-58.00, z=-3379759.96] died: Yukine of the Ice Mirrors was slain by Vessel
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_]
+[21:15:23] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Raizen, Demon of the Mist'/651, l='ServerLevel[Test Level]', x=10100181.54, y=-60.00, z=-3379764.43] died: Raizen, Demon of the Mist was killed by Horned Sentinel using magic
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_]
+[21:15:23] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Zealot'/661, l='ServerLevel[Test Level]', x=10100182.75, y=-58.00, z=-3379760.10] died: Zealot was struck down by a jutsu
+[21:15:23] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['The Serpent Sage'/654, l='ServerLevel[Test Level]', x=10100183.90, y=-58.00, z=-3379762.51] died: The Serpent Sage was struck down by a jutsu
+[21:15:23] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['The Spiral Mask, Vessel of the Ten-Tails'/666, l='ServerLevel[Test Level]', x=10100181.30, y=-57.97, z=-3379759.92] died: The Spiral Mask, Vessel of the Ten-Tails was struck down by a jutsu
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_]
+[21:15:23] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Rain Lord'/665, l='ServerLevel[Test Level]', x=10100181.50, y=-58.00, z=-3379763.00] died: Rain Lord was pierced by a jutsu
+[21:15:23] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Shark'/663, l='ServerLevel[Test Level]', x=10100181.30, y=-58.00, z=-3379762.43] died: Shark was pierced by a jutsu
+[21:15:23] [Server thread/INFO] [minecraft/LivingEntity]: Named entity NinjaFoe['Crow'/662, l='ServerLevel[Test Level]', x=10100182.65, y=-58.00, z=-3379762.70] died: Crow was pierced by a jutsu
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_]
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_]
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_]
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_]
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++_]
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++]
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: ========= 8 GAME TESTS COMPLETE IN 5.230 s ======================
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: All 8 required tests passed :)
+[21:15:23] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[21:15:23] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[21:15:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[21:15:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[21:15:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[21:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[21:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[21:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[21:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[21:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[21:15:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[21:15:24] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1797801297867.json
+
+BUILD SUCCESSFUL in 30s
+8 actionable tasks: 4 executed, 4 up-to-date
