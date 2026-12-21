@@ -114,6 +114,8 @@ public final class SmokeDriver {
                 new TitleScreen());
     }
 
+    static String TREE_JUTSU;
+
     static void cmd(String c) {
         Minecraft mc = Minecraft.getInstance();
         mc.player.connection.sendCommand(c);
@@ -192,21 +194,35 @@ public final class SmokeDriver {
             mc.setScreen(new com.tylermessick.shinobipath.client.guide.HandbookScreen("casting"));
         });
         add(10, () -> shot("03g_handbook"));
-        // skill trees: every node has its text, a node can be learned, the screen opens
+        // skill trees: every node has its text, a stat node and a jutsu node can be taken, the screen draws
         add(10, () -> {
             for (var n : com.tylermessick.shinobipath.core.Perks.NODES.values())
                 if (!net.minecraft.client.resources.language.I18n.exists("perk.shinobipath." + n.id())) log("SMOKE FAIL perk name missing: " + n.id());
             var d = mc.player.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI);
-            log("SMOKE perks level=" + d.level + " points=" + com.tylermessick.shinobipath.core.Perks.points(d));
-            com.tylermessick.shinobipath.client.input.Keys.send(com.tylermessick.shinobipath.net.C2SAction.of("perk", "fire_1", 0));
-            mc.setScreen(new com.tylermessick.shinobipath.client.guide.SkillTreeScreen());
+            var access = mc.level.registryAccess();
+            String jut = null;
+            for (var j : com.tylermessick.shinobipath.core.Perks.jutsuNodes(access, "fire")) {
+                var def = com.tylermessick.shinobipath.data.SpRegistries.jutsu(access, j.jutsu());
+                if (def.isPresent() && com.tylermessick.shinobipath.core.Perks.jutsuBlock(access, d, def.get()) == null) { jut = j.jutsu(); break; }
+            }
+            TREE_JUTSU = jut;
+            log("SMOKE perks level=" + d.level + " points=" + com.tylermessick.shinobipath.core.Perks.points(d) + " jutsuPoints=" + com.tylermessick.shinobipath.core.Perks.jutsuPoints(d) + " jutsu=" + jut);
+            com.tylermessick.shinobipath.client.input.Keys.send(com.tylermessick.shinobipath.net.C2SAction.of("perk", "fire_power1", 0));
+            com.tylermessick.shinobipath.client.input.Keys.send(com.tylermessick.shinobipath.net.C2SAction.of("perk", "fire_flow1", 0));
+            if (jut != null) com.tylermessick.shinobipath.client.input.Keys.send(com.tylermessick.shinobipath.net.C2SAction.of("perk", "j:" + jut, 0));
+            mc.setScreen(new com.tylermessick.shinobipath.client.guide.SkillTreeScreen().open("fire"));
         });
         add(20, () -> {
             var d = mc.player.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI);
-            if (!d.perks.contains("fire_1")) log("SMOKE FAIL skill tree: fire_1 not learned, perks=" + d.perks + " level=" + d.level);
+            if (!d.perks.contains("fire_power1")) log("SMOKE FAIL skill tree: fire_power1 not learned, perks=" + d.perks + " level=" + d.level);
+            else if (TREE_JUTSU != null && !d.learned.contains(TREE_JUTSU)) log("SMOKE FAIL skill tree: jutsu node " + TREE_JUTSU + " not learned");
             else log("SMOKE skill tree ok perks=" + d.perks);
             shot("03h_skill_tree");
         });
+        add(5, () -> mc.setScreen(new com.tylermessick.shinobipath.client.guide.SkillTreeScreen().open("stats")));
+        add(10, () -> shot("03i_skill_stats"));
+        add(5, () -> mc.setScreen(new com.tylermessick.shinobipath.client.guide.SkillTreeScreen().open("taijutsu")));
+        add(10, () -> shot("03j_skill_taijutsu"));
         add(10, () -> mc.setScreen(null));
         if (SHOTS && (SmokeScenes.PART.equals("all") || SmokeScenes.PART.equals("world"))) {
             // 1.2.0 menus: every panel at its full design size (GUI scale 1) with a filled loadout, then squeezed into a

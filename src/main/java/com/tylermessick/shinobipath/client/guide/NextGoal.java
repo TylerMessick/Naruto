@@ -23,7 +23,8 @@ public final class NextGoal implements LayeredDraw.Layer {
         if (!d.hints.contains("casting")) return GuideText.of("goal.shinobipath.ninja_mode");
         if (d.statPoints > 0 && d.rank != Rank.ACADEMY) return GuideText.of("goal.shinobipath.stats", d.statPoints);
         if (d.elements.size() < d.elementSlots()) return GuideText.of("goal.shinobipath.element");
-        if (com.tylermessick.shinobipath.core.Perks.points(d) > 0) return GuideText.of("goal.shinobipath.perk", com.tylermessick.shinobipath.core.Perks.points(d));
+        if (com.tylermessick.shinobipath.core.Perks.jutsuPoints(d) > 0 && jutsuReady(d)) return GuideText.of("goal.shinobipath.perk_jutsu", com.tylermessick.shinobipath.core.Perks.jutsuPoints(d));
+        if (com.tylermessick.shinobipath.core.Perks.points(d) >= 3) return GuideText.of("goal.shinobipath.perk", com.tylermessick.shinobipath.core.Perks.points(d));
         if (!d.bijuu.isEmpty() && d.bijuuBond == 0 && !d.learned.contains("meditate")) return GuideText.of("goal.shinobipath.meditate");
         if (!d.contract.isEmpty() && !d.learned.contains("summoning") && d.rank.tier() >= Rank.CHUNIN.tier()) return GuideText.of("goal.shinobipath.summoning");
         if (d.rank == Rank.KAGE) return GuideText.of("goal.shinobipath.kage");
@@ -35,6 +36,25 @@ public final class NextGoal implements LayeredDraw.Layer {
         if (d.missionsDone < need) return GuideText.of("goal.shinobipath.missions", d.missionsDone, need);
         if (!d.hints.contains("waves_done")) return GuideText.of("goal.shinobipath.waves");
         return GuideText.of("goal.shinobipath.exam_next");
+    }
+
+    private static long readyKey = Long.MIN_VALUE;
+    private static boolean readyVal;
+
+    /** Whether any gold jutsu node can be taken now (cached until level, perks, jutsu or elements change). */
+    private static boolean jutsuReady(ShinobiData d) {
+        var mc = Minecraft.getInstance();
+        if (mc.level == null) return false;
+        long key = d.level * 1_000_003L + d.perks.size() * 1009L + d.learned.size() * 31L + d.elements.size() + (d.sage.isEmpty() ? 0 : 7);
+        if (key == readyKey) return readyVal;
+        readyKey = key;
+        readyVal = false;
+        var access = mc.level.registryAccess();
+        for (var t : com.tylermessick.shinobipath.core.Perks.TREES) for (var j : com.tylermessick.shinobipath.core.Perks.jutsuNodes(access, t.id())) {
+            var def = com.tylermessick.shinobipath.data.SpRegistries.jutsu(access, j.jutsu());
+            if (def.isPresent() && com.tylermessick.shinobipath.core.Perks.jutsuBlock(access, d, def.get()) == null) { readyVal = true; return true; }
+        }
+        return false;
     }
 
     @Override

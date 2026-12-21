@@ -31,6 +31,9 @@ public abstract class PanelScreen extends Screen {
         this.ph = h;
     }
 
+    /** False for screens that draw their own frame. */
+    protected boolean parchment() { return true; }
+
     /** Draws the panel's contents in panel coordinates. */
     protected abstract void draw(GuiGraphics g, int mx, int my, float partial);
 
@@ -68,7 +71,7 @@ public abstract class PanelScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(left, top, 0);
         g.pose().scale(scale, scale, 1);
-        Parchment.panel(g, 0, 0, pw, ph);
+        if (parchment()) Parchment.panel(g, 0, 0, pw, ph);
         draw(g, px(mx), py(my), partial);
         g.pose().popPose();
     }

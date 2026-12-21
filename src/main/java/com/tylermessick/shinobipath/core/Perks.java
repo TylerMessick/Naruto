@@ -17,50 +17,72 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Skill trees (Y). Twelve separate trees, one per discipline. Each tree is four rows: a root, two branches, two
- * deeper nodes and a capstone that needs either deep node. A node point comes every 5 levels (12 by level 60).
- * Row r opens at level 5 / 15 / 30 / 45. Element, senjutsu and bloodline trees open once you have that power.
+ * Skill trees (Y). Twelve trees, each a hex graph around a centre hub. Three stat branches of four nodes run out to the
+ * left (cost 1-4 node points, rings open at levels 1 / 5 / 15 / 30) and the tree's jutsu snake round the right side as
+ * gold nodes that cost a jutsu point. You get a node point every level and a jutsu point every 5 levels.
  */
 @net.neoforged.fml.common.EventBusSubscriber(modid = com.tylermessick.shinobipath.ShinobiPath.MOD_ID)
 public final class Perks {
     private Perks() {}
 
-    public static final int EVERY = 5;
-    public static final int[] ROW_LEVEL = {5, 15, 30, 45};
+    public static final int JUTSU_EVERY = 5;
+    public static final int[] RING_LEVEL = {1, 5, 15, 30};
     public static final int RESET_RYO = 500;
+    public static final String JUTSU = "j:";
 
-    public record Tree(String id, int color) {}
+    public record Tree(String id, int color, String icon) {}
 
-    /** effect: dmg/cost/signs/cd/cap are scoped to the tree's jutsu; the rest are global. amount is a fraction or HP. */
-    public record Node(String id, String tree, int row, int col, List<String> parents, String effect, float amount) {}
+    /** A stat node at hex (q, r); parent null means it hangs off the hub. */
+    public record Node(String id, String tree, int q, int r, String parent, String effect, float amount, int cost, int level) {}
+
+    /** A jutsu node: a jutsu at hex (q, r) on the tree's gold chain. */
+    public record JNode(String jutsu, String tree, int q, int r, String prev) {}
 
     public static final List<Tree> TREES = List.of(
-            new Tree("fire", Element.FIRE.mid), new Tree("water", Element.WATER.mid), new Tree("wind", Element.WIND.mid),
-            new Tree("earth", Element.EARTH.mid), new Tree("lightning", Element.LIGHTNING.mid),
-            new Tree("taijutsu", 0xC85A2A), new Tree("genjutsu", 0x9A3AD0), new Tree("senjutsu", 0xE0A020),
-            new Tree("medical", 0x3AC070), new Tree("bloodline", 0xD02040), new Tree("chakra", 0x3A8AE8),
-            new Tree("shinobi", 0x5A6A7A));
+            new Tree("fire", Element.FIRE.mid, "great_fireball"), new Tree("water", Element.WATER.mid, "water_dragon"),
+            new Tree("wind", Element.WIND.mid, "great_breakthrough"), new Tree("earth", Element.EARTH.mid, "earth_wall"),
+            new Tree("lightning", Element.LIGHTNING.mid, "chidori"), new Tree("taijutsu", 0xE0703A, "leaf_hurricane"),
+            new Tree("genjutsu", 0xB05AE0, "tomoe_genjutsu"), new Tree("senjutsu", 0xE0A020, "sage_mode"),
+            new Tree("medical", 0x3AD080, "mystical_palm"), new Tree("bloodline", 0xE03050, "sharingan"),
+            new Tree("chakra", 0x3A9AF0, "gather_nature"), new Tree("shinobi", 0x8AA0B0, "shadow_clone"));
 
     public static final Map<String, Node> NODES = new LinkedHashMap<>();
 
-    private static void tree(String t, String e1, float a1, String e2, float a2, String e3, float a3, String e4, float a4,
-                             String e5, float a5, String e6, float a6) {
-        add(new Node(t + "_1", t, 0, 1, List.of(), e1, a1));
-        add(new Node(t + "_2", t, 1, 0, List.of(t + "_1"), e2, a2));
-        add(new Node(t + "_3", t, 1, 2, List.of(t + "_1"), e3, a3));
-        add(new Node(t + "_4", t, 2, 0, List.of(t + "_2"), e4, a4));
-        add(new Node(t + "_5", t, 2, 2, List.of(t + "_3"), e5, a5));
-        add(new Node(t + "_6", t, 3, 1, List.of(t + "_4", t + "_5"), e6, a6));
+    /** Axial hex directions: right, up-right, up-left, left, down-left, down-right. */
+    static final int[][] DIR = {{1, 0}, {1, -1}, {0, -1}, {-1, 0}, {-1, 1}, {0, 1}};
+    /** The gold jutsu chain, each cell next to the one before. */
+    public static final int[][] CHAIN = {{1, -1}, {2, -2}, {3, -3}, {4, -3}, {4, -2}, {3, -1}, {2, 0}, {1, 1}, {1, 2}, {2, 1}, {3, 0}, {4, -1}, {5, -2}, {5, -1}};
+
+    record S(String effect, float amount, int cost) {}
+
+    private static void branch(String t, String name, int dir, S... steps) {
+        String prev = null;
+        for (int i = 0; i < steps.length; i++) {
+            String id = t + "_" + name + (i + 1);
+            add(new Node(id, t, DIR[dir][0] * (i + 1), DIR[dir][1] * (i + 1), prev, steps[i].effect(), steps[i].amount(), steps[i].cost(), RING_LEVEL[i]));
+            prev = id;
+        }
     }
+
+    private static S s(String e, float a, int c) { return new S(e, a, c); }
 
     private static void add(Node n) { NODES.put(n.id(), n); }
 
     static {
-        for (String t : List.of("fire", "water", "wind", "earth", "lightning", "genjutsu", "senjutsu", "medical", "bloodline"))
-            tree(t, "dmg", 0.10f, "cost", 0.15f, "signs", 0.30f, "cd", 0.20f, "dmg", 0.15f, "cap", 0.20f);
-        tree("taijutsu", "dmg", 0.10f, "dash", 0.50f, "hp", 4f, "cd", 0.20f, "dr_low", 0.20f, "cap", 0.20f);
-        tree("chakra", "chakra_max", 0.15f, "regen", 0.30f, "charge", 0.50f, "exhaust", 0.50f, "cost", 0.10f, "chakra_max", 0.25f);
-        tree("shinobi", "xp", 0.10f, "sub_cd", 0.40f, "ryo", 0.20f, "mastery", 0.15f, "hp", 4f, "dr", 0.10f);
+        for (String t : List.of("fire", "water", "wind", "earth", "lightning", "genjutsu", "senjutsu", "medical", "bloodline")) {
+            branch(t, "power", 2, s("dmg", 0.04f, 1), s("dmg", 0.06f, 1), s("dmg", 0.08f, 2), s("cap", 0.12f, 4));
+            branch(t, "flow", 3, s("cost", 0.05f, 1), s("cost", 0.07f, 1), s("signs", 0.15f, 2), s("cost", 0.10f, 3));
+            branch(t, "focus", 4, s("cd", 0.05f, 1), s("cd", 0.07f, 1), s("signs", 0.15f, 2), s("cd", 0.12f, 3));
+        }
+        branch("taijutsu", "power", 2, s("dmg", 0.04f, 1), s("dmg", 0.06f, 1), s("dmg", 0.08f, 2), s("cap", 0.12f, 4));
+        branch("taijutsu", "step", 3, s("dash", 0.15f, 1), s("dash", 0.20f, 1), s("cd", 0.10f, 2), s("dash", 0.25f, 3));
+        branch("taijutsu", "body", 4, s("hp", 2f, 1), s("hp", 2f, 1), s("dr_low", 0.12f, 2), s("hp", 4f, 3));
+        branch("chakra", "well", 2, s("chakra_max", 0.05f, 1), s("chakra_max", 0.06f, 1), s("chakra_max", 0.08f, 2), s("chakra_max", 0.12f, 4));
+        branch("chakra", "flow", 3, s("regen", 0.10f, 1), s("regen", 0.12f, 1), s("cost", 0.05f, 2), s("regen", 0.20f, 3));
+        branch("chakra", "surge", 4, s("charge", 0.20f, 1), s("charge", 0.25f, 1), s("exhaust", 0.25f, 2), s("exhaust", 0.35f, 3));
+        branch("shinobi", "growth", 2, s("xp", 0.03f, 1), s("xp", 0.04f, 1), s("mastery", 0.10f, 2), s("xp", 0.06f, 4));
+        branch("shinobi", "fortune", 3, s("ryo", 0.08f, 1), s("ryo", 0.10f, 1), s("sub_cd", 0.20f, 2), s("sub_cd", 0.25f, 3));
+        branch("shinobi", "guard", 4, s("hp", 2f, 1), s("dr", 0.03f, 1), s("hp", 2f, 2), s("dr", 0.06f, 3));
     }
 
     public static Tree tree(String id) {
@@ -74,15 +96,63 @@ public final class Perks {
         return out;
     }
 
+    /** Which tree a jutsu's gold node sits in, or null for none (rare, beast and Mangekyo jutsu come with their power). */
+    public static String treeOf(JutsuDef j) {
+        if (j.isRare()) return null;
+        if (j.elemental()) {
+            for (Tree t : TREES) if (element(t.id()) == j.element()) return t.id();
+            return null;
+        }
+        return switch (j.category()) {
+            case "taijutsu" -> "taijutsu";
+            case "genjutsu" -> "genjutsu";
+            case "sage" -> "senjutsu";
+            case "medical" -> "medical";
+            case "none" -> "shinobi";
+            default -> null;
+        };
+    }
+
+    /** The tree's jutsu on its gold chain, by unlock level, up to the chain's length. */
+    public static List<JNode> jutsuNodes(net.minecraft.core.RegistryAccess access, String tree) {
+        List<JutsuDef> list = new ArrayList<>();
+        for (JutsuDef j : com.tylermessick.shinobipath.data.SpRegistries.jutsu(access)) {
+            if (!tree.equals(treeOf(j)) || !Versions.live(j.version())) continue;
+            list.add(j);
+        }
+        list.sort(java.util.Comparator.comparingInt((JutsuDef j) -> j.rankReq().unlockLevel()).thenComparing(JutsuDef::id));
+        List<JNode> out = new ArrayList<>();
+        String prev = null;
+        for (int i = 0; i < list.size() && i < CHAIN.length; i++) {
+            out.add(new JNode(list.get(i).id(), tree, CHAIN[i][0], CHAIN[i][1], prev));
+            prev = list.get(i).id();
+        }
+        return out;
+    }
+
     // ------------------------------------------------------------------ points and rules
 
-    public static int earned(ShinobiData d) { return Math.min(Rank.LEVEL_CAP, d.level) / EVERY; }
+    public static int spent(ShinobiData d) {
+        int s = 0;
+        for (String id : d.perks) { Node n = NODES.get(id); if (n != null) s += n.cost(); }
+        return s;
+    }
 
-    public static int points(ShinobiData d) { return Math.max(0, earned(d) - d.perks.size()); }
+    public static int jutsuSpent(ShinobiData d) {
+        int s = 0;
+        for (String id : d.perks) if (id.startsWith(JUTSU)) s++;
+        return s;
+    }
 
-    /** Next level that gives a node point, or -1 at the cap. */
-    public static int nextPointLevel(ShinobiData d) {
-        int n = (d.level / EVERY + 1) * EVERY;
+    /** Node points: one per level. */
+    public static int points(ShinobiData d) { return Math.max(0, Math.min(Rank.LEVEL_CAP, d.level) - spent(d)); }
+
+    /** Jutsu points: one every 5 levels. */
+    public static int jutsuPoints(ShinobiData d) { return Math.max(0, Math.min(Rank.LEVEL_CAP, d.level) / JUTSU_EVERY - jutsuSpent(d)); }
+
+    /** Next level that gives a jutsu point, or -1 at the cap. */
+    public static int nextJutsuLevel(ShinobiData d) {
+        int n = (d.level / JUTSU_EVERY + 1) * JUTSU_EVERY;
         return n > Rank.LEVEL_CAP ? -1 : n;
     }
 
@@ -96,27 +166,45 @@ public final class Perks {
         return null;
     }
 
-    /** Null when the node can be picked now, else a lang key with the reason. */
+    /** Null when the stat node can be picked now, else a lang key with the reason. */
     public static String block(ShinobiData d, String id) {
         Node n = NODES.get(id);
         if (n == null) return "perk.shinobipath.why.unknown";
         if (d.perks.contains(id)) return "perk.shinobipath.why.owned";
         String lock = treeLock(d, n.tree());
         if (lock != null) return lock;
-        if (d.level < ROW_LEVEL[n.row()]) return "perk.shinobipath.why.level";
-        boolean parent = n.parents().isEmpty();
-        for (String p : n.parents()) if (d.perks.contains(p)) parent = true;
-        if (!parent) return "perk.shinobipath.why.parent";
-        if (points(d) <= 0) return "perk.shinobipath.why.points";
+        if (d.level < n.level()) return "perk.shinobipath.why.level";
+        if (n.parent() != null && !d.perks.contains(n.parent())) return "perk.shinobipath.why.parent";
+        if (points(d) < n.cost()) return "perk.shinobipath.why.points";
+        return null;
+    }
+
+    /** Null when the jutsu node can be taken now, else a lang key (shinobipath.learn.* for the jutsu's own rules). */
+    public static String jutsuBlock(net.minecraft.core.RegistryAccess access, ShinobiData d, JutsuDef j) {
+        if (d.learned.contains(j.id())) return "perk.shinobipath.why.owned";
+        String b = com.tylermessick.shinobipath.move.Jutsus.learnBlock(access, d, j);
+        if (b != null) return "shinobipath.learn." + b;
+        if (jutsuPoints(d) <= 0) return "perk.shinobipath.why.jutsu_points";
         return null;
     }
 
     public static void pick(ServerPlayer p, String id) {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        if (id.startsWith(JUTSU)) {
+            var j = com.tylermessick.shinobipath.data.SpRegistries.jutsu(p.registryAccess(), id.substring(JUTSU.length()));
+            if (j.isEmpty() || !j.get().id().equals(id.substring(JUTSU.length())) || treeOf(j.get()) == null) return;
+            String why = jutsuBlock(p.registryAccess(), d, j.get());
+            if (why != null) {
+                p.displayClientMessage(Component.translatable(why, j.get().rankReq().unlockLevel()), true);
+                return;
+            }
+            if (Actions.learn(p, j.get().id(), false) == null) d.perks.add(id);
+            return;
+        }
         String why = block(d, id);
         if (why != null) {
             Node n = NODES.get(id);
-            p.displayClientMessage(Component.translatable(why, n == null ? 0 : ROW_LEVEL[n.row()]), true);
+            p.displayClientMessage(Component.translatable(why, n == null ? 0 : n.level()), true);
             return;
         }
         d.perks.add(id);
@@ -124,15 +212,16 @@ public final class Perks {
         p.displayClientMessage(Component.translatable("perk.shinobipath.picked", Component.translatable("perk.shinobipath." + id)), true);
     }
 
+    /** Refunds every node point. Jutsu taken from the trees stay learned and their points stay spent. */
     public static void reset(ServerPlayer p) {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
-        if (d.perks.isEmpty()) return;
+        if (spent(d) == 0) return;
         if (!d.testMode && d.ryo < RESET_RYO) {
             p.displayClientMessage(Component.translatable("perk.shinobipath.reset_ryo", RESET_RYO), true);
             return;
         }
         if (!d.testMode) d.ryo -= RESET_RYO;
-        d.perks.clear();
+        d.perks.removeIf(NODES::containsKey);
         applyHealth(p);
         p.displayClientMessage(Component.translatable("perk.shinobipath.reset_done"), true);
     }
