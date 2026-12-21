@@ -160,7 +160,8 @@ public final class CastPipeline {
         if (j.tags().contains("fuinjutsu")) com.tylermessick.shinobipath.invasion.War08.sealWindow(p);
         int cd = Jutsus.cooldown(d, j);
         if (cd > 0 && !j.isToggle() && !d.testMode) d.cooldowns.put(j.id(), now + cd);
-        Mastery.add(d, j.id(), com.tylermessick.shinobipath.gear.TrainingWeightsItem.mastery(p, j, Mastery.CAST_XP));
+        if (Mastery.add(d, j.id(), com.tylermessick.shinobipath.gear.TrainingWeightsItem.mastery(p, j, Mastery.CAST_XP))) Mastery.tierUp(p, d, j);
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "signs");
         d.charging = false;
         Chakra.markCombat(p);
 

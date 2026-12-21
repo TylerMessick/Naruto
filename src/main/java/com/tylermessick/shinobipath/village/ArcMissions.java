@@ -108,6 +108,7 @@ public final class ArcMissions {
         if (t != null && !t.getBoolean("hard")) {
             t.putBoolean("hard", true);
             p.displayClientMessage(Component.translatable("arc.shinobipath.hard").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+            com.tylermessick.shinobipath.guide.Guide.hint(p, "hard_mode");
         }
     }
 

@@ -47,6 +47,13 @@ public final class Mastery {
         return "mastery.shinobipath." + TIERS[Math.max(0, Math.min(MASTER, tier))];
     }
 
+    /** Tells the player a jutsu reached a new mastery tier (fewer signs, stronger, cheaper). */
+    public static void tierUp(net.minecraft.server.level.ServerPlayer p, ShinobiData d, com.tylermessick.shinobipath.data.JutsuDef j) {
+        p.displayClientMessage(net.minecraft.network.chat.Component.translatable("shinobipath.mastery_up", net.minecraft.network.chat.Component.translatable(j.langKey()),
+                net.minecraft.network.chat.Component.translatable(langKey(tier(d, j.id())))).withStyle(net.minecraft.ChatFormatting.AQUA), false);
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "mastery");
+    }
+
     /** Adds XP; returns true when the tier went up. */
     public static boolean add(ShinobiData d, String id, int amount) {
         int before = tier(d, id);

@@ -77,6 +77,8 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public String mangekyo = "";
     /** Transplanted dojutsu (rare ids, at most two): their jutsu are usable on top of your own rare, at a higher chakra cost. */
     public final List<String> implants = new ArrayList<>();
+    /** Guide hints already shown (they unlock Handbook pages). */
+    public final java.util.Set<String> hints = new java.util.LinkedHashSet<>();
     /** Eyesight 0..100: Mangekyo use wears it down; low eyesight blurs the screen. */
     public float eyesight = 100;
     /** Sage Mode trained ("toad") and stored natural energy 0..100+ (past 100 you start turning to stone). */
@@ -238,6 +240,9 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         ListTag imp = new ListTag();
         for (String s : implants) imp.add(StringTag.valueOf(s));
         t.put("implants", imp);
+        ListTag hl = new ListTag();
+        for (String s : hints) hl.add(StringTag.valueOf(s));
+        t.put("hints", hl);
         t.putString("sage", sage);
         t.putFloat("nature", nature);
         t.putString("ring", ring);
@@ -324,6 +329,8 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         eyesight = t.contains("eyesight") ? t.getFloat("eyesight") : 100;
         implants.clear();
         for (Tag s : t.getList("implants", Tag.TAG_STRING)) implants.add(s.getAsString());
+        hints.clear();
+        for (Tag s : t.getList("hints", Tag.TAG_STRING)) hints.add(s.getAsString());
         sage = t.getString("sage");
         nature = t.getFloat("nature");
         ring = t.getString("ring");
@@ -369,7 +376,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     /** Hash of everything the HUD shows except chakra, so the server resyncs when any of it changes. */
     public int visibleHash(long now) {
         int h = rank.ordinal();
-        h = h * 31 + Math.round(eyesight) + Math.round(nature) * 1000 + mangekyo.hashCode() + implants.hashCode() * 17 + sage.hashCode() + ring.hashCode();
+        h = h * 31 + Math.round(eyesight) + Math.round(nature) * 1000 + mangekyo.hashCode() + implants.hashCode() * 17 + hints.size() * 7919 + sage.hashCode() + ring.hashCode();
         h = h * 31 + marks.hashCode() + Math.round(sealStore) + zone.hashCode() + kage.hashCode() + (allied ? 13 : 0) + (sixPaths ? 17 : 0) + (karma ? 19 : 0) + arenaElo + arenaWins * 7 + echoes.hashCode();
         h = h * 31 + level;
         h = h * 31 + Long.hashCode(xp);

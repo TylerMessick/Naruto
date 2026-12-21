@@ -49,9 +49,17 @@ public final class Mobility {
         return d.waterWalk || d.rank.tier() >= Rank.CHUNIN.tier();
     }
 
+    /** Says why a move didn't happen: out of chakra (and how to get it back), or exhausted. */
+    static void lowChakra(ServerPlayer p, ShinobiData d, long now) {
+        p.displayClientMessage(net.minecraft.network.chat.Component.translatable(d.exhausted(now) ? "shinobipath.move.exhausted" : "shinobipath.move.low_chakra")
+                .withStyle(net.minecraft.ChatFormatting.GRAY), true);
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "chakra");
+    }
+
     public static void dash(ServerPlayer p, ShinobiData d, Vec3 dir) {
         long now = p.level().getGameTime();
-        if (d.exhausted(now) || d.dashReady > now || !Chakra.spend(p, d, DASH_COST)) return;
+        if (d.dashReady > now) return;
+        if (d.exhausted(now) || !Chakra.spend(p, d, DASH_COST)) { lowChakra(p, d, now); return; }
         Vec3 v = dir.lengthSqr() < 1e-4 ? Fx.flat(p.getLookAngle()) : dir.normalize();
         double speed = 1.25 + 0.006 * d.eff(Stat.SPEED);
         p.setDeltaMovement(v.x * speed, Math.max(0.1, v.y * speed * 0.4 + 0.12), v.z * speed);
@@ -68,10 +76,14 @@ public final class Mobility {
 
     public static void leap(ServerPlayer p, ShinobiData d) {
         long now = p.level().getGameTime();
-        if (d.rank == Rank.ACADEMY || d.exhausted(now)) return;
+        if (d.rank == Rank.ACADEMY) {
+            p.displayClientMessage(net.minecraft.network.chat.Component.translatable("shinobipath.move.leap_genin").withStyle(net.minecraft.ChatFormatting.GRAY), true);
+            return;
+        }
+        if (d.exhausted(now)) { lowChakra(p, d, now); return; }
         boolean wall = p.horizontalCollision;
         if (!p.onGround() && !wall) return;
-        if (!Chakra.spend(p, d, LEAP_COST)) return;
+        if (!Chakra.spend(p, d, LEAP_COST)) { lowChakra(p, d, now); return; }
         Vec3 look = Fx.flat(p.getLookAngle());
         double up = 0.95 + 0.002 * d.eff(Stat.SPEED);
         Vec3 v = wall ? look.scale(-0.55).add(0, up * 0.9, 0) : look.scale(0.35).add(0, up, 0);

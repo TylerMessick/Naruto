@@ -259,6 +259,7 @@ public final class ArcFoes {
             if (d.curseMark == 0) {
                 d.curseMark = 1;
                 p.displayClientMessage(Component.translatable("arc.shinobipath.curse_mark").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD), false);
+                com.tylermessick.shinobipath.guide.Guide.hint(p, "curse");
                 Chakra.sync(p, true);
             }
         }

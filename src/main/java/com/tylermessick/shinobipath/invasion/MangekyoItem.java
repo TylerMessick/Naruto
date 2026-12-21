@@ -48,6 +48,7 @@ public class MangekyoItem extends Item {
         p.displayClientMessage(Component.translatable("item.shinobipath.mangekyo_feather.awaken",
                 Component.translatable("jutsu.shinobipath." + a), Component.translatable("jutsu.shinobipath." + b)).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
         level.playSound(null, p.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.PLAYERS, 0.5f, 1.6f);
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "mangekyo");
         if (!p.getAbilities().instabuild) s.shrink(1);
         Chakra.sync(p, true);
         return InteractionResultHolder.consume(s);

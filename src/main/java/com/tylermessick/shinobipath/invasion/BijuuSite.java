@@ -92,6 +92,7 @@ public final class BijuuSite extends SavedData {
         p.displayClientMessage(Component.translatable("bijuu.shinobipath.sealed", Component.translatable("entity.shinobipath." + id))
                 .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
         p.level().playSound(null, p.blockPosition(), SoundEvents.END_PORTAL_SPAWN, SoundSource.PLAYERS, 0.6f, 1.4f);
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "jinchuriki");
         Chakra.sync(p, true);
     }
 

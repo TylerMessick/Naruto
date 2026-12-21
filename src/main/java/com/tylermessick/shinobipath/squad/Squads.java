@@ -207,6 +207,7 @@ public final class Squads extends SavedData {
                     to.displayClientMessage(Component.translatable("squad.shinobipath.invite", p.getDisplayName()).withStyle(ChatFormatting.YELLOW)
                             .append(" ").append(yes).append(" ").append(no), false);
                     to.level().playSound(null, to.blockPosition(), SoundEvents.NOTE_BLOCK_BELL.value(), SoundSource.PLAYERS, 0.7f, 1.4f);
+                    com.tylermessick.shinobipath.guide.Guide.hint(to, "squads");
                     return 1;
                 })))
                 .then(Commands.literal("accept").executes(c -> {

@@ -251,6 +251,7 @@ public final class EyeTransplant {
             if (id != null && killer.getRandom().nextFloat() < (boss ? 0.35f : 0.15f)) drops.add(stack(id));
         }
         for (ItemStack s : drops) if (!s.isEmpty()) e.getEntity().spawnAtLocation(s);
+        if (!drops.isEmpty()) com.tylermessick.shinobipath.guide.Guide.hint(killer, "eyes");
         if (!drops.isEmpty()) killer.displayClientMessage(Component.translatable("eye.shinobipath.harvested").withStyle(ChatFormatting.DARK_RED), true);
     }
 

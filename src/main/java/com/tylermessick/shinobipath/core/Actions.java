@@ -20,7 +20,7 @@ public final class Actions {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         long now = p.level().getGameTime();
         switch (a.action()) {
-            case "ninja_mode" -> d.ninjaMode = a.num() != 0;
+            case "ninja_mode" -> { d.ninjaMode = a.num() != 0; if (d.ninjaMode) com.tylermessick.shinobipath.guide.Guide.hint(p, "casting"); }
             case "charge" -> {
                 boolean want = a.num() != 0 && p.onGround();
                 d.charging = want && !com.tylermessick.shinobipath.move.CastPipeline.busy(p);
@@ -111,6 +111,7 @@ public final class Actions {
                 }
             }
             p.displayClientMessage(Component.translatable("shinobipath.learned", Component.translatable(j.get().langKey())), false);
+            com.tylermessick.shinobipath.guide.Guide.hint(p, "loadout");
         }
         Chakra.sync(p, true);
         return null;

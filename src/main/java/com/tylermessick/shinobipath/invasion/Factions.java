@@ -50,6 +50,7 @@ public final class Factions {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         if (!canJoinAnbu(d)) return;
         d.faction = ANBU;
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "anbu");
         ItemStack mask = new ItemStack(InvasionReg.ANBU_MASK.get());
         if (!p.getInventory().add(mask)) p.drop(mask, false);
         ItemStack vest = new ItemStack(InvasionReg.ANBU_VEST.get());
@@ -73,6 +74,7 @@ public final class Factions {
         CONFIRM.remove(p.getUUID());
         d.faction = ROGUE;
         p.displayClientMessage(Component.translatable("faction.shinobipath.rogue.joined").withStyle(ChatFormatting.DARK_RED), false);
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "rogue");
         p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_BREAK, SoundSource.PLAYERS, 0.6f, 0.7f);
         Chakra.sync(p, true);
     }

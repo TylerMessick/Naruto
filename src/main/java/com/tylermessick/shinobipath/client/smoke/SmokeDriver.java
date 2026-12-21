@@ -178,6 +178,20 @@ public final class SmokeDriver {
         add(10, () -> shot("02_shinobi_card"));
         add(10, () -> mc.setScreen(new com.tylermessick.shinobipath.client.screen.JutsuScrollScreen()));
         add(10, () -> shot("03_jutsu_scroll"));
+        // the Handbook: every page has its text, the screen opens on a page, the goal line works
+        add(10, () -> {
+            for (var c : com.tylermessick.shinobipath.client.guide.GuideBook.CHAPTERS) {
+                if (!net.minecraft.client.resources.language.I18n.exists("guide.shinobipath.chapter." + c.id())) log("SMOKE FAIL handbook chapter text missing: " + c.id());
+                for (var en : c.entries())
+                    for (String part : new String[]{"title", "short", "page", "lock"})
+                        if (!net.minecraft.client.resources.language.I18n.exists("guide.shinobipath." + en.id() + "." + part)) log("SMOKE FAIL handbook text missing: " + en.id() + "." + part);
+            }
+            var d = mc.player.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI);
+            log("SMOKE handbook goal=" + com.tylermessick.shinobipath.client.guide.NextGoal.goal(d) + " hints=" + d.hints);
+            if (!d.hints.contains("genin")) log("SMOKE FAIL guide: no Genin hint after promotion, hints=" + d.hints);
+            mc.setScreen(new com.tylermessick.shinobipath.client.guide.HandbookScreen("casting"));
+        });
+        add(10, () -> shot("03g_handbook"));
         add(10, () -> mc.setScreen(null));
         if (SHOTS) {
             // 1.2.0 menus: every panel at its full design size (GUI scale 1) with a filled loadout, then squeezed into a

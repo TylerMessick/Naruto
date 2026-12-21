@@ -24,6 +24,7 @@ public final class ShinobiConfig {
     public static ModConfigSpec.DoubleValue SCREEN_SHAKE_SCALE;
     public static ModConfigSpec.BooleanValue CUSTOM_VILLAGES;
     public static ModConfigSpec.BooleanValue EYE_DROPS;
+    public static ModConfigSpec.BooleanValue SHOW_GOAL, SHOW_HINTS;
     public static ModConfigSpec.DoubleValue HUNGER_RATE;
     public static ModConfigSpec.ConfigValue<String> EFFECTS_QUALITY;
     public static ModConfigSpec.BooleanValue DAMAGE_NUMBERS;
@@ -56,6 +57,8 @@ public final class ShinobiConfig {
         EFFECTS_QUALITY = c.comment("Jutsu effects: low (fewest blocks, short view range), medium, high (every block, far range).")
                 .defineInList("effects_quality", "medium", java.util.Arrays.asList("low", "medium", "high"));
         FIRST_PERSON_SIGNS = c.comment("Draw your own hand signs in first person.").define("first_person_signs", true);
+        SHOW_GOAL = c.comment("Show the 'Next' goal line at the top left of the screen.").define("show_goal", true);
+        SHOW_HINTS = c.comment("Show guide pop-ups the first time something new opens up.").define("show_hints", true);
         CLIENT_SPEC = c.build();
     }
 
@@ -72,6 +75,10 @@ public final class ShinobiConfig {
     public static float hungerRate() {
         return SERVER_SPEC.isLoaded() ? HUNGER_RATE.get().floatValue() : 0.3f;
     }
+
+    public static boolean showGoal() { return !CLIENT_SPEC.isLoaded() || SHOW_GOAL.get(); }
+
+    public static boolean showHints() { return !CLIENT_SPEC.isLoaded() || SHOW_HINTS.get(); }
 
     public static boolean eyeDrops() {
         return !SERVER_SPEC.isLoaded() || EYE_DROPS.get();

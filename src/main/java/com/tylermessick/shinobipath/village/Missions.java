@@ -170,6 +170,7 @@ public final class Missions {
 
     static void accept(ServerPlayer p, Plan m) {
         if (active(p) != null) return;
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "missions");
         CompoundTag t = m.save();
         if (m.kind().equals("waves")) {
             BlockPos bridge = WavesSite.ensure(p.serverLevel(), LeafSite.get(p.server).marker("gate"));
@@ -217,6 +218,7 @@ public final class Missions {
         }
         if (m.kind().equals("waves")) {
             p.getPersistentData().putBoolean("shinobipath_waves_cleared", true);
+            com.tylermessick.shinobipath.guide.Guide.mark(p, "waves_done");
             ItemStack scroll = JutsuScrollItem.of("water_dragon");
             if (!p.getInventory().add(scroll)) p.drop(scroll, false);
         }

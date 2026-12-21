@@ -24,7 +24,7 @@ public final class SquadHud implements LayeredDraw.Layer {
         Minecraft mc = Minecraft.getInstance();
         List<SquadSync.Mate> mates = MATES;
         if (mates.isEmpty() || mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) return;
-        int x = 4, y = 4;
+        int x = 4, y = 4 + com.tylermessick.shinobipath.client.guide.NextGoal.height;
         g.drawString(mc.font, Component.translatable("squad.shinobipath.hud"), x, y, 0xFFD28C2C, true);
         y += 11;
         for (SquadSync.Mate m : mates) {

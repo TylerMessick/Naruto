@@ -51,6 +51,9 @@ public final class VillageEvents {
             p.getPersistentData().putBoolean("shinobipath_handbook", true);
             if (!p.getInventory().add(handbook())) p.drop(handbook(), false);
         }
+        // the guide: a welcome card and how to enter Ninja Mode, once per player (existing players get them too)
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "welcome");
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "ninja_mode");
         if (p.getPersistentData().getBoolean("shinobipath_welcomed")) return;
         p.getPersistentData().putBoolean("shinobipath_welcomed", true);
         LeafSite s = LeafSite.get(p.server);

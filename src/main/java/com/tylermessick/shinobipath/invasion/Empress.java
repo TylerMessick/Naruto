@@ -355,6 +355,7 @@ public final class Empress {
         }
         com.tylermessick.shinobipath.rare.Unique.claimPublic(p.server, "six_paths", p.getUUID());
         d.sixPaths = true;
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "six_paths");
         com.tylermessick.shinobipath.core.Chakra.sync(p, true);
         p.displayClientMessage(Component.translatable("final.shinobipath.six").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
     }

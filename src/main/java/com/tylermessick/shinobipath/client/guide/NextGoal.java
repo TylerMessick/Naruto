@@ -1,0 +1,54 @@
+package com.tylermessick.shinobipath.client.guide;
+
+import com.tylermessick.shinobipath.config.ShinobiConfig;
+import com.tylermessick.shinobipath.core.ModAttachments;
+import com.tylermessick.shinobipath.core.Rank;
+import com.tylermessick.shinobipath.core.ShinobiData;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.LayeredDraw;
+
+/**
+ * "Next:" — one line at the top left that always says the single most useful thing to do now, worked out from where
+ * the player is (rank, level, missions, stat points, element, a beast waiting to bond...). Off in the client config.
+ */
+public final class NextGoal implements LayeredDraw.Layer {
+    /** Height the line takes, so the squad HUD can sit under it. */
+    public static int height;
+
+    /** The goal as display text, or null when there's nothing to suggest. */
+    public static String goal(ShinobiData d) {
+        if (d.testMode) return GuideText.of("goal.shinobipath.test");
+        if (!d.hints.contains("casting")) return GuideText.of("goal.shinobipath.ninja_mode");
+        if (d.statPoints > 0 && d.rank != Rank.ACADEMY) return GuideText.of("goal.shinobipath.stats", d.statPoints);
+        if (d.elements.size() < d.elementSlots()) return GuideText.of("goal.shinobipath.element");
+        if (!d.bijuu.isEmpty() && d.bijuuBond == 0 && !d.learned.contains("meditate")) return GuideText.of("goal.shinobipath.meditate");
+        if (!d.contract.isEmpty() && !d.learned.contains("summoning") && d.rank.tier() >= Rank.CHUNIN.tier()) return GuideText.of("goal.shinobipath.summoning");
+        if (d.rank == Rank.KAGE) return GuideText.of("goal.shinobipath.kage");
+        if (d.level < Rank.MAX_LEVEL) return GuideText.of("goal.shinobipath.level", d.level, Rank.MAX_LEVEL);
+        if (d.rank == Rank.ACADEMY) return GuideText.of("goal.shinobipath.exam_genin");
+        if (d.rank == Rank.GENIN) return GuideText.of("goal.shinobipath.exam_chunin");
+        int need = switch (d.rank) { case CHUNIN -> 15; case JONIN -> 20; case ANBU, SANNIN -> 30; default -> 50; };
+        if (d.rank == Rank.SANNIN) need = 50;
+        if (d.missionsDone < need) return GuideText.of("goal.shinobipath.missions", d.missionsDone, need);
+        if (!d.hints.contains("waves_done")) return GuideText.of("goal.shinobipath.waves");
+        return GuideText.of("goal.shinobipath.exam_next");
+    }
+
+    @Override
+    public void render(GuiGraphics g, DeltaTracker delta) {
+        height = 0;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.options.hideGui || !ShinobiConfig.showGoal() || mc.getDebugOverlay().showDebugScreen()) return;
+        String goal = goal(mc.player.getData(ModAttachments.SHINOBI));
+        if (goal == null) return;
+        String head = GuideText.of("goal.shinobipath.head");
+        int w = mc.font.width(head) + 4 + mc.font.width(goal);
+        g.fill(2, 2, 8 + Math.min(w, g.guiWidth() / 2), 15, 0x80140C06);
+        g.drawString(mc.font, head, 5, 5, 0xFFE8B04A, true);
+        com.tylermessick.shinobipath.client.screen.Ui.fit(g, mc.font, net.minecraft.network.chat.Component.literal(goal), 5 + mc.font.width(head) + 4, 5,
+                g.guiWidth() / 2 - mc.font.width(head) - 4, 0xFFF2ECE0);
+        height = 16;
+    }
+}

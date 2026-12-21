@@ -71,6 +71,7 @@ public final class Chakra {
         long now = p.level().getGameTime();
         d.chakra = 0;
         d.exhaustedUntil = now + EXHAUST_T;
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp) com.tylermessick.shinobipath.guide.Guide.hint(sp, "chakra");
         d.charging = false;
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, EXHAUST_T, 1, false, true, true));
     }

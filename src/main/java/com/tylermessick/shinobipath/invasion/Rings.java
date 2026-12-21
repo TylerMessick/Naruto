@@ -146,6 +146,7 @@ public final class Rings extends SavedData {
             s.set(DataComponents.CUSTOM_DATA, CustomData.of(bound));
             ItemStack cloak = new ItemStack(InvasionReg.AKATSUKI_CLOAK.get());
             if (!p.getInventory().add(cloak)) p.drop(cloak, false);
+            com.tylermessick.shinobipath.guide.Guide.hint(p, "akatsuki");
             p.displayClientMessage(Component.translatable("item.shinobipath.akatsuki_ring.joined", Component.translatable("ring.shinobipath." + name))
                     .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
             level.playSound(null, p.blockPosition(), SoundEvents.BELL_RESONATE, SoundSource.PLAYERS, 0.8f, 0.6f);

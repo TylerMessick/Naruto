@@ -77,6 +77,7 @@ public class BingoBookItem extends Item {
         ItemStack s = pl.getItemInHand(hand);
         if (!(pl instanceof ServerPlayer p)) return InteractionResultHolder.success(s);
         s.set(DataComponents.WRITTEN_BOOK_CONTENT, write(p));
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "bounties");
         p.openItemGui(s, hand);
         return InteractionResultHolder.consume(s);
     }

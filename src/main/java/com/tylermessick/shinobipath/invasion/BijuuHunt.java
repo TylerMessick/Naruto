@@ -32,6 +32,7 @@ public final class BijuuHunt {
             p.displayClientMessage(Component.translatable("hunt.shinobipath.open", beast, den.getX(), den.getZ(), BOUNTY)
                     .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
             p.level().playSound(null, p.blockPosition(), SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 0.5f, 0.8f);
+            com.tylermessick.shinobipath.guide.Guide.hint(p, "beasts");
         }
     }
 

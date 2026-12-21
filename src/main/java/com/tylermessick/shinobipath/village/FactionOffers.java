@@ -125,6 +125,7 @@ final class FactionOffers {
                 detail, 0, Component.translatable("sage.shinobipath.elder.button"), can), sp -> {
             ShinobiData dd = sp.getData(ModAttachments.SHINOBI);
             dd.sage = "toad_trial";
+            com.tylermessick.shinobipath.guide.Guide.hint(sp, "sage");
             dd.nature = 0;
             sp.displayClientMessage(Component.translatable("sage.shinobipath.elder.begin").withStyle(net.minecraft.ChatFormatting.GREEN), false);
             com.tylermessick.shinobipath.core.Chakra.sync(sp, true);
@@ -155,6 +156,7 @@ final class FactionOffers {
                 detail, 0, Component.translatable("sage.shinobipath.elder.button"), can), sp -> {
             ShinobiData dd = sp.getData(ModAttachments.SHINOBI);
             dd.sage = kind + "_trial";
+            com.tylermessick.shinobipath.guide.Guide.hint(sp, "sage");
             dd.nature = 0;
             sp.displayClientMessage(Component.translatable("sage.shinobipath.elder.begin").withStyle(net.minecraft.ChatFormatting.GREEN), false);
             com.tylermessick.shinobipath.core.Chakra.sync(sp, true);

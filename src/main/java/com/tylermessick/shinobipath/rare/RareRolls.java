@@ -53,6 +53,7 @@ public final class RareRolls {
         updateStage(p, d);
         SpRegistries.rare(p.registryAccess(), id).ifPresent(r ->
                 PacketDistributor.sendToPlayer(p, new S2CBanner("rare", r.langKey(), "tier.shinobipath." + r.tier(), r.palette().lightRgb())));
+        com.tylermessick.shinobipath.guide.Guide.hint(p, "rare");
         Chakra.sync(p, true);
     }
 

@@ -41,6 +41,7 @@ public class ContractScrollItem extends Item {
         sp.displayClientMessage(Component.translatable("item.shinobipath.contract.signed", Component.translatable("contract.shinobipath." + animal))
                 .withStyle(ChatFormatting.GOLD), false);
         level.playSound(null, sp.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 0.6f);
+        com.tylermessick.shinobipath.guide.Guide.hint(sp, "summon");
         level.playSound(null, sp.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 1f, 0.8f);
         Chakra.sync(sp, true);
         if (!sp.getAbilities().instabuild) s.shrink(1);

@@ -36,6 +36,7 @@ public final class Progression {
             d.level++;
             d.statPoints += d.rank.statPerLevel;
             up = true;
+            if (d.level >= Rank.MAX_LEVEL && d.rank != Rank.KAGE) com.tylermessick.shinobipath.guide.Guide.remind(p, d.rank == Rank.GENIN ? "chunin_exam" : "academy");
         }
         if (d.level >= Rank.MAX_LEVEL) d.xp = Math.min(d.xp, d.rank.xpToNext(Rank.MAX_LEVEL - 1));
         if (up) {
@@ -65,6 +66,12 @@ public final class Progression {
                 .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
         p.level().playSound(null, p.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8f, 1f);
         com.tylermessick.shinobipath.rare.RareRolls.onPromote(p, d);
+        switch (to) {
+            case GENIN -> { com.tylermessick.shinobipath.guide.Guide.hint(p, "genin"); com.tylermessick.shinobipath.guide.Guide.hint(p, "elements"); com.tylermessick.shinobipath.guide.Guide.hint(p, "stats"); com.tylermessick.shinobipath.guide.Guide.hint(p, "walls"); com.tylermessick.shinobipath.guide.Guide.hint(p, "chunin_exam"); }
+            case CHUNIN -> com.tylermessick.shinobipath.guide.Guide.hint(p, "chunin");
+            case JONIN, ANBU -> com.tylermessick.shinobipath.guide.Guide.hint(p, "jonin");
+            default -> {}
+        }
         Chakra.sync(p, true);
     }
 
