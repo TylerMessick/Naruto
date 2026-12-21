@@ -197,7 +197,7 @@ public final class ShinobiCommand {
         Rank r = Rank.byName(StringArgumentType.getString(c, "rank"));
         Progression.promote(p, r);
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
-        d.level = level;
+        d.level = Math.max(d.level, level <= 10 ? r.unlockLevel() + level - (r == Rank.ACADEMY ? 0 : 1) : level);
         Chakra.sync(p, true);
         return 1;
     }

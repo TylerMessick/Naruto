@@ -148,7 +148,7 @@ public final class Hit {
                 net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(sp, new com.tylermessick.shinobipath.net.S2CDamageNumber(
                         (float) living.getX(), (float) (living.getY() + living.getBbHeight() + 0.3), (float) living.getZ(), dealt, color));
             }
-            if (attacker instanceof Player p) Chakra.markCombat(p);
+            if (attacker instanceof Player p) { Chakra.markCombat(p); com.tylermessick.shinobipath.core.Perks.onHit(p, living, jutsu); }
             if (living instanceof Player p) Chakra.markCombat(p);
         }
         return dealt;

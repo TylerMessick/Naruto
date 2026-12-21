@@ -26,6 +26,7 @@ public final class GuideText {
             case "leap" -> Keys.LEAP;
             case "substitute" -> Keys.SUBSTITUTE;
             case "handbook" -> Keys.HANDBOOK;
+            case "skill_tree" -> Keys.SKILL_TREE;
             case "rare_1" -> Keys.RARE.get(0);
             case "rare_2" -> Keys.RARE.get(1);
             case "rare_3" -> Keys.RARE.get(2);

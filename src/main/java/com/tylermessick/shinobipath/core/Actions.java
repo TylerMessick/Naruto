@@ -30,6 +30,8 @@ public final class Actions {
             case "substitute" -> Mobility.primeSubstitution(p, d);
             case "tree_walk" -> Mobility.setWallWalking(p, a.num() != 0);
             case "water_walk" -> Mobility.setWaterWalking(p, a.num() != 0);
+            case "perk" -> Perks.pick(p, a.arg());
+            case "perk_reset" -> Perks.reset(p);
             case "spend_stat" -> {
                 Stat s = Stat.byName(a.arg());
                 if (s != null) Progression.spend(p, s, Math.max(1, a.num()));

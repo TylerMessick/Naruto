@@ -23,10 +23,11 @@ public final class NextGoal implements LayeredDraw.Layer {
         if (!d.hints.contains("casting")) return GuideText.of("goal.shinobipath.ninja_mode");
         if (d.statPoints > 0 && d.rank != Rank.ACADEMY) return GuideText.of("goal.shinobipath.stats", d.statPoints);
         if (d.elements.size() < d.elementSlots()) return GuideText.of("goal.shinobipath.element");
+        if (com.tylermessick.shinobipath.core.Perks.points(d) > 0) return GuideText.of("goal.shinobipath.perk", com.tylermessick.shinobipath.core.Perks.points(d));
         if (!d.bijuu.isEmpty() && d.bijuuBond == 0 && !d.learned.contains("meditate")) return GuideText.of("goal.shinobipath.meditate");
         if (!d.contract.isEmpty() && !d.learned.contains("summoning") && d.rank.tier() >= Rank.CHUNIN.tier()) return GuideText.of("goal.shinobipath.summoning");
         if (d.rank == Rank.KAGE) return GuideText.of("goal.shinobipath.kage");
-        if (d.level < Rank.MAX_LEVEL) return GuideText.of("goal.shinobipath.level", d.level, Rank.MAX_LEVEL);
+        if (d.level < d.rank.examLevel()) return GuideText.of("goal.shinobipath.level", d.level, d.rank.examLevel());
         if (d.rank == Rank.ACADEMY) return GuideText.of("goal.shinobipath.exam_genin");
         if (d.rank == Rank.GENIN) return GuideText.of("goal.shinobipath.exam_chunin");
         int need = switch (d.rank) { case CHUNIN -> 15; case JONIN -> 20; case ANBU, SANNIN -> 30; default -> 50; };

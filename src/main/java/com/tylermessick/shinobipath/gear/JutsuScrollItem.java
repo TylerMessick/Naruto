@@ -46,7 +46,7 @@ public class JutsuScrollItem extends Item {
             }
             String block = Actions.learn(sp, j, false);
             if (block != null) {
-                p.displayClientMessage(Component.translatable("shinobipath.learn." + block).withStyle(ChatFormatting.RED), true);
+                p.displayClientMessage(Component.translatable("shinobipath.learn." + block, com.tylermessick.shinobipath.data.SpRegistries.jutsu(sp.registryAccess(), j).map(x -> x.rankReq().unlockLevel()).orElse(1)).withStyle(ChatFormatting.RED), true);
                 return InteractionResultHolder.fail(stack);
             }
             level.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1f, 0.8f);

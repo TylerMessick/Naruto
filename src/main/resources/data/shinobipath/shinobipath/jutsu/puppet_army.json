@@ -1,0 +1,33 @@
+{
+  "id": "puppet_army",
+  "category": "none",
+  "rank": "jonin",
+  "version": "1.3",
+  "signs": [
+    "boar",
+    "dog",
+    "ram"
+  ],
+  "sign_novice_t": 12,
+  "sign_master_t": 4,
+  "input": "instant",
+  "chakra": 90,
+  "cooldown_t": 1800,
+  "executor": "puppet_army",
+  "params": {
+    "count": 4,
+    "count_master": 6,
+    "life_t": 600
+  },
+  "tags": [
+    "puppet"
+  ],
+  "anim": {
+    "cast": "sky_call"
+  },
+  "vfx": "puppet_army",
+  "sounds": {
+    "cast": "minecraft:block.chain.place",
+    "impact": "minecraft:block.chain.hit"
+  }
+}

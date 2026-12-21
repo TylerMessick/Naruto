@@ -29,12 +29,12 @@ public final class GuideBook {
     public static final List<Chapter> CHAPTERS = List.of(
             new Chapter("basics", List.of(always("welcome"), always("ninja_mode"), always("casting"), always("signs"), always("chakra"),
                     always("moves"), always("loadout"), always("card"))),
-            new Chapter("rising", List.of(always("academy"), always("missions"), always("sensei"), always("xp"), at("genin", Rank.GENIN),
+            new Chapter("rising", List.of(always("academy"), always("exams"), always("missions"), always("sensei"), always("xp"), always("skill_tree"), at("genin", Rank.GENIN),
                     at("elements", Rank.GENIN), at("rare", Rank.GENIN), at("stats", Rank.GENIN), at("walls", Rank.GENIN), always("mastery"),
                     at("chunin_exam", Rank.GENIN), at("chunin", Rank.CHUNIN), at("jonin", Rank.JONIN))),
             new Chapter("world", List.of(always("gear"), always("workbench"), always("squads"), always("villages"), always("bounties"),
                     always("factions"), hint("anbu"), hint("rogue"), hint("akatsuki"), hint("hard_mode"))),
-            new Chapter("powers", List.of(always("beasts"), hint("jinchuriki"), always("contracts"), hint("summon"), hint("sage"),
+            new Chapter("powers", List.of(always("puppets"), always("beasts"), hint("jinchuriki"), always("contracts"), hint("summon"), hint("sage"),
                     hint("mangekyo"), always("eyes"), hint("curse"), hint("six_paths"))));
 
     public static int openCount(ShinobiData d) {

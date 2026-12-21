@@ -31,10 +31,10 @@ public final class RankBadge implements LayeredDraw.Layer {
         g.drawString(mc.font, rank, x + 6, y + 3, 0xFFF2E6C8, true);
         String lv = "LV " + d.level;
         g.drawString(mc.font, lv, x + w - 4 - mc.font.width(lv), y + 3, 0xFFFFD34A, true);
-        long need = d.rank.xpToNext(Math.min(d.level, Rank.MAX_LEVEL - 1));
-        float frac = d.level >= Rank.MAX_LEVEL ? 1f : Math.min(1f, d.xp / (float) need);
+        long need = Rank.xpFor(Math.min(d.level, Rank.LEVEL_CAP - 1));
+        float frac = d.level >= Rank.LEVEL_CAP ? 1f : Math.min(1f, d.xp / (float) need);
         g.fill(x + 6, y + 15, x + w - 4, y + 18, 0xFF2A2014);
-        g.fill(x + 6, y + 15, x + 6 + Math.round((w - 10) * frac), y + 18, d.level >= Rank.MAX_LEVEL ? 0xFFFF8A3A : 0xFF6FD06A);
+        g.fill(x + 6, y + 15, x + 6 + Math.round((w - 10) * frac), y + 18, d.level >= Rank.LEVEL_CAP ? 0xFFFF8A3A : 0xFF6FD06A);
         y += 26;
         if (d.charging) {
             g.drawString(mc.font, Component.translatable("shinobipath.hud.charging"), x + 2, y, 0xFF8FD0FF, true);

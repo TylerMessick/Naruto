@@ -62,7 +62,7 @@ public final class RareRolls {
         SpRegistries.rare(p.registryAccess(), d.rare).ifPresent(r -> {
             int s = 0;
             for (int i = 0; i < r.stages().size(); i++) {
-                if (d.rank.tier() >= Rank.byName(r.stages().get(i).rank()).tier()) s = i;
+                if (d.level >= Rank.byName(r.stages().get(i).rank()).unlockLevel()) s = i;
             }
             d.rareStage = Math.max(d.rareStage, s);
             if ("byakugan".equals(r.id())) d.styles.add("gentle_fist");

@@ -61,7 +61,7 @@ public final class Exams {
     static List<Component> unmet(ServerPlayer p, ShinobiData d, Step s) {
         List<Component> out = new ArrayList<>();
         if (d.testMode) return out; // test mode: any rank exam can be taken straight away
-        if (!Progression.examReady(d)) out.add(Component.translatable("exam.shinobipath.need_level", d.level));
+        if (!Progression.examReady(d)) out.add(Component.translatable("exam.shinobipath.need_level", d.level, d.rank.examLevel()));
         if (d.missionsDone < s.missions()) out.add(Component.translatable("exam.shinobipath.need_missions", d.missionsDone, s.missions()));
         if (s.needJutsu() != null && !d.learned.contains(s.needJutsu()))
             out.add(Component.translatable("exam.shinobipath.need_jutsu", Component.translatable("jutsu.shinobipath." + s.needJutsu())));

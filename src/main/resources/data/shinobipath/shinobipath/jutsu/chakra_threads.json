@@ -1,0 +1,28 @@
+{
+  "id": "chakra_threads",
+  "category": "none",
+  "rank": "genin",
+  "version": "1.3",
+  "signs": [],
+  "sign_novice_t": 8,
+  "sign_master_t": 2,
+  "signless_tier": 0,
+  "input": "instant",
+  "chakra": 15,
+  "cooldown_t": 120,
+  "executor": "chakra_threads",
+  "params": {
+    "damage": 3.0,
+    "damage_master": 5.0
+  },
+  "tags": [
+    "puppet"
+  ],
+  "anim": {
+    "cast": "point_forward"
+  },
+  "vfx": "chakra_threads",
+  "sounds": {
+    "cast": "minecraft:entity.fishing_bobber.retrieve"
+  }
+}

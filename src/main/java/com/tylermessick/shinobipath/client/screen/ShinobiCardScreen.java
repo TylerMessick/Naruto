@@ -51,8 +51,8 @@ public final class ShinobiCardScreen extends PanelScreen {
         model(g, lx + lw / 2, 130, mx, my);
         g.pose().translate(0, 6, 0);
         Ui.fit(g, font, Component.translatable("screen.shinobipath.rank_line", Component.translatable(d.rank.langKey()), d.level), lx, 140, lw, Parchment.INK);
-        long need = d.rank.xpToNext(Math.min(d.level, Rank.MAX_LEVEL - 1));
-        boolean capped = d.level >= Rank.MAX_LEVEL;
+        long need = Rank.xpFor(Math.min(d.level, Rank.LEVEL_CAP - 1));
+        boolean capped = d.level >= Rank.LEVEL_CAP;
         Ui.bar(g, lx, 151, lw, 7, capped ? 1f : need <= 0 ? 0f : d.xp / (float) need, 0xB0802A);
         Ui.fit(g, font, capped ? Component.translatable("screen.shinobipath.xp_ready", d.xp) : Component.translatable("screen.shinobipath.xp_line", d.xp, need), lx, 160, lw, Parchment.INK_SOFT);
         Ui.bar(g, lx, 171, lw, 7, ClientNet.maxChakra <= 0 ? 0f : d.chakra / ClientNet.maxChakra, 0x3A8AE8);

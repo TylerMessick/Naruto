@@ -29,16 +29,19 @@ public final class Progression {
     public static void addXp(ServerPlayer p, long amount) {
         if (amount <= 0) return;
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
+        amount = Math.round(amount * (1f + Perks.global(d, "xp")));
         d.xp += amount;
         boolean up = false;
-        while (d.level < Rank.MAX_LEVEL && d.xp >= d.rank.xpToNext(d.level)) {
-            d.xp -= d.rank.xpToNext(d.level);
+        while (d.level < Rank.LEVEL_CAP && d.xp >= Rank.xpFor(d.level)) {
+            d.xp -= Rank.xpFor(d.level);
             d.level++;
             d.statPoints += d.rank.statPerLevel;
             up = true;
-            if (d.level >= Rank.MAX_LEVEL && d.rank != Rank.KAGE) com.tylermessick.shinobipath.guide.Guide.remind(p, d.rank == Rank.GENIN ? "chunin_exam" : "academy");
+            if (d.level == d.rank.examLevel() && d.rank != Rank.KAGE) com.tylermessick.shinobipath.guide.Guide.remind(p, d.rank == Rank.GENIN ? "chunin_exam" : d.rank == Rank.ACADEMY ? "academy" : "exams");
+            if (d.level % 10 == 0) com.tylermessick.shinobipath.guide.Guide.remind(p, "skill_tree");
         }
-        if (d.level >= Rank.MAX_LEVEL) d.xp = Math.min(d.xp, d.rank.xpToNext(Rank.MAX_LEVEL - 1));
+        if (d.level >= Rank.LEVEL_CAP) d.xp = Math.min(d.xp, Rank.xpFor(Rank.LEVEL_CAP - 1));
+        if (up && d.rare != null) com.tylermessick.shinobipath.rare.RareRolls.updateStage(p, d);
         if (up) {
             p.displayClientMessage(Component.translatable("shinobipath.level_up", Component.translatable(d.rank.langKey()), d.level)
                     .withStyle(ChatFormatting.GOLD), true);
@@ -49,15 +52,15 @@ public final class Progression {
 
     /** True when the player may take the exam for the next rank. */
     public static boolean examReady(ShinobiData d) {
-        return d.level >= Rank.MAX_LEVEL && d.rank != Rank.KAGE;
+        return d.level >= d.rank.examLevel() && d.rank != Rank.KAGE;
     }
 
     /** Promotes to {@code to}: level 1, keeps banked stats, respec available again. */
     public static void promote(ServerPlayer p, Rank to) {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         d.rank = to;
-        d.level = 1;
-        d.xp = 0;
+        // levels carry on: promotion no longer resets them
+        d.level = Math.max(d.level, to.unlockLevel());
         d.examFlags = 0;
         d.respecUsed = false;
         d.statPoints += to.statPerLevel;
@@ -82,6 +85,7 @@ public final class Progression {
         if (n <= 0) return false;
         d.statPoints -= n;
         d.stats.merge(s, n, Integer::sum);
+        if (s == Stat.ENDURANCE) Perks.applyHealth(p);
         Chakra.sync(p, true);
         return true;
     }

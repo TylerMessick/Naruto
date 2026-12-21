@@ -877,6 +877,37 @@ def ICONS():
         figure(d, 22, 36, 1.0, C('#2a2a34')); figure(d, 42, 36, 1.0, C('#8a6a3a'))
         d.rectangle([38, 52, 46, 60], fill=C('#5a3a1e'))
 
+    # ---------------------------------------------------------------- 1.3 Puppet Master path
+    PW, PWL, CL, ST, TH = C('#8a5a32'), C('#b07a44'), C('#3a2a44'), C('#c8cfd9'), C('#7fd0ff')
+    def puppet(d, cx, cy, s=1.0, c=PW):
+        d.rectangle([cx - 6 * s, cy - 18 * s, cx + 6 * s, cy - 6 * s], fill=c); d.rectangle([cx - 3 * s, cy - 14 * s, cx - 1 * s, cy - 12 * s], fill=C('#7a1a1a'))
+        d.rectangle([cx + 1 * s, cy - 14 * s, cx + 3 * s, cy - 12 * s], fill=C('#7a1a1a'))
+        d.rectangle([cx - 8 * s, cy - 6 * s, cx + 8 * s, cy + 10 * s], fill=CL)
+        d.rectangle([cx - 14 * s, cy - 4 * s, cx - 9 * s, cy + 8 * s], fill=c); d.rectangle([cx + 9 * s, cy - 4 * s, cx + 14 * s, cy + 8 * s], fill=c)
+        d.rectangle([cx - 6 * s, cy + 10 * s, cx - 2 * s, cy + 22 * s], fill=c); d.rectangle([cx + 2 * s, cy + 10 * s, cx + 6 * s, cy + 22 * s], fill=c)
+    def threads(d, x0, y0, pts):
+        for (x, y) in pts: d.line([(x0, y0), (x, y)], fill=TH, width=1)
+    @reg('puppet_technique')
+    def _(d):
+        puppet(d, 34, 38, 1.1); threads(d, 34, 2, ((22, 30), (46, 30), (34, 18)))
+        for x in (26, 34, 42): disc(d, x, 4, 3, TH)
+    @reg('chakra_threads')
+    def _(d):
+        d.polygon([(6, 52), (12, 40), (22, 38), (24, 48), (16, 58)], fill=SKIN)
+        for (x, y) in ((58, 8), (60, 24), (56, 40)): d.line([(20, 42), (x, y)], fill=TH, width=2); disc(d, x, y, 3, C('#ffffff'))
+    @reg('poison_mist_puppet')
+    def _(d):
+        puppet(d, 32, 34, 0.9)
+        for (x, y, r) in ((14, 20, 10), (50, 18, 11), (12, 48, 9), (52, 50, 10), (32, 10, 8)): disc(d, x, y, r, C('#8a3aa8', 200))
+    @reg('iron_maiden')
+    def _(d):
+        d.rectangle([14, 6, 50, 60], fill=PW); d.rectangle([18, 10, 46, 56], fill=C('#2a1e14'))
+        for y in range(14, 54, 8): d.polygon([(18, y), (28, y + 3), (18, y + 6)], fill=ST); d.polygon([(46, y), (36, y + 3), (46, y + 6)], fill=ST)
+    @reg('puppet_army')
+    def _(d):
+        for i, (x, y) in enumerate(((14, 40), (32, 34), (50, 40), (22, 56), (42, 56))): puppet(d, x, y, 0.55, PWL if i % 2 else PW)
+        threads(d, 32, 2, ((14, 30), (32, 24), (50, 30)))
+
     return I
 
 def finish(im, n=16):

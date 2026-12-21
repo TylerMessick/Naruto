@@ -88,6 +88,13 @@ public final class InvasionReg {
     public static final DeferredItem<ContractScrollItem> CLAM_CONTRACT = item("clam_contract", () -> new ContractScrollItem("clam", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<ContractScrollItem> SLUG_CONTRACT = item("slug_contract", () -> new ContractScrollItem("slug", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<ContractScrollItem> HAWK_CONTRACT = item("hawk_contract", () -> new ContractScrollItem("hawk", new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    /** Puppet Master path: the sealed puppet your puppet jutsu raise (keep it in your pack). */
+    public static final DeferredItem<Item> BATTLE_PUPPET_SCROLL = item("battle_puppet_scroll", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)) {
+        @Override
+        public void appendHoverText(net.minecraft.world.item.ItemStack s, TooltipContext c, java.util.List<net.minecraft.network.chat.Component> out, net.minecraft.world.item.TooltipFlag f) {
+            out.add(net.minecraft.network.chat.Component.translatable("item.shinobipath.battle_puppet_scroll.desc").withStyle(net.minecraft.ChatFormatting.GRAY));
+        }
+    });
     public static final DeferredItem<ContractScrollItem> NINKEN_CONTRACT = item("ninken_contract", () -> new ContractScrollItem("ninken", new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
     public static final DeferredItem<CleaverItem> KUBIKIRIBOCHO = item("kubikiribocho", () -> new CleaverItem(new Item.Properties().rarity(Rarity.EPIC)
@@ -191,6 +198,11 @@ public final class InvasionReg {
     static void setup(FMLCommonSetupEvent e) {
         e.enqueueWork(() -> {
             Executors.register("summon", SummonExec::new);
+            Executors.register("puppet_summon", () -> new PuppetExec(PuppetExec.Mode.SUMMON));
+            Executors.register("puppet_army", () -> new PuppetExec(PuppetExec.Mode.ARMY));
+            Executors.register("chakra_threads", () -> new PuppetExec(PuppetExec.Mode.THREADS));
+            Executors.register("puppet_poison", () -> new PuppetExec(PuppetExec.Mode.POISON));
+            Executors.register("puppet_maiden", () -> new PuppetExec(PuppetExec.Mode.MAIDEN));
             com.tylermessick.shinobipath.move.shippuden.ShippudenExecs.register();
             BeastJutsu.register();
             BeastJutsu06.register();

@@ -38,6 +38,7 @@ public final class Keys {
     public static final KeyMapping JUTSU_SCROLL = key("jutsu_scroll", GLFW.GLFW_KEY_J);
     public static final KeyMapping SHINOBI_CARD = key("shinobi_card", GLFW.GLFW_KEY_K);
     public static final KeyMapping HANDBOOK = key("handbook", GLFW.GLFW_KEY_H);
+    public static final KeyMapping SKILL_TREE = key("skill_tree", GLFW.GLFW_KEY_Y);
     public static final KeyMapping CHARGE = key("charge", GLFW.GLFW_KEY_G);
     public static final KeyMapping DASH = key("dash", GLFW.GLFW_KEY_LEFT_ALT);
     public static final KeyMapping LEAP = key("leap", GLFW.GLFW_KEY_V);
@@ -58,6 +59,7 @@ public final class Keys {
             e.register(JUTSU_SCROLL);
             e.register(SHINOBI_CARD);
             e.register(HANDBOOK);
+            e.register(SKILL_TREE);
             e.register(CHARGE);
             e.register(DASH);
             e.register(LEAP);
@@ -83,6 +85,7 @@ public final class Keys {
             while (JUTSU_SCROLL.consumeClick()) if (free) mc.setScreen(new com.tylermessick.shinobipath.client.screen.JutsuScrollScreen());
             while (SHINOBI_CARD.consumeClick()) if (free) mc.setScreen(new com.tylermessick.shinobipath.client.screen.ShinobiCardScreen());
             while (HANDBOOK.consumeClick()) if (free) mc.setScreen(new com.tylermessick.shinobipath.client.guide.HandbookScreen(null));
+            while (SKILL_TREE.consumeClick()) if (free) mc.setScreen(new com.tylermessick.shinobipath.client.guide.SkillTreeScreen());
             while (DASH.consumeClick()) if (free) dash(pl);
             while (LEAP.consumeClick()) if (free) send(C2SAction.of("leap"));
             while (SUBSTITUTE.consumeClick()) if (free) send(C2SAction.of("substitute"));

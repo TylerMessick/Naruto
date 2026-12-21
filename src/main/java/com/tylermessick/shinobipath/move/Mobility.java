@@ -59,13 +59,13 @@ public final class Mobility {
     public static void dash(ServerPlayer p, ShinobiData d, Vec3 dir) {
         long now = p.level().getGameTime();
         if (d.dashReady > now) return;
-        if (d.exhausted(now) || !Chakra.spend(p, d, DASH_COST)) { lowChakra(p, d, now); return; }
+        if (d.exhausted(now) || !Chakra.spend(p, d, DASH_COST * com.tylermessick.shinobipath.core.Perks.cut(com.tylermessick.shinobipath.core.Perks.global(d, "dash")))) { lowChakra(p, d, now); return; }
         Vec3 v = dir.lengthSqr() < 1e-4 ? Fx.flat(p.getLookAngle()) : dir.normalize();
         double speed = 1.25 + 0.006 * d.eff(Stat.SPEED);
         p.setDeltaMovement(v.x * speed, Math.max(0.1, v.y * speed * 0.4 + 0.12), v.z * speed);
         p.hurtMarked = true;
         p.fallDistance = 0;
-        d.dashReady = now + DASH_CD;
+        d.dashReady = now + Math.round(DASH_CD * com.tylermessick.shinobipath.core.Perks.cut(com.tylermessick.shinobipath.core.Perks.global(d, "dash")));
         ServerLevel lvl = (ServerLevel) p.level();
         SpellFx fx = SpellFx.create(lvl, "dash_blur", "none", p.position()).setFollow(p);
         fx.setLife(8);
@@ -134,7 +134,7 @@ public final class Mobility {
         ShinobiData d = p.getData(ModAttachments.SHINOBI);
         if (d.substitutionReady > now || d.exhausted(now) || !Chakra.spend(p, d, SUB_COST)) return;
         SUB_PRIMED.remove(p.getUUID());
-        d.substitutionReady = now + SUB_CD;
+        d.substitutionReady = now + Math.round(SUB_CD * com.tylermessick.shinobipath.core.Perks.cut(com.tylermessick.shinobipath.core.Perks.global(d, "sub_cd")));
         e.setCanceled(true);
         substitute(p, e.getSource().getEntity());
         Chakra.sync(p, true);

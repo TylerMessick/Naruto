@@ -82,12 +82,12 @@ public final class EyeTransplant {
     static int stage(ShinobiData d, RareDef r) {
         int s = 0;
         for (int i = 0; i < r.stages().size(); i++)
-            if (d.rank.tier() >= rankOf(r.stages().get(i).rank())) s = i;
+            if (d.level >= rankOf(r.stages().get(i).rank())) s = i;
         return s;
     }
 
     static int rankOf(String name) {
-        try { return com.tylermessick.shinobipath.core.Rank.valueOf(name.toUpperCase(java.util.Locale.ROOT)).tier(); }
+        try { return com.tylermessick.shinobipath.core.Rank.valueOf(name.toUpperCase(java.util.Locale.ROOT)).unlockLevel(); }
         catch (IllegalArgumentException e) { return 0; }
     }
 

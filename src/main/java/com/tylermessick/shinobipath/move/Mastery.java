@@ -57,7 +57,7 @@ public final class Mastery {
     /** Adds XP; returns true when the tier went up. */
     public static boolean add(ShinobiData d, String id, int amount) {
         int before = tier(d, id);
-        d.mastery.merge(id, amount, Integer::sum);
+        d.mastery.merge(id, Math.round(amount * (1f + com.tylermessick.shinobipath.core.Perks.global(d, "mastery"))), Integer::sum);
         return tier(d, id) > before;
     }
 }

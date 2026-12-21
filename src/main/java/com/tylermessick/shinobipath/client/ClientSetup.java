@@ -48,6 +48,7 @@ public final class ClientSetup {
         e.enqueueWork(() -> {
             com.tylermessick.shinobipath.client.compat.CuriosRender.register();
             com.tylermessick.shinobipath.client.spell.kinds.CommonFx.register();
+            com.tylermessick.shinobipath.client.spell.kinds.PuppetFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.FireFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.WindFx.register();
             com.tylermessick.shinobipath.client.spell.kinds.ChakraFx.register();

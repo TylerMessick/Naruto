@@ -273,6 +273,7 @@ public final class Squads extends SavedData {
         if (!(e.getEntity() instanceof ServerPlayer victim)) return;
         Entity src = e.getSource().getEntity();
         if (src instanceof net.minecraft.world.entity.OwnableEntity own && own.getOwner() != null) src = own.getOwner();
+        if (src instanceof com.tylermessick.shinobipath.invasion.Puppet pp && pp.playerPuppet && pp.owner() != null) src = pp.owner();
         if (src instanceof ServerPlayer attacker && together(victim.server, attacker.getUUID(), victim.getUUID())) e.setCanceled(true);
     }
 

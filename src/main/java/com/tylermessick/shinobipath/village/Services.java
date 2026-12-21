@@ -132,18 +132,31 @@ public final class Services {
                         Chakra.sync(sp, true);
                     }));
                 }
+                if (!d.hints.contains("path:puppet")) {
+                    boolean can = d.rank.tier() >= Rank.GENIN.tier();
+                    out.add(new Offer(new Row(new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.BATTLE_PUPPET_SCROLL.get()), Component.translatable("path.shinobipath.puppet"),
+                            can ? Component.translatable("path.shinobipath.puppet.desc") : Component.translatable("shinobipath.learn.rank"), 400,
+                            Component.translatable("npc.shinobipath.learn"), can && d.ryo >= 400), sp -> {
+                        if (!pay(sp, 400)) return;
+                        com.tylermessick.shinobipath.guide.Guide.mark(sp, "path:puppet");
+                        ItemStack scroll = new ItemStack(com.tylermessick.shinobipath.invasion.InvasionReg.BATTLE_PUPPET_SCROLL.get());
+                        if (!sp.getInventory().add(scroll)) sp.drop(scroll, false);
+                        sp.displayClientMessage(Component.translatable("path.shinobipath.puppet.learned").withStyle(ChatFormatting.GOLD), false);
+                        com.tylermessick.shinobipath.guide.Guide.hint(sp, "puppets");
+                    }));
+                }
                 if (d.rank.tier() >= Rank.CHUNIN.tier() && d.contract.isEmpty())
                     out.add(buy(com.tylermessick.shinobipath.invasion.InvasionReg.TOAD_CONTRACT.get(), 1, 1500, d));
                 out.addAll(FactionOffers.contract(p, d, "monkey"));
                 List<JutsuDef> list = new ArrayList<>(SpRegistries.jutsu(p.registryAccess()));
                 list.removeIf(j -> j.isRare() || d.learned.contains(j.id()) || !com.tylermessick.shinobipath.core.Versions.live(j.version()));
-                list.sort(Comparator.comparingInt((JutsuDef j) -> j.rankReq().tier()).thenComparing(JutsuDef::id));
+                list.sort(Comparator.comparingInt((JutsuDef j) -> j.rankReq().unlockLevel()).thenComparing(JutsuDef::id));
                 for (JutsuDef j : list) {
                     String block = Jutsus.learnBlock(p.registryAccess(), d, j);
                     int price = jutsuPrice(j);
                     Component detail = block == null ? Component.translatable("npc.shinobipath.jutsu_desc",
-                            Component.translatable(j.rankReq().langKey()), Component.translatable(j.elemental() ? j.element().langKey() : "element.shinobipath.none"))
-                            : Component.translatable("shinobipath.learn." + block);
+                            Component.translatable("shinobipath.level_short", j.rankReq().unlockLevel()), Component.translatable(j.elemental() ? j.element().langKey() : "element.shinobipath.none"))
+                            : Component.translatable("shinobipath.learn." + block, j.rankReq().unlockLevel());
                     out.add(new Offer(new Row(JutsuScrollItem.of(j.id()), Component.translatable(j.langKey()), detail, price,
                             Component.translatable("npc.shinobipath.learn"), block == null && d.ryo >= price), sp -> {
                         if (Jutsus.learnBlock(sp.registryAccess(), sp.getData(ModAttachments.SHINOBI), j) != null || !pay(sp, price)) return;

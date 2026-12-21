@@ -57,7 +57,7 @@ final class SmokeScenes {
             if (!inPart(j)) continue;
             String tag = String.format("%02d_%s", 10 + n, j.id());
             if (j.isRare()) j.requires().rare().ifPresent(r -> SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi rare " + r)));
-            if (SmokeDriver.SHOTS) cast(mc, j, tag + "_novice", 0);
+            if (SmokeDriver.SHOTS && Boolean.getBoolean("shinobipath.smoke.novice")) cast(mc, j, tag + "_novice", 0);
             cast(mc, j, tag + "_master", 4);
         }
         SmokeDriver.add(5, () -> mc.options.setCameraType(CameraType.FIRST_PERSON));
@@ -93,6 +93,12 @@ final class SmokeScenes {
             SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast six_paths_mode"));
         }
         if (j.id().equals("six_paths_mode")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi warclear"));
+        if (j.tags().contains("puppet")) SmokeDriver.add(2, () -> SmokeDriver.cmd("give @s shinobipath:battle_puppet_scroll"));
+        // the puppet jutsu that act through a puppet need one out first
+        if (j.id().equals("iron_maiden") || j.id().equals("poison_mist_puppet")) SmokeDriver.add(30, () -> {
+            if (!com.tylermessick.shinobipath.client.cast.CastClient.STARTED.contains("puppet_technique")) SmokeDriver.cmd("shinobi cast puppet_technique");
+        });
+        if (j.id().equals("iron_maiden") || j.id().equals("poison_mist_puppet")) SmokeDriver.add(40, () -> {});
         if (j.id().equals("impure_world")) SmokeDriver.add(2, () -> SmokeDriver.cmd("give @s shinobipath:soul_coffin 2"));
         if (j.id().equals("sharingan_copy")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi copy great_fireball"));
         SmokeDriver.add(2, () -> {
@@ -114,7 +120,10 @@ final class SmokeScenes {
             SmokeDriver.add(contact + 10, () -> SmokeDriver.shot(name + "_b"));
         } else {
             SmokeDriver.add(signs + contact + 6, () -> SmokeDriver.shot(name + "_a"));
-            SmokeDriver.add(12, () -> SmokeDriver.shot(name + "_b"));
+            // the lookbook's second angle: the effect seen from in front of the caster
+            SmokeDriver.add(10, () -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+            SmokeDriver.add(2, () -> SmokeDriver.shot(name + "_b"));
+            SmokeDriver.add(1, () -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
         }
         // the effect's cost, measured over the cast: blocks drawn in its heaviest frame and frame times
         SmokeDriver.add(8, () -> SmokeDriver.log("SMOKE perf " + name + " " + com.tylermessick.shinobipath.client.spell.FxCanvas.perfLine()));

@@ -890,6 +890,26 @@ RARE_JUTSU += [
       desc='A clone grown from wood fights beside you and lasts far longer than a shadow clone.'),
 ]
 
+# ---------------------------------------------------------------- 1.3: the Puppet Master path (taught by the Sensei)
+CHAIN = S('minecraft:block.chain.place', '', 'minecraft:block.chain.hit')
+JUTSU += [
+    J('puppet_technique', 'Puppet Technique', 'none', 'genin', 'puppet_summon', 'toggle', 25, 200, ['ram'], 'palm_hold', per_s=2, novice=6, master=2,
+      tags=['puppet'], sounds=CHAIN, version='1.3',
+      desc='Raise your Battle Puppet on chakra threads. It fights whatever you fight while you hold the threads. Two puppets at Expert.'),
+    J('chakra_threads', 'Chakra Threads', 'none', 'genin', 'chakra_threads', 'instant', 15, 120, [], 'point_forward', signless=0,
+      tags=['puppet'], params={'damage': 3.0, 'damage_master': 5.0}, sounds=S('minecraft:entity.fishing_bobber.retrieve', '', ''), version='1.3',
+      desc='Fire threads at whoever you aim at and yank them to you, slowed. Your puppets turn on them too.'),
+    J('poison_mist_puppet', 'Puppet: Poison Mist', 'none', 'chunin', 'puppet_poison', 'instant', 35, 400, ['snake'], 'point_forward', novice=6, master=2,
+      tags=['puppet'], params={'radius': 4.0, 'radius_master': 5.5, 'damage': 1.5, 'damage_master': 2.5}, sounds=S('minecraft:block.brewing_stand.brew', '', ''), version='1.3',
+      desc='Every puppet you have out vents poison gas around itself for four seconds.'),
+    J('iron_maiden', 'Puppet: Iron Maiden', 'none', 'chunin', 'puppet_maiden', 'instant', 40, 500, ['tiger', 'snake'], 'palm_hold', novice=8, master=3,
+      tags=['puppet'], params={'damage': 4.0, 'damage_master': 6.0}, sounds=S('minecraft:block.iron_door.close', '', ''), version='1.3',
+      desc='Each puppet snaps shut around the nearest enemy, trapping it and stabbing four times.'),
+    J('puppet_army', 'Puppet Army', 'none', 'jonin', 'puppet_army', 'instant', 90, 1800, ['boar', 'dog', 'ram'], 'sky_call', novice=12, master=4,
+      tags=['puppet'], params={'count': 4, 'count_master': 6, 'life_t': 600}, sounds=CHAIN, version='1.3',
+      desc='Raise a squad of temporary puppets for thirty seconds. They fight beside your own puppet.'),
+]
+
 def _add_stage(rare, rank, jid):
     stages = RARES[rare][0]['stages']
     for st in stages:

@@ -192,8 +192,23 @@ public final class SmokeDriver {
             mc.setScreen(new com.tylermessick.shinobipath.client.guide.HandbookScreen("casting"));
         });
         add(10, () -> shot("03g_handbook"));
+        // skill trees: every node has its text, a node can be learned, the screen opens
+        add(10, () -> {
+            for (var n : com.tylermessick.shinobipath.core.Perks.NODES.values())
+                if (!net.minecraft.client.resources.language.I18n.exists("perk.shinobipath." + n.id())) log("SMOKE FAIL perk name missing: " + n.id());
+            var d = mc.player.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI);
+            log("SMOKE perks level=" + d.level + " points=" + com.tylermessick.shinobipath.core.Perks.points(d));
+            com.tylermessick.shinobipath.client.input.Keys.send(com.tylermessick.shinobipath.net.C2SAction.of("perk", "fire_1", 0));
+            mc.setScreen(new com.tylermessick.shinobipath.client.guide.SkillTreeScreen());
+        });
+        add(20, () -> {
+            var d = mc.player.getData(com.tylermessick.shinobipath.core.ModAttachments.SHINOBI);
+            if (!d.perks.contains("fire_1")) log("SMOKE FAIL skill tree: fire_1 not learned, perks=" + d.perks + " level=" + d.level);
+            else log("SMOKE skill tree ok perks=" + d.perks);
+            shot("03h_skill_tree");
+        });
         add(10, () -> mc.setScreen(null));
-        if (SHOTS) {
+        if (SHOTS && (SmokeScenes.PART.equals("all") || SmokeScenes.PART.equals("world"))) {
             // 1.2.0 menus: every panel at its full design size (GUI scale 1) with a filled loadout, then squeezed into a
             // window smaller than the panel (GUI scale 3 here) to show nothing is cut off
             add(10, () -> cmd("gamemode creative"));
@@ -233,6 +248,7 @@ public final class SmokeDriver {
         if (SmokeScenes.PART.equals("all") || SmokeScenes.PART.equals("world")) {
             GearScene.all(mc);
             VanillaScene.all(mc);
+            if (SHOTS) LookbookScene.all(mc);
             VillageScene.all(mc);
         }
         add(10, () -> verifyJutsu(mc));

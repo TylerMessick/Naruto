@@ -199,7 +199,7 @@ public final class Missions {
         // squads: a little more pay for each squadmate close by when you turn it in
         float bonus = com.tylermessick.shinobipath.squad.Squads.rewardMult(p);
         m = new Plan(m.kind(), m.rank(), m.title(), m.target(), m.need(), Math.round(m.ryo() * bonus), Math.round(m.xp() * bonus), m.at());
-        d.ryo += com.tylermessick.shinobipath.invasion.Factions.pay(d, m.ryo());
+        d.ryo += Math.round(com.tylermessick.shinobipath.invasion.Factions.pay(d, m.ryo()) * (1f + com.tylermessick.shinobipath.core.Perks.global(d, "ryo")));
         d.missionsDone++;
         setActive(p, null);
         Squad.dismiss(p);

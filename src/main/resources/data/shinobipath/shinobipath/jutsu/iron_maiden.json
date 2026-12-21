@@ -1,0 +1,30 @@
+{
+  "id": "iron_maiden",
+  "category": "none",
+  "rank": "chunin",
+  "version": "1.3",
+  "signs": [
+    "tiger",
+    "snake"
+  ],
+  "sign_novice_t": 8,
+  "sign_master_t": 3,
+  "input": "instant",
+  "chakra": 40,
+  "cooldown_t": 500,
+  "executor": "puppet_maiden",
+  "params": {
+    "damage": 4.0,
+    "damage_master": 6.0
+  },
+  "tags": [
+    "puppet"
+  ],
+  "anim": {
+    "cast": "palm_hold"
+  },
+  "vfx": "iron_maiden",
+  "sounds": {
+    "cast": "minecraft:block.iron_door.close"
+  }
+}

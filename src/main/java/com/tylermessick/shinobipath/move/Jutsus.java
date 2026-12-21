@@ -103,7 +103,7 @@ public final class Jutsus {
     @Nullable
     public static String learnBlock(RegistryAccess access, ShinobiData d, JutsuDef j) {
         if (d.testMode) return null;
-        if (d.rank.tier() < j.rankReq().tier()) return "rank";
+        if (d.level < j.rankReq().unlockLevel()) return "level";
         if (j.elemental() && !d.hasElement(j.element())) return "element";
         if (d.eff(Stat.CONTROL) < j.requires().control()) return "control";
         if (d.eff(Stat.NINJUTSU) < j.requires().ninjutsu()) return "ninjutsu";
@@ -118,6 +118,7 @@ public final class Jutsus {
             if (d.rareStage + 1 < j.requires().rareStage()) return "stage";
         }
         if (j.tags().contains("strong_fist") && !d.styles.contains("strong_fist")) return "style";
+        if (j.tags().contains("puppet") && !d.hints.contains("path:puppet")) return "puppet";
         if (j.tags().stream().anyMatch(t -> t.startsWith("bijuu_")) && !j.tags().contains("bijuu_" + d.bijuu)) return "bijuu";
         for (String t : j.tags()) {
             if (t.startsWith("bond_") && d.bijuuBond < Integer.parseInt(t.substring(5))) return "bond";
@@ -155,16 +156,21 @@ public final class Jutsus {
             if (idx >= 3) c *= 1.3f;
         }
         c *= com.tylermessick.shinobipath.rare.EyeTransplant.costMult(d, j, false);
+        c *= com.tylermessick.shinobipath.core.Perks.cut(com.tylermessick.shinobipath.core.Perks.scoped(d, "cost", j));
         return Math.max(0f, c);
     }
 
     /** Chakra drained per tick by a channel or toggle jutsu. */
     public static float drainPerTick(ShinobiData d, JutsuDef j) {
-        return j.cost().chakraPerS() * Mastery.costMult(tier(d, j)) / 20f * com.tylermessick.shinobipath.rare.EyeTransplant.costMult(d, j, true);
+        return j.cost().chakraPerS() * Mastery.costMult(tier(d, j)) / 20f * com.tylermessick.shinobipath.rare.EyeTransplant.costMult(d, j, true)
+                * com.tylermessick.shinobipath.core.Perks.cut(com.tylermessick.shinobipath.core.Perks.scoped(d, "cost", j));
     }
 
     public static int cooldown(ShinobiData d, JutsuDef j) {
-        return Math.round(j.cooldownT() * Mastery.cooldownMult(tier(d, j)));
+        // Fuinjutsu: -0.2% cooldown per point (up to 20%); tree cooldown nodes
+        float fuin = 1f - 0.002f * Math.min(100f, d.eff(Stat.FUINJUTSU));
+        return Math.round(j.cooldownT() * Mastery.cooldownMult(tier(d, j)) * fuin
+                * com.tylermessick.shinobipath.core.Perks.cut(com.tylermessick.shinobipath.core.Perks.scoped(d, "cd", j)));
     }
 
     /**
@@ -177,14 +183,17 @@ public final class Jutsus {
         float f = t / (float) Mastery.MASTER;
         float ticks = j.signNovice() + (j.signMaster() - j.signNovice()) * f;
         ticks *= 1f - 0.3f * Math.min(100f, d.eff(Stat.CONTROL)) / 100f;
+        ticks *= com.tylermessick.shinobipath.core.Perks.cut(com.tylermessick.shinobipath.core.Perks.scoped(d, "signs", j));
         return Math.max(2, Math.round(ticks));
     }
 
     /** Damage multiplier from mastery and Ninjutsu (+1.5% per point) and the Hidden Leaf fire bonus. */
     public static float powerMult(ShinobiData d, JutsuDef j) {
         float m = Mastery.power(tier(d, j));
-        if (!"taijutsu".equals(j.category())) m *= 1f + 0.015f * d.eff(Stat.NINJUTSU);
-        else m *= 1f + 0.015f * d.eff(Stat.TAIJUTSU);
+        if ("taijutsu".equals(j.category())) m *= 1f + 0.015f * d.eff(Stat.TAIJUTSU);
+        else if ("genjutsu".equals(j.category())) m *= 1f + 0.015f * d.eff(Stat.GENJUTSU);
+        else m *= 1f + 0.015f * d.eff(Stat.NINJUTSU);
+        m *= com.tylermessick.shinobipath.core.Perks.power(d, j);
         if (j.elemental() && j.element() == homeElement(d.village)) m *= 1.10f;
         if ("taijutsu".equals(j.category()) && "cloud".equals(d.village)) m *= 1.10f;
         return m;

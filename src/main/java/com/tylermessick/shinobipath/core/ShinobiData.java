@@ -79,6 +79,8 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public final List<String> implants = new ArrayList<>();
     /** Guide hints already shown (they unlock Handbook pages). */
     public final java.util.Set<String> hints = new java.util.LinkedHashSet<>();
+    /** Skill-tree nodes picked (Perks). */
+    public final java.util.Set<String> perks = new java.util.LinkedHashSet<>();
     /** Eyesight 0..100: Mangekyo use wears it down; low eyesight blurs the screen. */
     public float eyesight = 100;
     /** Sage Mode trained ("toad") and stored natural energy 0..100+ (past 100 you start turning to stone). */
@@ -193,6 +195,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         t.putInt("schema", SCHEMA);
         t.putString("rank", rank.key());
         t.putInt("level", level);
+        t.putBoolean("levelTrack", true);
         t.putLong("xp", xp);
         t.putInt("statPoints", statPoints);
         CompoundTag st = new CompoundTag();
@@ -243,6 +246,9 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         ListTag hl = new ListTag();
         for (String s : hints) hl.add(StringTag.valueOf(s));
         t.put("hints", hl);
+        ListTag pk = new ListTag();
+        for (String s : perks) pk.add(StringTag.valueOf(s));
+        t.put("perks", pk);
         t.putString("sage", sage);
         t.putFloat("nature", nature);
         t.putString("ring", ring);
@@ -281,7 +287,10 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     public void deserializeNBT(@Nullable HolderLookup.Provider provider, CompoundTag t) {
         boolean fresh = !t.contains("schema");
         rank = t.contains("rank") ? Rank.byName(t.getString("rank")) : Rank.ACADEMY;
-        level = Math.max(1, Math.min(Rank.MAX_LEVEL, t.contains("level") ? t.getInt("level") : 1));
+        level = Math.max(1, t.contains("level") ? t.getInt("level") : 1);
+        // 1.3: levels became one 1-60 track; a save from before holds the level inside the rank
+        if (t.contains("level") && !t.getBoolean("levelTrack")) level = Math.min(Rank.LEVEL_CAP, rank.tier() * 10 + level);
+        level = Math.min(Rank.LEVEL_CAP, level);
         xp = t.getLong("xp");
         statPoints = t.getInt("statPoints");
         CompoundTag st = t.getCompound("stats");
@@ -331,6 +340,8 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
         for (Tag s : t.getList("implants", Tag.TAG_STRING)) implants.add(s.getAsString());
         hints.clear();
         for (Tag s : t.getList("hints", Tag.TAG_STRING)) hints.add(s.getAsString());
+        perks.clear();
+        for (Tag s : t.getList("perks", Tag.TAG_STRING)) perks.add(s.getAsString());
         sage = t.getString("sage");
         nature = t.getFloat("nature");
         ring = t.getString("ring");
@@ -376,7 +387,7 @@ public final class ShinobiData implements INBTSerializable<CompoundTag> {
     /** Hash of everything the HUD shows except chakra, so the server resyncs when any of it changes. */
     public int visibleHash(long now) {
         int h = rank.ordinal();
-        h = h * 31 + Math.round(eyesight) + Math.round(nature) * 1000 + mangekyo.hashCode() + implants.hashCode() * 17 + hints.size() * 7919 + sage.hashCode() + ring.hashCode();
+        h = h * 31 + Math.round(eyesight) + Math.round(nature) * 1000 + mangekyo.hashCode() + implants.hashCode() * 17 + hints.size() * 7919 + perks.hashCode() * 13 + sage.hashCode() + ring.hashCode();
         h = h * 31 + marks.hashCode() + Math.round(sealStore) + zone.hashCode() + kage.hashCode() + (allied ? 13 : 0) + (sixPaths ? 17 : 0) + (karma ? 19 : 0) + arenaElo + arenaWins * 7 + echoes.hashCode();
         h = h * 31 + level;
         h = h * 31 + Long.hashCode(xp);

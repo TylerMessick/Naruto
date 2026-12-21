@@ -111,7 +111,8 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: "1"
           MESA_GL_VERSION_OVERRIDE: "4.5"
           SMOKE_PART: ${{ matrix.part }}
-          SMOKE_SHOTS: ${{ matrix.part == 'world' && 'true' || 'false' }}
+          # every part shoots its jutsu for the lookbook (two angles each); the world part also shoots every model
+          SMOKE_SHOTS: 'true'
         run: |
           chmod +x gradlew
           mkdir -p run-smoke

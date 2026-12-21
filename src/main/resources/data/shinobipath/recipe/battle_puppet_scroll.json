@@ -1,0 +1,24 @@
+{
+  "type": "shinobipath:ninja_shaped",
+  "category": "equipment",
+  "pattern": [
+    "SPS",
+    "PIP",
+    "SPS"
+  ],
+  "key": {
+    "S": {
+      "item": "minecraft:string"
+    },
+    "P": {
+      "tag": "minecraft:planks"
+    },
+    "I": {
+      "item": "shinobipath:chakra_metal_ingot"
+    }
+  },
+  "result": {
+    "id": "shinobipath:battle_puppet_scroll",
+    "count": 1
+  }
+}

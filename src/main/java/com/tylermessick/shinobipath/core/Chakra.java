@@ -27,15 +27,16 @@ public final class Chakra {
             case SANNIN -> 260;
             case KAGE -> 350;
         };
-        float base = 100 + d.eff(Stat.CAPACITY) * 10 + rankBonus + (d.level - 1) * 4;
+        float base = 100 + d.eff(Stat.CAPACITY) * 10 + rankBonus + (d.level - 1) * 2;
+        base *= 1f + Perks.global(d, "chakra_max");
         return d.ring.isEmpty() ? base : base * 1.25f;
     }
 
     /** Regen per tick (fraction of max per second / 20). */
     public static float regenPerTick(ShinobiData d, long now) {
         float m = max(d);
-        float pct = d.inCombat(now) ? 0.0025f : 0.01f;
-        if (d.charging) pct += CHARGE_PER_S;
+        float pct = (d.inCombat(now) ? 0.0025f : 0.01f) * (1f + Perks.global(d, "regen"));
+        if (d.charging) pct += CHARGE_PER_S * (1f + Perks.global(d, "charge"));
         return m * pct / 20f;
     }
 
@@ -70,10 +71,11 @@ public final class Chakra {
     public static void exhaust(Player p, ShinobiData d) {
         long now = p.level().getGameTime();
         d.chakra = 0;
-        d.exhaustedUntil = now + EXHAUST_T;
+        int exT = Math.round(EXHAUST_T * Perks.cut(Perks.global(d, "exhaust")));
+        d.exhaustedUntil = now + exT;
         if (p instanceof net.minecraft.server.level.ServerPlayer sp) com.tylermessick.shinobipath.guide.Guide.hint(sp, "chakra");
         d.charging = false;
-        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, EXHAUST_T, 1, false, true, true));
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, exT, 1, false, true, true));
     }
 
     public static void markCombat(Player p) {
