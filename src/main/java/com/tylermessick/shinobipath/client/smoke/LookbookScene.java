@@ -63,6 +63,7 @@ final class LookbookScene {
             SmokeDriver.cmd("shinobi fx wood_golem_new 400 " + (X - 5) + " " + Y + " " + (Z + 16) + " 180");
             SmokeDriver.cmd(String.format(java.util.Locale.ROOT, "tp @s %d %.1f %.1f 0 %.0f", X, Y + 3.5, Z + 2.0, 6.0));
         });
+        SmokeDriver.add(40, () -> SmokeDriver.cmd(String.format(java.util.Locale.ROOT, "tp @s %d %.1f %.1f 0 %.0f", X, Y + 3.5, Z + 2.0, 6.0)));
         SmokeDriver.add(30, () -> SmokeDriver.shot("model_wood_golem_before_after"));
         SmokeDriver.add(2, () -> SmokeDriver.cmd(String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f -40 %.0f", X - 12.0, Y + 3.5, Z + 4.0, 6.0)));
         SmokeDriver.add(10, () -> SmokeDriver.shot("model_wood_golem_new_34"));

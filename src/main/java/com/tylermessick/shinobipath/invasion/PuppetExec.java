@@ -46,7 +46,22 @@ public final class PuppetExec implements MoveExecutor {
     public CastPipeline.Reject precheck(ServerPlayer caster, JutsuDef jutsu) {
         return switch (mode) {
             case SUMMON, ARMY -> hasScroll(caster) ? CastPipeline.Reject.NONE : reason(caster, "puppet.shinobipath.need_scroll");
-            case POISON, MAIDEN -> puppets(caster).isEmpty() ? reason(caster, "puppet.shinobipath.need_puppet") : CastPipeline.Reject.NONE;
+            case POISON, MAIDEN -> {
+                if (!puppets(caster).isEmpty()) yield CastPipeline.Reject.NONE;
+                // test mode and creative: put a puppet out so the jutsu can be tried on its own
+                if (caster.getData(ModAttachments.SHINOBI).testMode || caster.getAbilities().instabuild) {
+                    Puppet p = InvasionReg.PUPPET.get().create(caster.level());
+                    if (p != null) {
+                        Vec3 at = caster.position().add(caster.getLookAngle().multiply(1, 0, 1).normalize().scale(2));
+                        p.moveTo(at.x, at.y, at.z, caster.getYRot(), 0);
+                        p.bindTo(caster, 0);
+                        p.expires = caster.level().getGameTime() + 600;
+                        caster.level().addFreshEntity(p);
+                        yield CastPipeline.Reject.NONE;
+                    }
+                }
+                yield reason(caster, "puppet.shinobipath.need_puppet");
+            }
             default -> CastPipeline.Reject.NONE;
         };
     }

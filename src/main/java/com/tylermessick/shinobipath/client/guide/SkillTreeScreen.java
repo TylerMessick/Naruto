@@ -25,7 +25,7 @@ import java.util.List;
  * Top right: node points (one a level), jutsu points (one every 5 levels) and the XP to the next level.
  */
 public final class SkillTreeScreen extends PanelScreen {
-    private static final int W = 480, H = 270, LX = 16, LW = 158, GX = 332, GY = 154, R = 15;
+    private static final int W = 480, H = 270, LX = 16, LW = 158, GX = 320, GY = 150, R = 13, S = 19;
     private static final float SQ3 = 1.7320508f;
     private static final int BG = 0xF20B0E13, INK_W = 0xFFE8EEF2, INK_S = 0xFF8C9BA8, GOLD = 0xFFE8C040, LOCK_RIM = 0xFF3A444E, LOCK_FILL = 0xFF141A20;
     private static final String STATS = "stats";
@@ -61,8 +61,8 @@ public final class SkillTreeScreen extends PanelScreen {
 
     private ShinobiData data() { return minecraft.player.getData(ModAttachments.SHINOBI); }
 
-    private static int hx(int q, int r) { return GX + Math.round(R * SQ3 * (q + r / 2f)); }
-    private static int hy(int r) { return GY + Math.round(R * 1.5f * r); }
+    private static int hx(int q, int r) { return GX + Math.round(S * SQ3 * (q + r / 2f)); }
+    private static int hy(int r) { return GY + Math.round(S * 1.5f * r); }
 
     @Override
     protected void draw(GuiGraphics g, int mx, int my, float partial) {
@@ -196,9 +196,9 @@ public final class SkillTreeScreen extends PanelScreen {
         }
         // hub
         float pulse = 0.5f + 0.5f * (float) Math.sin(time * 0.15f);
-        hex(g, GX, GY, R + 8, (0x40 << 24) | col);
-        hex(g, GX, GY, R + 6, 0xFF000000 | Ui.lighten(col, 0.35f));
-        hex(g, GX, GY, R + 4, 0xFF000000 | Ui.mul(col, 0.3f));
+        hex(g, GX, GY, R + 6, (0x40 << 24) | col);
+        hex(g, GX, GY, R + 4, 0xFF000000 | Ui.lighten(col, 0.35f));
+        hex(g, GX, GY, R + 2, 0xFF000000 | Ui.mul(col, 0.3f));
         RenderSystem.enableBlend();
         g.blit(Ui.artTex(t.icon()), GX - 11, GY - 11, 22, 22, 0f, 0f, 32, 32, 32, 32);
         String lock = Perks.treeLock(d, t.id());

@@ -51,7 +51,9 @@ public final class Perks {
     /** Axial hex directions: right, up-right, up-left, left, down-left, down-right. */
     static final int[][] DIR = {{1, 0}, {1, -1}, {0, -1}, {-1, 0}, {-1, 1}, {0, 1}};
     /** The gold jutsu chain, each cell next to the one before. */
-    public static final int[][] CHAIN = {{1, -1}, {2, -2}, {3, -3}, {4, -3}, {4, -2}, {3, -1}, {2, 0}, {1, 1}, {1, 2}, {2, 1}, {3, 0}, {4, -1}, {5, -2}, {5, -1}};
+    public static final int[][] CHAIN = {{1, -1}, {2, -2}, {3, -2}, {4, -2}, {4, -1}, {3, 0}, {2, 0}, {1, 1}, {1, 2}, {2, 1}, {3, 1}, {4, 0}, {5, -1}, {5, -2}};
+    /** Stat branch cells: up then left, straight left, down then left (kept within two rows of the hub). */
+    static final int[][][] BRANCH = {{{0, -1}, {0, -2}, {-1, -2}, {-2, -2}}, {{-1, 0}, {-2, 0}, {-3, 0}, {-4, 0}}, {{-1, 1}, {-2, 2}, {-3, 2}, {-4, 2}}};
 
     record S(String effect, float amount, int cost) {}
 
@@ -59,7 +61,8 @@ public final class Perks {
         String prev = null;
         for (int i = 0; i < steps.length; i++) {
             String id = t + "_" + name + (i + 1);
-            add(new Node(id, t, DIR[dir][0] * (i + 1), DIR[dir][1] * (i + 1), prev, steps[i].effect(), steps[i].amount(), steps[i].cost(), RING_LEVEL[i]));
+            int[] cell = BRANCH[dir - 2][i];
+            add(new Node(id, t, cell[0], cell[1], prev, steps[i].effect(), steps[i].amount(), steps[i].cost(), RING_LEVEL[i]));
             prev = id;
         }
     }
