@@ -19,7 +19,7 @@ import net.minecraft.network.chat.Component;
  */
 public final class SkillTreeScreen extends PanelScreen {
     private static final int TX = 10, TW = 90, CX = 108, CW = 156, RX = 272, RW = 122, NODE = 24;
-    private static final int[] ROW_Y = {62, 108, 154, 200};
+    private static final int[] ROW_Y = {58, 100, 142, 184};
     private String tree = "chakra";
     private String selected;
 
@@ -124,6 +124,8 @@ public final class SkillTreeScreen extends PanelScreen {
             click(nx, ny, NODE, NODE, () -> { selected = id; clickSound(); });
         }
 
+        roadmap(g, d, mx, my);
+
         // ---- right: selected node, then stats
         int ry = 40;
         Perks.Node sel = selected != null ? Perks.NODES.get(selected) : null;
@@ -162,6 +164,51 @@ public final class SkillTreeScreen extends PanelScreen {
             g.renderTooltip(font, font.split(Component.translatable("stat.shinobipath." + hoverStat + ".desc"), 180), (int) mx, (int) my);
         }
         Ui.fit(g, font, Component.translatable("perk.shinobipath.stat_hint"), RX, ry + 1, RW, Parchment.INK_SOFT);
+    }
+
+    /**
+     * The level road under the tree: levels 1 to 60, exam levels as red posts, node points as small ticks, you as a
+     * marker, and one line saying what the next level milestone gives you.
+     */
+    private void roadmap(GuiGraphics g, ShinobiData d, int mx, int my) {
+        int x0 = CX + 2, w = CW - 4, y = 236;
+        int cap = com.tylermessick.shinobipath.core.Rank.LEVEL_CAP;
+        g.fill(x0, y, x0 + w, y + 3, 0xFF8A7A62);
+        int done = Math.round((Math.min(d.level, cap) - 1) / (float) (cap - 1) * w);
+        g.fill(x0, y, x0 + done, y + 3, 0xFFB0802A);
+        for (int lv = Perks.EVERY; lv <= cap; lv += Perks.EVERY) {
+            int x = x0 + Math.round((lv - 1) / (float) (cap - 1) * w);
+            boolean exam = lv % 10 == 0 && lv <= 50;
+            g.fill(x, y - (exam ? 4 : 2), x + 1, y + 3 + (exam ? 4 : 2), exam ? 0xFFB02A1A : 0xFF5A4A32);
+        }
+        int me = x0 + done;
+        g.fill(me - 1, y - 5, me + 2, y + 8, 0xFF1A120A);
+        // next milestone: the next level that brings a node, a tree row, new jutsu or an exam
+        int lvl = d.level;
+        Component next = null;
+        for (int lv = lvl + 1; lv <= cap && next == null; lv++) {
+            java.util.List<String> parts = new java.util.ArrayList<>();
+            if (lv % Perks.EVERY == 0) parts.add(net.minecraft.client.resources.language.I18n.get("perk.shinobipath.road.node"));
+            for (int r = 0; r < 4; r++) if (Perks.ROW_LEVEL[r] == lv) parts.add(net.minecraft.client.resources.language.I18n.get("perk.shinobipath.road.row", r + 1));
+            int jutsu = jutsuAt(d, lv);
+            if (jutsu > 0) parts.add(net.minecraft.client.resources.language.I18n.get("perk.shinobipath.road.jutsu", jutsu));
+            if (lv == d.rank.examLevel() && d.rank != com.tylermessick.shinobipath.core.Rank.KAGE) parts.add(net.minecraft.client.resources.language.I18n.get("perk.shinobipath.road.exam"));
+            if (!parts.isEmpty()) next = Component.translatable("perk.shinobipath.road.next", lv, String.join(", ", parts));
+        }
+        if (next == null) next = Component.translatable("perk.shinobipath.road.max");
+        Ui.fit(g, font, next, x0, y + 10, w, Parchment.INK);
+        Ui.fit(g, font, Component.translatable("perk.shinobipath.road.you", d.level, cap), x0, y - 13, w, Parchment.INK_SOFT);
+    }
+
+    /** How many jutsu open at exactly this level for you (blocked only by level now). */
+    private int jutsuAt(ShinobiData d, int lv) {
+        var access = minecraft.level.registryAccess();
+        int n = 0;
+        for (var j : com.tylermessick.shinobipath.data.SpRegistries.jutsu(access)) {
+            if (j.rankReq().unlockLevel() != lv) continue;
+            if ("level".equals(com.tylermessick.shinobipath.move.Jutsus.learnBlock(access, d, j))) n++;
+        }
+        return n;
     }
 
     /** "+10%", "-30%", "+4" shown inside a node. */

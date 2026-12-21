@@ -1552,5 +1552,12 @@
   "guide.shinobipath.exams.title": "Levels and exams",
   "guide.shinobipath.exams.short": "You've reached the level for your next rank exam. Talk to the Exam Proctor.",
   "guide.shinobipath.exams.page": "Your level goes from 1 to 60 and never resets. Jutsu unlock by level: the Jutsu Scroll and the Sensei show the level each one needs.\n\nRank exams need a level:\n- Genin exam: level 10.\n- Chunin Exam: level 20.\n- Jonin exam: level 30 (plus 15 missions and the Land of Waves).\n- Sannin or ANBU exam: level 40.\n- Kage: level 50.\n\nRanks give jutsu slots, elements, missions and areas. Levels give jutsu, stat points and skill nodes.",
-  "guide.shinobipath.exams.lock": "Always open."
+  "guide.shinobipath.exams.lock": "Always open.",
+  "perk.shinobipath.road.node": "a node point",
+  "perk.shinobipath.road.row": "tree row %s opens",
+  "perk.shinobipath.road.jutsu": "%s new jutsu",
+  "perk.shinobipath.road.exam": "your rank exam",
+  "perk.shinobipath.road.next": "Level %s: %s",
+  "perk.shinobipath.road.max": "Every level reward earned",
+  "perk.shinobipath.road.you": "Level %s of %s · red posts are rank exams"
 }

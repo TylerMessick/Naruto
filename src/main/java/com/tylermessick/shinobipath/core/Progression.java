@@ -38,7 +38,7 @@ public final class Progression {
             d.statPoints += d.rank.statPerLevel;
             up = true;
             if (d.level == d.rank.examLevel() && d.rank != Rank.KAGE) com.tylermessick.shinobipath.guide.Guide.remind(p, d.rank == Rank.GENIN ? "chunin_exam" : d.rank == Rank.ACADEMY ? "academy" : "exams");
-            if (d.level % 10 == 0) com.tylermessick.shinobipath.guide.Guide.remind(p, "skill_tree");
+            if (d.level % Perks.EVERY == 0) com.tylermessick.shinobipath.guide.Guide.remind(p, "skill_tree");
         }
         if (d.level >= Rank.LEVEL_CAP) d.xp = Math.min(d.xp, Rank.xpFor(Rank.LEVEL_CAP - 1));
         if (up && d.rare != null) com.tylermessick.shinobipath.rare.RareRolls.updateStage(p, d);
