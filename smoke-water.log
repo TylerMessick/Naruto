@@ -1,0 +1,40 @@
+SMOKE begin
+SMOKE in world
+SMOKE shot 00_spawn_academy
+SMOKE shot 01_ninja_mode_hud_rare_roll
+SMOKE shot 02_shinobi_card
+SMOKE shot 03_jutsu_scroll
+SMOKE handbook goal=Spend 5 stat points: Skill Trees [Y] or Shinobi Card [K] hints=[welcome, ninja_mode, casting, rare, genin, elements, stats, walls, chunin_exam]
+SMOKE shot 03g_handbook
+SMOKE perks level=13 points=13 jutsuPoints=2 jutsu=great_fireball
+SMOKE skill tree ok perks=[fire_power1, fire_flow1, j:great_fireball]
+SMOKE shot 03h_skill_tree
+SMOKE shot 03i_skill_stats
+SMOKE shot 03j_skill_taijutsu
+SMOKE shot 49_exploding_water_shockwave_master_s1
+SMOKE shot 49_exploding_water_shockwave_master_s2
+SMOKE shot 49_exploding_water_shockwave_master_s3
+SMOKE perf 49_exploding_water_shockwave_master boxes=28 wanted=28 avg_ms=28.3 max_ms=159.4
+SMOKE shot 50_water_dragon_master_s1
+SMOKE shot 50_water_dragon_master_s2
+SMOKE shot 50_water_dragon_master_s3
+SMOKE perf 50_water_dragon_master boxes=179 wanted=179 avg_ms=29.2 max_ms=63.3
+SMOKE shot 51_water_prison_master_s1
+SMOKE shot 51_water_prison_master_s2
+SMOKE shot 51_water_prison_master_s3
+SMOKE perf 51_water_prison_master boxes=45 wanted=45 avg_ms=28.0 max_ms=44.4
+SMOKE shot 52_water_shark_bomb_master_s1
+SMOKE shot 52_water_shark_bomb_master_s2
+SMOKE shot 52_water_shark_bomb_master_s3
+SMOKE perf 52_water_shark_bomb_master boxes=45 wanted=45 avg_ms=23.7 max_ms=56.6
+SMOKE shot 53_water_wall_master_s1
+SMOKE shot 53_water_wall_master_s2
+SMOKE shot 53_water_wall_master_s3
+SMOKE perf 53_water_wall_master boxes=124 wanted=124 avg_ms=25.0 max_ms=42.2
+SMOKE cast ok exploding_water_shockwave
+SMOKE cast ok water_dragon
+SMOKE cast ok water_prison
+SMOKE cast ok water_shark_bomb
+SMOKE cast ok water_wall
+SMOKE jutsu registered=177 cast=5 missing=0
+SMOKE OK

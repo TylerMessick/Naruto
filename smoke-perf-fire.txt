@@ -1,0 +1,6 @@
+effect cost (heaviest frame): name blocks_drawn blocks_wanted avg_ms max_ms
+37_majestic_destroyer_flame_master 388 388 42.5 121.9
+38_phoenix_flower_master 183 183 40.0 63.9
+35_great_fire_annihilation_master 177 177 51.1 169.3
+34_dragon_flame_master 56 56 38.6 138.5
+36_great_fireball_master 0 0 43.0 66.1

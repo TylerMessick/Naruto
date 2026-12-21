@@ -1,0 +1,4 @@
+part: water
+screenshots: 23
+jutsu cast: 5/5
+smoke OK

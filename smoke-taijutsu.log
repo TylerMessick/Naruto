@@ -1,0 +1,70 @@
+SMOKE begin
+SMOKE in world
+SMOKE shot 00_spawn_academy
+SMOKE shot 01_ninja_mode_hud_rare_roll
+SMOKE shot 02_shinobi_card
+SMOKE shot 03_jutsu_scroll
+SMOKE handbook goal=Spend 5 stat points: Skill Trees [Y] or Shinobi Card [K] hints=[welcome, ninja_mode, casting, rare, genin, elements, stats, walls, chunin_exam]
+SMOKE shot 03g_handbook
+SMOKE perks level=13 points=13 jutsuPoints=2 jutsu=great_fireball
+SMOKE skill tree ok perks=[fire_power1, fire_flow1, j:great_fireball]
+SMOKE shot 03h_skill_tree
+SMOKE shot 03i_skill_stats
+SMOKE shot 03j_skill_taijutsu
+SMOKE shot 59_daytime_tiger_master_s1
+SMOKE shot 59_daytime_tiger_master_s2
+SMOKE shot 59_daytime_tiger_master_s3
+SMOKE perf 59_daytime_tiger_master boxes=54 wanted=54 avg_ms=33.3 max_ms=102.7
+SMOKE shot 60_eight_gates_master_s1
+SMOKE shot 60_eight_gates_master_s2
+SMOKE shot 60_eight_gates_master_s3
+SMOKE perf 60_eight_gates_master boxes=30 wanted=30 avg_ms=35.9 max_ms=66.7
+SMOKE shot 61_gate_7_master_s1
+SMOKE shot 61_gate_7_master_s2
+SMOKE shot 61_gate_7_master_s3
+SMOKE perf 61_gate_7_master boxes=40 wanted=40 avg_ms=36.4 max_ms=54.2
+SMOKE shot 62_gate_8_master_s1
+SMOKE shot 62_gate_8_master_s2
+SMOKE shot 62_gate_8_master_s3
+SMOKE perf 62_gate_8_master boxes=48 wanted=48 avg_ms=36.2 max_ms=57.6
+SMOKE shot 63_gates_4_6_master_s1
+SMOKE shot 63_gates_4_6_master_s2
+SMOKE shot 63_gates_4_6_master_s3
+SMOKE perf 63_gates_4_6_master boxes=36 wanted=36 avg_ms=35.9 max_ms=62.3
+SMOKE shot 64_leaf_hurricane_master_s1
+SMOKE shot 64_leaf_hurricane_master_s2
+SMOKE shot 64_leaf_hurricane_master_s3
+SMOKE perf 64_leaf_hurricane_master boxes=110 wanted=110 avg_ms=33.7 max_ms=53.3
+SMOKE shot 65_leaf_rising_wind_master_s1
+SMOKE shot 65_leaf_rising_wind_master_s2
+SMOKE shot 65_leaf_rising_wind_master_s3
+SMOKE perf 65_leaf_rising_wind_master boxes=0 wanted=0 avg_ms=34.5 max_ms=65.4
+SMOKE shot 66_morning_peacock_master_s1
+SMOKE shot 66_morning_peacock_master_s2
+SMOKE shot 66_morning_peacock_master_s3
+SMOKE perf 66_morning_peacock_master boxes=76 wanted=76 avg_ms=34.0 max_ms=52.6
+SMOKE shot 67_night_guy_master_s1
+SMOKE shot 67_night_guy_master_s2
+SMOKE shot 67_night_guy_master_s3
+SMOKE perf 67_night_guy_master boxes=73 wanted=73 avg_ms=31.6 max_ms=79.2
+SMOKE shot 68_primary_lotus_master_s1
+SMOKE shot 68_primary_lotus_master_s2
+SMOKE shot 68_primary_lotus_master_s3
+SMOKE perf 68_primary_lotus_master boxes=0 wanted=0 avg_ms=32.6 max_ms=63.9
+SMOKE shot 69_reverse_lotus_master_s1
+SMOKE shot 69_reverse_lotus_master_s2
+SMOKE shot 69_reverse_lotus_master_s3
+SMOKE perf 69_reverse_lotus_master boxes=30 wanted=30 avg_ms=32.8 max_ms=49.6
+SMOKE cast ok daytime_tiger
+SMOKE cast ok eight_gates
+SMOKE cast ok gate_7
+SMOKE cast ok gate_8
+SMOKE cast ok gates_4_6
+SMOKE cast ok leaf_hurricane
+SMOKE cast ok leaf_rising_wind
+SMOKE cast ok morning_peacock
+SMOKE cast ok night_guy
+SMOKE cast ok primary_lotus
+SMOKE cast ok reverse_lotus
+SMOKE jutsu registered=177 cast=11 missing=0
+SMOKE OK

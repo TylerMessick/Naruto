@@ -1,0 +1,40 @@
+SMOKE begin
+SMOKE in world
+SMOKE shot 00_spawn_academy
+SMOKE shot 01_ninja_mode_hud_rare_roll
+SMOKE shot 02_shinobi_card
+SMOKE shot 03_jutsu_scroll
+SMOKE handbook goal=Spend 5 stat points: Skill Trees [Y] or Shinobi Card [K] hints=[welcome, ninja_mode, casting, rare, genin, elements, stats, walls, chunin_exam]
+SMOKE shot 03g_handbook
+SMOKE perks level=13 points=13 jutsuPoints=2 jutsu=great_fireball
+SMOKE skill tree ok perks=[fire_power1, fire_flow1, j:great_fireball]
+SMOKE shot 03h_skill_tree
+SMOKE shot 03i_skill_stats
+SMOKE shot 03j_skill_taijutsu
+SMOKE shot 44_chidori_master_s1
+SMOKE shot 44_chidori_master_s2
+SMOKE shot 44_chidori_master_s3
+SMOKE perf 44_chidori_master boxes=341 wanted=341 avg_ms=28.3 max_ms=99.0
+SMOKE shot 45_chidori_stream_master_s1
+SMOKE shot 45_chidori_stream_master_s2
+SMOKE shot 45_chidori_stream_master_s3
+SMOKE perf 45_chidori_stream_master boxes=57 wanted=57 avg_ms=32.1 max_ms=66.4
+SMOKE shot 46_kirin_master_s1
+SMOKE shot 46_kirin_master_s2
+SMOKE shot 46_kirin_master_s3
+SMOKE perf 46_kirin_master boxes=503 wanted=503 avg_ms=39.9 max_ms=119.1
+SMOKE shot 47_lightning_armor_master_s1
+SMOKE shot 47_lightning_armor_master_s2
+SMOKE shot 47_lightning_armor_master_s3
+SMOKE perf 47_lightning_armor_master boxes=176 wanted=176 avg_ms=29.9 max_ms=82.7
+SMOKE shot 48_lightning_current_master_s1
+SMOKE shot 48_lightning_current_master_s2
+SMOKE shot 48_lightning_current_master_s3
+SMOKE perf 48_lightning_current_master boxes=314 wanted=314 avg_ms=25.7 max_ms=47.1
+SMOKE cast ok chidori
+SMOKE cast ok chidori_stream
+SMOKE cast ok kirin
+SMOKE cast ok lightning_armor
+SMOKE cast ok lightning_current
+SMOKE jutsu registered=177 cast=5 missing=0
+SMOKE OK

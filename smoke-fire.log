@@ -1,0 +1,40 @@
+SMOKE begin
+SMOKE in world
+SMOKE shot 00_spawn_academy
+SMOKE shot 01_ninja_mode_hud_rare_roll
+SMOKE shot 02_shinobi_card
+SMOKE shot 03_jutsu_scroll
+SMOKE handbook goal=Spend 5 stat points: Skill Trees [Y] or Shinobi Card [K] hints=[welcome, ninja_mode, casting, rare, genin, elements, stats, walls, chunin_exam]
+SMOKE shot 03g_handbook
+SMOKE perks level=13 points=13 jutsuPoints=2 jutsu=great_fireball
+SMOKE skill tree ok perks=[fire_power1, fire_flow1, j:great_fireball]
+SMOKE shot 03h_skill_tree
+SMOKE shot 03i_skill_stats
+SMOKE shot 03j_skill_taijutsu
+SMOKE shot 34_dragon_flame_master_s1
+SMOKE shot 34_dragon_flame_master_s2
+SMOKE shot 34_dragon_flame_master_s3
+SMOKE perf 34_dragon_flame_master boxes=56 wanted=56 avg_ms=38.6 max_ms=138.5
+SMOKE shot 35_great_fire_annihilation_master_s1
+SMOKE shot 35_great_fire_annihilation_master_s2
+SMOKE shot 35_great_fire_annihilation_master_s3
+SMOKE perf 35_great_fire_annihilation_master boxes=177 wanted=177 avg_ms=51.1 max_ms=169.3
+SMOKE shot 36_great_fireball_master_s1
+SMOKE shot 36_great_fireball_master_s2
+SMOKE shot 36_great_fireball_master_s3
+SMOKE perf 36_great_fireball_master boxes=0 wanted=0 avg_ms=43.0 max_ms=66.1
+SMOKE shot 37_majestic_destroyer_flame_master_s1
+SMOKE shot 37_majestic_destroyer_flame_master_s2
+SMOKE shot 37_majestic_destroyer_flame_master_s3
+SMOKE perf 37_majestic_destroyer_flame_master boxes=388 wanted=388 avg_ms=42.5 max_ms=121.9
+SMOKE shot 38_phoenix_flower_master_s1
+SMOKE shot 38_phoenix_flower_master_s2
+SMOKE shot 38_phoenix_flower_master_s3
+SMOKE perf 38_phoenix_flower_master boxes=183 wanted=183 avg_ms=40.0 max_ms=63.9
+SMOKE cast ok dragon_flame
+SMOKE cast ok great_fire_annihilation
+SMOKE cast ok great_fireball
+SMOKE cast ok majestic_destroyer_flame
+SMOKE cast ok phoenix_flower
+SMOKE jutsu registered=177 cast=5 missing=0
+SMOKE OK

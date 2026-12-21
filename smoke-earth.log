@@ -1,0 +1,40 @@
+SMOKE begin
+SMOKE in world
+SMOKE shot 00_spawn_academy
+SMOKE shot 01_ninja_mode_hud_rare_roll
+SMOKE shot 02_shinobi_card
+SMOKE shot 03_jutsu_scroll
+SMOKE handbook goal=Spend 5 stat points: Skill Trees [Y] or Shinobi Card [K] hints=[welcome, ninja_mode, casting, rare, genin, elements, stats, walls, chunin_exam]
+SMOKE shot 03g_handbook
+SMOKE perks level=13 points=13 jutsuPoints=2 jutsu=great_fireball
+SMOKE skill tree ok perks=[fire_power1, fire_flow1, j:great_fireball]
+SMOKE shot 03h_skill_tree
+SMOKE shot 03i_skill_stats
+SMOKE shot 03j_skill_taijutsu
+SMOKE shot 54_earth_dragon_bullets_master_s1
+SMOKE shot 54_earth_dragon_bullets_master_s2
+SMOKE shot 54_earth_dragon_bullets_master_s3
+SMOKE perf 54_earth_dragon_bullets_master boxes=67 wanted=67 avg_ms=36.9 max_ms=133.2
+SMOKE shot 55_earth_wall_master_s1
+SMOKE shot 55_earth_wall_master_s2
+SMOKE shot 55_earth_wall_master_s3
+SMOKE perf 55_earth_wall_master boxes=13 wanted=13 avg_ms=38.9 max_ms=141.8
+SMOKE shot 56_headhunter_master_s1
+SMOKE shot 56_headhunter_master_s2
+SMOKE shot 56_headhunter_master_s3
+SMOKE perf 56_headhunter_master boxes=6 wanted=6 avg_ms=33.4 max_ms=50.2
+SMOKE shot 57_light_weight_rock_master_s1
+SMOKE shot 57_light_weight_rock_master_s2
+SMOKE shot 57_light_weight_rock_master_s3
+SMOKE perf 57_light_weight_rock_master boxes=0 wanted=0 avg_ms=35.0 max_ms=82.5
+SMOKE shot 58_mud_wall_rampart_master_s1
+SMOKE shot 58_mud_wall_rampart_master_s2
+SMOKE shot 58_mud_wall_rampart_master_s3
+SMOKE perf 58_mud_wall_rampart_master boxes=23 wanted=23 avg_ms=38.8 max_ms=72.3
+SMOKE cast ok earth_dragon_bullets
+SMOKE cast ok earth_wall
+SMOKE cast ok headhunter
+SMOKE cast ok light_weight_rock
+SMOKE cast ok mud_wall_rampart
+SMOKE jutsu registered=177 cast=5 missing=0
+SMOKE OK

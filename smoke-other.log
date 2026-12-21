@@ -1,0 +1,221 @@
+SMOKE begin
+SMOKE in world
+SMOKE shot 00_spawn_academy
+SMOKE shot 01_ninja_mode_hud_rare_roll
+SMOKE shot 02_shinobi_card
+SMOKE shot 03_jutsu_scroll
+SMOKE handbook goal=Spend 5 stat points: Skill Trees [Y] or Shinobi Card [K] hints=[welcome, ninja_mode, casting, rare, genin, elements, stats, walls, chunin_exam]
+SMOKE shot 03g_handbook
+SMOKE perks level=13 points=13 jutsuPoints=2 jutsu=great_fireball
+SMOKE skill tree ok perks=[fire_power1, fire_flow1, j:great_fireball]
+SMOKE shot 03h_skill_tree
+SMOKE shot 03i_skill_stats
+SMOKE shot 03j_skill_taijutsu
+SMOKE shot 11_barrier_formation_master_s1
+SMOKE shot 11_barrier_formation_master_s2
+SMOKE shot 11_barrier_formation_master_s3
+SMOKE perf 11_barrier_formation_master boxes=8 wanted=8 avg_ms=27.1 max_ms=90.7
+SMOKE shot 12_body_flicker_master_s1
+SMOKE shot 12_body_flicker_master_s2
+SMOKE shot 12_body_flicker_master_s3
+SMOKE perf 12_body_flicker_master boxes=21 wanted=21 avg_ms=23.7 max_ms=63.4
+SMOKE shot 13_chakra_threads_master_s1
+SMOKE shot 13_chakra_threads_master_s2
+SMOKE shot 13_chakra_threads_master_s3
+SMOKE perf 13_chakra_threads_master boxes=19 wanted=19 avg_ms=30.0 max_ms=83.7
+SMOKE shot 14_clone_jutsu_master_s1
+SMOKE shot 14_clone_jutsu_master_s2
+SMOKE shot 14_clone_jutsu_master_s3
+SMOKE perf 14_clone_jutsu_master boxes=56 wanted=56 avg_ms=32.2 max_ms=69.5
+SMOKE shot 15_curse_mark_master_s1
+SMOKE shot 15_curse_mark_master_s2
+SMOKE shot 15_curse_mark_master_s3
+SMOKE perf 15_curse_mark_master boxes=14 wanted=14 avg_ms=30.2 max_ms=45.5
+SMOKE shot 16_curse_mark_2_master_s1
+SMOKE shot 16_curse_mark_2_master_s2
+SMOKE shot 16_curse_mark_2_master_s3
+SMOKE perf 16_curse_mark_2_master boxes=38 wanted=38 avg_ms=30.2 max_ms=60.3
+SMOKE shot 17_explosive_tag_formation_master_s1
+SMOKE shot 17_explosive_tag_formation_master_s2
+SMOKE shot 17_explosive_tag_formation_master_s3
+SMOKE perf 17_explosive_tag_formation_master boxes=534 wanted=534 avg_ms=31.4 max_ms=61.1
+SMOKE shot 18_flying_thunder_god_master_s1
+SMOKE shot 18_flying_thunder_god_master_s2
+SMOKE shot 18_flying_thunder_god_master_s3
+SMOKE perf 18_flying_thunder_god_master boxes=24 wanted=24 avg_ms=23.0 max_ms=64.3
+SMOKE shot 19_impure_world_master_s1
+SMOKE shot 19_impure_world_master_s2
+SMOKE shot 19_impure_world_master_s3
+SMOKE perf 19_impure_world_master boxes=40 wanted=40 avg_ms=28.3 max_ms=67.1
+SMOKE shot 20_iron_maiden_master_s1
+SMOKE shot 20_iron_maiden_master_s2
+SMOKE shot 20_iron_maiden_master_s3
+SMOKE perf 20_iron_maiden_master boxes=0 wanted=0 avg_ms=27.9 max_ms=45.0
+SMOKE shot 21_karma_absorb_master_s1
+SMOKE shot 21_karma_absorb_master_s2
+SMOKE shot 21_karma_absorb_master_s3
+SMOKE perf 21_karma_absorb_master boxes=2 wanted=2 avg_ms=27.4 max_ms=48.8
+SMOKE shot 22_karma_mark_master_s1
+SMOKE shot 22_karma_mark_master_s2
+SMOKE shot 22_karma_mark_master_s3
+SMOKE perf 22_karma_mark_master boxes=10 wanted=10 avg_ms=27.4 max_ms=50.0
+SMOKE shot 23_karma_release_master_s1
+SMOKE shot 23_karma_release_master_s2
+SMOKE shot 23_karma_release_master_s3
+SMOKE perf 23_karma_release_master boxes=2 wanted=2 avg_ms=27.6 max_ms=46.0
+SMOKE shot 24_multi_shadow_clone_master_s1
+SMOKE shot 24_multi_shadow_clone_master_s2
+SMOKE shot 24_multi_shadow_clone_master_s3
+SMOKE perf 24_multi_shadow_clone_master boxes=224 wanted=224 avg_ms=30.6 max_ms=51.9
+SMOKE shot 25_poison_mist_puppet_master_s1
+SMOKE shot 25_poison_mist_puppet_master_s2
+SMOKE shot 25_poison_mist_puppet_master_s3
+SMOKE perf 25_poison_mist_puppet_master boxes=0 wanted=0 avg_ms=30.7 max_ms=47.8
+SMOKE shot 26_puppet_army_master_s1
+SMOKE shot 26_puppet_army_master_s2
+SMOKE shot 26_puppet_army_master_s3
+SMOKE perf 26_puppet_army_master boxes=224 wanted=224 avg_ms=28.5 max_ms=67.2
+SMOKE shot 27_puppet_technique_master_s1
+SMOKE shot 27_puppet_technique_master_s2
+SMOKE shot 27_puppet_technique_master_s3
+SMOKE perf 27_puppet_technique_master boxes=28 wanted=28 avg_ms=26.9 max_ms=48.7
+SMOKE shot 28_rasengan_master_s1
+SMOKE shot 28_rasengan_master_s2
+SMOKE shot 28_rasengan_master_s3
+SMOKE perf 28_rasengan_master boxes=770 wanted=770 avg_ms=27.1 max_ms=142.6
+SMOKE shot 29_reaper_seal_master_s1
+SMOKE shot 29_reaper_seal_master_s2
+SMOKE shot 29_reaper_seal_master_s3
+SMOKE perf 29_reaper_seal_master boxes=34 wanted=34 avg_ms=24.9 max_ms=46.7
+SMOKE shot 30_shadow_clone_master_s1
+SMOKE shot 30_shadow_clone_master_s2
+SMOKE shot 30_shadow_clone_master_s3
+SMOKE perf 30_shadow_clone_master boxes=56 wanted=56 avg_ms=26.3 max_ms=51.9
+SMOKE shot 31_shadow_shuriken_master_s1
+SMOKE shot 31_shadow_shuriken_master_s2
+SMOKE shot 31_shadow_shuriken_master_s3
+SMOKE perf 31_shadow_shuriken_master boxes=10 wanted=10 avg_ms=25.3 max_ms=47.6
+SMOKE shot 32_summoning_master_s1
+SMOKE shot 32_summoning_master_s2
+SMOKE shot 32_summoning_master_s3
+SMOKE perf 32_summoning_master boxes=56 wanted=56 avg_ms=27.6 max_ms=62.2
+SMOKE shot 33_transformation_master_s1
+SMOKE shot 33_transformation_master_s2
+SMOKE shot 33_transformation_master_s3
+SMOKE perf 33_transformation_master boxes=14 wanted=14 avg_ms=26.2 max_ms=49.3
+SMOKE shot 70_acid_bubbles_master_s1
+SMOKE shot 70_acid_bubbles_master_s2
+SMOKE shot 70_acid_bubbles_master_s3
+SMOKE perf 70_acid_bubbles_master boxes=160 wanted=160 avg_ms=24.6 max_ms=39.8
+SMOKE shot 73_amaterasu_master_s1
+SMOKE shot 73_amaterasu_master_s2
+SMOKE shot 73_amaterasu_master_s3
+SMOKE perf 73_amaterasu_master boxes=42 wanted=42 avg_ms=24.7 max_ms=46.5
+SMOKE shot 80_cat_claws_master_s1
+SMOKE shot 80_cat_claws_master_s2
+SMOKE shot 80_cat_claws_master_s3
+SMOKE perf 80_cat_claws_master boxes=75 wanted=75 avg_ms=24.2 max_ms=47.8
+SMOKE shot 81_chakra_scalpel_master_s1
+SMOKE shot 81_chakra_scalpel_master_s2
+SMOKE shot 81_chakra_scalpel_master_s3
+SMOKE perf 81_chakra_scalpel_master boxes=4 wanted=4 avg_ms=24.7 max_ms=50.6
+SMOKE shot 83_chomei_cloak_master_s1
+SMOKE shot 83_chomei_cloak_master_s2
+SMOKE shot 83_chomei_cloak_master_s3
+SMOKE perf 83_chomei_cloak_master boxes=56 wanted=56 avg_ms=24.7 max_ms=43.4
+SMOKE shot 86_coral_spikes_master_s1
+SMOKE shot 86_coral_spikes_master_s2
+SMOKE shot 86_coral_spikes_master_s3
+SMOKE perf 86_coral_spikes_master boxes=14 wanted=14 avg_ms=21.2 max_ms=71.1
+SMOKE shot 88_drilling_air_bullet_master_s1
+SMOKE shot 88_drilling_air_bullet_master_s2
+SMOKE shot 88_drilling_air_bullet_master_s3
+SMOKE perf 88_drilling_air_bullet_master boxes=18 wanted=18 avg_ms=24.4 max_ms=49.1
+SMOKE shot 93_fox_fire_master_s1
+SMOKE shot 93_fox_fire_master_s2
+SMOKE shot 93_fox_fire_master_s3
+SMOKE perf 93_fox_fire_master boxes=178 wanted=178 avg_ms=24.3 max_ms=49.2
+SMOKE shot 94_gather_nature_master_s1
+SMOKE shot 94_gather_nature_master_s2
+SMOKE shot 94_gather_nature_master_s3
+SMOKE perf 94_gather_nature_master boxes=16 wanted=16 avg_ms=23.9 max_ms=50.5
+SMOKE shot 95_gyuki_cloak_master_s1
+SMOKE shot 95_gyuki_cloak_master_s2
+SMOKE shot 95_gyuki_cloak_master_s3
+SMOKE perf 95_gyuki_cloak_master boxes=62 wanted=62 avg_ms=25.0 max_ms=54.4
+SMOKE shot 97_hundred_seal_master_s1
+SMOKE shot 97_hundred_seal_master_s2
+SMOKE shot 97_hundred_seal_master_s3
+SMOKE perf 97_hundred_seal_master boxes=1 wanted=1 avg_ms=24.1 max_ms=46.9
+SMOKE shot 107_isobu_cloak_master_s1
+SMOKE shot 107_isobu_cloak_master_s2
+SMOKE shot 107_isobu_cloak_master_s3
+SMOKE perf 107_isobu_cloak_master boxes=52 wanted=52 avg_ms=24.2 max_ms=44.2
+SMOKE shot 109_kagutsuchi_master_s1
+SMOKE shot 109_kagutsuchi_master_s2
+SMOKE shot 109_kagutsuchi_master_s3
+SMOKE perf 109_kagutsuchi_master boxes=70 wanted=70 avg_ms=23.9 max_ms=49.4
+SMOKE shot 110_kamui_master_s1
+SMOKE shot 110_kamui_master_s2
+SMOKE shot 110_kamui_master_s3
+SMOKE perf 110_kamui_master boxes=28 wanted=28 avg_ms=20.4 max_ms=85.0
+SMOKE shot 111_kokuo_cloak_master_s1
+SMOKE shot 111_kokuo_cloak_master_s2
+SMOKE shot 111_kokuo_cloak_master_s3
+SMOKE perf 111_kokuo_cloak_master boxes=71 wanted=71 avg_ms=19.6 max_ms=58.4
+SMOKE shot 112_kotoamatsukami_master_s1
+SMOKE shot 112_kotoamatsukami_master_s2
+SMOKE shot 112_kotoamatsukami_master_s3
+SMOKE perf 112_kotoamatsukami_master boxes=8 wanted=8 avg_ms=19.2 max_ms=44.3
+SMOKE shot 113_kurama_cloak_master_s1
+SMOKE shot 113_kurama_cloak_master_s2
+SMOKE shot 113_kurama_cloak_master_s3
+SMOKE perf 113_kurama_cloak_master boxes=62 wanted=62 avg_ms=19.6 max_ms=55.6
+SMOKE shot 115_lariat_master_s1
+SMOKE shot 115_lariat_master_s2
+SMOKE shot 115_lariat_master_s3
+SMOKE perf 115_lariat_master boxes=11 wanted=11 avg_ms=20.7 max_ms=67.9
+SMOKE shot 119_magma_fist_master_s1
+SMOKE shot 119_magma_fist_master_s2
+SMOKE shot 119_magma_fist_master_s3
+SMOKE perf 119_magma_fist_master boxes=8 wanted=8 avg_ms=19.6 max_ms=39.6
+SMOKE shot 120_matatabi_cloak_master_s1
+SMOKE shot 120_matatabi_cloak_master_s2
+SMOKE shot 120_matatabi_cloak_master_s3
+SMOKE perf 120_matatabi_cloak_master boxes=50 wanted=50 avg_ms=20.1 max_ms=47.4
+SMOKE shot 121_meditate_master_s1
+SMOKE shot 121_meditate_master_s2
+SMOKE shot 121_meditate_master_s3
+SMOKE perf 121_meditate_master boxes=0 wanted=0 avg_ms=15.5 max_ms=219.0
+SMOKE shot 126_mist_servant_master_s1
+SMOKE shot 126_mist_servant_master_s2
+SMOKE shot 126_mist_servant_master_s3
+SMOKE perf 126_mist_servant_master boxes=70 wanted=70 avg_ms=19.5 max_ms=36.4
+SMOKE shot 127_mitotic_regen_master_s1
+SMOKE shot 127_mitotic_regen_master_s2
+SMOKE shot 127_mitotic_regen_master_s3
+SMOKE perf 127_mitotic_regen_master boxes=20 wanted=20 avg_ms=19.3 max_ms=59.9
+SMOKE shot 128_mystical_palm_master_s1
+SMOKE shot 128_mystical_palm_master_s2
+SMOKE shot 128_mystical_palm_master_s3
+SMOKE perf 128_mystical_palm_master boxes=10 wanted=10 avg_ms=18.7 max_ms=43.2
+SMOKE shot 138_sage_mode_master_s1
+SMOKE shot 138_sage_mode_master_s2
+SMOKE shot 138_sage_mode_master_s3
+SMOKE perf 138_sage_mode_master boxes=10 wanted=10 avg_ms=19.3 max_ms=39.9
+SMOKE shot 139_sage_rasengan_master_s1
+SMOKE shot 139_sage_rasengan_master_s2
+SMOKE shot 139_sage_rasengan_master_s3
+SMOKE perf 139_sage_rasengan_master boxes=517 wanted=517 avg_ms=19.3 max_ms=48.1
+SMOKE shot 140_saiken_cloak_master_s1
+SMOKE shot 140_saiken_cloak_master_s2
+SMOKE shot 140_saiken_cloak_master_s3
+SMOKE perf 140_saiken_cloak_master boxes=74 wanted=74 avg_ms=19.8 max_ms=44.9
+SMOKE shot 141_sand_burial_master_s1
+SMOKE shot 141_sand_burial_master_s2
+SMOKE shot 141_sand_burial_master_s3
+SMOKE perf 141_sand_burial_master boxes=0 wanted=0 avg_ms=18.9 max_ms=47.7
+SMOKE shot 142_sand_coffin_master_s1
+SMOKE shot 142_sand_coffin_master_s2
+SMOKE shot 142_sand_coffin_master_s3
+SMOKE perf 142_sand_coffin_master boxes=0 wanted=0 avg_ms=18.9 max_ms=40.8
