@@ -41,7 +41,7 @@ public final class SkillTreeScreen extends PanelScreen {
 
     private ShinobiData data() { return minecraft.player.getData(ModAttachments.SHINOBI); }
 
-    private static int nodeX(int col) { return CX + 14 + col * 52; }
+    private static int nodeX(int col) { return CX + 30 + col * 48; }
 
     @Override
     protected void draw(GuiGraphics g, int mx, int my, float partial) {
@@ -85,7 +85,7 @@ public final class SkillTreeScreen extends PanelScreen {
         String lock = Perks.treeLock(d, tree);
         if (lock != null) Ui.fit(g, font, Component.translatable(lock), CX, 52, CW, Parchment.RED);
         for (int r = 0; r < 4; r++) {
-            Ui.fit(g, font, Component.translatable("perk.shinobipath.lv", Perks.ROW_LEVEL[r]), CX - 2, ROW_Y[r] + NODE / 2 - 4, 22,
+            Ui.fit(g, font, Component.translatable("perk.shinobipath.lv", Perks.ROW_LEVEL[r]), CX - 2, ROW_Y[r] + NODE / 2 - 4, 28,
                     d.level >= Perks.ROW_LEVEL[r] ? Parchment.INK_SOFT : Parchment.RED);
         }
         // lines first, under the nodes

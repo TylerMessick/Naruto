@@ -170,6 +170,24 @@ public final class ShinobiCommand {
                     Chakra.sync(p, true);
                     return 1;
                 }))
+                // test aid: mark a guide flag (e.g. path:puppet) as if earned
+                .then(Commands.literal("mark").then(Commands.argument("flag", StringArgumentType.greedyString()).executes(c -> {
+                    ServerPlayer p = self(c);
+                    p.getData(ModAttachments.SHINOBI).hints.add(StringArgumentType.getString(c, "flag"));
+                    return 1;
+                })))
+                // test aid: a still effect at x y z facing yaw, for lookbook shots
+                .then(Commands.literal("fx").then(Commands.argument("kind", StringArgumentType.word()).then(Commands.argument("life", IntegerArgumentType.integer(1, 2400))
+                        .then(Commands.argument("pos", net.minecraft.commands.arguments.coordinates.Vec3Argument.vec3()).then(Commands.argument("yaw", com.mojang.brigadier.arguments.FloatArgumentType.floatArg())
+                        .executes(c -> {
+                            var sl = c.getSource().getLevel();
+                            var pos = net.minecraft.commands.arguments.coordinates.Vec3Argument.getVec3(c, "pos");
+                            float yaw = com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "yaw");
+                            var f = com.tylermessick.shinobipath.entity.SpellFx.create(sl, StringArgumentType.getString(c, "kind"), "lookbook", pos);
+                            f.setDir(com.tylermessick.shinobipath.move.Fx.dir(yaw, 0)).setSize(1f).setLife(IntegerArgumentType.getInteger(c, "life"));
+                            sl.addFreshEntity(f);
+                            return 1;
+                        }))))))
                 .then(Commands.literal("cast").then(Commands.argument("jutsu", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(SpRegistries.jutsu(c.getSource().registryAccess()).stream().map(JutsuDef::id), b))
                         .executes(ShinobiCommand::cast)))

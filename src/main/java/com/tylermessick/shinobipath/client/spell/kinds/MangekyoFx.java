@@ -56,13 +56,44 @@ public final class MangekyoFx {
             c.rod(Layer.GLOW, el, hand, 0.13f * s, argb(pulse, SUS_L));
             c.voxel(Layer.GLOW, hand, 0.22f * s, c.age, argb(pulse, SUS));
             if (stage >= 3) {
-                // full warrior: armored torso panels, a second arm and a long blade in the first hand
-                c.box(Layer.GLOW, new Vec3(0, 1.6 * s, 0), side.scale(1.0 * s), new Vec3(0, 0.9 * s, 0), fwd.scale(0.6 * s), argb(0.28f, SUS));
+                // full warrior, built in cubes: a tiled chest plate, layered pauldrons, a crested helm over the skull,
+                // a second arm with a forearm guard, and a segmented blade
+                float yawDeg = (float) Math.toDegrees(Math.atan2(-fwd.x, fwd.z)) * -1f;
+                Vec3 chest = new Vec3(0, 1.75 * s, 0).add(fwd.scale(0.35 * s));
+                for (int x = -3; x <= 3; x++) for (int y = -2; y <= 2; y++) {
+                    if (Math.abs(x) == 3 && Math.abs(y) == 2) continue;
+                    Vec3 at = chest.add(side.scale(x * 0.27 * s)).add(0, y * 0.27 * s, 0).add(fwd.scale(-Math.abs(x) * 0.05 * s));
+                    c.voxel(Layer.GLOW, at, 0.115f * s, yawDeg, argb(pulse * (y == 2 ? 0.95f : 0.7f), (x + y) % 2 == 0 ? SUS : SUS_L));
+                }
+                // belt of plates and a skirt of hanging tassets
+                for (int x = -3; x <= 3; x++) for (int y = 0; y < (Math.abs(x) % 2 == 0 ? 3 : 2); y++)
+                    c.voxel(Layer.GLOW, new Vec3(0, (1.0 - y * 0.26) * s, 0).add(side.scale(x * 0.27 * s)).add(fwd.scale(0.32 * s)), 0.11f * s, yawDeg, argb(pulse * 0.75f, y == 0 ? SUS_L : SUS));
+                // pauldrons: three stepped layers each side
+                for (int k = -1; k <= 1; k += 2) for (int l = 0; l < 3; l++) for (int z = -1; z <= 1; z++)
+                    c.voxel(Layer.GLOW, new Vec3(0, (2.45 - l * 0.22) * s, 0).add(side.scale(k * (1.0 + l * 0.18) * s)).add(fwd.scale(z * 0.26 * s)), 0.13f * s, yawDeg, argb(pulse, l == 0 ? SUS_L : SUS));
+                // helm: a brow band and a tall crest over the skull
+                for (int x = -2; x <= 2; x++) c.voxel(Layer.GLOW, new Vec3(0, 3.0 * s, 0).add(side.scale(x * 0.2 * s)).add(fwd.scale(0.1 * s)), 0.1f * s, yawDeg, argb(pulse, SUS_L));
+                for (int k = -1; k <= 1; k += 2) for (int i = 0; i < 4; i++)
+                    c.voxel(Layer.GLOW, new Vec3(0, (3.1 + i * 0.2) * s, 0).add(side.scale(k * (0.32 + i * 0.12) * s)).add(fwd.scale(0.1 * s)), (0.09f - i * 0.012f) * s, yawDeg, argb(pulse, SUS_L));
+                // second arm with a forearm guard
                 Vec3 sh2 = new Vec3(0, 2.2 * s, 0).add(side.scale(-1.1 * s));
-                c.rod(Layer.GLOW, sh2, sh2.add(fwd.scale(0.5 * s)).add(0, -0.9 * s, 0), 0.15f * s, argb(pulse, SUS));
+                Vec3 el2 = sh2.add(fwd.scale(0.4 * s)).add(0, -0.8 * s, 0).add(side.scale(-0.15 * s));
+                Vec3 hand2 = el2.add(fwd.scale(0.8 * s)).add(0, 0.1 * s, 0);
+                c.rod(Layer.GLOW, sh2, el2, 0.15f * s, argb(pulse, SUS));
+                c.rod(Layer.GLOW, el2, hand2, 0.13f * s, argb(pulse, SUS_L));
+                for (int i = 0; i < 3; i++) c.voxel(Layer.GLOW, el2.add(hand2.subtract(el2).scale(0.2 + i * 0.3)), 0.16f * s, yawDeg, argb(pulse * 0.8f, SUS));
+                c.voxel(Layer.GLOW, hand2, 0.2f * s, yawDeg, argb(pulse, SUS));
+                for (int i = 0; i < 3; i++) c.voxel(Layer.GLOW, el.add(hand.subtract(el).scale(0.2 + i * 0.3)), 0.16f * s, yawDeg, argb(pulse * 0.8f, SUS));
+                // the blade: a hilt guard, then a line of cubes with a bright core
                 Vec3 tip = hand.add(fwd.scale((swing ? 3.2 : 0.4) * s)).add(0, (swing ? -0.6 : 2.6) * s, 0);
-                c.rod(Layer.HOT, hand, tip, 0.1f * s, argb(0.8f, SUS_L));
-                c.rod(Layer.GLOW, hand, tip, 0.18f * s, argb(0.35f, SUS));
+                Vec3 dir = tip.subtract(hand);
+                c.voxel(Layer.GLOW, hand.add(dir.scale(0.06)), 0.2f * s, yawDeg + 45, argb(0.9f, SUS_L));
+                int n = 9;
+                for (int i = 1; i <= n; i++) {
+                    float t = i / (float) n;
+                    c.voxel(Layer.GLOW, hand.add(dir.scale(0.08 + t * 0.92)), (0.13f - t * 0.05f) * s, yawDeg, argb(0.55f, SUS));
+                    c.voxel(Layer.HOT, hand.add(dir.scale(0.08 + t * 0.92)), (0.06f - t * 0.025f) * s, yawDeg, argb(0.9f, SUS_L));
+                }
             }
         }
     }

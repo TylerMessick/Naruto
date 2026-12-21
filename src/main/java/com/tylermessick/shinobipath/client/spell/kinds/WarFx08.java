@@ -28,8 +28,8 @@ public final class WarFx08 {
 
     static float yawOf(Vec3 d) { return (float) Math.toDegrees(Math.atan2(-d.x, d.z)); }
 
-    /** A blocky giant of logs facing {@code fw}: legs, body, shoulders, head with two leaf-green eyes, and its right arm raised by {@code lift} (0..1). */
-    static void golem(FxCanvas c, Vec3 base, Vec3 fw, float s, float lift, float alpha) {
+    /** The 0.8 golem, kept for the before/after lookbook shot. A blocky giant of logs facing {@code fw}: legs, body, shoulders, head with two leaf-green eyes, and its right arm raised by {@code lift} (0..1). */
+    static void golemOld(FxCanvas c, Vec3 base, Vec3 fw, float s, float lift, float alpha) {
         Vec3 side = perp(fw);
         float yaw = yawOf(fw);
         for (int k = -1; k <= 1; k += 2) for (int y = 0; y < 3; y++) c.block(LOG_D, base.add(side.scale(k * 0.8 * s)).add(0, (y + 0.5) * s, 0), s, yaw, 0, 0);
@@ -45,6 +45,88 @@ public final class WarFx08 {
             Vec3 at = shoulder.add(fw.scale(Math.sin(ang) * i * s)).add(0, Math.cos(ang) * i * s, 0);
             c.block(i == 3 ? LOG : LOG_D, at, s * (i == 3 ? 1.3f : 0.9f), yaw, 0, 0);
         }
+    }
+
+    static final BlockState BARK = Blocks.OAK_WOOD.defaultBlockState(), BARK_D = Blocks.DARK_OAK_WOOD.defaultBlockState(),
+            PLATE = Blocks.STRIPPED_DARK_OAK_WOOD.defaultBlockState(), MOSS = Blocks.MOSS_BLOCK.defaultBlockState(), ROOT = Blocks.MANGROVE_ROOTS.defaultBlockState();
+
+    /**
+     * The Wood Golem: a hunched giant of bark blocks facing {@code fw}, built in two scales (heavy blocks for mass, half
+     * blocks for detail). Root feet that spread on the ground, bent legs with knee plates, a belted waist, a broad chest
+     * with a green chakra core showing through a crack, stripped-wood pauldrons with moss on top, a heavy head with a
+     * brow ridge, glowing eyes and a leaf crown, and two jointed arms with big fists. {@code lift} 0..1 takes the right
+     * arm from raised behind the head to slammed down in front.
+     */
+    static void golem(FxCanvas c, Vec3 base, Vec3 fw, float s, float lift, float alpha) {
+        Vec3 side = perp(fw);
+        float yaw = yawOf(fw);
+        java.util.function.BiFunction<double[], Float, Vec3> at = (q, k) -> base.add(side.scale(q[0] * s)).add(0, q[1] * s, 0).add(fw.scale(q[2] * s));
+        float h = 0.5f; // detail block size, in s
+        // feet: a heavy block each, toes and roots spreading out
+        for (int k = -1; k <= 1; k += 2) {
+            c.block(BARK_D, at.apply(new double[]{k * 1.0, 0.45, 0.15}, 1f), s * 0.95f, yaw, 0, 0);
+            for (int t = -1; t <= 1; t++) c.block(BARK_D, at.apply(new double[]{k * 1.0 + t * 0.32, 0.2, 0.85}, 1f), s * 0.34f, yaw, 0, 0);
+            for (int r = 0; r < 3; r++) {
+                double ang = Math.toRadians(k * (40 + r * 35));
+                c.block(ROOT, at.apply(new double[]{k * 1.0 + Math.sin(ang) * (0.9 + r * 0.25), 0.12, Math.cos(ang) * (0.9 + r * 0.25) - 0.3}, 1f), s * 0.3f, yaw + r * 20, 0, 0);
+            }
+            // legs: shin and thigh, the thigh leaning back so the golem stands hunched
+            c.block(BARK, at.apply(new double[]{k * 1.0, 1.35, 0.1}, 1f), s * 0.85f, yaw, 0, 0);
+            c.block(BARK_D, at.apply(new double[]{k * 0.95, 2.25, -0.1}, 1f), s * 0.95f, yaw, 0, 0);
+            c.block(PLATE, at.apply(new double[]{k * 1.0, 1.75, 0.55}, 1f), s * h * 0.8f, yaw, 0, 0); // knee plate
+        }
+        // waist and belt
+        for (int x = -1; x <= 1; x++) c.block(BARK_D, at.apply(new double[]{x * 0.8, 3.0, -0.15}, 1f), s * 0.85f, yaw, 0, 0);
+        for (int x = -2; x <= 2; x++) c.block(PLATE, at.apply(new double[]{x * 0.45, 3.0, 0.32}, 1f), s * h * 0.75f, yaw, 0, 0);
+        // chest: two rows of heavy bark, wider at the top, pushed forward (hunch)
+        for (int x = -1; x <= 1; x++) {
+            c.block(BARK, at.apply(new double[]{x * 0.95, 3.9, 0.0}, 1f), s, yaw, 0, 0);
+            c.block(BARK, at.apply(new double[]{x * 0.95, 3.9, -0.9}, 1f), s * 0.9f, yaw, 0, 0);
+        }
+        for (int x = -2; x <= 2; x++) c.block(x == 0 ? BARK_D : BARK, at.apply(new double[]{x * 0.82, 4.9, 0.2}, 1f), s * (Math.abs(x) == 2 ? 0.8f : 1f), yaw, 0, 0);
+        for (int x = -1; x <= 1; x++) c.block(BARK_D, at.apply(new double[]{x * 0.95, 4.9, -0.8}, 1f), s * 0.9f, yaw, 0, 0);
+        // the chakra core: a green cube in a dark crack down the middle of the chest
+        float pulse = 0.65f + 0.25f * (float) Math.sin(c.age * 0.25);
+        c.block(BLACK, at.apply(new double[]{0, 4.35, 0.52}, 1f), s * 0.36f, yaw, 0, 0);
+        c.voxel(Layer.GLOW, at.apply(new double[]{0, 4.35, 0.62}, 1f), 0.16f * s, c.age * 3, argb(alpha * pulse, LEAF));
+        // back: moss and leaves growing over the shoulders
+        for (int x = -2; x <= 2; x++) c.block(x % 2 == 0 ? MOSS : LEAVES, at.apply(new double[]{x * 0.7, 5.5, -1.0}, 1f), s * h * 0.9f, yaw, 0, 0);
+        // pauldrons: stripped wood plates, moss on top
+        for (int k = -1; k <= 1; k += 2) {
+            c.block(PLATE, at.apply(new double[]{k * 2.15, 5.35, 0.05}, 1f), s * 1.05f, yaw, 0, 0);
+            c.block(PLATE, at.apply(new double[]{k * 2.55, 4.85, 0.05}, 1f), s * 0.55f, yaw, 0, 0);
+            c.block(MOSS, at.apply(new double[]{k * 2.1, 5.95, 0.0}, 1f), s * 0.6f, yaw, 0, 0);
+        }
+        // head: set low and forward between the shoulders
+        Vec3 head = at.apply(new double[]{0, 5.85, 0.55}, 1f);
+        c.block(BARK_D, head, s * 1.05f, yaw, 0, 0);
+        for (int x = -1; x <= 1; x++) c.block(PLATE, at.apply(new double[]{x * 0.36, 6.3, 1.0}, 1f), s * 0.36f, yaw, 0, 0); // brow
+        for (int x = -1; x <= 1; x += 2) c.block(BARK, at.apply(new double[]{x * 0.3, 5.42, 1.0}, 1f), s * 0.3f, yaw, 0, 0); // jaw tusks
+        for (int k = -1; k <= 1; k += 2) c.voxel(Layer.GLOW, at.apply(new double[]{k * 0.26, 5.98, 1.1}, 1f), 0.1f * s, 0, argb(alpha, LEAF));
+        for (int x = -1; x <= 1; x++) c.block(LEAVES, at.apply(new double[]{x * 0.4, 6.55, 0.35 - Math.abs(x) * 0.15}, 1f), s * 0.4f, yaw, 0, 0); // crown
+        // arms: shoulder, elbow, fist. Angles are measured from straight up, toward the front.
+        double rUp = Math.toRadians(-35 + lift * 155), rFore = rUp + Math.toRadians(20 + 15 * (1 - lift));
+        double sway = Math.sin(c.age * 0.12) * 0.08;
+        arm(c, at.apply(new double[]{2.3, 5.0, 0.1}, 1f), side.scale(1), fw, s, yaw, rUp, rFore);
+        arm(c, at.apply(new double[]{-2.3, 5.0, 0.1}, 1f), side.scale(-1), fw, s, yaw, Math.toRadians(165) + sway, Math.toRadians(140) + sway);
+    }
+
+    private static void arm(FxCanvas c, Vec3 shoulder, Vec3 out, Vec3 fw, float s, float yaw, double up, double fore) {
+        Vec3 d1 = new Vec3(0, Math.cos(up), 0).add(fw.scale(Math.sin(up))).add(out.scale(0.12));
+        Vec3 elbow = shoulder.add(d1.scale(1.5 * s));
+        float p1 = (float) Math.toDegrees(up);
+        for (int i = 0; i < 2; i++) c.block(i == 0 ? BARK_D : BARK, shoulder.add(d1.scale((0.45 + i * 0.8) * s)), s * (0.8f - i * 0.05f), yaw, p1, 0);
+        c.block(PLATE, elbow, s * 0.55f, yaw, p1, 0);
+        Vec3 d2 = new Vec3(0, Math.cos(fore), 0).add(fw.scale(Math.sin(fore)));
+        for (int i = 0; i < 2; i++) c.block(BARK, elbow.add(d2.scale((0.5 + i * 0.7) * s)), s * (0.75f + i * 0.08f), yaw, (float) Math.toDegrees(fore), 0);
+        Vec3 fist = elbow.add(d2.scale(1.95 * s));
+        c.block(BARK_D, fist, s * 1.2f, yaw, (float) Math.toDegrees(fore), 0);
+        // knuckles: three half blocks on the striking face
+        Vec3 face = fist.add(d2.scale(0.62 * s));
+        Vec3 across = out.normalize();
+        for (int k = -1; k <= 1; k++) c.block(PLATE, face.add(across.scale(k * 0.38 * s)), s * 0.32f, yaw, (float) Math.toDegrees(fore), 0);
+        // a vine hanging from the forearm
+        c.rod(Layer.INK, elbow.add(d2.scale(0.6 * s)), elbow.add(d2.scale(0.6 * s)).add(0, -0.9 * s, 0), 0.05f * s, argb(1f, 0x3A6A2A));
     }
 
     /** A burst of cubes thrown up from a point (a landing blow), two colours. */
@@ -145,6 +227,8 @@ public final class WarFx08 {
             float rise = ease(Math.min(1f, p * 3f)), lift = p < 0.4f ? p / 0.4f * 0.3f : Math.min(1f, 0.3f + (p - 0.4f) * 3.5f);
             golem(c, new Vec3(0, -6 + rise * 6, 0), fx.aimDir(), 0.9f, lift, 0.9f);
         });
+        SpellKinds.register("wood_golem_old", (fx, c) -> golemOld(c, ORIGIN, fx.aimDir(), 0.9f, 0.55f, 0.9f));
+        SpellKinds.register("wood_golem_new", (fx, c) -> golem(c, ORIGIN, fx.aimDir(), 0.9f, 0.55f, 0.9f));
         SpellKinds.register("wood_golem_boss", (fx, c) -> {
             Entity e = fx.follow();
             if (e == null) return;

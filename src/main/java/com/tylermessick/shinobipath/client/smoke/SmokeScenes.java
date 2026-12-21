@@ -93,7 +93,7 @@ final class SmokeScenes {
             SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi cast six_paths_mode"));
         }
         if (j.id().equals("six_paths_mode")) SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi warclear"));
-        if (j.tags().contains("puppet")) SmokeDriver.add(2, () -> SmokeDriver.cmd("give @s shinobipath:battle_puppet_scroll"));
+        if (j.tags().contains("puppet")) SmokeDriver.add(2, () -> { SmokeDriver.cmd("shinobi mark path:puppet"); SmokeDriver.cmd("give @s shinobipath:battle_puppet_scroll"); });
         // the puppet jutsu that act through a puppet need one out first
         if (j.id().equals("iron_maiden") || j.id().equals("poison_mist_puppet")) SmokeDriver.add(30, () -> {
             if (!com.tylermessick.shinobipath.client.cast.CastClient.STARTED.contains("puppet_technique")) SmokeDriver.cmd("shinobi cast puppet_technique");

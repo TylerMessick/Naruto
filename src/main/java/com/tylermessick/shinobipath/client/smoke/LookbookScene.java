@@ -36,7 +36,8 @@ final class LookbookScene {
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             mc.options.hideGui = true;
         });
-        for (EntityType<?> t : types) {
+        // entity shots are off for now (summons dissolve without an owner); only the effect before/after runs
+        for (EntityType<?> t : List.<EntityType<?>>of()) {
             String id = BuiltInRegistries.ENTITY_TYPE.getKey(t).getPath();
             float h = t.getDimensions().height(), w = t.getDimensions().width();
             double dist = Math.max(3.5, Math.max(h * 1.5, w * 2.0));
@@ -55,8 +56,19 @@ final class LookbookScene {
             });
             SmokeDriver.add(10, () -> SmokeDriver.shot("model_" + id + "_34"));
         }
+        // before/after: the old Wood Golem on the left, the rebuilt one on the right, both facing the camera
         SmokeDriver.add(4, () -> {
             SmokeDriver.cmd("kill @e[tag=sp_look]");
+            SmokeDriver.cmd("shinobi fx wood_golem_old 400 " + (X + 5) + " " + Y + " " + (Z + 16) + " 180");
+            SmokeDriver.cmd("shinobi fx wood_golem_new 400 " + (X - 5) + " " + Y + " " + (Z + 16) + " 180");
+            SmokeDriver.cmd(String.format(java.util.Locale.ROOT, "tp @s %d %.1f %.1f 0 %.0f", X, Y + 3.5, Z + 2.0, 6.0));
+        });
+        SmokeDriver.add(30, () -> SmokeDriver.shot("model_wood_golem_before_after"));
+        SmokeDriver.add(2, () -> SmokeDriver.cmd(String.format(java.util.Locale.ROOT, "tp @s %.1f %.1f %.1f -40 %.0f", X - 12.0, Y + 3.5, Z + 4.0, 6.0)));
+        SmokeDriver.add(10, () -> SmokeDriver.shot("model_wood_golem_new_34"));
+        SmokeDriver.add(4, () -> {
+            SmokeDriver.cmd("kill @e[tag=sp_look]");
+            SmokeDriver.cmd("kill @e[type=shinobipath:spell_fx]");
             SmokeDriver.cmd("forceload remove all");
             SmokeDriver.cmd("gamemode creative");
             mc.options.hideGui = false;
