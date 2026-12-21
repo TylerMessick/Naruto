@@ -1,0 +1,57 @@
+neoforge 21.1.x:
+<version>21.1.266</version>
+<version>21.1.267</version>
+<version>21.1.268</version>
+geckolib 1.21.1:
+<version>4.9.4</version>
+<version>4.9.5</version>
+<version>4.9.6</version>
+epic fight 1.21.1 neoforge (version_number id type date):
+21.17.3.1-mc1.21.1-neoforge 8HHhJt6i release 2026-05-31
+21.17.3-mc1.21.1-neoforge VK0u97Q8 release 2026-05-31
+21.17.2-mc1.21.1-neoforge NQynI1o8 release 2026-05-12
+21.17.1-mc1.21.1-neoforge BWo6bwu3 release 2026-05-11
+21.16.4-mc1.21.1-neoforge dSV7xWi5 release 2026-04-20
+21.16.3-mc1.21.1-neoforge qbin25em release 2026-04-13
+21.16.2-mc1.21.1-neoforge VeYx7VVf release 2026-04-05
+21.16.1-mc1.21.1-neoforge VTCxCmbq release 2026-03-28
+sodium 1.21.1 neoforge (version_number id type date / required deps):
+mc1.21.1-0.8.15-neoforge npJ9iftz release 2026-12-08 []
+mc1.21.1-0.8.14-neoforge EC6PqiQw release 2026-12-08 []
+mc1.21.1-0.8.14-beta.3-neoforge sDssEy9Z beta 2026-11-28 []
+modernfix 1.21.1 neoforge (version_number id type date / required deps):
+5.28.0+mc1.21.1 bxqTIGhS release 2026-11-28 []
+5.27.27+mc1.21.1 ZDZENbHH release 2026-10-24 []
+5.27.26+mc1.21.1 7Jy58lnT release 2026-10-08 []
+ferrite-core 1.21.1 neoforge (version_number id type date / required deps):
+7.0.3-neoforge x7kQWVju release 2026-01-25 []
+7.0.2-neoforge CnpoQxCx release 2024-10-27 []
+7.0.1-neoforge 6BhrwMOV release 2024-10-19 []
+shoulder-surfing-reloaded 1.21.1 neoforge (version_number id type date / required deps):
+1.21.1-5.4.0+neoforge 3WHToFgZ release 2026-12-12 []
+1.21.1-5.3.1+neoforge ESA9aXtk release 2026-11-10 []
+1.21.1-5.3.0+neoforge 5380Ijsk release 2026-10-31 []
+waystones 1.21.1 neoforge (version_number id type date / required deps):
+21.1.48+neoforge-1.21.1 EpHwPiaA release 2026-12-04 ['MBAkmtvl']
+21.1.47+neoforge-1.21.1 sE6fMBGR release 2026-11-15 ['MBAkmtvl']
+21.1.46+neoforge-1.21.1 6Z6MQ6os release 2026-09-25 ['MBAkmtvl']
+balm 1.21.1 neoforge (version_number id type date / required deps):
+21.0.68+neoforge-1.21.1 b9HO7oBA release 2026-12-04 []
+21.0.67+neoforge-1.21.1 gMedgtzL release 2026-11-02 []
+21.0.66+neoforge-1.21.1 CquiaiDj release 2026-09-25 []
+xaeros-minimap 1.21.1 neoforge (version_number id type date / required deps):
+neoforge-1.21.1-26.6.0 irjR7dHk release 2026-10-05 []
+neoforge-1.21.1-26.5.0 Q1tuMQBB release 2026-09-10 []
+neoforge-1.21.1-26.4.2 JXvcT1hp release 2026-07-17 []
+xaeros-world-map 1.21.1 neoforge (version_number id type date / required deps):
+neoforge-1.21.1-1.47.0 SnQ4SoDe release 2026-10-05 []
+neoforge-1.21.1-1.46.0 9Ckiihkz release 2026-09-10 []
+neoforge-1.21.1-1.45.0 fOv9QzLO release 2026-08-21 []
+jei 1.21.1 neoforge (version_number id type date / required deps):
+19.76.1.484 Eynzc0hl release 2026-11-29 ['7tEfOcA7']
+19.76.1.483 bePda9En beta 2026-11-28 ['7tEfOcA7']
+19.76.1.482 vlNHlgS9 beta 2026-11-26 ['7tEfOcA7']
+project 7tEfOcA7:
+mezzconfig MezzConfig
+project MBAkmtvl:
+balm Balm
