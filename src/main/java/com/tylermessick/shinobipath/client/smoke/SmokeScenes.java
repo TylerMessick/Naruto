@@ -114,17 +114,20 @@ final class SmokeScenes {
         var clip = com.tylermessick.shinobipath.anim.JjkAnimations.clip(j.anim().cast());
         int contact = clip == null ? 6 : clip.contact();
         int hold = j.holds() ? Math.max(20, j.chargeT()) : 0;
+        // review shots: a fixed camera 12 blocks to the side, HUD hidden, three moments of the cast
         if (hold > 0) {
-            SmokeDriver.add(signs + hold, () -> SmokeDriver.shot(name + "_a"));
-            SmokeDriver.add(2, () -> SmokeDriver.cmd("shinobi release"));
-            SmokeDriver.add(contact + 10, () -> SmokeDriver.shot(name + "_b"));
+            SmokeDriver.add(signs + hold - 2, () -> sideCam(mc, true));
+            SmokeDriver.add(2, () -> SmokeDriver.shot(name + "_s1"));
+            SmokeDriver.add(1, () -> SmokeDriver.cmd("shinobi release"));
+            SmokeDriver.add(contact + 6, () -> SmokeDriver.shot(name + "_s2"));
+            SmokeDriver.add(18, () -> SmokeDriver.shot(name + "_s3"));
         } else {
-            SmokeDriver.add(signs + contact + 6, () -> SmokeDriver.shot(name + "_a"));
-            // the lookbook's second angle: the effect seen from in front of the caster
-            SmokeDriver.add(10, () -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
-            SmokeDriver.add(2, () -> SmokeDriver.shot(name + "_b"));
-            SmokeDriver.add(1, () -> mc.options.setCameraType(CameraType.THIRD_PERSON_BACK));
+            SmokeDriver.add(Math.max(1, signs + contact - 4), () -> sideCam(mc, true));
+            SmokeDriver.add(4, () -> SmokeDriver.shot(name + "_s1"));
+            SmokeDriver.add(12, () -> SmokeDriver.shot(name + "_s2"));
+            SmokeDriver.add(22, () -> SmokeDriver.shot(name + "_s3"));
         }
+        SmokeDriver.add(1, () -> sideCam(mc, false));
         // the effect's cost, measured over the cast: blocks drawn in its heaviest frame and frame times
         SmokeDriver.add(8, () -> SmokeDriver.log("SMOKE perf " + name + " " + com.tylermessick.shinobipath.client.spell.FxCanvas.perfLine()));
         if (j.isToggle()) SmokeDriver.add(4, () -> SmokeDriver.cmd("shinobi cast " + j.id()));
@@ -152,6 +155,28 @@ final class SmokeScenes {
         if (j.id().equals("summoning")) SmokeDriver.add(4, () -> SmokeDriver.cmd("kill @e[type=shinobipath:toad_summon]"));
         if (j.params().containsKey("needs_storm")) SmokeDriver.add(2, () -> SmokeDriver.cmd("weather clear"));
         SmokeDriver.add(16, () -> {});
+    }
+
+    private static net.minecraft.world.entity.decoration.ArmorStand cam;
+
+    /** Puts the view on a still camera 12 blocks to the caster's right (looking across the cast toward the dummy), or back. */
+    static void sideCam(Minecraft mc, boolean on) {
+        if (!SmokeDriver.SHOTS) return;
+        if (on) {
+            if (cam == null || cam.level() != mc.level) cam = new net.minecraft.world.entity.decoration.ArmorStand(net.minecraft.world.entity.EntityType.ARMOR_STAND, mc.level);
+            cam.setPos(-13, -59.8, 4.5);
+            cam.setYRot(-90f); cam.yRotO = -90f; cam.setYHeadRot(-90f); cam.yHeadRotO = -90f;
+            cam.setXRot(8f); cam.xRotO = 8f;
+            cam.xo = cam.getX(); cam.yo = cam.getY(); cam.zo = cam.getZ();
+            cam.xOld = cam.getX(); cam.yOld = cam.getY(); cam.zOld = cam.getZ();
+            mc.options.setCameraType(CameraType.FIRST_PERSON);
+            mc.options.hideGui = true;
+            mc.setCameraEntity(cam);
+        } else {
+            mc.setCameraEntity(mc.player);
+            mc.options.hideGui = false;
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        }
     }
 
     /** Same order as the Jutsu Scroll. */
